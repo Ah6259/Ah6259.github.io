@@ -24,7 +24,8 @@
 //
 // Phases (workflow monagent-post.yml) : PHASE=fabriquer (image + légende + mémoire « en attente »), git commit, PHASE=publier (attend que
 // l'image soit en ligne, publie, note les liens). ESSAI=1 : fabriquer seulement. JOUR=AAAA-MM-JJ : date simulée (tests).
-import { readFileSync, writeFileSync, existsSync, mkdirSync, statSync } from "fs";
+import { readFileSync, writeFileSync, existsSync, mkdirSync, statSync, mkdtempSync, rmSync } from "fs";
+import { tmpdir } from "os";
 import { execFileSync, spawnSync } from "child_process";
 import { join, dirname } from "path";
 import { fileURLToPath, pathToFileURL } from "url";
@@ -378,6 +379,236 @@ export function enVideo(jpg, mp4, style, n) {
   return mp4;
 }
 
+// ---------------------------------------------------------------- Reel en SCÈNES (29/11/2026, Ahmed : « fais A et B, mais les Reels de Mon agent
+// ne doivent pas ressembler à ceux de l'Immobilier Tunisie »). Constat : 1 à 26 vues (l'Immobilier : 3 à 119) ; l'ancien Reel = une image
+// d'application (petit texte, barre de recherche, bulles) qui zoome : rien de lisible en 1 seconde sur un téléphone.
+// A. 1re image : un GRAND titre de 3 à 6 mots avec le LIEU de la question, posé comme une question À l'agent (« Sousse : un S+1 à louer ? »),
+//    puis la réponse de l'agent, UN grand chiffre par image (vrais chiffres du filtre strict du site, jamais inventés), « Posez votre question » à la FIN.
+// B. Derrière le titre : une vraie photo du lieu (liste vérifiée tools/reels/photos.json : Wikimedia Commons, licence libre, crédit dans l'image
+//    et la légende) OU une carte OpenStreetMap (© contributeurs OpenStreetMap, dit dans l'image et la légende).
+// JAMAIS comme l'Immobilier (photo plein écran + titre centré, terre cuite / sable / or, Fraunces / Poppins) : ici la photo est en DUOTONE aux
+// couleurs de Mon agent, DANS un cadre arrondi (carte de l'agent), le titre dans la BULLE de l'agent, avatar « M » ; 3 ouvertures propres à Mon agent
+// (OUVERTURES), qui tournent ; ordre des scènes du milieu qui tourne ; jamais la photo que l'Immobilier a publiée pour ce gouvernorat les
+// 7 derniers jours (donnees/reels.json : le robot reels garde format + style, la photo = photos[g][style % nombre]).
+export const RW = 1080, RH = 1920;
+export const OUVERTURES = ["bulle-photo", "ecran-partage", "carte-epingle"];
+export const PHOTOS_LIEUX = join(RACINE, "tools", "reels", "photos.json");
+export const REELS_IMMO = join(RACINE, "donnees", "reels.json");
+const UA_ROBOT = "MonAgentRobot/1.0 (+https://monagent.clicvia.com/)";
+// chef-lieu de chaque gouvernorat (centre de la carte)
+export const CENTRES = { tunis: [36.8065, 10.1815], ariana: [36.8625, 10.1956], "ben-arous": [36.7531, 10.2189], manouba: [36.8081, 10.0972],
+  nabeul: [36.4561, 10.7376], zaghouan: [36.4029, 10.1429], bizerte: [37.2744, 9.8739], beja: [36.7256, 9.1817], jendouba: [36.5011, 8.7802],
+  "le-kef": [36.1742, 8.7049], siliana: [36.0849, 9.3708], sousse: [35.8256, 10.6084], monastir: [35.7643, 10.8113], mahdia: [35.5047, 11.0622],
+  sfax: [34.7406, 10.7603], kairouan: [35.6781, 10.0963], kasserine: [35.1676, 8.8365], "sidi-bouzid": [35.0382, 9.4849], gabes: [33.8815, 10.0982],
+  medenine: [33.3549, 10.5055], tataouine: [32.9297, 10.4518], gafsa: [34.425, 8.7842], tozeur: [33.9197, 8.1335], kebili: [33.7044, 8.969] };
+
+const TITRE_TYPE = {
+  fr: { appartement: p => p ? "un S+" + p : "un appartement", maison: () => "une maison", terrain: () => "un terrain", commerce: () => "un local" },
+  ar: { appartement: p => p ? "شقة S+" + p : "شقة", maison: () => "دار", terrain: () => "أرض", commerce: () => "محل" },
+  tn: { appartement: p => p ? "chka S+" + p : "chka", maison: () => "dar", terrain: () => "ardh", commerce: () => "7anout" },
+};
+// le grand titre de la 1re image : le LIEU d'abord, puis le bien (même type, transaction, pièces et gouvernorat que la question : même chiffre)
+export function titreLieu(choix, D) {
+  const g = D.g[choix.gi], lg = choix.langue, typ = TITRE_TYPE[lg][choix.type](choix.pieces), tr = TR[choix.tr][lg];
+  if (lg === "ar") return `${g[2] || g[1]}: ${typ} ${tr}؟`;
+  return `${g[1]} : ${typ} ${tr} ?`;
+}
+export const lieuDe = (choix, D) => choix.langue === "ar" ? (D.g[choix.gi][2] || D.g[choix.gi][1]) : D.g[choix.gi][1];
+
+// ---- photo du lieu : jamais celle que l'Immobilier a publiée cette semaine pour ce gouvernorat, jamais la dernière de Mon agent pour ce lieu
+const jours = (a, b) => Math.round((Date.UTC(+a.slice(0, 4), +a.slice(5, 7) - 1, +a.slice(8, 10)) - Date.UTC(+b.slice(0, 4), +b.slice(5, 7) - 1, +b.slice(8, 10))) / 864e5);
+export function lirePhotos() { try { return JSON.parse(readFileSync(PHOTOS_LIEUX, "utf8")); } catch (e) { return {}; } }
+export function lireReelsImmo() { try { const d = JSON.parse(readFileSync(REELS_IMMO, "utf8")); return Array.isArray(d) ? d : []; } catch (e) { return []; } }
+export function photosImmoSemaine(g, date, reelsImmo, nombre) {
+  const pris = new Set();
+  for (const r of reelsImmo) if (r && r.g === g && r.format === "photo" && Number.isInteger(r.style) && r.date && Math.abs(jours(date, r.date)) <= 7) pris.add(r.style % nombre);
+  return pris;
+}
+export function choisirPhoto(g, n, date, histo, reelsImmo = lireReelsImmo(), photos = lirePhotos()) {
+  const ph = photos[g] || [];
+  if (!ph.length) return null;
+  const interdites = photosImmoSemaine(g, date, reelsImmo, ph.length);
+  const derniere = (histo.find(x => x.g === g && x.photo) || {}).photo;
+  let ok = ph.map((p, i) => i).filter(i => !interdites.has(i) && ph[i].url !== derniere);
+  if (!ok.length) ok = ph.map((p, i) => i).filter(i => !interdites.has(i));
+  if (!ok.length) return null;                                   // toutes prises par l'Immobilier cette semaine : la carte
+  const i = ok[n % ok.length];
+  return { ...ph[i], index: i };
+}
+// ouverture du jour : tourne, jamais celle de la veille ; « carte-epingle » = carte ; les deux autres = photo (sinon carte)
+export function choisirOuverture(n, histo) {
+  const veille = histo[0] && histo[0].ouverture;
+  for (let k = 0; k < OUVERTURES.length; k++) { const o = OUVERTURES[(n + k) % OUVERTURES.length]; if (o !== veille) return o; }
+  return OUVERTURES[n % OUVERTURES.length];
+}
+
+function curl(url, sortie) {
+  const r = spawnSync("curl", ["-sfL", "--max-time", "90", "-A", UA_ROBOT, "-o", sortie, url], { timeout: 120000 });
+  return r.status === 0 && existsSync(sortie) && statSync(sortie).size > 200;
+}
+const estImage = f => { try { const b = readFileSync(f); return (b[0] === 0xff && b[1] === 0xd8) || (b[0] === 0x89 && b[1] === 0x50); } catch (e) { return false; } };
+export function telechargerPhoto(photo, dossier) {
+  const f = join(dossier, "lieu-photo.jpg"), titre = (photo.page || "").split("File:")[1] || photo.titre || "";
+  // Wikimedia refuse souvent les gros originaux aux robots (429) : la page Special:FilePath avec une largeur donne une vignette
+  const essais = [titre && `https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(titre.replace(/ /g, "_"))}?width=1280`, photo.url].filter(Boolean);
+  for (const u of essais) if (curl(u, f) && estImage(f) && statSync(f).size > 20000) return f;
+  throw new Error("photo du lieu introuvable : " + (photo.page || photo.url));
+}
+// carte OpenStreetMap autour du chef-lieu (tuiles gardées dans le dossier, une pause polie entre deux tuiles)
+export function preparerCarte(g, dossier, largeur = 968, hauteur = 1240, z = 12) {
+  const [lat, lon] = CENTRES[g] || CENTRES.tunis;
+  const n2 = 256 * 2 ** z, cx = (lon + 180) / 360 * n2, cy = (1 - Math.log(Math.tan(lat * Math.PI / 180) + 1 / Math.cos(lat * Math.PI / 180)) / Math.PI) / 2 * n2;
+  const gx = cx - largeur / 2, gy = cy - hauteur / 2, tuiles = [];
+  const rep = join(dossier, "tuiles"); mkdirSync(rep, { recursive: true });
+  for (let tx = Math.floor(gx / 256); tx <= Math.floor((gx + largeur) / 256); tx++)
+    for (let ty = Math.floor(gy / 256); ty <= Math.floor((gy + hauteur) / 256); ty++) {
+      const nom = `tuiles/${z}-${tx}-${ty}.png`, f = join(dossier, nom);
+      if (!existsSync(f)) {
+        if (!curl(`https://tile.openstreetmap.org/${z}/${tx}/${ty}.png`, f) || !estImage(f)) throw new Error("tuile OpenStreetMap non lue");
+        spawnSync("sleep", ["0.3"]);
+      }
+      tuiles.push({ src: nom, x: Math.round(tx * 256 - gx), y: Math.round(ty * 256 - gy) });
+    }
+  return { tuiles, largeur, hauteur };
+}
+// le fond du jour : { type: "photo", fichier, credit } ou { type: "carte", tuiles } ; jamais bloquant (rien = fond uni de la palette)
+export function preparerFond(choix, n, date, histo, dossier, ouverture) {
+  if (ouverture !== "carte-epingle") {
+    const p = choisirPhoto(choix.g, n, date, histo);
+    if (p) try {
+      const fichier = telechargerPhoto(p, dossier);
+      return { type: "photo", fichier: fichier.split(/[\\/]/).pop(), url: p.url, index: p.index, credit: { auteur: p.auteur, licence: p.licence, page: p.page } };
+    } catch (e) { console.log("photo du lieu non lue (" + e.message + ") : la carte à la place"); }
+  }
+  const taille = ouverture === "ecran-partage" ? [RW, 1060] : ouverture === "carte-epingle" ? [968, 1240] : [968, 1180];
+  try { return { type: "carte", ...preparerCarte(choix.g, dossier, ...taille) }; }
+  catch (e) { console.log("carte non lue (" + e.message + ") : fond uni"); return { type: "uni" }; }
+}
+export const texteCredit = f => f.type === "photo" ? `Photo : ${f.credit.auteur}, ${f.credit.licence}, Wikimedia Commons`
+  : f.type === "carte" ? "Carte : © contributeurs OpenStreetMap" : "";
+
+const lum = h => { const v = parseInt(h.slice(1), 16); return 0.2126 * (v >> 16) + 0.7152 * ((v >> 8) & 255) + 0.0722 * (v & 255); };
+// duotone aux couleurs de Mon agent : ombres = la couleur sombre de la palette, lumières = la claire (jamais la photo brute)
+function duo(pal) { const [fond, , accent] = pal; return lum(fond) < lum(accent) ? [fond, accent] : [accent, fond]; }
+
+// ---- les scènes du Reel (HTML 1080 × 1920) : [ [durée, html], … ] ; 1re = ouverture, dernière = « Posez votre question »
+export function scenes(choix, rep, style, n, D, fond, ouverture) {
+  const pal = PALETTES[style % PALETTES.length], [pLat, pAr] = POLICES[style % POLICES.length];
+  const [fondC, fond2, accent, texte, bulleV, bulleA, texteA] = pal, [sombre, clair] = duo(pal);
+  const ar = choix.langue === "ar", tn = choix.langue === "tn", dir = ar ? "rtl" : "ltr";
+  const L = (fr, a, t = fr) => ar ? a : tn ? t : fr;
+  const lieu = esc(lieuDe(choix, D)), titre = esc(titreLieu(choix, D)), credit = texteCredit(fond) ? `<span class="cr">${esc(texteCredit(fond))}</span>` : "";
+  const fonts = `https://fonts.googleapis.com/css2?family=${encodeURIComponent(pLat).replace(/%20/g, "+")}:wght@500;700;800&family=${encodeURIComponent(pAr).replace(/%20/g, "+")}:wght@500;700;800&display=swap`;
+  const tete = `<!doctype html><html lang="${ar ? "ar" : "fr"}" dir="${dir}"><head><meta charset="utf-8"><link rel="stylesheet" href="${fonts}"><style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:${RW}px;height:${RH}px;overflow:hidden}
+body{background:${fondC};color:${texte};font-family:"${ar ? pAr : pLat}","${ar ? pLat : pAr}",system-ui,sans-serif;font-weight:500;position:relative}
+.avatar{width:96px;height:96px;border-radius:50%;background:${accent};color:${fondC};display:flex;align-items:center;justify-content:center;font-weight:800;font-size:50px;flex:none;font-family:"${pLat}",sans-serif;box-shadow:0 0 0 8px ${fondC}}
+.qui{display:flex;align-items:center;gap:22px;font-size:38px;font-weight:700}
+.qui .en{width:16px;height:16px;border-radius:50%;background:#22C55E;display:inline-block}
+.cadre{position:absolute;overflow:hidden;border-radius:64px;background:${clair}}
+.cadre img.ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.12) brightness(1.04);mix-blend-mode:multiply}
+.cadre .tu{position:absolute;filter:grayscale(1) contrast(1.05);mix-blend-mode:multiply}
+.cadre:after{content:"";position:absolute;inset:0;background:${sombre};mix-blend-mode:lighten}
+.bulle{position:absolute;background:${bulleA};color:${texteA};border-radius:56px;padding:46px 54px 52px}
+.bulle .lab{font-size:36px;font-weight:700;opacity:.9;margin-bottom:14px}
+.grand{font-size:104px;line-height:1.04;font-weight:800;letter-spacing:-.02em}
+[dir=rtl] .grand{letter-spacing:0;line-height:1.25}
+.credit{position:absolute;font-size:24px;opacity:.85;color:${texte};left:70px;right:70px}
+.cr{background:${fondC};color:${texte};padding:6px 18px;border-radius:999px;opacity:1}
+.chiffre{font-size:300px;line-height:.95;font-weight:800;letter-spacing:-.05em;color:${accent}}
+.mot{font-size:84px;font-weight:800;line-height:1.1}
+.sous{font-size:44px;opacity:.88;line-height:1.3;margin-top:28px}
+.pastille{display:inline-block;border:4px solid ${accent};border-radius:999px;padding:12px 30px;font-size:36px;font-weight:700}
+.milieu{position:absolute;left:90px;right:90px;top:520px}
+.haut{position:absolute;left:90px;right:90px;top:150px}
+</style></head><body dir="${dir}">`;
+  const qui = `<div class="qui"><span class="avatar">M</span><span>Mon agent</span><span class="en"></span></div>`;
+  const lab = L("Question à Mon agent", "سؤال لوكيلي", "Sou2el l Mon agent");
+  const imgs = fond.type === "photo" ? `<img class="ph" src="${esc(fond.fichier)}" alt="">`
+    : fond.type === "carte" ? fond.tuiles.map(t => `<img class="tu" src="${t.src}" style="left:${t.x}px;top:${t.y}px;width:256px;height:256px" alt="">`).join("") : "";
+  let ouv;
+  if (ouverture === "ecran-partage") ouv = `<style>.cadre{left:0;right:0;top:0;height:1060px;border-radius:0 0 120px 120px}
+.bulle{left:70px;right:70px;top:960px}.haut2{position:absolute;left:70px;top:70px;z-index:2;background:${fondC};border-radius:999px;padding:14px 30px 14px 14px}
+[dir=rtl] .haut2{left:auto;right:70px;padding:14px 14px 14px 30px}.credit{top:1010px;color:${clair};opacity:.95;z-index:3}</style>
+<div class="cadre">${imgs}</div><div class="haut2">${qui}</div><div class="bulle"><div class="lab">${esc(lab)}</div><div class="grand">${titre}</div></div><div class="credit" style="top:auto;bottom:70px;color:${texte}">${credit}</div>`;
+  else if (ouverture === "carte-epingle") ouv = `<style>.cadre{left:56px;right:56px;top:300px;height:1240px}
+.epingle{position:absolute;left:${RW / 2 - 36}px;top:${300 + 620 - 90}px;width:72px;height:72px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:${accent};z-index:2}
+.bulle{left:70px;right:70px;top:${300 + 620 + 40}px;z-index:3}.bulle:before{content:"";position:absolute;top:-34px;left:${RW / 2 - 70 - 30}px;border:30px solid transparent;border-bottom-color:${bulleA};border-top:0}
+.haut{top:110px}.credit{bottom:90px}</style>
+<div class="haut">${qui}</div><div class="cadre">${imgs}</div><div class="epingle"></div><div class="bulle"><div class="lab">${esc(lab)}</div><div class="grand">${titre}</div></div><div class="credit">${credit}</div>`;
+  else ouv = `<style>.cadre{left:56px;right:56px;top:96px;height:1180px}
+.bulle{left:110px;right:56px;top:1080px}[dir=rtl] .bulle{left:56px;right:110px}
+.av2{position:absolute;left:40px;top:1290px;z-index:3}[dir=rtl] .av2{left:auto;right:40px}
+.bulle{border-bottom-left-radius:14px}[dir=rtl] .bulle{border-bottom-left-radius:56px;border-bottom-right-radius:14px}
+.credit{top:1220px;color:${clair};z-index:2;opacity:.95}.pied{position:absolute;bottom:110px;left:90px;right:90px;font-size:38px;font-weight:700;opacity:.8}</style>
+<div class="cadre">${imgs}</div><div class="credit" style="top:110px;left:100px;right:100px">${credit}</div><div class="bulle"><div class="lab">${esc(lab)}</div><div class="grand">${titre}</div></div><div class="av2"><span class="avatar">M</span></div>
+<div class="pied">Mon agent · ${esc(L("répond", "يجاوب", "yjeweb"))}</div>`;
+
+  const unite = choix.tr === "v" ? L("DT", "د") : L("DT / mois", "د / الشهر", "DT / chhar");
+  const milieu = [];
+  milieu.push(["compte", 2.4, `<div class="haut">${qui}</div><div class="milieu"><div class="mot">${esc(L("J'ai trouvé", "لقيت", "L9it"))}</div>
+<div class="chiffre">${nb(rep.n)}</div><div class="mot">${esc(L("annonces", "إعلان", "annonces"))}</div><div class="sous"><span class="pastille">${lieu}</span></div></div>`]);
+  if (rep.min !== null) milieu.push(["prix", 2.4, `<div class="haut">${qui}</div><div class="milieu"><div class="mot">${esc(L("À partir de", "ابتداءً من", "Men"))}</div>
+<div class="chiffre" style="font-size:${nb(rep.min).length > 7 ? 200 : 250}px">${nb(rep.min)}</div><div class="mot">${esc(unite)}</div>
+${rep.q1 !== null ? `<div class="sous">${esc(L(`la moitié entre ${nb(rep.q1)} et ${nb(rep.q3)}`, `النصف بين ${nb(rep.q1)} و ${nb(rep.q3)}`, `nos bin ${nb(rep.q1)} w ${nb(rep.q3)}`))}</div>` : ""}</div>`]);
+  if (rep.top.length >= 2) milieu.push(["quartiers", 2.4, `<div class="haut">${qui}</div><div class="milieu"><div class="mot">${esc(L("Surtout à", "خاصة في", "Akther fi"))}</div>
+${rep.top.slice(0, 2).map(x => `<div class="mot" style="color:${accent};font-size:96px;margin-top:26px">${esc(x[0])}</div><div class="sous" style="margin-top:6px">${nb(x[1])} ${esc(L("annonces", "إعلان", "annonces"))}</div>`).join("")}</div>`]);
+  // ordre des scènes du milieu : il tourne d'un jour à l'autre (règle § 49)
+  const ordres = [[0, 1, 2], [1, 0, 2], [0, 2, 1], [2, 0, 1], [1, 2, 0], [2, 1, 0]];
+  const ordre = ordres[n % ordres.length].filter(i => i < milieu.length);
+  const fin = `<div class="haut">${qui}</div><div class="milieu" style="top:600px"><div class="mot" style="font-size:110px">${esc(L("Posez votre question", "اطرح سؤالك", "Es2el sou2alek"))}</div>
+<div class="sous" style="margin-top:50px"><span class="pastille" style="background:${accent};color:${fondC};border-color:${accent};font-size:44px">monagent.clicvia.com</span></div>
+<div class="sous">français · عربي · tounsi</div></div><div class="credit" style="bottom:80px">${credit}</div>`;
+  const page = c => tete + c + "</body></html>";
+  return [[2.8, page(ouv), "ouverture"], ...ordre.map(i => [milieu[i][1], page(milieu[i][2]), milieu[i][0]]), [2.8, page(fin), "fin"]];
+}
+
+// capture d'une scène 1080 × 1920 (même astuce que l'image : fenêtre plus haute puis recadrage)
+export function photographierScene(fichierHtml, sortiePng) {
+  const nav = navigateur();
+  if (!nav) throw new Error("Chrome introuvable (variable NAVIGATEUR)");
+  spawnSync(nav, ["--headless=new", "--disable-gpu", "--hide-scrollbars", "--no-sandbox", "--allow-file-access-from-files", "--force-device-scale-factor=1", `--window-size=${RW},${RH + 160}`,
+    "--virtual-time-budget=10000", `--screenshot=${sortiePng}`, pathToFileURL(fichierHtml).href], { timeout: 120000 });
+  if (!existsSync(sortiePng) || statSync(sortiePng).size < 10000) throw new Error("scène non fabriquée");
+  return sortiePng;
+}
+export const TRANSITIONS = ["slideup", "smoothleft", "circleopen", "fade", "slideleft", "wiperight"];
+export function commandeReel(pngs, durees, n, mp4, ff = process.env.FFMPEG || "ffmpeg") {
+  const T = 0.4, total = durees.reduce((a, b) => a + b, 0) - T * (durees.length - 1), debut = (n * 7) % 48;
+  const args = [ff, "-y", "-loglevel", "error"];
+  pngs.forEach((p, i) => args.push("-loop", "1", "-t", String(durees[i] + T), "-i", p));
+  args.push("-ss", String(debut), "-t", String(Math.ceil(total)), "-i", MUSIQUE);
+  const f = pngs.map((p, i) => `[${i}:v]crop=${RW}:${RH}:0:0,fps=30,setsar=1,format=yuv420p[s${i}]`);
+  let prec = "s0", off = 0;
+  for (let i = 1; i < pngs.length; i++) {
+    off += durees[i - 1] - T;
+    const out = i === pngs.length - 1 ? "v" : "x" + i;
+    f.push(`[${prec}][s${i}]xfade=transition=${TRANSITIONS[(n + i) % TRANSITIONS.length]}:duration=${T}:offset=${off.toFixed(2)}[${out}]`);
+    prec = out;
+  }
+  if (pngs.length === 1) f.push(`[s0]null[v]`);
+  f.push(`[${pngs.length}:a]afade=t=in:d=0.6,afade=t=out:st=${(total - 1.3).toFixed(2)}:d=1.3,volume=0.8[a]`);
+  args.push("-filter_complex", f.join(";"), "-map", "[v]", "-map", "[a]", "-c:v", "libx264", "-preset", "medium", "-crf", "21", "-pix_fmt", "yuv420p",
+    "-r", "30", "-c:a", "aac", "-b:a", "128k", "-movflags", "+faststart", "-t", total.toFixed(2), mp4);
+  return args;
+}
+// fabrique le Reel : scènes -> PNG -> MP4 ; la 1re scène devient la couverture (JPEG 1080 × 1920)
+export function fabriquerReel(choix, rep, style, n, D, date, histo, base, dossierTravail) {
+  const ouverture = choisirOuverture(n, histo);
+  const fond = preparerFond(choix, n, date, histo, dossierTravail, ouverture);
+  const S = scenes(choix, rep, style, n, D, fond, ouverture);
+  for (const [, h] of S) { const m = interdit(h.replace(/Photo : [^<]*Wikimedia Commons/, "")); if (m) throw new Error("mot interdit dans le Reel : " + m); }
+  const pngs = S.map(([, h], i) => { const f = join(dossierTravail, `scene${i}.html`); writeFileSync(f, h); return photographierScene(f, join(dossierTravail, `scene${i}.png`)); });
+  const cov = base + "-couverture.jpg";
+  const c = spawnSync(process.env.FFMPEG || "ffmpeg", ["-y", "-loglevel", "error", "-i", pngs[0], "-vf", `crop=${RW}:${RH}:0:0`, "-q:v", "3", cov]);
+  if (c.status !== 0) throw new Error("couverture non fabriquée");
+  const [ff, ...args] = commandeReel(pngs, S.map(x => x[0]), n, base + ".mp4");
+  const r = spawnSync(ff, args, { timeout: 300000 });
+  if (r.status !== 0 || !existsSync(base + ".mp4") || statSync(base + ".mp4").size < 50000) throw new Error("vidéo non fabriquée — " + String(r.stderr || r.error || "").slice(-300));
+  return { ouverture, fond, scenes: S.map(x => x[2]), pngs, couverture: cov };
+}
+
 // ---------------------------------------------------------------- heure de publication (18/11/2026)
 // GitHub lance les robots programmés de ce dépôt avec 7 à 9 HEURES de retard : la publication de « 13h20 » sortait entre 20h et minuit
 // (heure de Tunis), quand presque personne ne regarde. Maintenant : 3 lancements tôt le matin, et le robot ATTEND l'heure prévue
@@ -392,6 +623,21 @@ export function attente(maintenant = new Date()) {
   return { publier: true, minutes: min };
 }
 
+// ---------------------------------------------------------------- textes « pas faits par une IA » (règle commune § 59.6, Ahmed, 29/11/2026)
+// phrases toutes faites refusées, 2 émojis au plus, crédit de la photo quand il y a une photo
+export const PHRASES_TOUTES_FAITES = [/d[ée]couvrez/i, /ne manquez pas/i, /plongez/i, /dans un monde o[ùu]/i, /incontournable/i, /n'attendez plus/i,
+  /\bvéritable joyau\b/i, /اكتشف/, /لا تفوّ?ت/, /لا تفو[تّ]/, /انغمس/, /في عالم/];
+export const emojis = t => (String(t).match(/\p{Extended_Pictographic}/gu) || []).length;
+export function verifierTexte(t) {
+  const p = PHRASES_TOUTES_FAITES.find(r => r.test(t)); if (p) return "phrase toute faite " + p;
+  if (emojis(t) > 2) return `${emojis(t)} émojis (2 au plus)`;
+  return null;
+}
+export function ajouterCredit(texte, fond) {
+  const ligne = fond.type === "photo" ? `Photo : ${fond.credit.auteur}, ${fond.credit.licence}, Wikimedia Commons (${fond.credit.page})` : "Carte : © contributeurs OpenStreetMap";
+  const i = texte.lastIndexOf("\n\n#");
+  return i < 0 ? texte + "\n\n" + ligne : texte.slice(0, i) + "\n\n" + ligne + texte.slice(i);
+}
 // ---------------------------------------------------------------- légende
 export function lien(choix, source, date) {
   return `${SITE}?q=${encodeURIComponent(choix.texte)}&utm_source=${source}&utm_medium=post&utm_campaign=monagent-${date}`;
@@ -507,7 +753,7 @@ async function publierReel(ig, jeton, video, coverUrl, texte) {
   console.log("Publié sur Instagram (Reel) : " + lienIg);
   return lienIg;
 }
-async function publierInstagram(imageUrl, texte, repere, video) {
+async function publierInstagram(imageUrl, texte, repere, video, couverture = imageUrl) {
   const ig = process.env.MONAGENT_IG_USER_ID, jeton = process.env.MONAGENT_FB_PAGE_TOKEN || process.env.FB_PAGE_TOKEN;
   if (!ig) { console.log("Instagram : pas encore de compte propre à Mon agent (secret MONAGENT_IG_USER_ID) — voir GERER SANS CLAUDE ; Facebook seulement."); return null; }
   try {
@@ -515,7 +761,7 @@ async function publierInstagram(imageUrl, texte, repere, video) {
     if (recents.some(x => (x.caption || "").includes(repere))) { console.log("Instagram : déjà publiée"); return "déjà publiée"; }
   } catch (e) { console.log("Instagram : lecture des dernières publications impossible (" + e.message + ") — contrôle des doublons sauté"); }
   if (video && existsSync(video)) {
-    try { return await publierReel(ig, jeton, video, imageUrl, texte); }
+    try { return await publierReel(ig, jeton, video, couverture, texte); }
     catch (e) { console.log("Instagram : Reel non publié (" + e.message + ") — la PHOTO est publiée à la place (rien n'est perdu)"); }
   } else console.log("Instagram : pas de vidéo du jour — publication en photo");
   const cont = await api("POST", `${ig}/media`, jeton, { image_url: imageUrl, caption: texte });
@@ -549,11 +795,26 @@ export function fabriquer(date, D, comprendre, dossier = DOSSIER) {
   writeFileSync(base + ".html", page);
   photographier(base + ".html", base + ".png");
   enJpeg(base + ".png", base + ".jpg");
-  try { enVideo(base + ".jpg", base + ".mp4", style, n); console.log("Reel du jour : " + base + ".mp4"); }
-  catch (e) { console.log("Reel non fabriqué (" + e.message + ") : Instagram recevra la photo"); }
+  // 29/11/2026 : Reel en scènes (titre avec le lieu, photo duotone ou carte, un grand chiffre par image) ; secours : l'ancien Reel de l'image
+  let reel = null;
+  const travail = mkdtempSync(join(tmpdir(), "monagent-reel-"));
+  try { reel = fabriquerReel(choix, rep, style, n, D, date, histo, base, travail); console.log(`Reel du jour : ${base}.mp4 (${reel.ouverture}, fond ${reel.fond.type}, scènes ${reel.scenes.join(" > ")})`); }
+  catch (e) {
+    console.log("Reel en scènes non fabriqué (" + e.message + ") : Reel de l'image à la place");
+    try { enVideo(base + ".jpg", base + ".mp4", style, n); } catch (e2) { console.log("Reel non fabriqué (" + e2.message + ") : Instagram recevra la photo"); }
+  } finally { rmSync(travail, { recursive: true, force: true }); }
+  if (/^\d{4}-\d\d-\d\d$/.test(D.maj || "")) {               // chiffres datés (règle § 59.6) : date des annonces du site
+    const j = D.maj.split("-").reverse().join("/"), ar = choix.langue === "ar";
+    for (const k of ["facebook", "instagram"]) textes[k] = textes[k].replace("\n\n", "\n\n" + (ar ? `• أرقام يوم ${j}` : `• Chiffres du ${j}`) + "\n");
+  }
+  if (reel && reel.fond.type !== "uni") {                     // licence libre / OpenStreetMap : crédit obligatoire dans la légende
+    for (const k of ["facebook", "instagram"]) textes[k] = ajouterCredit(textes[k], reel.fond);
+  }
+  for (const t of [textes.facebook, textes.instagram]) { const m = verifierTexte(t); if (m) throw new Error("légende refusée : " + m); }
   writeFileSync(base + ".txt", textes.facebook + "\n\n=== Instagram ===\n" + textes.instagram, "utf8");
   const post = { date, style, question: choix.texte, langue: choix.langue, g: choix.g, type: choix.type, tr: choix.tr, pieces: choix.pieces, n: rep.n,
-    palette: style % PALETTES.length, mise: MISES[style % MISES.length], police: POLICES[style % POLICES.length][0], image: date + ".jpg" };
+    palette: style % PALETTES.length, mise: MISES[style % MISES.length], police: POLICES[style % POLICES.length][0], image: date + ".jpg",
+    ...(reel ? { ouverture: reel.ouverture, fond: reel.fond.type, scenes: reel.scenes, couverture: date + "-couverture.jpg", ...(reel.fond.type === "photo" ? { photo: reel.fond.url } : {}) } : {}) };
   memoire.posts = [post, ...histo.filter(x => x.date !== date)].slice(0, 400);
   mkdirSync(dirname(MEMOIRE), { recursive: true });
   writeFileSync(MEMOIRE, JSON.stringify(memoire, null, 0) + "\n");
@@ -569,8 +830,10 @@ async function publier(date) {
   const imageUrl = HOTE_IMAGES + post.image, repere = `monagent-${date}`;
   await examinerJeton();
   if (!(await attendreEnLigne(imageUrl))) throw new Error("image toujours pas en ligne sur clicvia.com après 8 minutes : " + imageUrl);
+  const couverture = post.couverture && existsSync(join(DOSSIER, post.couverture)) ? HOTE_IMAGES + post.couverture : imageUrl;
+  if (couverture !== imageUrl && !(await attendreEnLigne(couverture, 4))) console.log("couverture pas encore en ligne : l'image sert de couverture");
   post.fb = await publierFacebook(imageUrl, textes[0], repere, join(DOSSIER, date + ".mp4"));
-  try { post.ig = await publierInstagram(imageUrl, textes[1], repere, join(DOSSIER, date + ".mp4")); } catch (e) { console.log("ÉCHEC Instagram : " + e.message); post.ig_erreur = e.message; }
+  try { post.ig = await publierInstagram(imageUrl, textes[1], repere, join(DOSSIER, date + ".mp4"), couverture); } catch (e) { console.log("ÉCHEC Instagram : " + e.message); post.ig_erreur = e.message; }
   writeFileSync(MEMOIRE, JSON.stringify(memoire, null, 0) + "\n");
 }
 

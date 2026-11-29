@@ -123,3 +123,17 @@ Le détail de chaque fonction est dans **README.md** (à tenir à jour en même 
   dernier VRAI changement du contenu de chaque page (empreinte sans menus, pied, scripts, ?v= ni dates, gardée dans
   `donnees/lastmod.json`) au lieu de la date du jour ; les 13 adresses ont maintenant une date (avant : 7 sans). Test :
   `python3 tools/test_lastmod.py donnees/lastmod.json` (tests.yml ; données inventées + vrai plan ; vérifié par sabotage). Aucune page maigre.
+- **29/11/2026 — Reels de Mon agent refaits (« fais A et B, mais les Reels de Mon agent ne doivent pas ressembler à ceux de l'Immobilier »)** :
+  1 à 26 vues (Immobilier 3 à 119) avec l'ancien Reel = l'image d'application qui zoome. `fabriquerReel()` de tools/monagent_post.mjs : Reel de ~11 s
+  en SCÈNES 1080 × 1920 : (1) ouverture = GRAND titre avec le LIEU posé comme une question à l'agent (« Ariana : un terrain à vendre ? », `titreLieu()`,
+  3 à 7 mots, petit « Question à Mon agent ») ; (2) un grand chiffre par image (annonces trouvées, prix le plus bas + la moitié entre, 2 quartiers
+  principaux : vrais chiffres du filtre strict, ordre qui tourne) ; (3) fin « Posez votre question » + monagent.clicvia.com. Derrière le titre : photo du
+  lieu (tools/reels/photos.json, lue par Special:FilePath?width=1280 car Wikimedia refuse les originaux) ou carte OpenStreetMap (tuiles, z 12,
+  chef-lieu `CENTRES`) ; crédit dans l'image et la légende (`ajouterCredit`). Identité propre : 3 ouvertures `OUVERTURES` (bulle-photo, ecran-partage,
+  carte-epingle, jamais celle de la veille), photo en DUOTONE aux couleurs de la palette dans un cadre ARRONDI, titre dans la bulle de l'agent, avatar
+  « M », transitions xfade qui tournent ; jamais la photo que l'Immobilier a publiée pour ce gouvernorat les 7 derniers jours (donnees/reels.json :
+  photos[g][style % n]) ni la dernière de Mon agent pour ce lieu. Couverture = 1re scène (`<date>-couverture.jpg`) ; l'image 1080 × 1350 reste pour la
+  photo de secours ; Reel en scènes raté = ancien Reel, puis photo. Règle § 59.6 : `verifierTexte()` (phrases toutes faites refusées, 2 émojis au plus),
+  aucun effet brillant, légende datée (« Chiffres du JJ/MM/AAAA » = date des annonces). Test : 22 vérifications (lieu dans le titre, ≤ 8 grands mots,
+  photo/carte + crédit, différent de l'Immobilier, photo de la semaine évitée, § 59.6, rendu MP4) ; sabotages attrapés (photo de l'Immobilier reprise,
+  « Découvrez » dans une accroche).

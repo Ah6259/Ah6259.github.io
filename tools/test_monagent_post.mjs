@@ -61,6 +61,70 @@ const src = readFileSync(new URL("./monagent_post.mjs", import.meta.url), "utf8"
 check("publication : le Reel part sur Instagram (media_type REELS) ET sur Facebook (video_reels), avec la photo en secours sur les deux (18/11/2026)",
   /media_type: "REELS"/.test(src) && /video_reels/.test(src) && (src.match(/la PHOTO est publiée à la place/g) || []).length === 2);
 
+// 29/11/2026 (Ahmed : « fais A et B, mais les Reels de Mon agent ne doivent pas ressembler à ceux de l'Immobilier ») : Reel en scènes
+const motsGrand = h => ((h.match(/<div class="grand">([\s\S]*?)<\/div>/) || [, ""])[1]).replace(/<[^>]+>/g, " ").replace(/&[a-z]+;/g, " ").split(/[\s ]+/).filter(w => /[\p{L}\p{N}]/u.test(w)).length;
+pb = [];
+for (const q of qs) {
+  const t = M.titreLieu(q, D), lieu = M.lieuDe(q, D);
+  if (!t.includes(lieu)) pb.push(`titre sans le lieu : ${t}`);
+  const w = t.split(/[\s ]+/).filter(x => /[\p{L}\p{N}]/u.test(x)).length;
+  if (w < 3 || w > 7) pb.push(`titre de ${w} mots : ${t}`);
+}
+check("A. titre de la 1re image : le LIEU de la question, 3 à 7 mots, pour chacune des " + qs.length + " questions" + (pb.length ? " — " + pb.slice(0, 3).join(" ; ") : ""), pb.length === 0);
+const fondPhoto = { type: "photo", fichier: "lieu-photo.jpg", url: "u", credit: { auteur: "Auteur Essai", licence: "CC BY-SA 4.0", page: "https://commons.wikimedia.org/wiki/File:X.jpg" } };
+const fondCarte = { type: "carte", tuiles: [{ src: "tuiles/12-1-1.png", x: 0, y: 0 }], largeur: 968, hauteur: 1240 };
+pb = []; let ordres = new Set();
+histo = [];
+for (let n = 0; n < 40; n++) {
+  const q = M.choisirQuestion(n, qs, histo), style = M.choisirStyle(n, histo), rep = M.reponse(D, M.filtrer(D, q.q), q.q, q.langue === "ar");
+  const ouv = M.choisirOuverture(n, histo), fond = ouv === "carte-epingle" ? fondCarte : fondPhoto;
+  const S = M.scenes(q, rep, style, n, D, fond, ouv), h0 = S[0][1], fin = S[S.length - 1][1];
+  if (histo[0] && histo[0].ouverture === ouv) pb.push(`jour ${n} : même ouverture que la veille`);
+  if (motsGrand(h0) > 8) pb.push(`jour ${n} : ${motsGrand(h0)} grands mots sur la 1re image`);
+  if (!h0.includes(M.lieuDe(q, D).replace(/&/g, "&amp;"))) pb.push(`jour ${n} : lieu absent de la 1re image`);
+  if (!/class="cadre"/.test(h0) || !(fond.type === "photo" ? /class="ph" src="lieu-photo\.jpg"/.test(h0) : /class="tu" src="tuiles\//.test(h0))) pb.push(`jour ${n} : ni photo ni carte derrière le titre`);
+  if (!h0.includes(M.texteCredit(fond)) || !fin.includes(M.texteCredit(fond))) pb.push(`jour ${n} : crédit absent`);
+  if (/Posez votre question|اطرح سؤالك|Es2el/.test(h0) || !/monagent\.clicvia\.com/.test(fin)) pb.push(`jour ${n} : « Posez votre question » pas à la fin`);
+  if (!S.slice(1, -1).some(x => x[1].includes(`>${M.nb(rep.n)}<`))) pb.push(`jour ${n} : le vrai nombre d'annonces n'est pas en grand`);
+  for (const [, h] of S) { const m = M.interdit(h.replace(/Photo : [^<]*Wikimedia Commons/, "")); if (m) pb.push(`jour ${n} : ${m}`); }
+  if (/box-shadow:0 [1-9]|glow|neon|linear-gradient|radial-gradient|text-shadow/.test(S.map(x => x[1]).join(""))) pb.push(`jour ${n} : effet brillant (ombre, néon, dégradé)`);
+  ordres.add(S.map(x => x[2]).join(">"));
+  histo.unshift({ style, g: q.g, type: q.type, tr: q.tr, langue: q.langue, ouverture: ouv, date: "j" + n });
+}
+check("A+B. 40 jours de Reels : 1re image = lieu en grand (8 mots au plus), photo ou carte DERRIÈRE dans le cadre, crédit, vrai chiffre en grand, « Posez votre question » à la fin, rien d'interdit ni de brillant, ouverture différente de la veille" + (pb.length ? " — " + pb.slice(0, 3).join(" ; ") : ""), pb.length === 0);
+check("§ 49 : l'ordre des scènes du milieu change d'un jour à l'autre (au moins 4 ordres sur 40 jours)", ordres.size >= 4);
+const srcReels = readFileSync(new URL("./reels.py", import.meta.url), "utf8");
+const formatsImmo = JSON.parse((srcReels.match(/^FORMATS = (\[.*\])/m) || [, "[]"])[1].replace(/'/g, '"'));
+const h1 = M.scenes(qs[0], M.reponse(D, M.filtrer(D, qs[0].q), qs[0].q), 0, 0, D, fondPhoto, "bulle-photo")[0][1];
+check("pas comme l'Immobilier : ouvertures propres à Mon agent (aucun format des Reels de l'Immobilier), photo en DUOTONE dans un cadre ARRONDI (jamais plein écran), titre dans la bulle de l'agent avec l'avatar « M »",
+  formatsImmo.length >= 4 && !M.OUVERTURES.some(o => formatsImmo.includes(o)) && /\.cadre\{[^}]*border-radius:64px/.test(h1) && /mix-blend-mode:multiply/.test(h1) && /mix-blend-mode:lighten/.test(h1)
+  && /class="bulle"/.test(h1) && /class="avatar">M</.test(h1) && !/class="fond"|class="voile"|sur-photo/.test(h1));
+// photo : jamais celle que l'Immobilier a publiée cette semaine pour ce gouvernorat
+const photos = M.lirePhotos(), g0 = Object.keys(photos)[0], nb0 = photos[g0].length;
+pb = [];
+for (let s = 0; s < 6; s++) for (let n = 0; n < 6; n++) {
+  const p = M.choisirPhoto(g0, n, "2026-11-30", [], [{ g: g0, date: "2026-11-27", format: "photo", style: s }]);
+  if (!p || p.index === s % nb0) pb.push(`style ${s}, jour ${n}`);
+}
+const vieux = M.choisirPhoto(g0, 0, "2026-11-30", [], [{ g: g0, date: "2026-11-01", format: "photo", style: 0 }]);
+const toutes = M.choisirPhoto(g0, 0, "2026-11-30", [], [...Array(nb0).keys()].map(s => ({ g: g0, date: "2026-11-29", format: "photo", style: s })));
+check("B. photo du lieu : jamais celle que l'Immobilier a publiée pour ce gouvernorat les 7 derniers jours (donnees/reels.json), libre après ; toutes prises = la carte ; chaque photo a auteur + licence libre"
+  + (pb.length ? " — " + pb.slice(0, 3).join(" ; ") : ""), pb.length === 0 && vieux && vieux.index === 0 && toutes === null
+  && Object.values(photos).flat().every(p => p.auteur && /^(CC0|CC BY|CC BY-SA|Domaine public|Public domain)/i.test(p.licence) && !/NC|ND/.test(p.licence)));
+// § 59.6 (Ahmed, 29/11/2026) : rien qui fasse « fait par une IA »
+pb = [];
+for (let n = 0; n < 40; n++) {
+  const q = M.choisirQuestion(n, qs, histo.slice(n)), rep = M.reponse(D, M.filtrer(D, q.q), q.q, q.langue === "ar");
+  for (const r of ["facebook", "instagram"]) { const t = M.ajouterCredit(M.legende(q, rep, n, "2026-11-10", r), fondPhoto), e = M.verifierTexte(t); if (e) pb.push(`jour ${n} ${r} : ${e}`); }
+}
+check("§ 59.6 : légendes de 40 jours sans phrase toute faite et avec 2 émojis au plus" + (pb.length ? " — " + pb.slice(0, 3).join(" ; ") : ""), pb.length === 0);
+check("§ 59.6 : le contrôle refuse « Découvrez », « Ne manquez pas », « Plongez dans », « Dans un monde où », « اكتشف », « لا تفوّت » et 3 émojis",
+  ["Découvrez nos annonces", "Ne manquez pas ça", "Plongez dans le marché", "Dans un monde où tout va vite", "اكتشف الآن", "لا تفوّت الفرصة", "Bon 👇 👉 🏠"].every(t => M.verifierTexte(t)) && !M.verifierTexte("232 annonces à Sousse 👇"));
+const avecCredit = M.ajouterCredit("a\n\n#Tunisie", fondPhoto);
+check("§ 59.6 : crédit du photographe dans la légende quand il y a une photo (avant les mots-dièse), OpenStreetMap pour une carte",
+  /Photo : Auteur Essai, CC BY-SA 4\.0, Wikimedia Commons \(https:\/\/commons/.test(avecCredit) && avecCredit.indexOf("Photo") < avecCredit.indexOf("#Tunisie")
+  && /© contributeurs OpenStreetMap/.test(M.ajouterCredit("a", fondCarte)) && /ajouterCredit\(textes\[k\], reel\.fond\)/.test(src) && /verifierTexte\(t\)/.test(src));
+
 // image : 1080 × 1350 en JPEG (seulement si Chrome est là)
 if (M.navigateur()) {
   const dossier = mkdtempSync(join(tmpdir(), "monagent-"));
@@ -79,6 +143,15 @@ if (M.navigateur()) {
       M.enVideo(base + ".jpg", base + ".mp4", 2, 3);
       const v = readFileSync(base + ".mp4");
       check("Reel : fichier MP4 fabriqué (image + musique), de taille raisonnable pour Instagram", v.slice(4, 8).toString() === "ftyp" && v.length > 50000 && v.length < 15e6);
+      // Reel en scènes (photo d'essai fabriquée ici : aucune lecture de Wikimedia dans le test)
+      (await import("child_process")).spawnSync(process.env.FFMPEG || "ffmpeg", ["-y", "-loglevel", "error", "-f", "lavfi", "-i", "testsrc2=s=1280x960", "-frames:v", "1", join(dossier, "lieu-photo.jpg")]);
+      const S = M.scenes(q, rep, 2, 3, D, fondPhoto, "bulle-photo");
+      const pngs = S.map(([, h], i) => { writeFileSync(join(dossier, `s${i}.html`), h); return M.photographierScene(join(dossier, `s${i}.html`), join(dossier, `s${i}.png`)); });
+      const [f2, ...a2] = M.commandeReel(pngs, S.map(x => x[0]), 3, join(dossier, "r.mp4"));
+      const r2 = (await import("child_process")).spawnSync(f2, a2);
+      const pr = (await import("child_process")).spawnSync("ffprobe", ["-v", "error", "-select_streams", "v:0", "-show_entries", "stream=width,height:format=duration", "-of", "csv=p=0", join(dossier, "r.mp4")]);
+      const sortie = String(pr.stdout || "");
+      check("Reel en scènes : MP4 1080 × 1920 de 8 à 15 s (ouverture, chiffres, fin)", r2.status === 0 && /1080,1920/.test(sortie) && (d => d >= 8 && d <= 15)(parseFloat(sortie.split("\n").filter(Boolean).pop())));
     } else console.log("(Reel non testé : ffmpeg introuvable)");
   } finally { rmSync(dossier, { recursive: true, force: true }); }
 } else console.log("(image non testée : Chrome introuvable)");
