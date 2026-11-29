@@ -157,3 +157,4 @@ Le détail de chaque fonction est dans **README.md** (à tenir à jour en même 
   (5) Horaires : reels 3 crons par créneau (matin 7:20, soir 17:20 UTC), facebook 2 crons pour chacun de 4 créneaux, attente `porte.mjs attendre`,
   un groupe de concurrence par créneau, timeout 360 min. Nouveau robot qui publie : se déclarer dans regles-publication.json (module), appeler
   la porte + noter la mémoire (test_reseaux_portail.mjs le BLOQUE sinon), ajouter son `git add donnees/reseaux`.
+- **29/11/2026 — robot facebook, Mosquées** : depuis la réduction du plan du site (VIS.3), les fiches `mosquee/…` ne sont plus dans le plan : `garder` de mosquees (tools/facebook.mjs) = ses pages de rubrique (grandes-mosquees, role-de-la-mosquee, histoires-des-mosquees, construire-une-mosquee, grandes-mosquees-du-monde). Leçon : un site qui réduit son plan du site doit être revérifié dans `garder` du robot facebook (ESSAI=1 SITE=<site>).
