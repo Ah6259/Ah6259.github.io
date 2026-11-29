@@ -35,8 +35,9 @@ const SITES = {
     fr: "Votre voiture en Tunisie — vignette, visite technique, carburant : calculez et n'oubliez plus rien :", ar: "سيارتك في تونس — معلوم الجولان، الفحص الفني، الوقود: احسب ولا تنسَ شيئًا:", mots: "#Voiture #Vignette #Tunisie #سيارة" },
   outils: { hote: "outils.clicvia.com", garder: /^\/(salaire-net|retenue-source|impot-revenu|credit|auto-entrepreneur)\/$/,
     fr: "Calculateur gratuit pour la Tunisie (salaire, impôt, crédit) :", ar: "حاسبة مجانية لتونس (الأجر، الضريبة، القرض):", mots: "#Salaire #Impot #Tunisie #حاسبة" },
-  mosquees: { hote: "mosquees.clicvia.com", garder: /^\/mosquee\/[^/]+\/$/,
-    fr: "Une mosquée de Tunisie — son histoire, ses photos, la carte :", ar: "مسجد من مساجد تونس — تاريخه، صوره والخريطة:", mots: "#Mosquée #Tunisie #مساجد #تونس" },
+  // 29/11/2026 : depuis la réduction du plan du site (VIS.3), les fiches mosquee/… sont hors du plan : on publie ses pages de rubrique
+  mosquees: { hote: "mosquees.clicvia.com", garder: /^\/(grandes-mosquees|role-de-la-mosquee|histoires-des-mosquees|construire-une-mosquee|grandes-mosquees-du-monde)\/$/,
+    fr: "Les mosquées de Tunisie et du monde — histoire, photos et carte :", ar: "مساجد تونس والعالم — التاريخ والصور والخريطة:", mots: "#Mosquée #Tunisie #مساجد #تونس" },
   eau: { hote: "eau.clicvia.com", garder: /^\/(coran-et-eau\/|majels-et-puits\/)?$/,
     fr: "Où trouver de l'eau en Tunisie — sources, fontaines et majels sur une carte :", ar: "أين تجد الماء في تونس — عيون وسبّالات ومواجل على خريطة:", mots: "#Eau #Tunisie #ماء #تونس" },
   // 01/11/2026 : Tendances de recherche (pages de catégorie, de mot, opportunités, mots tapés)
