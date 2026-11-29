@@ -4,5 +4,78 @@
 "2026-11-22",
 "2026-11-28"
 ],
-"sites": {}
+"sites": {
+"monagent": {
+"instagram": {
+"publications": 7,
+"vues": 47,
+"mediane": 4,
+"par_format": {
+"conversation": {
+"publications": 7,
+"mediane": 4
+}
+}
+},
+"facebook": {
+"publications": 7,
+"vues": 2,
+"mediane": 0,
+"par_format": {
+"conversation": {
+"publications": 7,
+"mediane": 0
+}
+}
+}
+},
+"immobilier": {
+"instagram": {
+"publications": 12,
+"vues": 191,
+"mediane": 12,
+"par_format": {
+"classement": {
+"publications": 1,
+"mediane": 16
+},
+"duel": {
+"publications": 3,
+"mediane": 9
+},
+"fiches": {
+"publications": 4,
+"mediane": 5
+},
+"photo": {
+"publications": 4,
+"mediane": 19
+}
+}
+},
+"facebook": {
+"publications": 12,
+"vues": 26,
+"mediane": 2,
+"par_format": {
+"classement": {
+"publications": 1,
+"mediane": 2
+},
+"duel": {
+"publications": 3,
+"mediane": 2
+},
+"fiches": {
+"publications": 4,
+"mediane": 1
+},
+"photo": {
+"publications": 4,
+"mediane": 2
+}
+}
+}
+}
+}
 }
