@@ -70,3 +70,23 @@ Tests : `node tools/test_video.mjs` et `node tools/test_portail.mjs`. `assets/la
   que « Comment fonctionne le site ? »), liens dans `pied()`, dans le plan du site ; test dans `tools/test_portail.mjs`. Une donnée nouvelle
   recueillie par un site = une ligne dans pages_legales.py (3 langues). **Page 404** (`404.html` + `assets/404.js`) : cherche l'adresse sur tous
   nos sites (« Recherche de la page… ») avant « Page introuvable » ; les autres sites ont la même (`outils communs/page-404` de projets-ahmed).
+
+## Publications sur les réseaux : porte, mémoire, vues, contrôle (29/11/2026, règle commune § 59.7, « Fait » d'Ahmed)
+Tous les robots qui publient (Reels de l'Immobilier `reels.py`, Mon agent `monagent_post.mjs`, page Facebook Clicvia `facebook.mjs`,
+publication préparée `facebook-publication.mjs`, et tout robot futur) passent par le module COMMUN `tools/publication-reseaux/`
+(copie TELLE QUELLE de `outils communs/publication-reseaux/` du dépôt privé projets-ahmed, empreinte `porte.empreinte` ; ne jamais le modifier
+ici : modifier le module puis `python3 synchroniser.py`) :
+1. **Porte** (`porte.mjs`, appelée depuis Python par `porte.py`) juste avant de publier : lieu dans le titre de la 1re image (3 à 8 mots), une
+   grande information par image, vraie photo créditée ou carte OpenStreetMap, aucune phrase toute faite, 2 émojis au plus, jamais la photo
+   ni le lieu du jour d'un site de la même famille (Immobilier / Mon agent), mise en page propre au site, jeton durable, bonne heure du créneau.
+   Règles dans `regles-publication.json` (une règle ajoutée là vaut pour tous). « Pas maintenant » (heure) = rien, sans rouge.
+2. **Mémoire commune** `donnees/reseaux/memoire-*.json` (un fichier par robot / créneau : jamais de conflit git) : site, date, créneau, lieu,
+   photo, mise en page, format, accroche, réseaux et ids. Mon agent n'y lit plus `donnees/reels.json`.
+3. **Vues** : robot `stats-reseaux` chaque lundi -> `donnees/reseaux/vues.json` (vues de chaque publication jointes à la mémoire) et
+   `resume-semaine.json` (totaux lus par le tableau de bord privé) ; les robots choisissent leurs formats avec ces vues (`porte.choisir`,
+   poids de 0,5 à 2 : jamais un seul format).
+4. **Contrôle du jour** : robot `controle-publications` -> `donnees/reseaux/controle.txt` (publiée ? visible de tous ?), repris dans le carnet
+   des défauts de projets-ahmed.
+Heures : `reels` et `facebook` sont lancés tôt (plusieurs fois par créneau) et ATTENDENT l'heure du créneau (`porte.mjs attendre`), un créneau
+n'est servi qu'une fois par jour. Tests : `tools/publication-reseaux/test_porte.mjs` + `test_porte.py` (mêmes vecteurs), `tools/test_reseaux_portail.mjs`,
+`tools/test_stats_reseaux.py`, `tools/test_monagent_post.mjs` (tous dans `tests.yml`).

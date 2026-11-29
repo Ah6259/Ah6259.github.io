@@ -33,6 +33,11 @@ Variables : FFMPEG (chemin de ffmpeg), NAVIGATEUR (chemin de Chrome), JOUR=AAAA-
 import datetime as dt, html, json, os, pathlib, re, shutil, statistics, subprocess, sys, time, urllib.parse, urllib.request
 
 ICI = pathlib.Path(__file__).resolve().parent
+# 29/11/2026 (règle commune § 59.7, « Fait » d'Ahmed) : PORTE commune des publications (mêmes règles pour tous les robots, porte.mjs appelé par
+# porte.py), MÉMOIRE commune (donnees/reseaux/) et choix des formats appris des vues de la semaine
+sys.path.insert(0, str(ICI / "publication-reseaux"))
+import porte  # noqa: E402
+MEMOIRE_RESEAUX = ICI.parent / "donnees" / "reseaux"
 SORTIE = ICI.parent / "reels-sortie"
 SITE = "https://immobilier.clicvia.com"
 GRAPH = "https://graph.facebook.com/v21.0"
@@ -286,9 +291,16 @@ def fond_carte(points, dossier):
     return f, [(px(a, b, z)[0] - gx, px(a, b, z)[1] - gy) for a, b in points]
 
 
-def fond_photo(g, n, dossier):
+def photos_famille(date, memoire=None):
+    """adresses des photos publiées par un site de la même famille (Mon agent) les 7 derniers jours (mémoire commune, § 59.5)"""
+    memoire = porte.lire(MEMOIRE_RESEAUX) if memoire is None else memoire
+    j = dt.date.fromisoformat(date)
+    return {e["photo"] for e in porte.freres("immobilier", memoire) if e.get("photo") and abs((j - dt.date.fromisoformat(e["date"])).days) <= 7}
+
+
+def fond_photo(g, n, dossier, interdites=()):
     from PIL import Image, ImageOps
-    ph = photos_de(g)
+    ph = [p for p in photos_de(g) if p["url"] not in interdites]
     if not ph:
         return None, None
     choix = ph[n % len(ph)]
@@ -373,7 +385,9 @@ def scenes(g, lieux, c, n, fmt="fiches", dossier=None, pal=None):
                    f'{"S+2 par mois (médian)" if c["s2"] else "annonces à louer"}</div><div class="note">{milliers(c["location"])} annonces · إعلان</div></div></div>')]
         S += bonnes + [fin]
     elif fmt == "photo":
-        fond, credit = fond_photo(g, n, dossier)
+        fond, credit = fond_photo(g, n, dossier, c.get("photos_interdites", ()))
+        if fond is None:
+            raise ValueError("aucune photo libre (toutes prises cette semaine par un site de la même famille)")
         decor = (f'<div class="fond" style="background-image:url(\'{fond.name}\')"></div>'
                  f'<div class="voile" style="background:linear-gradient(180deg,#000a 0%,#0004 35%,#0006 65%,#000c 100%)"></div>')
         clair = '<div class="sur-photo">'
@@ -385,7 +399,25 @@ def scenes(g, lieux, c, n, fmt="fiches", dossier=None, pal=None):
         c["credit_photo"] = credit
     else:                                        # fiches (le format d'origine), ordre des scènes qui tourne
         S = scenes_fiches(g, lieux, c, n)
+    if fmt in ("duel", "classement", "fiches") and dossier is not None:
+        # 29/11/2026 (§ 59.5) : derrière le TITRE de la 1re image, toujours une vraie carte OpenStreetMap du gouvernorat (quartiers connus)
+        points = [q["pos"] for q in c["quartiers"]] or [v for k, v in lieux.get("pq", {}).items() if k.startswith(g + "/")]
+        if points:
+            try:
+                fond, _ = fond_carte(points[:40], dossier)
+                f1 = (pal or PALETTES[0])[0]
+                decor = (f'<div class="fond" style="background-image:url(\'{fond.name}\')"></div>'
+                         f'<div class="voile" style="background:linear-gradient(180deg,{f1}f2 0%,{f1}aa 30%,{f1}77 55%,{f1}cc 80%,{f1}f2 100%)"></div>')
+                S[0] = (S[0][0], decor + S[0][1] + '<div class="osm">© contributeurs OpenStreetMap</div>')
+                c["carte_titre"] = True
+            except Exception as e:                    # jamais bloquant : la porte refusera ce format, le robot en essaie un autre
+                print(f"carte du titre non lue ({e})")
     return S
+
+
+def infos_images(S):
+    """grandes informations par image (porte § 59.5 : une seule) : les grands chiffres ; une comparaison côte à côte = une information"""
+    return [{"infos": 1 if 'class="duel"' in h else h.count('class="chiffre"')} for _, h in S]
 
 
 def scene_annonce(a, lieux):
@@ -421,8 +453,8 @@ def scenes_fiches(g, lieux, c, n):
     if c["s2"]:
         prix.append(f'<div class="carte"><div class="petit">Location S+2 · كراء S+2</div><div class="chiffre" style="font-size:150px">'
                     f'{milliers(c["s2"])} DT</div><div class="moyen">par mois (loyer médian) · <span class="ar">في الشهر</span></div></div>')
-    if prix:
-        S.append((3.2, "".join(prix) + f'<div class="note">D\'après {milliers(c["n_m2"] + c["n_s2"])} annonces du site · حسب إعلانات الموقع</div>'))
+    for p_ in prix:                              # 29/11/2026 (§ 59.5) : une seule grande information par image
+        S.append((3.0, p_ + f'<div class="note">D\'après {milliers(c["n_m2"] + c["n_s2"])} annonces du site · حسب إعلانات الموقع</div>'))
     for a in c["annonces"]:
         typ = lieux["t"].get(a.get("y"), [a.get("y", ""), ""])
         piece = f'S+{a["c"]}' if a.get("c") and a.get("y") == "appartement" else (f'{a["c"]} chambres' if a.get("c") else "")
@@ -494,20 +526,24 @@ def monter(images, durees, n, sortie):
     return total
 
 
+def repere(g, maj):
+    return f"Réf. {g} {maj}"
+
+
 def legende(g, lieux, c, n):
     nfr, nar = lieux["g"][g]
     acc_fr, acc_ar = c.get("accroche") or ACCROCHES[n % len(ACCROCHES)]
-    l = [f"🏠 {acc_fr.format(g=nfr)}", f"{milliers(c['total'])} annonces de vente et de location à {nfr}, avec l'avis de notre IA sur chaque bien."]
+    l = [f"{acc_fr.format(g=nfr)}", f"{milliers(c['total'])} annonces de vente et de location à {nfr}, avec l'avis de notre IA sur chaque bien."]
     if c["m2"]:
         l.append(f"• Appartement à vendre : ≈ {milliers(c['m2'])} DT le m² (prix médian)")
     if c["s2"]:
         l.append(f"• Location S+2 : ≈ {milliers(c['s2'])} DT par mois (loyer médian)")
-    l += ["", f"🏠 {acc_ar.format(g=nar)}", f"{milliers(c['total'])} إعلان بيع وكراء في {nar}، مع رأي الذكاء الاصطناعي في كل عقار.", "",
+    l += ["", f"{acc_ar.format(g=nar)}", f"{milliers(c['total'])} إعلان بيع وكراء في {nar}، مع رأي الذكاء الاصطناعي في كل عقار.", "",
           f"👉 Lien dans la bio : immobilier.clicvia.com → touchez « {nfr} » · الرابط في البروفايل ← اختر {nar}", "",
           # 02/11/2026 (Ahmed : « fais les publications Instagram ») : chaque vidéo présente aussi la recherche en une phrase
-          "🔎 Cherchez votre bien en une phrase : monagent.clicvia.com · ابحث عن عقارك بجملة واحدة", "",
+          "Cherchez votre bien en une phrase : monagent.clicvia.com · ابحث عن عقارك بجملة واحدة", "",
           f"#Immobilier #Tunisie #{re.sub(r'[^A-Za-z]', '', nfr)} #عقارات #عقارات_{nar.replace(' ', '_')} #تونس #appartement #location",
-          f"📍 {g} {c['maj']}"]          # repère : jamais deux fois la même vidéo le même jour
+          repere(g, c['maj'])]          # repère : jamais deux fois la même vidéo le même jour (29/11 : sans émoji, § 59.6)
     return "\n".join(l)
 
 
@@ -594,7 +630,7 @@ def api(methode, chemin, jeton, donnees=None, url=None):
         sys.exit(f"ÉCHEC : refus de l'API ({chemin.split('?')[0].split('/')[-1] or 'envoi'}) — {err.get('message', e.code)} (code {err.get('code', e.code)})")
 
 
-def publier(video, texte, repere):
+def publier(video, texte, repere, ancien=None):
     page, jeton = os.environ.get("FB_PAGE_ID"), os.environ.get("FB_PAGE_TOKEN")
     if not page or not jeton:
         sys.exit("ÉCHEC : secrets FB_PAGE_ID / FB_PAGE_TOKEN absents du dépôt : rien n'est publié.")
@@ -602,7 +638,7 @@ def publier(video, texte, repere):
     if not ig:
         sys.exit("ÉCHEC : aucun compte Instagram professionnel relié à la page Facebook Clicvia (voir GERER SANS CLAUDE).")
     recents = api("GET", f"{ig}/media?fields=caption&limit=12", jeton).get("data") or []
-    if any(repere in (m.get("caption") or "") for m in recents):
+    if any(repere in (m.get("caption") or "") or (ancien and ancien in (m.get("caption") or "")) for m in recents):
         print("déjà publiée sur Instagram (relance tardive de GitHub) : rien à faire"); return None
     cont = api("POST", f"{ig}/media", jeton, {"media_type": "REELS", "upload_type": "resumable", "caption": texte, "share_to_feed": "true"})
     taille = video.stat().st_size
@@ -663,6 +699,7 @@ def verifier_jeton():
     if not valide or fin not in (0, None) or manque:
         sys.exit("ÉCHEC : jeton à refaire (GERER SANS CLAUDE/portail et facebook.md : jeton DURABLE, « Étendre le token d'accès »)"
                  + (f" ; autorisations manquantes : {', '.join(manque)}" if manque else "") + (" ; il EXPIRE" if fin else ""))
+    return {"valide": bool(valide), "durable": fin in (0, None), "autorisations": droits}   # pour la porte (§ 59.7)
 
 
 def style_libre(n, histo):
@@ -678,6 +715,54 @@ def style_libre(n, histo):
     return n
 
 
+def ordre_formats(n, g, c, histo):
+    """formats à essayer dans l'ordre : d'abord le choix du jour (pondéré par les VUES de la semaine, jamais un des 2 derniers formats :
+    variété § 49), puis les autres possibles ; un format refusé par la porte (§ 59.7) laisse la place au suivant"""
+    ok, recents = formats_possibles(g, c), [x.get("format") for x in histo[:2]]
+    if os.environ.get("FORMAT"):
+        return [os.environ["FORMAT"]]
+    try:
+        premier = porte.choisir(MEMOIRE_RESEAUX, "immobilier", "format", ok, n, recents)
+    except Exception as e:                       # porte injoignable : l'ancien tour (la porte refusera de toute façon sans node)
+        print(f"choix pondéré indisponible ({e}) : tour simple"); premier = choisir_format(n, g, c, histo)
+    return [premier] + [f for f in ok if f != premier and f not in recents] + [f for f in ok if f != premier and f in recents]
+
+
+def fabriquer_format(fmt, g, lieux, c, n, pal, pol, mise, dossier):
+    """vidéo + textes d'UN format ; renvoie (video, texte_instagram, texte_facebook, pub pour la porte)"""
+    for k in ("accroche", "credit_photo", "carte_titre"):
+        c.pop(k, None)
+    if dossier.exists():
+        shutil.rmtree(dossier)
+    dossier.mkdir(parents=True)
+    style, S = css(pal, pol, mise), scenes(g, lieux, c, n, fmt, dossier, pal)
+    fichiers = []
+    for i, (_, corps) in enumerate(S):
+        f = dossier / f"scene{i}.html"
+        f.write_text(page(corps, style), encoding="utf-8", newline="\n")
+        fichiers.append(f)
+    images = photographier(fichiers)
+    video = dossier / f"reel-{g}.mp4"
+    duree = monter(images, [d for d, _ in S], n, video)
+    texte = legende(g, lieux, c, n)
+    cp = c.get("credit_photo")
+    if cp:                                       # licence libre : crédit obligatoire
+        texte = texte.replace("\n#Immobilier", f"\nPhoto : {cp['auteur']}, {cp['licence']}, Wikimedia Commons ({cp['page']})\n\n#Immobilier", 1)
+    if fmt == "carte" or c.get("carte_titre"):
+        texte = texte.replace("\n#Immobilier", "\nCarte : © contributeurs OpenStreetMap\n\n#Immobilier", 1)
+    (dossier / "legende.txt").write_text(texte, encoding="utf-8", newline="\n")
+    print(f"vidéo : {video} ({duree:.1f} s, {video.stat().st_size // 1024} Ko)\n---\n{texte}\n---")
+    nfr, nar = lieux["g"][g]
+    texte_fb = texte.replace(f"👉 Lien dans la bio : immobilier.clicvia.com → touchez « {nfr} » · الرابط في البروفايل ← اختر {nar}",
+                             f"👉 Les annonces de {nfr} · إعلانات {nar} : {SITE}/{g}/").replace(
+        "Cherchez votre bien en une phrase : monagent.clicvia.com", "Cherchez votre bien en une phrase : https://monagent.clicvia.com/")
+    fond = ({"type": "photo", "photo": cp["url"], "credit": {k: cp[k] for k in ("auteur", "licence", "page")}} if cp
+            else {"type": "carte"} if (fmt == "carte" or c.get("carte_titre")) else {"type": "uni"})
+    pub = {"robot": "reels", "site": "immobilier", "genre": "reel", "lieu": g, "noms_lieu": [nfr, nar], "titre": c["accroche"][0].format(g=nfr),
+           "images": infos_images(S), "mise": fmt, "fond": fond, "photo": cp["url"] if cp else None, "textes": [texte, texte_fb]}
+    return video, texte, texte_fb, pub
+
+
 def main():
     try:
         sys.stdout.reconfigure(encoding="utf-8")
@@ -685,11 +770,19 @@ def main():
         pass
     if os.environ.get("VERIFIER") == "1":
         verifier_jeton(); return
+    # 29/11/2026 (§ 59.7) : un passage PROGRAMMÉ sert un créneau (matin / soir, après l'attente du workflow) une seule fois par jour
+    programme = os.environ.get("GITHUB_EVENT_NAME") == "schedule"
+    aujourdhui = dt.datetime.now(dt.timezone.utc).date().isoformat()
+    cren = ("soir" if os.environ.get("CRENEAU") == "1" else "matin") if programme else "manuel-" + dt.datetime.now(dt.timezone.utc).strftime("%H%M")
+    memoire = porte.lire(MEMOIRE_RESEAUX)
+    if programme and porte.deja(MEMOIRE_RESEAUX, "reels", aujourdhui, cren):
+        print(f"vidéo du créneau {cren} déjà publiée aujourd'hui (mémoire commune) : rien à faire"); return
     n = creneau()
     histo = lire_histo()
     g = os.environ.get("GOUV") or ORDRE[n % len(ORDRE)]
     if not os.environ.get("GOUV"):                 # jamais un gouvernorat vu dans les 11 dernières vidéos (tour de 12 jours)
-        vus = [x["g"] for x in histo[:11]]
+        # 29/11/2026 (§ 59.5) : ni celui qu'un site de la même famille (Mon agent) a publié aujourd'hui
+        vus = [x["g"] for x in histo[:11]] + [e["lieu"] for e in porte.freres("immobilier", memoire) if e.get("date") == aujourdhui and e.get("lieu")]
         k = 0
         while ORDRE[(n + k) % len(ORDRE)] in vus and k < len(ORDRE):
             k += 1
@@ -701,50 +794,49 @@ def main():
     c = chiffres(g, lieux)
     if c["total"] < 5:
         print(f"{g} : seulement {c['total']} annonces, pas de vidéo aujourd'hui"); return
+    c["photos_interdites"] = photos_famille(aujourdhui, memoire)
     pal, pol, mise = PALETTES[n % len(PALETTES)], POLICES[n % len(POLICES)], MISES_EN_PAGE[n % len(MISES_EN_PAGE)]
-    print(f"créneau {n} — {g} — {c['total']} annonces (+{c['nouvelles']}), m² {c['m2']}, S+2 {c['s2']}, {len(c['annonces'])} bonne(s) affaire(s)"
+    print(f"créneau {n} ({cren}) — {g} — {c['total']} annonces (+{c['nouvelles']}), m² {c['m2']}, S+2 {c['s2']}, {len(c['annonces'])} bonne(s) affaire(s)"
           f" — couleurs {n % len(PALETTES)}, police {pol[0]}/{pol[1]}, mise en page {mise}")
-    dossier = SORTIE / f"{c['maj']}-{g}"
-    if dossier.exists():
-        shutil.rmtree(dossier)
-    dossier.mkdir(parents=True)
-    fmt = os.environ.get("FORMAT") or choisir_format(n, g, c, histo)
-    print(f"format : {fmt}")
-    style, S = css(pal, pol, mise), scenes(g, lieux, c, n, fmt, dossier, pal)
-    fichiers = []
-    for i, (_, corps) in enumerate(S):
-        f = dossier / f"scene{i}.html"
-        f.write_text(page(corps, style), encoding="utf-8", newline="\n")
-        fichiers.append(f)
-    images = photographier(fichiers)
-    video = dossier / f"reel-{g}.mp4"
-    duree = monter(images, [d for d, _ in S], n, video)
-    texte = legende(g, lieux, c, n)
-    if c.get("credit_photo"):                    # licence libre : crédit obligatoire
-        cp = c["credit_photo"]
-        texte = texte.replace("\n#Immobilier", f"\n📷 Photo : {cp['auteur']}, {cp['licence']}, Wikimedia Commons ({cp['page']})\n\n#Immobilier", 1)
-    if fmt == "carte":
-        texte = texte.replace("\n#Immobilier", "\n🗺️ Carte : © contributeurs OpenStreetMap\n\n#Immobilier", 1)
-    (dossier / "legende.txt").write_text(texte, encoding="utf-8", newline="\n")
-    print(f"vidéo : {video} ({duree:.1f} s, {video.stat().st_size // 1024} Ko)\n---\n{texte}\n---")
-    nfr, nar = lieux["g"][g]
-    texte_fb = texte.replace(f"👉 Lien dans la bio : immobilier.clicvia.com → touchez « {nfr} » · الرابط في البروفايل ← اختر {nar}",
-                             f"👉 Les annonces de {nfr} · إعلانات {nar} : {SITE}/{g}/").replace(
-        "🔎 Cherchez votre bien en une phrase : monagent.clicvia.com", "🔎 Cherchez votre bien en une phrase : https://monagent.clicvia.com/")
+    dossier, base = SORTIE / f"{c['maj']}-{g}", {"date": aujourdhui, "creneau": cren}
+    for fmt in ordre_formats(n, g, c, histo)[:3]:
+        print(f"format : {fmt}")
+        try:
+            video, texte, texte_fb, pub = fabriquer_format(fmt, g, lieux, c, n, pal, pol, mise, dossier)
+        except Exception as e:                   # photo ou carte illisible : on essaie le format suivant
+            print(f"format {fmt} non fabriqué ({e})"); continue
+        v = porte.verifier({**pub, **base, "etape": "fabrication"}, MEMOIRE_RESEAUX)
+        if v["ok"]:
+            break
+        print(f"format {fmt} REFUSÉ par la porte (§ 59.7) : {porte.message(v)}")
+    else:
+        print("AUCUNE vidéo conforme aux règles aujourd'hui (§ 59.7) : rien n'est publié (le contrôle du jour le notera)"); return
     if os.environ.get("ESSAI") == "1":
         page_liens(lieux)
-        print("ESSAI : rien n'est publié (page des liens refaite sur place, non envoyée).\n--- texte Facebook ---\n" + texte_fb)
+        print("ESSAI : rien n'est publié (page des liens refaite sur place, non envoyée). Porte : acceptée (fabrication).\n--- texte Facebook ---\n" + texte_fb)
         return
-    verifier_jeton()
-    lien_ig = publier(video, texte, f"📍 {g} {c['maj']}")
+    jeton = verifier_jeton()
+    v = porte.verifier({**pub, **base, "etape": "publication", "heure": dt.datetime.now(dt.timezone.utc).isoformat(), "programme": programme, "jeton": jeton}, MEMOIRE_RESEAUX)
+    if not v["ok"] and all(x["souple"] for x in v["refus"]):
+        print("Pas de publication (porte, § 59.7) : " + porte.message(v)); return
+    if not v["ok"]:
+        sys.exit("ÉCHEC : publication refusée par la porte (§ 59.7) : " + porte.message(v))
+    lien_ig = publier(video, texte, repere(g, c["maj"]), ancien=f"📍 {g} {c['maj']}")
     if lien_ig is None:                          # déjà publiée (relance tardive) : rien d'autre à faire
         return
     h = lire_histo()
     h.insert(0, {"g": g, "date": c["maj"], "ig": lien_ig, "fb": "", "style": n, "format": fmt})
     ecrire_histo(h)
+    entree = {**base, "heure": dt.datetime.now(dt.timezone.utc).isoformat(), "site": "immobilier", "genre": "reel", "lieu": g, "format": fmt, "mise": fmt,
+              "style": n, "fond": pub["fond"]["type"], **({"photo": pub["photo"]} if pub["photo"] else {}), "accroche": pub["titre"],
+              "reseaux": {"instagram": {"lien": lien_ig}}}
+    fichier = "reels-" + (cren if cren in ("matin", "soir") else "manuel")   # un fichier par créneau : jamais de conflit git entre matin et soir
+    porte.noter(MEMOIRE_RESEAUX, "reels", entree, fichier)
     page_liens(lieux)                            # le lien de la bio montre tout de suite le gouvernorat de cette vidéo
     h[0]["fb"] = publier_facebook(video, texte_fb)
     ecrire_histo(h)
+    idfb = re.search(r"reel/(\d+)", h[0]["fb"])
+    porte.noter(MEMOIRE_RESEAUX, "reels", {**base, "reseaux": {"facebook": {"lien": h[0]["fb"], **({"id": idfb.group(1)} if idfb else {})}}}, fichier)
 
 
 if __name__ == "__main__":

@@ -30,11 +30,15 @@ import { execFileSync, spawnSync } from "child_process";
 import { join, dirname } from "path";
 import { fileURLToPath, pathToFileURL } from "url";
 import { createRequire } from "module";
+// 29/11/2026 (règle commune § 59.7, « Fait » d'Ahmed) : PORTE commune (règles de toutes les publications, une seule fois pour tous les robots)
+// + MÉMOIRE commune des publications (donnees/reseaux/, tous les robots : remplace la lecture de donnees/reels.json) + choix appris des vues.
+import * as PORTE from "./publication-reseaux/porte.mjs";
 
 const RACINE = join(dirname(fileURLToPath(import.meta.url)), "..");
 const SITE = "https://monagent.clicvia.com/";
 const HOTE_IMAGES = "https://clicvia.com/monagent/";
 const MEMOIRE = join(RACINE, "donnees", "monagent-posts.json");
+export const MEMOIRE_RESEAUX = join(RACINE, "donnees", "reseaux");
 const DOSSIER = join(RACINE, "monagent");
 export const W = 1080, H = 1350;
 export const DEPART = Date.UTC(2026, 10, 9);
@@ -194,9 +198,10 @@ export function choisirStyle(n, histo) {
   }
   return n;
 }
-export function choisirQuestion(n, qs, histo) {
-  // jamais un gouvernorat des 6 derniers posts, jamais le même couple type + transaction que les 2 derniers, jamais la même langue que la veille
-  const gs = histo.slice(0, 6).map(x => x.g), couples = histo.slice(0, 2).map(x => x.type + x.tr), lg = histo[0] && histo[0].langue;
+export function choisirQuestion(n, qs, histo, evites = []) {
+  // jamais un gouvernorat des 6 derniers posts, jamais le même couple type + transaction que les 2 derniers, jamais la même langue que la veille ;
+  // 29/11/2026 (§ 59.7) : jamais le gouvernorat qu'un site de la même famille (l'Immobilier) a déjà publié aujourd'hui (`evites`)
+  const gs = [...histo.slice(0, 6).map(x => x.g), ...evites], couples = histo.slice(0, 2).map(x => x.type + x.tr), lg = histo[0] && histo[0].langue;
   const ok = qs.filter(x => !gs.includes(x.g) && !couples.includes(x.type + x.tr) && x.langue !== lg);
   const riches = ok.filter(x => x.n >= 40);          // une réponse riche convainc plus qu'une poignée d'annonces
   const liste = riches.length ? riches : ok.length ? ok : qs;
@@ -393,7 +398,6 @@ export function enVideo(jpg, mp4, style, n) {
 export const RW = 1080, RH = 1920;
 export const OUVERTURES = ["bulle-photo", "ecran-partage", "carte-epingle"];
 export const PHOTOS_LIEUX = join(RACINE, "tools", "reels", "photos.json");
-export const REELS_IMMO = join(RACINE, "donnees", "reels.json");
 const UA_ROBOT = "MonAgentRobot/1.0 (+https://monagent.clicvia.com/)";
 // chef-lieu de chaque gouvernorat (centre de la carte)
 export const CENTRES = { tunis: [36.8065, 10.1815], ariana: [36.8625, 10.1956], "ben-arous": [36.7531, 10.2189], manouba: [36.8081, 10.0972],
@@ -415,14 +419,15 @@ export function titreLieu(choix, D) {
 }
 export const lieuDe = (choix, D) => choix.langue === "ar" ? (D.g[choix.gi][2] || D.g[choix.gi][1]) : D.g[choix.gi][1];
 
-// ---- photo du lieu : jamais celle que l'Immobilier a publiée cette semaine pour ce gouvernorat, jamais la dernière de Mon agent pour ce lieu
+// ---- photo du lieu : jamais celle qu'un site de la même famille (l'Immobilier) a publiée cette semaine, jamais la dernière de Mon agent pour ce lieu.
+// 29/11/2026 (§ 59.7) : lue dans la MÉMOIRE COMMUNE des publications (donnees/reseaux/, adresse de la photo), plus dans donnees/reels.json.
 const jours = (a, b) => Math.round((Date.UTC(+a.slice(0, 4), +a.slice(5, 7) - 1, +a.slice(8, 10)) - Date.UTC(+b.slice(0, 4), +b.slice(5, 7) - 1, +b.slice(8, 10))) / 864e5);
 export function lirePhotos() { try { return JSON.parse(readFileSync(PHOTOS_LIEUX, "utf8")); } catch (e) { return {}; } }
-export function lireReelsImmo() { try { const d = JSON.parse(readFileSync(REELS_IMMO, "utf8")); return Array.isArray(d) ? d : []; } catch (e) { return []; } }
-export function photosImmoSemaine(g, date, reelsImmo, nombre) {
-  const pris = new Set();
-  for (const r of reelsImmo) if (r && r.g === g && r.format === "photo" && Number.isInteger(r.style) && r.date && Math.abs(jours(date, r.date)) <= 7) pris.add(r.style % nombre);
-  return pris;
+export const lireMemoireCommune = () => PORTE.lireMemoire(MEMOIRE_RESEAUX);
+const FAMILLE = (PORTE.familleDe("monagent") || [, { sites: [], jours_meme_photo: 7 }])[1];
+export const freres = memoire => memoire.filter(e => e && e.site !== "monagent" && FAMILLE.sites.includes(e.site));
+export function photosFamilleSemaine(g, date, memoire) {
+  return new Set(freres(memoire).filter(e => e.photo && e.date && Math.abs(jours(date, e.date)) <= FAMILLE.jours_meme_photo).map(e => e.photo));
 }
 // 29/11/2026 (Ahmed : la photo d'un lac « n'est pas Ariana ») : seulement les photos où un Tunisien RECONNAÎT le lieu (centre-ville, monument
 // connu, médina, port, plage, rue) : sélection propre à Mon agent, tools/monagent/photos-lieux.json (« reconnaissable »), jamais un paysage anonyme ;
@@ -430,10 +435,10 @@ export function photosImmoSemaine(g, date, reelsImmo, nombre) {
 export const SELECTION = join(RACINE, "tools", "monagent", "photos-lieux.json");
 export function lireSelection() { try { return JSON.parse(readFileSync(SELECTION, "utf8")); } catch (e) { return {}; } }
 export const reconnaissable = (g, p, sel = lireSelection()) => (sel[g] || []).some(x => x.titre === p.titre && x.reconnaissable === true);
-export function choisirPhoto(g, n, date, histo, reelsImmo = lireReelsImmo(), photos = lirePhotos(), sel = lireSelection()) {
+export function choisirPhoto(g, n, date, histo, memoire = lireMemoireCommune(), photos = lirePhotos(), sel = lireSelection()) {
   const ph = photos[g] || [];
   if (!ph.length) return null;
-  const interdites = photosImmoSemaine(g, date, reelsImmo, ph.length);   // index d'origine : celui du robot de l'Immobilier
+  const prises = photosFamilleSemaine(g, date, memoire), interdites = new Set(ph.map((p, i) => i).filter(i => prises.has(ph[i].url)));
   const derniere = (histo.find(x => x.g === g && x.photo) || {}).photo;
   const bonnes = ph.map((p, i) => i).filter(i => reconnaissable(g, ph[i], sel) && !interdites.has(i));
   let ok = bonnes.filter(i => ph[i].url !== derniere);
@@ -443,10 +448,10 @@ export function choisirPhoto(g, n, date, histo, reelsImmo = lireReelsImmo(), pho
   return { ...ph[i], index: i };
 }
 // ouverture du jour : tourne, jamais celle de la veille ; « carte-epingle » = carte ; les deux autres = photo (sinon carte)
-export function choisirOuverture(n, histo) {
+// 29/11/2026 (§ 59.7) : plus souvent l'ouverture la plus VUE (vues de la semaine, donnees/reseaux/vues.json), jamais une seule (poids 0,5 à 2)
+export function choisirOuverture(n, histo, vues = PORTE.lireVues(MEMOIRE_RESEAUX)) {
   const veille = histo[0] && histo[0].ouverture;
-  for (let k = 0; k < OUVERTURES.length; k++) { const o = OUVERTURES[(n + k) % OUVERTURES.length]; if (o !== veille) return o; }
-  return OUVERTURES[n % OUVERTURES.length];
+  return PORTE.choisir(OUVERTURES, PORTE.poids(vues, "monagent", "format", OUVERTURES), n, veille ? [veille] : []);
 }
 
 function curl(url, sortie) {
@@ -614,7 +619,9 @@ export function fabriquerReel(choix, rep, style, n, D, date, histo, base, dossie
   const [ff, ...args] = commandeReel(pngs, S.map(x => x[0]), n, base + ".mp4");
   const r = spawnSync(ff, args, { timeout: 300000 });
   if (r.status !== 0 || !existsSync(base + ".mp4") || statSync(base + ".mp4").size < 50000) throw new Error("vidéo non fabriquée — " + String(r.stderr || r.error || "").slice(-300));
-  return { ouverture, fond, scenes: S.map(x => x[2]), pngs, couverture: cov };
+  // grandes informations par image (porte § 59.5 : une seule) : les grands chiffres ; la liste des quartiers compte pour une
+  const images = S.map(([, h, nom]) => ({ infos: (h.match(/class="chiffre"/g) || []).length || (nom === "quartiers" ? 1 : 0) }));
+  return { ouverture, fond, scenes: S.map(x => x[2]), pngs, couverture: cov, images };
 }
 
 // ---------------------------------------------------------------- heure de publication (18/11/2026)
@@ -622,14 +629,8 @@ export function fabriquerReel(choix, rep, style, n, D, date, histo, base, dossie
 // (heure de Tunis), quand presque personne ne regarde. Maintenant : 3 lancements tôt le matin, et le robot ATTEND l'heure prévue
 // (12:20 UTC = 13h20 à Tunis). Trop tard (après 20:30 UTC = 21h30 à Tunis) : il ne publie pas, le journal le dit, pas de rouge ;
 // attente de plus de 5 h 30 (limite d'un passage GitHub : 6 h) : un passage suivant s'en charge. Lancement à la main : pas d'attente.
-export const CIBLE_UTC = 12 * 60 + 20, LIMITE_UTC = 20 * 60 + 30, ATTENTE_MAX = 330;
-export function attente(maintenant = new Date()) {
-  const m = maintenant.getUTCHours() * 60 + maintenant.getUTCMinutes();
-  if (m > LIMITE_UTC) return { publier: false, raison: `trop tard (${String(maintenant.getUTCHours()).padStart(2, "0")}h${String(maintenant.getUTCMinutes()).padStart(2, "0")} UTC) : pas de publication à une heure où personne ne regarde` };
-  const min = Math.max(0, CIBLE_UTC - m);
-  if (min > ATTENTE_MAX) return { publier: false, raison: `trop tôt (${min} min d'attente, plus qu'un passage GitHub ne permet) : un passage suivant publiera` };
-  return { publier: true, minutes: min };
-}
+// 29/11/2026 (§ 59.7) : le créneau (12:20 → 20:30 UTC) est celui de la porte commune (regles-publication.json), le même pour l'attente et la porte
+export function attente(maintenant = new Date()) { return PORTE.attente("monagent-post", "jour", maintenant); }
 
 // ---------------------------------------------------------------- textes « pas faits par une IA » (règle commune § 59.6, Ahmed, 29/11/2026)
 // phrases toutes faites refusées, 2 émojis au plus, crédit de la photo quand il y a une photo
@@ -690,7 +691,7 @@ async function examinerJeton() {
   try { d = (await api("GET", `debug_token?input_token=${encodeURIComponent(jeton)}`, jeton)).data || {}; }
   catch (e) {
     if (/code 190/.test(e.message)) throw new Error("JETON EXPIRÉ ou invalide — refaire le jeton : Explorateur de l'API Graph → Generate Access Token → ⓘ → Ouvrir dans l'outil Token d'accès → « Étendre le token d'accès » (OBLIGATOIRE) → coller le jeton ÉTENDU dans l'Explorateur → <numéro de la page>?fields=access_token → vérifier « Expiration : Jamais » dans le débogueur → secret MONAGENT_FB_PAGE_TOKEN (fiche GERER SANS CLAUDE / mon agent immobilier)");
-    console.log("examen du jeton impossible (" + e.message + ") : on tente la publication"); return;
+    console.log("examen du jeton impossible (" + e.message + ") : la porte refusera (jeton non examiné)"); return null;
   }
   const expire = d.expires_at ? new Date(d.expires_at * 1000) : null;
   const manque = ["pages_manage_posts", "pages_read_engagement", "instagram_basic", "instagram_content_publish"].filter(x => (d.scopes || []).length && !(d.scopes || []).includes(x));
@@ -710,6 +711,7 @@ async function examinerJeton() {
     const p = await api("GET", `${page}?fields=name,instagram_business_account{username}`, jeton);
     console.log(`page : ${p.name} ; Instagram relié : @${(p.instagram_business_account || {}).username || "?"} (secret MONAGENT_IG_USER_ID : ${process.env.MONAGENT_IG_USER_ID || "absent"})`);
   }
+  return { valide: d.is_valid !== false, durable: !expire, autorisations: d.scopes || [] };   // pour la porte (§ 59.7)
 }
 
 // 18/11/2026 (Ahmed : « l'Immobilier publie aussi sur Facebook, pas Mon agent ») : l'Immobilier publie un REEL sur Facebook (montré aux
@@ -793,7 +795,8 @@ export function fabriquer(date, D, comprendre, dossier = DOSSIER) {
   if (histo[0] && histo[0].date === date && histo[0].fb) { console.log("déjà publiée aujourd'hui : rien à faire"); return null; }
   const n = numeroDuJour(date), qs = questions(D, comprendre);
   if (!qs.length) throw new Error("aucune question assez riche (données du site vides ?)");
-  const style = choisirStyle(n, histo), choix = choisirQuestion(n, qs, histo);
+  const memo = lireMemoireCommune(), evites = freres(memo).filter(e => e.date === date && e.lieu).map(e => e.lieu);
+  const style = choisirStyle(n, histo), choix = choisirQuestion(n, qs, histo, evites);
   const rep = reponse(D, filtrer(D, choix.q), choix.q, choix.langue === "ar");
   const page = html(choix, rep, style);
   const textes = { facebook: legende(choix, rep, style, date, "facebook"), instagram: legende(choix, rep, style, date, "instagram") };
@@ -807,22 +810,39 @@ export function fabriquer(date, D, comprendre, dossier = DOSSIER) {
   let reel = null;
   const travail = mkdtempSync(join(tmpdir(), "monagent-reel-"));
   try { reel = fabriquerReel(choix, rep, style, n, D, date, histo, base, travail); console.log(`Reel du jour : ${base}.mp4 (${reel.ouverture}, fond ${reel.fond.type}, scènes ${reel.scenes.join(" > ")})`); }
-  catch (e) {
-    console.log("Reel en scènes non fabriqué (" + e.message + ") : Reel de l'image à la place");
-    try { enVideo(base + ".jpg", base + ".mp4", style, n); } catch (e2) { console.log("Reel non fabriqué (" + e2.message + ") : Instagram recevra la photo"); }
-  } finally { rmSync(travail, { recursive: true, force: true }); }
+  // 29/11/2026 (§ 59.5 / 59.7) : plus de Reel « image animée » en secours (= capture d'application en 1re image, refusée par la porte) : la photo
+  catch (e) { console.log("Reel en scènes non fabriqué (" + e.message + ") : la PHOTO sera publiée"); reel = null; }
+  finally { rmSync(travail, { recursive: true, force: true }); }
   if (/^\d{4}-\d\d-\d\d$/.test(D.maj || "")) {               // chiffres datés (règle § 59.6) : date des annonces du site
     const j = D.maj.split("-").reverse().join("/"), ar = choix.langue === "ar";
     for (const k of ["facebook", "instagram"]) textes[k] = textes[k].replace("\n\n", "\n\n" + (ar ? `• أرقام يوم ${j}` : `• Chiffres du ${j}`) + "\n");
   }
+  const sansCredit = { ...textes };
   if (reel && reel.fond.type !== "uni") {                     // licence libre / OpenStreetMap : crédit obligatoire dans la légende
     for (const k of ["facebook", "instagram"]) textes[k] = ajouterCredit(textes[k], reel.fond);
   }
   for (const t of [textes.facebook, textes.instagram]) { const m = verifierTexte(t); if (m) throw new Error("légende refusée : " + m); }
+  // PORTE commune (§ 59.7), étape fabrication (jeton et heure examinés juste avant de publier) : le Reel, sinon la photo de secours
+  const porteBase = { robot: "monagent-post", site: "monagent", date, creneau: "jour", lieu: choix.g, noms_lieu: [...new Set([lieuDe(choix, D), D.g[choix.gi][1], D.g[choix.gi][2]].filter(Boolean))] };
+  let porteReel = null;
+  if (reel) {
+    porteReel = { ...porteBase, genre: "reel", titre: titreLieu(choix, D), images: reel.images, mise: reel.ouverture,
+      fond: { type: reel.fond.type, ...(reel.fond.url ? { photo: reel.fond.url } : {}), ...(reel.fond.credit ? { credit: reel.fond.credit } : {}) }, photo: reel.fond.url || null };
+    const v = PORTE.verifier({ ...porteReel, etape: "fabrication", textes: [textes.facebook, textes.instagram] }, memo);
+    if (!v.ok) {
+      console.log("Reel REFUSÉ par la porte (§ 59.7) : " + v.refus.map(x => x.message).join(" ; ") + " — la PHOTO sera publiée");
+      for (const f of [base + ".mp4", base + "-couverture.jpg"]) rmSync(f, { force: true });
+      reel = null; porteReel = null; Object.assign(textes, sansCredit);
+    }
+  }
+  const portePhoto = { ...porteBase, genre: "photo", mise: "conversation", fond: { type: "maison" } };
+  const vp = PORTE.verifier({ ...portePhoto, etape: "fabrication", textes: [textes.facebook, textes.instagram] }, memo);
+  if (!vp.ok) throw new Error("publication refusée par la porte (§ 59.7) : " + vp.refus.map(x => x.message).join(" ; "));
   writeFileSync(base + ".txt", textes.facebook + "\n\n=== Instagram ===\n" + textes.instagram, "utf8");
   const post = { date, style, question: choix.texte, langue: choix.langue, g: choix.g, type: choix.type, tr: choix.tr, pieces: choix.pieces, n: rep.n,
     palette: style % PALETTES.length, mise: MISES[style % MISES.length], police: POLICES[style % POLICES.length][0], image: date + ".jpg",
-    ...(reel ? { ouverture: reel.ouverture, fond: reel.fond.type, scenes: reel.scenes, couverture: date + "-couverture.jpg", ...(reel.fond.type === "photo" ? { photo: reel.fond.url } : {}) } : {}) };
+    ...(reel ? { ouverture: reel.ouverture, fond: reel.fond.type, scenes: reel.scenes, couverture: date + "-couverture.jpg", ...(reel.fond.type === "photo" ? { photo: reel.fond.url } : {}) } : {}),
+    porte: porteReel || portePhoto };
   memoire.posts = [post, ...histo.filter(x => x.date !== date)].slice(0, 400);
   mkdirSync(dirname(MEMOIRE), { recursive: true });
   writeFileSync(MEMOIRE, JSON.stringify(memoire, null, 0) + "\n");
@@ -836,13 +856,32 @@ async function publier(date) {
   if (post.fb) { console.log("déjà publiée : " + post.fb); return; }
   const textes = readFileSync(join(DOSSIER, date + ".txt"), "utf8").split("\n\n=== Instagram ===\n");
   const imageUrl = HOTE_IMAGES + post.image, repere = `monagent-${date}`;
-  await examinerJeton();
+  const jeton = await examinerJeton(), video = join(DOSSIER, date + ".mp4");
+  // PORTE commune (§ 59.7) juste avant de publier : toutes les règles + jeton durable + bonne heure ; « pas maintenant » (heure) = rien, sans rouge
+  const pt = post.porte || { robot: "monagent-post", site: "monagent", genre: "photo", date, creneau: "jour", lieu: post.g, mise: "conversation", fond: { type: "maison" } };
+  const pub = { ...pt, genre: pt.genre === "reel" && existsSync(video) ? "reel" : "photo", ...(pt.genre === "reel" && !existsSync(video) ? { mise: "conversation", fond: { type: "maison" } } : {}),
+    etape: "publication", heure: new Date().toISOString(), programme: process.env.GITHUB_EVENT_NAME === "schedule", textes, jeton };
+  const v = PORTE.verifier(pub, lireMemoireCommune().filter(e => !(e.robot === "monagent-post" && e.date === date)));
+  if (!v.ok && v.refus.every(x => x.souple)) { console.log("Pas de publication (porte, § 59.7) : " + v.refus.map(x => x.message).join(" ; ")); return; }
+  if (!v.ok) throw new Error("publication refusée par la porte (§ 59.7) : " + v.refus.map(x => x.message).join(" ; "));
   if (!(await attendreEnLigne(imageUrl))) throw new Error("image toujours pas en ligne sur clicvia.com après 8 minutes : " + imageUrl);
   const couverture = post.couverture && existsSync(join(DOSSIER, post.couverture)) ? HOTE_IMAGES + post.couverture : imageUrl;
   if (couverture !== imageUrl && !(await attendreEnLigne(couverture, 4))) console.log("couverture pas encore en ligne : l'image sert de couverture");
-  post.fb = await publierFacebook(imageUrl, textes[0], repere, join(DOSSIER, date + ".mp4"));
-  try { post.ig = await publierInstagram(imageUrl, textes[1], repere, join(DOSSIER, date + ".mp4"), couverture); } catch (e) { console.log("ÉCHEC Instagram : " + e.message); post.ig_erreur = e.message; }
+  post.fb = await publierFacebook(imageUrl, textes[0], repere, video);
+  try { post.ig = await publierInstagram(imageUrl, textes[1], repere, video, couverture); } catch (e) { console.log("ÉCHEC Instagram : " + e.message); post.ig_erreur = e.message; }
   writeFileSync(MEMOIRE, JSON.stringify(memoire, null, 0) + "\n");
+  noterCommune(post, pub);
+}
+// MÉMOIRE COMMUNE des publications (§ 59.7) : lue par la porte (sites de la même famille), les statistiques et le contrôle du jour
+export function noterCommune(post, pub, dossier = MEMOIRE_RESEAUX) {
+  const vrai = l => l && /^https?:/.test(l), r = {};
+  if (vrai(post.fb)) r.facebook = { lien: post.fb, ...((post.fb.match(/reel\/(\d+)/) || [])[1] ? { id: post.fb.match(/reel\/(\d+)/)[1] } : {}) };
+  if (vrai(post.ig)) r.instagram = { lien: post.ig };
+  if (!Object.keys(r).length) return null;
+  const reel = /\/reel\//.test(post.fb || post.ig || "");
+  return PORTE.noter(dossier, "monagent-post", { date: post.date, creneau: "jour", heure: new Date().toISOString(), site: "monagent", genre: reel ? "reel" : "photo",
+    lieu: post.g, mise: reel ? pub.mise : "conversation", format: reel ? pub.mise : "conversation", style: post.style, fond: reel ? (pub.fond || {}).type : "maison",
+    ...(reel && pub.photo ? { photo: pub.photo } : {}), accroche: post.question, reseaux: r });
 }
 
 async function main() {

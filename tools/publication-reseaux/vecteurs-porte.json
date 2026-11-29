@@ -1,0 +1,2028 @@
+[
+ {
+  "nom": "Reel conforme (lieu dans le titre, photo créditée, une info par image, jeton durable, à l'heure)",
+  "pub": {
+   "robot": "monagent-post",
+   "site": "monagent",
+   "genre": "reel",
+   "date": "2026-11-30",
+   "heure": "2026-11-30T12:25:00Z",
+   "programme": true,
+   "creneau": "jour",
+   "etape": "publication",
+   "lieu": "ariana",
+   "noms_lieu": [
+    "Ariana",
+    "أريانة"
+   ],
+   "titre": "Ariana : un terrain à vendre ?",
+   "images": [
+    {
+     "infos": 0
+    },
+    {
+     "infos": 1
+    },
+    {
+     "infos": 1
+    }
+   ],
+   "fond": {
+    "type": "photo",
+    "photo": "https://u/p1.jpg",
+    "credit": {
+     "auteur": "Auteur Essai",
+     "licence": "CC BY-SA 4.0",
+     "page": "https://commons.wikimedia.org/wiki/File:X.jpg"
+    }
+   },
+   "photo": "https://u/p1.jpg",
+   "textes": [
+    "Ariana : 232 annonces\n\nPhoto : Auteur Essai, CC BY-SA 4.0, Wikimedia Commons\n\n#Tunisie 👉",
+    "Ariana : 232 annonces\n\nPhoto : Auteur Essai, CC BY-SA 4.0, Wikimedia Commons\n\n#Tunisie 👉"
+   ],
+   "mise": "bulle-photo",
+   "jeton": {
+    "valide": true,
+    "durable": true,
+    "autorisations": [
+     "pages_manage_posts",
+     "pages_read_engagement",
+     "instagram_basic",
+     "instagram_content_publish"
+    ]
+   }
+  },
+  "memoire": [],
+  "attendu": {
+   "ok": true,
+   "codes": []
+  }
+ },
+ {
+  "nom": "phrase toute faite « Découvrez » dans le texte",
+  "pub": {
+   "robot": "monagent-post",
+   "site": "monagent",
+   "genre": "reel",
+   "date": "2026-11-30",
+   "heure": "2026-11-30T12:25:00Z",
+   "programme": true,
+   "creneau": "jour",
+   "etape": "publication",
+   "lieu": "ariana",
+   "noms_lieu": [
+    "Ariana",
+    "أريانة"
+   ],
+   "titre": "Ariana : un terrain à vendre ?",
+   "images": [
+    {
+     "infos": 0
+    },
+    {
+     "infos": 1
+    },
+    {
+     "infos": 1
+    }
+   ],
+   "fond": {
+    "type": "photo",
+    "photo": "https://u/p1.jpg",
+    "credit": {
+     "auteur": "Auteur Essai",
+     "licence": "CC BY-SA 4.0",
+     "page": "https://commons.wikimedia.org/wiki/File:X.jpg"
+    }
+   },
+   "photo": "https://u/p1.jpg",
+   "textes": [
+    "Découvrez nos annonces à Ariana Ariana : 232 annonces\n\nPhoto : Auteur Essai, CC BY-SA 4.0, Wikimedia Commons\n\n#Tunisie 👉"
+   ],
+   "mise": "bulle-photo",
+   "jeton": {
+    "valide": true,
+    "durable": true,
+    "autorisations": [
+     "pages_manage_posts",
+     "pages_read_engagement",
+     "instagram_basic",
+     "instagram_content_publish"
+    ]
+   }
+  },
+  "memoire": [],
+  "attendu": {
+   "ok": false,
+   "codes": [
+    "texte"
+   ]
+  }
+ },
+ {
+  "nom": "phrase toute faite arabe « اكتشف » dans le titre d'une image",
+  "pub": {
+   "robot": "monagent-post",
+   "site": "monagent",
+   "genre": "reel",
+   "date": "2026-11-30",
+   "heure": "2026-11-30T12:25:00Z",
+   "programme": true,
+   "creneau": "jour",
+   "etape": "publication",
+   "lieu": "ariana",
+   "noms_lieu": [
+    "Ariana",
+    "أريانة"
+   ],
+   "titre": "Ariana : un terrain à vendre ?",
+   "images": [
+    {
+     "infos": 0,
+     "titre": "اكتشف أريانة"
+    }
+   ],
+   "fond": {
+    "type": "photo",
+    "photo": "https://u/p1.jpg",
+    "credit": {
+     "auteur": "Auteur Essai",
+     "licence": "CC BY-SA 4.0",
+     "page": "https://commons.wikimedia.org/wiki/File:X.jpg"
+    }
+   },
+   "photo": "https://u/p1.jpg",
+   "textes": [
+    "Ariana : 232 annonces\n\nPhoto : Auteur Essai, CC BY-SA 4.0, Wikimedia Commons\n\n#Tunisie 👉",
+    "Ariana : 232 annonces\n\nPhoto : Auteur Essai, CC BY-SA 4.0, Wikimedia Commons\n\n#Tunisie 👉"
+   ],
+   "mise": "bulle-photo",
+   "jeton": {
+    "valide": true,
+    "durable": true,
+    "autorisations": [
+     "pages_manage_posts",
+     "pages_read_engagement",
+     "instagram_basic",
+     "instagram_content_publish"
+    ]
+   }
+  },
+  "memoire": [],
+  "attendu": {
+   "ok": false,
+   "codes": [
+    "texte"
+   ]
+  }
+ },
+ {
+  "nom": "3 émojis dans un texte",
+  "pub": {
+   "robot": "monagent-post",
+   "site": "monagent",
+   "genre": "reel",
+   "date": "2026-11-30",
+   "heure": "2026-11-30T12:25:00Z",
+   "programme": true,
+   "creneau": "jour",
+   "etape": "publication",
+   "lieu": "ariana",
+   "noms_lieu": [
+    "Ariana",
+    "أريانة"
+   ],
+   "titre": "Ariana : un terrain à vendre ?",
+   "images": [
+    {
+     "infos": 0
+    },
+    {
+     "infos": 1
+    },
+    {
+     "infos": 1
+    }
+   ],
+   "fond": {
+    "type": "photo",
+    "photo": "https://u/p1.jpg",
+    "credit": {
+     "auteur": "Auteur Essai",
+     "licence": "CC BY-SA 4.0",
+     "page": "https://commons.wikimedia.org/wiki/File:X.jpg"
+    }
+   },
+   "photo": "https://u/p1.jpg",
+   "textes": [
+    "Ariana : 232 annonces\n\nPhoto : Auteur Essai, CC BY-SA 4.0, Wikimedia Commons\n\n#Tunisie 👉 🏠 🔎",
+    "Ariana : 232 annonces\n\nPhoto : Auteur Essai, CC BY-SA 4.0, Wikimedia Commons\n\n#Tunisie 👉"
+   ],
+   "mise": "bulle-photo",
+   "jeton": {
+    "valide": true,
+    "durable": true,
+    "autorisations": [
+     "pages_manage_posts",
+     "pages_read_engagement",
+     "instagram_basic",
+     "instagram_content_publish"
+    ]
+   }
+  },
+  "memoire": [],
+  "attendu": {
+   "ok": false,
+   "codes": [
+    "emojis"
+   ]
+  }
+ },
+ {
+  "nom": "© et ® ne comptent pas comme émojis",
+  "pub": {
+   "robot": "monagent-post",
+   "site": "monagent",
+   "genre": "reel",
+   "date": "2026-11-30",
+   "heure": "2026-11-30T12:25:00Z",
+   "programme": true,
+   "creneau": "jour",
+   "etape": "publication",
+   "lieu": "ariana",
+   "noms_lieu": [
+    "Ariana",
+    "أريانة"
+   ],
+   "titre": "Ariana : un terrain à vendre ?",
+   "images": [
+    {
+     "infos": 0
+    },
+    {
+     "infos": 1
+    },
+    {
+     "infos": 1
+    }
+   ],
+   "fond": {
+    "type": "carte"
+   },
+   "photo": null,
+   "textes": [
+    "Ariana : 232 annonces\n\nCarte : © contributeurs OpenStreetMap 👉 ®",
+    "Ariana : 232 annonces\n\nCarte : © contributeurs OpenStreetMap"
+   ],
+   "mise": "bulle-photo",
+   "jeton": {
+    "valide": true,
+    "durable": true,
+    "autorisations": [
+     "pages_manage_posts",
+     "pages_read_engagement",
+     "instagram_basic",
+     "instagram_content_publish"
+    ]
+   }
+  },
+  "memoire": [],
+  "attendu": {
+   "ok": true,
+   "codes": []
+  }
+ },
+ {
+  "nom": "photo sans crédit dans le texte Instagram",
+  "pub": {
+   "robot": "monagent-post",
+   "site": "monagent",
+   "genre": "reel",
+   "date": "2026-11-30",
+   "heure": "2026-11-30T12:25:00Z",
+   "programme": true,
+   "creneau": "jour",
+   "etape": "publication",
+   "lieu": "ariana",
+   "noms_lieu": [
+    "Ariana",
+    "أريانة"
+   ],
+   "titre": "Ariana : un terrain à vendre ?",
+   "images": [
+    {
+     "infos": 0
+    },
+    {
+     "infos": 1
+    },
+    {
+     "infos": 1
+    }
+   ],
+   "fond": {
+    "type": "photo",
+    "photo": "https://u/p1.jpg",
+    "credit": {
+     "auteur": "Auteur Essai",
+     "licence": "CC BY-SA 4.0",
+     "page": "https://commons.wikimedia.org/wiki/File:X.jpg"
+    }
+   },
+   "photo": "https://u/p1.jpg",
+   "textes": [
+    "Ariana : 232 annonces\n\nPhoto : Auteur Essai, CC BY-SA 4.0, Wikimedia Commons\n\n#Tunisie 👉",
+    "Ariana : 232 annonces"
+   ],
+   "mise": "bulle-photo",
+   "jeton": {
+    "valide": true,
+    "durable": true,
+    "autorisations": [
+     "pages_manage_posts",
+     "pages_read_engagement",
+     "instagram_basic",
+     "instagram_content_publish"
+    ]
+   }
+  },
+  "memoire": [],
+  "attendu": {
+   "ok": false,
+   "codes": [
+    "credit"
+   ]
+  }
+ },
+ {
+  "nom": "photo en licence NC (pas libre)",
+  "pub": {
+   "robot": "monagent-post",
+   "site": "monagent",
+   "genre": "reel",
+   "date": "2026-11-30",
+   "heure": "2026-11-30T12:25:00Z",
+   "programme": true,
+   "creneau": "jour",
+   "etape": "publication",
+   "lieu": "ariana",
+   "noms_lieu": [
+    "Ariana",
+    "أريانة"
+   ],
+   "titre": "Ariana : un terrain à vendre ?",
+   "images": [
+    {
+     "infos": 0
+    },
+    {
+     "infos": 1
+    },
+    {
+     "infos": 1
+    }
+   ],
+   "fond": {
+    "type": "photo",
+    "photo": "x",
+    "credit": {
+     "auteur": "Auteur Essai",
+     "licence": "CC BY-NC 2.0"
+    }
+   },
+   "photo": "https://u/p1.jpg",
+   "textes": [
+    "Auteur Essai CC BY-NC 2.0"
+   ],
+   "mise": "bulle-photo",
+   "jeton": {
+    "valide": true,
+    "durable": true,
+    "autorisations": [
+     "pages_manage_posts",
+     "pages_read_engagement",
+     "instagram_basic",
+     "instagram_content_publish"
+    ]
+   }
+  },
+  "memoire": [],
+  "attendu": {
+   "ok": false,
+   "codes": [
+    "credit"
+   ]
+  }
+ },
+ {
+  "nom": "carte sans « OpenStreetMap » dans le texte",
+  "pub": {
+   "robot": "monagent-post",
+   "site": "monagent",
+   "genre": "reel",
+   "date": "2026-11-30",
+   "heure": "2026-11-30T12:25:00Z",
+   "programme": true,
+   "creneau": "jour",
+   "etape": "publication",
+   "lieu": "ariana",
+   "noms_lieu": [
+    "Ariana",
+    "أريانة"
+   ],
+   "titre": "Ariana : un terrain à vendre ?",
+   "images": [
+    {
+     "infos": 0
+    },
+    {
+     "infos": 1
+    },
+    {
+     "infos": 1
+    }
+   ],
+   "fond": {
+    "type": "carte"
+   },
+   "photo": null,
+   "textes": [
+    "Ariana : 232 annonces"
+   ],
+   "mise": "bulle-photo",
+   "jeton": {
+    "valide": true,
+    "durable": true,
+    "autorisations": [
+     "pages_manage_posts",
+     "pages_read_engagement",
+     "instagram_basic",
+     "instagram_content_publish"
+    ]
+   }
+  },
+  "memoire": [],
+  "attendu": {
+   "ok": false,
+   "codes": [
+    "credit"
+   ]
+  }
+ },
+ {
+  "nom": "Reel sur fond uni (ni photo ni carte)",
+  "pub": {
+   "robot": "monagent-post",
+   "site": "monagent",
+   "genre": "reel",
+   "date": "2026-11-30",
+   "heure": "2026-11-30T12:25:00Z",
+   "programme": true,
+   "creneau": "jour",
+   "etape": "publication",
+   "lieu": "ariana",
+   "noms_lieu": [
+    "Ariana",
+    "أريانة"
+   ],
+   "titre": "Ariana : un terrain à vendre ?",
+   "images": [
+    {
+     "infos": 0
+    },
+    {
+     "infos": 1
+    },
+    {
+     "infos": 1
+    }
+   ],
+   "fond": {
+    "type": "uni"
+   },
+   "photo": null,
+   "textes": [
+    "Ariana : 232 annonces"
+   ],
+   "mise": "bulle-photo",
+   "jeton": {
+    "valide": true,
+    "durable": true,
+    "autorisations": [
+     "pages_manage_posts",
+     "pages_read_engagement",
+     "instagram_basic",
+     "instagram_content_publish"
+    ]
+   }
+  },
+  "memoire": [],
+  "attendu": {
+   "ok": false,
+   "codes": [
+    "fond"
+   ]
+  }
+ },
+ {
+  "nom": "titre sans le lieu",
+  "pub": {
+   "robot": "monagent-post",
+   "site": "monagent",
+   "genre": "reel",
+   "date": "2026-11-30",
+   "heure": "2026-11-30T12:25:00Z",
+   "programme": true,
+   "creneau": "jour",
+   "etape": "publication",
+   "lieu": "ariana",
+   "noms_lieu": [
+    "Ariana",
+    "أريانة"
+   ],
+   "titre": "Un terrain à vendre près de chez vous",
+   "images": [
+    {
+     "infos": 0
+    },
+    {
+     "infos": 1
+    },
+    {
+     "infos": 1
+    }
+   ],
+   "fond": {
+    "type": "photo",
+    "photo": "https://u/p1.jpg",
+    "credit": {
+     "auteur": "Auteur Essai",
+     "licence": "CC BY-SA 4.0",
+     "page": "https://commons.wikimedia.org/wiki/File:X.jpg"
+    }
+   },
+   "photo": "https://u/p1.jpg",
+   "textes": [
+    "Ariana : 232 annonces\n\nPhoto : Auteur Essai, CC BY-SA 4.0, Wikimedia Commons\n\n#Tunisie 👉",
+    "Ariana : 232 annonces\n\nPhoto : Auteur Essai, CC BY-SA 4.0, Wikimedia Commons\n\n#Tunisie 👉"
+   ],
+   "mise": "bulle-photo",
+   "jeton": {
+    "valide": true,
+    "durable": true,
+    "autorisations": [
+     "pages_manage_posts",
+     "pages_read_engagement",
+     "instagram_basic",
+     "instagram_content_publish"
+    ]
+   }
+  },
+  "memoire": [],
+  "attendu": {
+   "ok": false,
+   "codes": [
+    "titre_lieu"
+   ]
+  }
+ },
+ {
+  "nom": "titre trop long (9 mots)",
+  "pub": {
+   "robot": "monagent-post",
+   "site": "monagent",
+   "genre": "reel",
+   "date": "2026-11-30",
+   "heure": "2026-11-30T12:25:00Z",
+   "programme": true,
+   "creneau": "jour",
+   "etape": "publication",
+   "lieu": "ariana",
+   "noms_lieu": [
+    "Ariana",
+    "أريانة"
+   ],
+   "titre": "Ariana : un très grand terrain à vendre près du centre",
+   "images": [
+    {
+     "infos": 0
+    },
+    {
+     "infos": 1
+    },
+    {
+     "infos": 1
+    }
+   ],
+   "fond": {
+    "type": "photo",
+    "photo": "https://u/p1.jpg",
+    "credit": {
+     "auteur": "Auteur Essai",
+     "licence": "CC BY-SA 4.0",
+     "page": "https://commons.wikimedia.org/wiki/File:X.jpg"
+    }
+   },
+   "photo": "https://u/p1.jpg",
+   "textes": [
+    "Ariana : 232 annonces\n\nPhoto : Auteur Essai, CC BY-SA 4.0, Wikimedia Commons\n\n#Tunisie 👉",
+    "Ariana : 232 annonces\n\nPhoto : Auteur Essai, CC BY-SA 4.0, Wikimedia Commons\n\n#Tunisie 👉"
+   ],
+   "mise": "bulle-photo",
+   "jeton": {
+    "valide": true,
+    "durable": true,
+    "autorisations": [
+     "pages_manage_posts",
+     "pages_read_engagement",
+     "instagram_basic",
+     "instagram_content_publish"
+    ]
+   }
+  },
+  "memoire": [],
+  "attendu": {
+   "ok": false,
+   "codes": [
+    "titre_lieu"
+   ]
+  }
+ },
+ {
+  "nom": "titre trop court (2 mots)",
+  "pub": {
+   "robot": "monagent-post",
+   "site": "monagent",
+   "genre": "reel",
+   "date": "2026-11-30",
+   "heure": "2026-11-30T12:25:00Z",
+   "programme": true,
+   "creneau": "jour",
+   "etape": "publication",
+   "lieu": "ariana",
+   "noms_lieu": [
+    "Ariana",
+    "أريانة"
+   ],
+   "titre": "Ariana, terrains",
+   "images": [
+    {
+     "infos": 0
+    },
+    {
+     "infos": 1
+    },
+    {
+     "infos": 1
+    }
+   ],
+   "fond": {
+    "type": "photo",
+    "photo": "https://u/p1.jpg",
+    "credit": {
+     "auteur": "Auteur Essai",
+     "licence": "CC BY-SA 4.0",
+     "page": "https://commons.wikimedia.org/wiki/File:X.jpg"
+    }
+   },
+   "photo": "https://u/p1.jpg",
+   "textes": [
+    "Ariana : 232 annonces\n\nPhoto : Auteur Essai, CC BY-SA 4.0, Wikimedia Commons\n\n#Tunisie 👉",
+    "Ariana : 232 annonces\n\nPhoto : Auteur Essai, CC BY-SA 4.0, Wikimedia Commons\n\n#Tunisie 👉"
+   ],
+   "mise": "bulle-photo",
+   "jeton": {
+    "valide": true,
+    "durable": true,
+    "autorisations": [
+     "pages_manage_posts",
+     "pages_read_engagement",
+     "instagram_basic",
+     "instagram_content_publish"
+    ]
+   }
+  },
+  "memoire": [],
+  "attendu": {
+   "ok": false,
+   "codes": [
+    "titre_lieu"
+   ]
+  }
+ },
+ {
+  "nom": "titre arabe avec le lieu, accents ignorés",
+  "pub": {
+   "robot": "monagent-post",
+   "site": "monagent",
+   "genre": "reel",
+   "date": "2026-11-30",
+   "heure": "2026-11-30T12:25:00Z",
+   "programme": true,
+   "creneau": "jour",
+   "etape": "publication",
+   "lieu": "ariana",
+   "noms_lieu": [
+    "Ariana",
+    "أريانة"
+   ],
+   "titre": "أريانة: أرض للبيع؟",
+   "images": [
+    {
+     "infos": 0
+    },
+    {
+     "infos": 1
+    },
+    {
+     "infos": 1
+    }
+   ],
+   "fond": {
+    "type": "photo",
+    "photo": "https://u/p1.jpg",
+    "credit": {
+     "auteur": "Auteur Essai",
+     "licence": "CC BY-SA 4.0",
+     "page": "https://commons.wikimedia.org/wiki/File:X.jpg"
+    }
+   },
+   "photo": "https://u/p1.jpg",
+   "textes": [
+    "Ariana : 232 annonces\n\nPhoto : Auteur Essai, CC BY-SA 4.0, Wikimedia Commons\n\n#Tunisie 👉",
+    "Ariana : 232 annonces\n\nPhoto : Auteur Essai, CC BY-SA 4.0, Wikimedia Commons\n\n#Tunisie 👉"
+   ],
+   "mise": "bulle-photo",
+   "jeton": {
+    "valide": true,
+    "durable": true,
+    "autorisations": [
+     "pages_manage_posts",
+     "pages_read_engagement",
+     "instagram_basic",
+     "instagram_content_publish"
+    ]
+   }
+  },
+  "memoire": [],
+  "attendu": {
+   "ok": true,
+   "codes": []
+  }
+ },
+ {
+  "nom": "lieu reconnu sans accents (Béja = Beja)",
+  "pub": {
+   "robot": "monagent-post",
+   "site": "monagent",
+   "genre": "reel",
+   "date": "2026-11-30",
+   "heure": "2026-11-30T12:25:00Z",
+   "programme": true,
+   "creneau": "jour",
+   "etape": "publication",
+   "lieu": "beja",
+   "noms_lieu": [
+    "Béja"
+   ],
+   "titre": "Beja : acheter ou louer ?",
+   "images": [
+    {
+     "infos": 0
+    },
+    {
+     "infos": 1
+    },
+    {
+     "infos": 1
+    }
+   ],
+   "fond": {
+    "type": "photo",
+    "photo": "https://u/p1.jpg",
+    "credit": {
+     "auteur": "Auteur Essai",
+     "licence": "CC BY-SA 4.0",
+     "page": "https://commons.wikimedia.org/wiki/File:X.jpg"
+    }
+   },
+   "photo": "https://u/p1.jpg",
+   "textes": [
+    "Ariana : 232 annonces\n\nPhoto : Auteur Essai, CC BY-SA 4.0, Wikimedia Commons\n\n#Tunisie 👉",
+    "Ariana : 232 annonces\n\nPhoto : Auteur Essai, CC BY-SA 4.0, Wikimedia Commons\n\n#Tunisie 👉"
+   ],
+   "mise": "bulle-photo",
+   "jeton": {
+    "valide": true,
+    "durable": true,
+    "autorisations": [
+     "pages_manage_posts",
+     "pages_read_engagement",
+     "instagram_basic",
+     "instagram_content_publish"
+    ]
+   }
+  },
+  "memoire": [],
+  "attendu": {
+   "ok": true,
+   "codes": []
+  }
+ },
+ {
+  "nom": "deux grandes informations sur une image",
+  "pub": {
+   "robot": "monagent-post",
+   "site": "monagent",
+   "genre": "reel",
+   "date": "2026-11-30",
+   "heure": "2026-11-30T12:25:00Z",
+   "programme": true,
+   "creneau": "jour",
+   "etape": "publication",
+   "lieu": "ariana",
+   "noms_lieu": [
+    "Ariana",
+    "أريانة"
+   ],
+   "titre": "Ariana : un terrain à vendre ?",
+   "images": [
+    {
+     "infos": 0
+    },
+    {
+     "infos": 2
+    }
+   ],
+   "fond": {
+    "type": "photo",
+    "photo": "https://u/p1.jpg",
+    "credit": {
+     "auteur": "Auteur Essai",
+     "licence": "CC BY-SA 4.0",
+     "page": "https://commons.wikimedia.org/wiki/File:X.jpg"
+    }
+   },
+   "photo": "https://u/p1.jpg",
+   "textes": [
+    "Ariana : 232 annonces\n\nPhoto : Auteur Essai, CC BY-SA 4.0, Wikimedia Commons\n\n#Tunisie 👉",
+    "Ariana : 232 annonces\n\nPhoto : Auteur Essai, CC BY-SA 4.0, Wikimedia Commons\n\n#Tunisie 👉"
+   ],
+   "mise": "bulle-photo",
+   "jeton": {
+    "valide": true,
+    "durable": true,
+    "autorisations": [
+     "pages_manage_posts",
+     "pages_read_engagement",
+     "instagram_basic",
+     "instagram_content_publish"
+    ]
+   }
+  },
+  "memoire": [],
+  "attendu": {
+   "ok": false,
+   "codes": [
+    "une_info"
+   ]
+  }
+ },
+ {
+  "nom": "même photo que l'Immobilier 3 jours avant",
+  "pub": {
+   "robot": "monagent-post",
+   "site": "monagent",
+   "genre": "reel",
+   "date": "2026-11-30",
+   "heure": "2026-11-30T12:25:00Z",
+   "programme": true,
+   "creneau": "jour",
+   "etape": "publication",
+   "lieu": "ariana",
+   "noms_lieu": [
+    "Ariana",
+    "أريانة"
+   ],
+   "titre": "Ariana : un terrain à vendre ?",
+   "images": [
+    {
+     "infos": 0
+    },
+    {
+     "infos": 1
+    },
+    {
+     "infos": 1
+    }
+   ],
+   "fond": {
+    "type": "photo",
+    "photo": "https://u/p1.jpg",
+    "credit": {
+     "auteur": "Auteur Essai",
+     "licence": "CC BY-SA 4.0",
+     "page": "https://commons.wikimedia.org/wiki/File:X.jpg"
+    }
+   },
+   "photo": "https://u/p1.jpg",
+   "textes": [
+    "Ariana : 232 annonces\n\nPhoto : Auteur Essai, CC BY-SA 4.0, Wikimedia Commons\n\n#Tunisie 👉",
+    "Ariana : 232 annonces\n\nPhoto : Auteur Essai, CC BY-SA 4.0, Wikimedia Commons\n\n#Tunisie 👉"
+   ],
+   "mise": "bulle-photo",
+   "jeton": {
+    "valide": true,
+    "durable": true,
+    "autorisations": [
+     "pages_manage_posts",
+     "pages_read_engagement",
+     "instagram_basic",
+     "instagram_content_publish"
+    ]
+   }
+  },
+  "memoire": [
+   {
+    "robot": "reels",
+    "site": "immobilier",
+    "date": "2026-11-27",
+    "lieu": "ariana",
+    "photo": "https://u/p1.jpg",
+    "mise": "photo"
+   }
+  ],
+  "attendu": {
+   "ok": false,
+   "codes": [
+    "famille"
+   ]
+  }
+ },
+ {
+  "nom": "même photo que l'Immobilier 9 jours avant : permis",
+  "pub": {
+   "robot": "monagent-post",
+   "site": "monagent",
+   "genre": "reel",
+   "date": "2026-11-30",
+   "heure": "2026-11-30T12:25:00Z",
+   "programme": true,
+   "creneau": "jour",
+   "etape": "publication",
+   "lieu": "ariana",
+   "noms_lieu": [
+    "Ariana",
+    "أريانة"
+   ],
+   "titre": "Ariana : un terrain à vendre ?",
+   "images": [
+    {
+     "infos": 0
+    },
+    {
+     "infos": 1
+    },
+    {
+     "infos": 1
+    }
+   ],
+   "fond": {
+    "type": "photo",
+    "photo": "https://u/p1.jpg",
+    "credit": {
+     "auteur": "Auteur Essai",
+     "licence": "CC BY-SA 4.0",
+     "page": "https://commons.wikimedia.org/wiki/File:X.jpg"
+    }
+   },
+   "photo": "https://u/p1.jpg",
+   "textes": [
+    "Ariana : 232 annonces\n\nPhoto : Auteur Essai, CC BY-SA 4.0, Wikimedia Commons\n\n#Tunisie 👉",
+    "Ariana : 232 annonces\n\nPhoto : Auteur Essai, CC BY-SA 4.0, Wikimedia Commons\n\n#Tunisie 👉"
+   ],
+   "mise": "bulle-photo",
+   "jeton": {
+    "valide": true,
+    "durable": true,
+    "autorisations": [
+     "pages_manage_posts",
+     "pages_read_engagement",
+     "instagram_basic",
+     "instagram_content_publish"
+    ]
+   }
+  },
+  "memoire": [
+   {
+    "robot": "reels",
+    "site": "immobilier",
+    "date": "2026-11-21",
+    "lieu": "sousse",
+    "photo": "https://u/p1.jpg",
+    "mise": "photo"
+   }
+  ],
+  "attendu": {
+   "ok": true,
+   "codes": []
+  }
+ },
+ {
+  "nom": "même lieu que l'Immobilier le même jour",
+  "pub": {
+   "robot": "monagent-post",
+   "site": "monagent",
+   "genre": "reel",
+   "date": "2026-11-30",
+   "heure": "2026-11-30T12:25:00Z",
+   "programme": true,
+   "creneau": "jour",
+   "etape": "publication",
+   "lieu": "ariana",
+   "noms_lieu": [
+    "Ariana",
+    "أريانة"
+   ],
+   "titre": "Ariana : un terrain à vendre ?",
+   "images": [
+    {
+     "infos": 0
+    },
+    {
+     "infos": 1
+    },
+    {
+     "infos": 1
+    }
+   ],
+   "fond": {
+    "type": "photo",
+    "photo": "https://u/p1.jpg",
+    "credit": {
+     "auteur": "Auteur Essai",
+     "licence": "CC BY-SA 4.0",
+     "page": "https://commons.wikimedia.org/wiki/File:X.jpg"
+    }
+   },
+   "photo": "https://u/p1.jpg",
+   "textes": [
+    "Ariana : 232 annonces\n\nPhoto : Auteur Essai, CC BY-SA 4.0, Wikimedia Commons\n\n#Tunisie 👉",
+    "Ariana : 232 annonces\n\nPhoto : Auteur Essai, CC BY-SA 4.0, Wikimedia Commons\n\n#Tunisie 👉"
+   ],
+   "mise": "bulle-photo",
+   "jeton": {
+    "valide": true,
+    "durable": true,
+    "autorisations": [
+     "pages_manage_posts",
+     "pages_read_engagement",
+     "instagram_basic",
+     "instagram_content_publish"
+    ]
+   }
+  },
+  "memoire": [
+   {
+    "robot": "reels",
+    "site": "immobilier",
+    "date": "2026-11-30",
+    "lieu": "ariana",
+    "photo": "https://u/autre.jpg",
+    "mise": "photo"
+   }
+  ],
+  "attendu": {
+   "ok": false,
+   "codes": [
+    "famille"
+   ]
+  }
+ },
+ {
+  "nom": "même lieu qu'un site HORS famille le même jour : permis",
+  "pub": {
+   "robot": "monagent-post",
+   "site": "monagent",
+   "genre": "reel",
+   "date": "2026-11-30",
+   "heure": "2026-11-30T12:25:00Z",
+   "programme": true,
+   "creneau": "jour",
+   "etape": "publication",
+   "lieu": "ariana",
+   "noms_lieu": [
+    "Ariana",
+    "أريانة"
+   ],
+   "titre": "Ariana : un terrain à vendre ?",
+   "images": [
+    {
+     "infos": 0
+    },
+    {
+     "infos": 1
+    },
+    {
+     "infos": 1
+    }
+   ],
+   "fond": {
+    "type": "photo",
+    "photo": "https://u/p1.jpg",
+    "credit": {
+     "auteur": "Auteur Essai",
+     "licence": "CC BY-SA 4.0",
+     "page": "https://commons.wikimedia.org/wiki/File:X.jpg"
+    }
+   },
+   "photo": "https://u/p1.jpg",
+   "textes": [
+    "Ariana : 232 annonces\n\nPhoto : Auteur Essai, CC BY-SA 4.0, Wikimedia Commons\n\n#Tunisie 👉",
+    "Ariana : 232 annonces\n\nPhoto : Auteur Essai, CC BY-SA 4.0, Wikimedia Commons\n\n#Tunisie 👉"
+   ],
+   "mise": "bulle-photo",
+   "jeton": {
+    "valide": true,
+    "durable": true,
+    "autorisations": [
+     "pages_manage_posts",
+     "pages_read_engagement",
+     "instagram_basic",
+     "instagram_content_publish"
+    ]
+   }
+  },
+  "memoire": [
+   {
+    "robot": "facebook",
+    "site": "clicvia",
+    "date": "2026-11-30",
+    "lieu": "ariana"
+   }
+  ],
+  "attendu": {
+   "ok": true,
+   "codes": []
+  }
+ },
+ {
+  "nom": "mise en page de l'Immobilier prise par Mon agent",
+  "pub": {
+   "robot": "monagent-post",
+   "site": "monagent",
+   "genre": "reel",
+   "date": "2026-11-30",
+   "heure": "2026-11-30T12:25:00Z",
+   "programme": true,
+   "creneau": "jour",
+   "etape": "publication",
+   "lieu": "ariana",
+   "noms_lieu": [
+    "Ariana",
+    "أريانة"
+   ],
+   "titre": "Ariana : un terrain à vendre ?",
+   "images": [
+    {
+     "infos": 0
+    },
+    {
+     "infos": 1
+    },
+    {
+     "infos": 1
+    }
+   ],
+   "fond": {
+    "type": "photo",
+    "photo": "https://u/p1.jpg",
+    "credit": {
+     "auteur": "Auteur Essai",
+     "licence": "CC BY-SA 4.0",
+     "page": "https://commons.wikimedia.org/wiki/File:X.jpg"
+    }
+   },
+   "photo": "https://u/p1.jpg",
+   "textes": [
+    "Ariana : 232 annonces\n\nPhoto : Auteur Essai, CC BY-SA 4.0, Wikimedia Commons\n\n#Tunisie 👉",
+    "Ariana : 232 annonces\n\nPhoto : Auteur Essai, CC BY-SA 4.0, Wikimedia Commons\n\n#Tunisie 👉"
+   ],
+   "mise": "carte",
+   "jeton": {
+    "valide": true,
+    "durable": true,
+    "autorisations": [
+     "pages_manage_posts",
+     "pages_read_engagement",
+     "instagram_basic",
+     "instagram_content_publish"
+    ]
+   }
+  },
+  "memoire": [],
+  "attendu": {
+   "ok": false,
+   "codes": [
+    "mise"
+   ]
+  }
+ },
+ {
+  "nom": "mise en page inconnue",
+  "pub": {
+   "robot": "monagent-post",
+   "site": "monagent",
+   "genre": "reel",
+   "date": "2026-11-30",
+   "heure": "2026-11-30T12:25:00Z",
+   "programme": true,
+   "creneau": "jour",
+   "etape": "publication",
+   "lieu": "ariana",
+   "noms_lieu": [
+    "Ariana",
+    "أريانة"
+   ],
+   "titre": "Ariana : un terrain à vendre ?",
+   "images": [
+    {
+     "infos": 0
+    },
+    {
+     "infos": 1
+    },
+    {
+     "infos": 1
+    }
+   ],
+   "fond": {
+    "type": "photo",
+    "photo": "https://u/p1.jpg",
+    "credit": {
+     "auteur": "Auteur Essai",
+     "licence": "CC BY-SA 4.0",
+     "page": "https://commons.wikimedia.org/wiki/File:X.jpg"
+    }
+   },
+   "photo": "https://u/p1.jpg",
+   "textes": [
+    "Ariana : 232 annonces\n\nPhoto : Auteur Essai, CC BY-SA 4.0, Wikimedia Commons\n\n#Tunisie 👉",
+    "Ariana : 232 annonces\n\nPhoto : Auteur Essai, CC BY-SA 4.0, Wikimedia Commons\n\n#Tunisie 👉"
+   ],
+   "mise": "nouvelle",
+   "jeton": {
+    "valide": true,
+    "durable": true,
+    "autorisations": [
+     "pages_manage_posts",
+     "pages_read_engagement",
+     "instagram_basic",
+     "instagram_content_publish"
+    ]
+   }
+  },
+  "memoire": [],
+  "attendu": {
+   "ok": false,
+   "codes": [
+    "mise"
+   ]
+  }
+ },
+ {
+  "nom": "jeton d'une durée limitée",
+  "pub": {
+   "robot": "monagent-post",
+   "site": "monagent",
+   "genre": "reel",
+   "date": "2026-11-30",
+   "heure": "2026-11-30T12:25:00Z",
+   "programme": true,
+   "creneau": "jour",
+   "etape": "publication",
+   "lieu": "ariana",
+   "noms_lieu": [
+    "Ariana",
+    "أريانة"
+   ],
+   "titre": "Ariana : un terrain à vendre ?",
+   "images": [
+    {
+     "infos": 0
+    },
+    {
+     "infos": 1
+    },
+    {
+     "infos": 1
+    }
+   ],
+   "fond": {
+    "type": "photo",
+    "photo": "https://u/p1.jpg",
+    "credit": {
+     "auteur": "Auteur Essai",
+     "licence": "CC BY-SA 4.0",
+     "page": "https://commons.wikimedia.org/wiki/File:X.jpg"
+    }
+   },
+   "photo": "https://u/p1.jpg",
+   "textes": [
+    "Ariana : 232 annonces\n\nPhoto : Auteur Essai, CC BY-SA 4.0, Wikimedia Commons\n\n#Tunisie 👉",
+    "Ariana : 232 annonces\n\nPhoto : Auteur Essai, CC BY-SA 4.0, Wikimedia Commons\n\n#Tunisie 👉"
+   ],
+   "mise": "bulle-photo",
+   "jeton": {
+    "valide": true,
+    "durable": false,
+    "autorisations": []
+   }
+  },
+  "memoire": [],
+  "attendu": {
+   "ok": false,
+   "codes": [
+    "jeton"
+   ]
+  }
+ },
+ {
+  "nom": "jeton sans instagram_content_publish",
+  "pub": {
+   "robot": "monagent-post",
+   "site": "monagent",
+   "genre": "reel",
+   "date": "2026-11-30",
+   "heure": "2026-11-30T12:25:00Z",
+   "programme": true,
+   "creneau": "jour",
+   "etape": "publication",
+   "lieu": "ariana",
+   "noms_lieu": [
+    "Ariana",
+    "أريانة"
+   ],
+   "titre": "Ariana : un terrain à vendre ?",
+   "images": [
+    {
+     "infos": 0
+    },
+    {
+     "infos": 1
+    },
+    {
+     "infos": 1
+    }
+   ],
+   "fond": {
+    "type": "photo",
+    "photo": "https://u/p1.jpg",
+    "credit": {
+     "auteur": "Auteur Essai",
+     "licence": "CC BY-SA 4.0",
+     "page": "https://commons.wikimedia.org/wiki/File:X.jpg"
+    }
+   },
+   "photo": "https://u/p1.jpg",
+   "textes": [
+    "Ariana : 232 annonces\n\nPhoto : Auteur Essai, CC BY-SA 4.0, Wikimedia Commons\n\n#Tunisie 👉",
+    "Ariana : 232 annonces\n\nPhoto : Auteur Essai, CC BY-SA 4.0, Wikimedia Commons\n\n#Tunisie 👉"
+   ],
+   "mise": "bulle-photo",
+   "jeton": {
+    "valide": true,
+    "durable": true,
+    "autorisations": [
+     "pages_manage_posts",
+     "pages_read_engagement",
+     "instagram_basic"
+    ]
+   }
+  },
+  "memoire": [],
+  "attendu": {
+   "ok": false,
+   "codes": [
+    "jeton"
+   ]
+  }
+ },
+ {
+  "nom": "jeton non examiné avant la publication",
+  "pub": {
+   "robot": "monagent-post",
+   "site": "monagent",
+   "genre": "reel",
+   "date": "2026-11-30",
+   "heure": "2026-11-30T12:25:00Z",
+   "programme": true,
+   "creneau": "jour",
+   "etape": "publication",
+   "lieu": "ariana",
+   "noms_lieu": [
+    "Ariana",
+    "أريانة"
+   ],
+   "titre": "Ariana : un terrain à vendre ?",
+   "images": [
+    {
+     "infos": 0
+    },
+    {
+     "infos": 1
+    },
+    {
+     "infos": 1
+    }
+   ],
+   "fond": {
+    "type": "photo",
+    "photo": "https://u/p1.jpg",
+    "credit": {
+     "auteur": "Auteur Essai",
+     "licence": "CC BY-SA 4.0",
+     "page": "https://commons.wikimedia.org/wiki/File:X.jpg"
+    }
+   },
+   "photo": "https://u/p1.jpg",
+   "textes": [
+    "Ariana : 232 annonces\n\nPhoto : Auteur Essai, CC BY-SA 4.0, Wikimedia Commons\n\n#Tunisie 👉",
+    "Ariana : 232 annonces\n\nPhoto : Auteur Essai, CC BY-SA 4.0, Wikimedia Commons\n\n#Tunisie 👉"
+   ],
+   "mise": "bulle-photo"
+  },
+  "memoire": [],
+  "attendu": {
+   "ok": false,
+   "codes": [
+    "jeton"
+   ]
+  }
+ },
+ {
+  "nom": "fabrication : jeton et heure pas encore examinés (rien n'est publié à cette étape)",
+  "pub": {
+   "robot": "monagent-post",
+   "site": "monagent",
+   "genre": "reel",
+   "date": "2026-11-30",
+   "heure": "2026-11-30T03:00:00Z",
+   "programme": true,
+   "creneau": "jour",
+   "etape": "fabrication",
+   "lieu": "ariana",
+   "noms_lieu": [
+    "Ariana",
+    "أريانة"
+   ],
+   "titre": "Ariana : un terrain à vendre ?",
+   "images": [
+    {
+     "infos": 0
+    },
+    {
+     "infos": 1
+    },
+    {
+     "infos": 1
+    }
+   ],
+   "fond": {
+    "type": "photo",
+    "photo": "https://u/p1.jpg",
+    "credit": {
+     "auteur": "Auteur Essai",
+     "licence": "CC BY-SA 4.0",
+     "page": "https://commons.wikimedia.org/wiki/File:X.jpg"
+    }
+   },
+   "photo": "https://u/p1.jpg",
+   "textes": [
+    "Ariana : 232 annonces\n\nPhoto : Auteur Essai, CC BY-SA 4.0, Wikimedia Commons\n\n#Tunisie 👉",
+    "Ariana : 232 annonces\n\nPhoto : Auteur Essai, CC BY-SA 4.0, Wikimedia Commons\n\n#Tunisie 👉"
+   ],
+   "mise": "bulle-photo"
+  },
+  "memoire": [],
+  "attendu": {
+   "ok": true,
+   "codes": []
+  }
+ },
+ {
+  "nom": "passage programmé trop tard (22h UTC) : refus SOUPLE, sans rouge",
+  "pub": {
+   "robot": "monagent-post",
+   "site": "monagent",
+   "genre": "reel",
+   "date": "2026-11-30",
+   "heure": "2026-11-30T22:00:00Z",
+   "programme": true,
+   "creneau": "jour",
+   "etape": "publication",
+   "lieu": "ariana",
+   "noms_lieu": [
+    "Ariana",
+    "أريانة"
+   ],
+   "titre": "Ariana : un terrain à vendre ?",
+   "images": [
+    {
+     "infos": 0
+    },
+    {
+     "infos": 1
+    },
+    {
+     "infos": 1
+    }
+   ],
+   "fond": {
+    "type": "photo",
+    "photo": "https://u/p1.jpg",
+    "credit": {
+     "auteur": "Auteur Essai",
+     "licence": "CC BY-SA 4.0",
+     "page": "https://commons.wikimedia.org/wiki/File:X.jpg"
+    }
+   },
+   "photo": "https://u/p1.jpg",
+   "textes": [
+    "Ariana : 232 annonces\n\nPhoto : Auteur Essai, CC BY-SA 4.0, Wikimedia Commons\n\n#Tunisie 👉",
+    "Ariana : 232 annonces\n\nPhoto : Auteur Essai, CC BY-SA 4.0, Wikimedia Commons\n\n#Tunisie 👉"
+   ],
+   "mise": "bulle-photo",
+   "jeton": {
+    "valide": true,
+    "durable": true,
+    "autorisations": [
+     "pages_manage_posts",
+     "pages_read_engagement",
+     "instagram_basic",
+     "instagram_content_publish"
+    ]
+   }
+  },
+  "memoire": [],
+  "attendu": {
+   "ok": false,
+   "codes": [
+    "heure"
+   ],
+   "souple": true
+  }
+ },
+ {
+  "nom": "lancement à la main à 22h UTC : pas de contrôle d'heure",
+  "pub": {
+   "robot": "monagent-post",
+   "site": "monagent",
+   "genre": "reel",
+   "date": "2026-11-30",
+   "heure": "2026-11-30T22:00:00Z",
+   "programme": false,
+   "creneau": "jour",
+   "etape": "publication",
+   "lieu": "ariana",
+   "noms_lieu": [
+    "Ariana",
+    "أريانة"
+   ],
+   "titre": "Ariana : un terrain à vendre ?",
+   "images": [
+    {
+     "infos": 0
+    },
+    {
+     "infos": 1
+    },
+    {
+     "infos": 1
+    }
+   ],
+   "fond": {
+    "type": "photo",
+    "photo": "https://u/p1.jpg",
+    "credit": {
+     "auteur": "Auteur Essai",
+     "licence": "CC BY-SA 4.0",
+     "page": "https://commons.wikimedia.org/wiki/File:X.jpg"
+    }
+   },
+   "photo": "https://u/p1.jpg",
+   "textes": [
+    "Ariana : 232 annonces\n\nPhoto : Auteur Essai, CC BY-SA 4.0, Wikimedia Commons\n\n#Tunisie 👉",
+    "Ariana : 232 annonces\n\nPhoto : Auteur Essai, CC BY-SA 4.0, Wikimedia Commons\n\n#Tunisie 👉"
+   ],
+   "mise": "bulle-photo",
+   "jeton": {
+    "valide": true,
+    "durable": true,
+    "autorisations": [
+     "pages_manage_posts",
+     "pages_read_engagement",
+     "instagram_basic",
+     "instagram_content_publish"
+    ]
+   }
+  },
+  "memoire": [],
+  "attendu": {
+   "ok": true,
+   "codes": []
+  }
+ },
+ {
+  "nom": "créneau inconnu",
+  "pub": {
+   "robot": "monagent-post",
+   "site": "monagent",
+   "genre": "reel",
+   "date": "2026-11-30",
+   "heure": "2026-11-30T12:25:00Z",
+   "programme": true,
+   "creneau": "nuit",
+   "etape": "publication",
+   "lieu": "ariana",
+   "noms_lieu": [
+    "Ariana",
+    "أريانة"
+   ],
+   "titre": "Ariana : un terrain à vendre ?",
+   "images": [
+    {
+     "infos": 0
+    },
+    {
+     "infos": 1
+    },
+    {
+     "infos": 1
+    }
+   ],
+   "fond": {
+    "type": "photo",
+    "photo": "https://u/p1.jpg",
+    "credit": {
+     "auteur": "Auteur Essai",
+     "licence": "CC BY-SA 4.0",
+     "page": "https://commons.wikimedia.org/wiki/File:X.jpg"
+    }
+   },
+   "photo": "https://u/p1.jpg",
+   "textes": [
+    "Ariana : 232 annonces\n\nPhoto : Auteur Essai, CC BY-SA 4.0, Wikimedia Commons\n\n#Tunisie 👉",
+    "Ariana : 232 annonces\n\nPhoto : Auteur Essai, CC BY-SA 4.0, Wikimedia Commons\n\n#Tunisie 👉"
+   ],
+   "mise": "bulle-photo",
+   "jeton": {
+    "valide": true,
+    "durable": true,
+    "autorisations": [
+     "pages_manage_posts",
+     "pages_read_engagement",
+     "instagram_basic",
+     "instagram_content_publish"
+    ]
+   }
+  },
+  "memoire": [],
+  "attendu": {
+   "ok": false,
+   "codes": [
+    "heure"
+   ]
+  }
+ },
+ {
+  "nom": "robot non déclaré",
+  "pub": {
+   "robot": "inconnu",
+   "site": "monagent",
+   "genre": "reel",
+   "date": "2026-11-30",
+   "heure": "2026-11-30T12:25:00Z",
+   "programme": true,
+   "creneau": "jour",
+   "etape": "publication",
+   "lieu": "ariana",
+   "noms_lieu": [
+    "Ariana",
+    "أريانة"
+   ],
+   "titre": "Ariana : un terrain à vendre ?",
+   "images": [
+    {
+     "infos": 0
+    },
+    {
+     "infos": 1
+    },
+    {
+     "infos": 1
+    }
+   ],
+   "fond": {
+    "type": "photo",
+    "photo": "https://u/p1.jpg",
+    "credit": {
+     "auteur": "Auteur Essai",
+     "licence": "CC BY-SA 4.0",
+     "page": "https://commons.wikimedia.org/wiki/File:X.jpg"
+    }
+   },
+   "photo": "https://u/p1.jpg",
+   "textes": [
+    "Ariana : 232 annonces\n\nPhoto : Auteur Essai, CC BY-SA 4.0, Wikimedia Commons\n\n#Tunisie 👉",
+    "Ariana : 232 annonces\n\nPhoto : Auteur Essai, CC BY-SA 4.0, Wikimedia Commons\n\n#Tunisie 👉"
+   ],
+   "mise": "bulle-photo",
+   "jeton": {
+    "valide": true,
+    "durable": true,
+    "autorisations": [
+     "pages_manage_posts",
+     "pages_read_engagement",
+     "instagram_basic",
+     "instagram_content_publish"
+    ]
+   }
+  },
+  "memoire": [],
+  "attendu": {
+   "ok": false,
+   "codes": [
+    "robot"
+   ]
+  }
+ },
+ {
+  "nom": "photo de secours : pas de titre-lieu ni d'une info par image (exception voulue)",
+  "pub": {
+   "robot": "monagent-post",
+   "site": "monagent",
+   "genre": "photo",
+   "date": "2026-11-30",
+   "heure": "2026-11-30T12:25:00Z",
+   "programme": true,
+   "creneau": "jour",
+   "etape": "publication",
+   "lieu": "ariana",
+   "noms_lieu": [
+    "Ariana",
+    "أريانة"
+   ],
+   "titre": null,
+   "images": [
+    {
+     "infos": 3
+    }
+   ],
+   "fond": {
+    "type": "maison"
+   },
+   "photo": null,
+   "textes": [
+    "Ariana : 232 annonces 👉"
+   ],
+   "mise": "conversation",
+   "jeton": {
+    "valide": true,
+    "durable": true,
+    "autorisations": [
+     "pages_manage_posts",
+     "pages_read_engagement",
+     "instagram_basic",
+     "instagram_content_publish"
+    ]
+   }
+  },
+  "memoire": [],
+  "attendu": {
+   "ok": true,
+   "codes": []
+  }
+ },
+ {
+  "nom": "lien (robot facebook) : pas de crédit, de famille ni de titre d'image (exception voulue)",
+  "pub": {
+   "robot": "facebook",
+   "site": "clicvia",
+   "genre": "lien",
+   "date": "2026-11-30",
+   "heure": "2026-11-30T07:30:00Z",
+   "programme": true,
+   "creneau": "matin",
+   "etape": "publication",
+   "lieu": null,
+   "noms_lieu": [
+    "Ariana",
+    "أريانة"
+   ],
+   "titre": null,
+   "images": [],
+   "fond": null,
+   "photo": null,
+   "textes": [
+    "Immobilier en Tunisie :\n\n👉 https://immobilier.clicvia.com/ariana/"
+   ],
+   "mise": null,
+   "jeton": {
+    "valide": true,
+    "durable": true,
+    "autorisations": [
+     "pages_manage_posts"
+    ]
+   }
+  },
+  "memoire": [
+   {
+    "robot": "reels",
+    "site": "immobilier",
+    "date": "2026-11-27",
+    "lieu": "ariana",
+    "photo": "https://u/p1.jpg",
+    "mise": "photo"
+   }
+  ],
+  "attendu": {
+   "ok": true,
+   "codes": []
+  }
+ },
+ {
+  "nom": "lien avec « Ne manquez pas » : refusé",
+  "pub": {
+   "robot": "facebook",
+   "site": "clicvia",
+   "genre": "lien",
+   "date": "2026-11-30",
+   "heure": "2026-11-30T07:30:00Z",
+   "programme": true,
+   "creneau": "matin",
+   "etape": "publication",
+   "lieu": "ariana",
+   "noms_lieu": [
+    "Ariana",
+    "أريانة"
+   ],
+   "titre": "Ariana : un terrain à vendre ?",
+   "images": [
+    {
+     "infos": 0
+    },
+    {
+     "infos": 1
+    },
+    {
+     "infos": 1
+    }
+   ],
+   "fond": {
+    "type": "photo",
+    "photo": "https://u/p1.jpg",
+    "credit": {
+     "auteur": "Auteur Essai",
+     "licence": "CC BY-SA 4.0",
+     "page": "https://commons.wikimedia.org/wiki/File:X.jpg"
+    }
+   },
+   "photo": "https://u/p1.jpg",
+   "textes": [
+    "Ne manquez pas nos annonces 👉 https://x"
+   ],
+   "mise": "bulle-photo",
+   "jeton": {
+    "valide": true,
+    "durable": true,
+    "autorisations": [
+     "pages_manage_posts"
+    ]
+   }
+  },
+  "memoire": [],
+  "attendu": {
+   "ok": false,
+   "codes": [
+    "texte"
+   ]
+  }
+ },
+ {
+  "nom": "genre inconnu",
+  "pub": {
+   "robot": "monagent-post",
+   "site": "monagent",
+   "genre": "story",
+   "date": "2026-11-30",
+   "heure": "2026-11-30T12:25:00Z",
+   "programme": true,
+   "creneau": "jour",
+   "etape": "publication",
+   "lieu": "ariana",
+   "noms_lieu": [
+    "Ariana",
+    "أريانة"
+   ],
+   "titre": "Ariana : un terrain à vendre ?",
+   "images": [
+    {
+     "infos": 0
+    },
+    {
+     "infos": 1
+    },
+    {
+     "infos": 1
+    }
+   ],
+   "fond": {
+    "type": "photo",
+    "photo": "https://u/p1.jpg",
+    "credit": {
+     "auteur": "Auteur Essai",
+     "licence": "CC BY-SA 4.0",
+     "page": "https://commons.wikimedia.org/wiki/File:X.jpg"
+    }
+   },
+   "photo": "https://u/p1.jpg",
+   "textes": [
+    "Ariana : 232 annonces\n\nPhoto : Auteur Essai, CC BY-SA 4.0, Wikimedia Commons\n\n#Tunisie 👉",
+    "Ariana : 232 annonces\n\nPhoto : Auteur Essai, CC BY-SA 4.0, Wikimedia Commons\n\n#Tunisie 👉"
+   ],
+   "mise": "bulle-photo",
+   "jeton": {
+    "valide": true,
+    "durable": true,
+    "autorisations": [
+     "pages_manage_posts",
+     "pages_read_engagement",
+     "instagram_basic",
+     "instagram_content_publish"
+    ]
+   }
+  },
+  "memoire": [],
+  "attendu": {
+   "ok": false,
+   "codes": [
+    "genre"
+   ]
+  }
+ },
+ {
+  "nom": "Immobilier : Reel conforme (carte, son lieu, sa mise en page)",
+  "pub": {
+   "robot": "reels",
+   "site": "immobilier",
+   "genre": "reel",
+   "date": "2026-11-30",
+   "heure": "2026-11-30T07:25:00Z",
+   "programme": true,
+   "creneau": "matin",
+   "etape": "publication",
+   "lieu": "ariana",
+   "noms_lieu": [
+    "Ariana",
+    "أريانة"
+   ],
+   "titre": "Ariana : le prix du m², quartier par quartier",
+   "images": [
+    {
+     "infos": 0
+    },
+    {
+     "infos": 1
+    },
+    {
+     "infos": 1
+    }
+   ],
+   "fond": {
+    "type": "carte"
+   },
+   "photo": null,
+   "textes": [
+    "Ariana : 232 annonces\n\nCarte : © contributeurs OpenStreetMap",
+    "Ariana : 232 annonces\n\nCarte : © contributeurs OpenStreetMap"
+   ],
+   "mise": "carte",
+   "jeton": {
+    "valide": true,
+    "durable": true,
+    "autorisations": [
+     "pages_manage_posts",
+     "instagram_basic",
+     "instagram_content_publish"
+    ]
+   }
+  },
+  "memoire": [],
+  "attendu": {
+   "ok": true,
+   "codes": []
+  }
+ }
+]

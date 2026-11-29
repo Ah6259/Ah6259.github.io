@@ -23,7 +23,7 @@ on:
         description: "Date simulée AAAA-MM-JJ (vide = aujourd'hui)"
         default: ""
 permissions:
-  contents: write     # image du jour (monagent/<date>.jpg) + mémoire des publications (donnees/monagent-posts.json)
+  contents: write     # image du jour (monagent/<date>.jpg) + mémoire des publications (donnees/monagent-posts.json + mémoire commune donnees/reseaux/)
 concurrency:
   group: monagent-post
   cancel-in-progress: false
@@ -57,7 +57,7 @@ jobs:
           MONAGENT_IG_USER_ID: ${{ secrets.MONAGENT_IG_USER_ID }}
       - name: Test du robot (données du site en ligne)
         if: steps.heure.outputs.publier != 'non' && github.event.inputs.verifier != '1'
-        run: node tools/test_monagent_post.mjs
+        run: node tools/publication-reseaux/test_porte.mjs && node tools/test_monagent_post.mjs
       - name: Fabriquer l'image et la légende du jour
         if: steps.heure.outputs.publier != 'non' && github.event.inputs.verifier != '1'
         run: node tools/monagent_post.mjs
@@ -82,7 +82,7 @@ jobs:
           git config user.name "robot-monagent"
           git config user.email "robot-monagent@users.noreply.github.com"
           rm -f monagent/*.png monagent/*.html
-          git add monagent/*.jpg monagent/*.txt donnees/monagent-posts.json
+          git add monagent/*.jpg monagent/*.txt donnees/monagent-posts.json donnees/reseaux
           git diff --cached --quiet && exit 0
           git commit -qm "Mon agent : publication du $(date +%d/%m/%Y)"
           for essai in 1 2 3 4; do git pull --rebase -X theirs --autostash -q && git push -q && exit 0; sleep $((essai * 5)); done
@@ -101,7 +101,7 @@ jobs:
       - name: Noter les liens de la publication
         if: always() && steps.heure.outputs.publier != 'non' && github.event.inputs.essai != '1' && github.event.inputs.verifier != '1'
         run: |
-          git add donnees/monagent-posts.json
+          git add donnees/monagent-posts.json donnees/reseaux
           git diff --cached --quiet && exit 0
           git commit -qm "Mon agent : liens de la publication du $(date +%d/%m/%Y)"
           for essai in 1 2 3 4; do git pull --rebase -X theirs --autostash -q && git push -q && exit 0; sleep $((essai * 5)); done

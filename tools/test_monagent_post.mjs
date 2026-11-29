@@ -103,12 +103,12 @@ check("pas comme l'Immobilier : ouvertures propres à Mon agent (aucun format de
 const photos = M.lirePhotos(), g0 = Object.keys(photos)[0], nb0 = photos[g0].length;
 pb = [];
 for (let s = 0; s < 6; s++) for (let n = 0; n < 6; n++) {
-  const p = M.choisirPhoto(g0, n, "2026-11-30", [], [{ g: g0, date: "2026-11-27", format: "photo", style: s }]);
+  const p = M.choisirPhoto(g0, n, "2026-11-30", [], [{ site: "immobilier", lieu: g0, date: "2026-11-27", photo: photos[g0][s % nb0].url }]);
   if (p && (p.index === s % nb0 || !M.reconnaissable(g0, p))) pb.push(`style ${s}, jour ${n}`);
 }
-const vieux = M.choisirPhoto(g0, 0, "2026-11-30", [], [{ g: g0, date: "2026-11-01", format: "photo", style: 0 }]);
-const toutes = M.choisirPhoto(g0, 0, "2026-11-30", [], [...Array(nb0).keys()].map(s => ({ g: g0, date: "2026-11-29", format: "photo", style: s })));
-check("B. photo du lieu : jamais celle que l'Immobilier a publiée pour ce gouvernorat les 7 derniers jours (donnees/reels.json), libre après ; toutes prises = la carte ; chaque photo a auteur + licence libre"
+const vieux = M.choisirPhoto(g0, 0, "2026-11-30", [], [{ site: "immobilier", lieu: g0, date: "2026-11-01", photo: photos[g0][0].url }]);
+const toutes = M.choisirPhoto(g0, 0, "2026-11-30", [], photos[g0].map(p => ({ site: "immobilier", lieu: g0, date: "2026-11-29", photo: p.url })));
+check("B. photo du lieu : jamais celle que l'Immobilier a publiée pour ce gouvernorat les 7 derniers jours (mémoire commune donnees/reseaux/), libre après ; toutes prises = la carte ; chaque photo a auteur + licence libre"
   + (pb.length ? " — " + pb.slice(0, 3).join(" ; ") : ""), pb.length === 0 && vieux && vieux.index === 0 && toutes === null
   && Object.values(photos).flat().every(p => p.auteur && /^(CC0|CC BY|CC BY-SA|Domaine public|Public domain)/i.test(p.licence) && !/NC|ND/.test(p.licence)));
 // 29/11/2026 (Ahmed : « le lac et la forêt ne sont pas Ariana ») : seulement des photos où un Tunisien reconnaît le lieu, sinon la carte
@@ -122,7 +122,7 @@ for (const [g, l] of Object.entries(photos)) {
 const ar0 = [0, 1, 2, 3, 4, 5].map(n => M.choisirPhoto("ariana", n, "2026-11-30", [], [])).filter(Boolean);
 check("B. photos reconnaissables : chaque photo que Mon agent peut prendre est marquée « reconnaissable » (centre-ville, monument, médina, port, plage), jamais un paysage anonyme ; Ariana = la rue du centre, jamais le lac de Sidi Thabet ; Gafsa, Kébili, Sidi Bouzid (aucune) = la carte"
   + (pb.length ? " — " + pb.slice(0, 3).join(" ; ") : ""), pb.length === 0 && ar0.length && ar0.every(p => !/Sidi Thabet/.test(p.titre)) && ["gafsa", "kebili", "sidi-bouzid"].every(g => M.choisirPhoto(g, 0, "2026-11-30", [], []) === null)
-  && M.choisirPhoto("ariana", 0, "2026-11-30", [], [{ g: "ariana", date: "2026-11-29", format: "photo", style: 0 }]) === null);
+  && M.choisirPhoto("ariana", 0, "2026-11-30", [], [{ site: "immobilier", lieu: "ariana", date: "2026-11-29", photo: photos.ariana[0].url }]) === null);
 // étiquette au-dessus du titre : naturelle, 4 mots au plus, sans « arabizi » (Ahmed : « Sou2el l Mon agent » sonnait faux)
 pb = [];
 for (const lg of ["fr", "ar", "tn"]) {
@@ -145,6 +145,47 @@ const avecCredit = M.ajouterCredit("a\n\n#Tunisie", fondPhoto);
 check("§ 59.6 : crédit du photographe dans la légende quand il y a une photo (avant les mots-dièse), OpenStreetMap pour une carte",
   /Photo : Auteur Essai, CC BY-SA 4\.0, Wikimedia Commons \(https:\/\/commons/.test(avecCredit) && avecCredit.indexOf("Photo") < avecCredit.indexOf("#Tunisie")
   && /© contributeurs OpenStreetMap/.test(M.ajouterCredit("a", fondCarte)) && /ajouterCredit\(textes\[k\], reel\.fond\)/.test(src) && /verifierTexte\(t\)/.test(src));
+
+// 29/11/2026 — PORTE commune (§ 59.7) : le Reel de chaque jour passe la porte ; la porte refuse ce qui doit l'être ; mémoire commune
+import * as PORTE from "./publication-reseaux/porte.mjs";
+check("porte : l'attente de Mon agent est celle de la porte commune (créneau « jour » de regles-publication.json)",
+  [[10, 0], [15, 0], [21, 0], [2, 13], [8, 23]].every(([h, m]) => JSON.stringify(M.attente(t(h, m))) === JSON.stringify(PORTE.attente("monagent-post", "jour", t(h, m)))));
+pb = []; histo = [];
+for (let n = 0; n < 40; n++) {
+  const q = M.choisirQuestion(n, qs, histo), style = M.choisirStyle(n, histo), rep = M.reponse(D, M.filtrer(D, q.q), q.q, q.langue === "ar");
+  const ouv = M.choisirOuverture(n, histo), fond = ouv === "carte-epingle" ? fondCarte : fondPhoto;
+  const S = M.scenes(q, rep, style, n, D, fond, ouv);
+  const textes = ["facebook", "instagram"].map(r => M.ajouterCredit(M.legende(q, rep, style, "2026-11-30", r), fond));
+  const pub = { robot: "monagent-post", site: "monagent", genre: "reel", date: "2026-11-30", creneau: "jour", etape: "fabrication", lieu: q.g,
+    noms_lieu: [M.lieuDe(q, D), D.g[q.gi][1]], titre: M.titreLieu(q, D), images: S.map(([, h, nom]) => ({ infos: (h.match(/class="chiffre"/g) || []).length || (nom === "quartiers" ? 1 : 0) })),
+    mise: ouv, fond: { type: fond.type, ...(fond.credit ? { credit: fond.credit, photo: fond.url } : {}) }, photo: fond.url || null, textes };
+  const v = PORTE.verifier(pub, []);
+  if (!v.ok) pb.push(`jour ${n} : ${v.refus.map(x => x.message).join(" ; ")}`);
+  histo.unshift({ style, g: q.g, type: q.type, tr: q.tr, langue: q.langue, ouverture: ouv, date: "j" + n });
+}
+check("porte : 40 jours de Reels de Mon agent passent la porte commune (lieu en titre, une info par image, crédit, mise en page propre)" + (pb.length ? " — " + pb.slice(0, 2).join(" | ") : ""), pb.length === 0);
+const q0 = M.choisirQuestion(5, qs, [], []);
+check("porte : jamais le gouvernorat que l'Immobilier a déjà publié aujourd'hui (évité au choix de la question)",
+  M.choisirQuestion(5, qs, [], [q0.g]).g !== q0.g && M.freres([{ site: "immobilier" }, { site: "monagent" }, { site: "clicvia" }]).length === 1);
+const pubPhoto = { robot: "monagent-post", site: "monagent", genre: "reel", date: "2026-11-30", creneau: "jour", etape: "fabrication", lieu: "ariana", noms_lieu: ["Ariana"],
+  titre: "Ariana : un S+2 à louer ?", images: [{ infos: 0 }, { infos: 1 }], mise: "bulle-photo", fond: { type: "photo", photo: "https://x/p.jpg", credit: fondPhoto.credit }, photo: "https://x/p.jpg",
+  textes: [M.ajouterCredit("a", fondPhoto)] };
+check("porte : refuse un Reel de Mon agent avec la photo que l'Immobilier a publiée cette semaine, la mise en page de l'Immobilier, ou une capture sans lieu",
+  !PORTE.verifier(pubPhoto, [{ site: "immobilier", lieu: "sousse", date: "2026-11-28", photo: "https://x/p.jpg" }]).ok
+  && !PORTE.verifier({ ...pubPhoto, mise: "carte" }, []).ok && !PORTE.verifier({ ...pubPhoto, titre: "J'ai trouvé 232 annonces", fond: { type: "uni" } }, []).ok && PORTE.verifier(pubPhoto, []).ok);
+{
+  const dos = mkdtempSync(join(tmpdir(), "memoire-"));
+  try {
+    M.noterCommune({ date: "2026-11-30", g: "ariana", style: 7, question: "S+2 à Ariana ?", fb: "https://www.facebook.com/reel/123", ig: "https://www.instagram.com/reel/AbC/" }, pubPhoto, dos);
+    M.noterCommune({ date: "2026-11-29", g: "sousse", fb: "déjà publiée" }, pubPhoto, dos);
+    const m = PORTE.lireMemoire(dos);
+    check("mémoire commune : Mon agent note site, lieu, photo, mise en page, réseaux et id du Reel Facebook (rien pour « déjà publiée »)",
+      m.length === 1 && m[0].site === "monagent" && m[0].lieu === "ariana" && m[0].photo === "https://x/p.jpg" && m[0].mise === "bulle-photo" && m[0].reseaux.facebook.id === "123" && m[0].reseaux.instagram.lien);
+  } finally { rmSync(dos, { recursive: true, force: true }); }
+}
+check("porte : la publication passe la porte AVANT Facebook et Instagram (jeton, heure ; « pas maintenant » = rien sans rouge) et la note dans la mémoire commune",
+  src.indexOf("PORTE.verifier(pub,") > 0 && src.indexOf("PORTE.verifier(pub,") < src.indexOf("post.fb = await publierFacebook") && /noterCommune\(post, pub\)/.test(src) && /every\(x => x\.souple\)/.test(src)
+  && !/donnees", "reels\.json"/.test(src));
 
 // image : 1080 × 1350 en JPEG (seulement si Chrome est là)
 if (M.navigateur()) {

@@ -143,3 +143,17 @@ Le détail de chaque fonction est dans **README.md** (à tenir à jour en même 
   photo reconnaissable prise par l'Immobilier cette semaine = la carte. Robot reels non touché. (2) étiquette au-dessus du titre : « Question à Mon agent » /
   « سؤال لوكيلي » (tunisien : en français, plus de « Sou2el l Mon agent ») ; plus aucun mot à chiffres « arabizi » dans les images. Test : 24 vérifications
   (photos reconnaissables, étiquette ≤ 4 mots sans arabizi) ; sabotages attrapés (lac marqué reconnaissable, ancienne étiquette remise).
+- **29/11/2026 — PORTE COMMUNE, MÉMOIRE COMMUNE, VUES ET CONTRÔLE DU JOUR des publications (règle commune § 59.7, « Fait » d'Ahmed, PUB.1)** :
+  `tools/publication-reseaux/` = COPIE du module `outils communs/publication-reseaux/` de projets-ahmed (porte.mjs + porte.py + regles-publication.json
+  + vecteurs + tests ; empreinte porte.empreinte, test qui rougit si la copie diffère) : NE JAMAIS LA MODIFIER ICI (module puis synchroniser.py).
+  (1) Les 4 robots qui publient (reels.py, monagent_post.mjs, facebook.mjs, facebook-publication.mjs) appellent la porte AVANT de publier (étape
+  « fabrication » : contenu ; étape « publication » : + jeton durable + heure du créneau). Refus de contenu : Mon agent publie la photo de secours
+  (plus de Reel « image animée » = capture d'application) ; reels.py essaie le format suivant (3 au plus) ; facebook.mjs la page / l'article suivant ;
+  refus d'heure = rien sans rouge. Immobilier : légende à 1 émoji (repère « Réf. <g> <date> », l'ancien « 📍 » encore reconnu), carte OSM derrière
+  le titre des formats duel / classement / fiches, prix des fiches = une info par image. Facebook : un seul 📊 / 🔎 par message.
+  (2) Mémoire `donnees/reseaux/memoire-<robot>[-<créneau>].json` (migrée le 29/11 depuis reels.json et monagent-posts.json, qui restent écrits).
+  (3) `stats-reseaux.yml` chaque lundi : `python3 tools/stats_reseaux.py --enregistrer` -> vues.json + resume-semaine.json ; reels.py / Mon agent
+  choisissent format / ouverture avec `porte.choisir` (variété § 49 gardée). (4) `controle-publications.yml` chaque jour 9h23 UTC -> controle.txt.
+  (5) Horaires : reels 3 crons par créneau (matin 7:20, soir 17:20 UTC), facebook 2 crons pour chacun de 4 créneaux, attente `porte.mjs attendre`,
+  un groupe de concurrence par créneau, timeout 360 min. Nouveau robot qui publie : se déclarer dans regles-publication.json (module), appeler
+  la porte + noter la mémoire (test_reseaux_portail.mjs le BLOQUE sinon), ajouter son `git add donnees/reseaux`.

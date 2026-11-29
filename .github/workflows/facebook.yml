@@ -3,13 +3,18 @@
 # (Settings → Secrets and variables → Actions). Sans ces secrets, le robot affiche seulement le message (rien n'est publié).
 name: facebook
 on:
+  # 29/11/2026 (règle commune § 59.7, porte commune) : GitHub lançait ces publications avec 7 à 9 h de retard (articles postés vers 2h de la
+  # nuit). Maintenant 2 lancements tôt par créneau, et le robot ATTEND l'heure du créneau (tools/publication-reseaux/regles-publication.json :
+  # matin 8h10, articles 10h10, après-midi 13h40, articles 19h10 à Tunis) ; trop tard = rien, sans rouge ; un créneau publié une seule fois par jour.
   schedule:
-    # GitHub lance souvent en retard (8 h le 12/10/2026) : les deux horaires sont tôt pour rester dans la même journée (UTC)
-    - cron: "10 5 * * *"    # matin : 6h10 à Tunis
-    - cron: "40 12 * * *"   # après-midi : 13h40 à Tunis
-    # 18/10/2026 (Ahmed : « chaque article publié sur Facebook ») : deux passages ARTICLES (rapports du mois des sites), un article chacun
-    - cron: "10 9 * * *"    # articles : 10h10 à Tunis
-    - cron: "10 18 * * *"   # articles : 19h10 à Tunis
+    - cron: "13 23 * * *"   # matin
+    - cron: "11 4 * * *"    # matin
+    - cron: "9 1 * * *"     # articles (midi)
+    - cron: "7 6 * * *"     # articles (midi)
+    - cron: "43 4 * * *"    # après-midi
+    - cron: "41 9 * * *"    # après-midi
+    - cron: "19 10 * * *"   # articles (soir)
+    - cron: "17 15 * * *"   # articles (soir)
   workflow_dispatch:
     inputs:
       site:
@@ -25,34 +30,41 @@ on:
         description: "1 = publier le prochain ARTICLE (rapport du mois) au lieu d'une page du tour"
         default: "0"
 permissions:
-  contents: write     # mémoire des articles déjà publiés (donnees/facebook-articles.json)
-concurrency:
-  group: facebook
+  contents: write     # mémoire des articles déjà publiés (donnees/facebook-articles.json) + mémoire commune donnees/reseaux/
+concurrency:          # un groupe par créneau : l'attente d'un créneau ne fait jamais annuler le passage d'un autre
+  group: facebook-${{ (contains('|13 23 * * *|11 4 * * *|', format('|{0}|', github.event.schedule)) && 'matin') || (contains('|9 1 * * *|7 6 * * *|', format('|{0}|', github.event.schedule)) && 'articles-midi') || (contains('|43 4 * * *|41 9 * * *|', format('|{0}|', github.event.schedule)) && 'apres-midi') || (contains('|19 10 * * *|17 15 * * *|', format('|{0}|', github.event.schedule)) && 'articles-soir') || 'manuel' }}
   cancel-in-progress: false
 jobs:
   publier:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 360   # attente de l'heure comprise (dépôt public : minutes gratuites)
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
-      - run: node tools/facebook.mjs
+      - name: Attendre l'heure du créneau (lancement à la main = pas d'attente)
+        id: heure
+        if: github.event_name == 'schedule'
+        run: node tools/publication-reseaux/porte.mjs attendre facebook "${{ (contains('|13 23 * * *|11 4 * * *|', format('|{0}|', github.event.schedule)) && 'matin') || (contains('|9 1 * * *|7 6 * * *|', format('|{0}|', github.event.schedule)) && 'articles-midi') || (contains('|43 4 * * *|41 9 * * *|', format('|{0}|', github.event.schedule)) && 'apres-midi') || (contains('|19 10 * * *|17 15 * * *|', format('|{0}|', github.event.schedule)) && 'articles-soir') || 'manuel' }}" && git pull -q --rebase -X theirs --autostash
+      - name: Publier (porte commune juste avant)
+        if: steps.heure.outputs.publier != 'non'
+        run: node tools/facebook.mjs
         env:
           FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
           FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
           SITE: ${{ github.event.inputs.site }}
           ESSAI: ${{ github.event.inputs.essai || '0' }}
-          CRENEAU: ${{ github.event.inputs.creneau || (github.event.schedule == '40 12 * * *' && '1') || '0' }}
-          ARTICLES: ${{ github.event.inputs.articles || ((github.event.schedule == '10 9 * * *' || github.event.schedule == '10 18 * * *') && '1') || '0' }}
-      - name: Garder la mémoire des articles publiés
-        if: always()
+          CRENEAU_NOM: ${{ (contains('|13 23 * * *|11 4 * * *|', format('|{0}|', github.event.schedule)) && 'matin') || (contains('|9 1 * * *|7 6 * * *|', format('|{0}|', github.event.schedule)) && 'articles-midi') || (contains('|43 4 * * *|41 9 * * *|', format('|{0}|', github.event.schedule)) && 'apres-midi') || (contains('|19 10 * * *|17 15 * * *|', format('|{0}|', github.event.schedule)) && 'articles-soir') || 'manuel' }}
+          CRENEAU: ${{ github.event.inputs.creneau || (contains('|43 4 * * *|41 9 * * *|', format('|{0}|', github.event.schedule)) && '1') || '0' }}
+          ARTICLES: ${{ github.event.inputs.articles || (contains('|9 1 * * *|7 6 * * *||19 10 * * *|17 15 * * *|', format('|{0}|', github.event.schedule)) && '1') || '0' }}
+      - name: Garder la mémoire des articles et des publications (mémoire commune donnees/reseaux/)
+        if: always() && steps.heure.outputs.publier != 'non'
         run: |
           git config user.name "robot-facebook"
           git config user.email "robot-facebook@users.noreply.github.com"
-          git add donnees/facebook-articles.json
+          git add donnees/facebook-articles.json donnees/reseaux
           git diff --cached --quiet && exit 0
-          git commit -qm "Facebook : article publié le $(date +%d/%m/%Y)"
+          git commit -qm "Facebook : publication le $(date +%d/%m/%Y)"
           for essai in 1 2 3 4; do git pull --rebase -X theirs --autostash -q && git push -q && exit 0; sleep $((essai * 5)); done
           echo "ÉCHEC : mémoire des articles non enregistrée (risque de republier le même article)"; exit 1

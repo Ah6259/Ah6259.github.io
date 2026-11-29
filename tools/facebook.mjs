@@ -14,22 +14,22 @@
 // Nouveau site : l'ajouter à SITES et à TOUR (règle « nouveau site », § 4 étape 6).
 const SITES = {
   concours: { hote: "concours.clicvia.com", garder: /^\/concours\/[^/]+\/$/, ouverts: "donnees/concours.json", articles: true,
-    art_fr: "📊 Concours publics en Tunisie — rapport du mois :", art_ar: "📊 المناظرات العمومية في تونس — تقرير الشهر:",
+    art_fr: "📊 Concours publics en Tunisie — rapport du mois :", art_ar: "المناظرات العمومية في تونس — تقرير الشهر:",
     fr: "Concours public en Tunisie — date limite, postes et lien officiel :", ar: "مناظرة عمومية في تونس — آخر أجل، عدد الخطط والرابط الرسمي:", mots: "#Concours #Tunisie #مناظرات #تونس" },
   code: { hote: "code.clicvia.com", garder: /^\/(entrainement|examen|panneaux|lecons|amendes|permis)\/$/,
     fr: "Code de la route en Tunisie — révisez gratuitement, en français et en arabe :", ar: "قانون الطرقات في تونس — راجع مجانًا بالعربية والفرنسية:", mots: "#CodeDeLaRoute #Permis #Tunisie #رخصة_السياقة" },
   "prix-eau": { hote: "prix-eau.clicvia.com", garder: /^\/(marque\/[^/]+|prix-[^/]+|quelle-eau)\/$/, articles: true,
-    art_fr: "📊 Prix de l'eau en bouteille en Tunisie — rapport du mois :", art_ar: "📊 أسعار الماء المعدني في تونس — تقرير الشهر:",
+    art_fr: "📊 Prix de l'eau en bouteille en Tunisie — rapport du mois :", art_ar: "أسعار الماء المعدني في تونس — تقرير الشهر:",
     fr: "Prix de l'eau en bouteille en Tunisie, comparés chaque jour :", ar: "أسعار الماء المعدني في تونس، مقارنة كل يوم:", mots: "#PrixEau #Tunisie #أسعار #تونس" },
   documents: { hote: "documents.clicvia.com", garder: /^\/[^/]+\/$/, sauf: /^\/(a-propos|pass|video|modeles)\/$/,
     fr: "Modèle de document tunisien prêt à remplir (PDF, français et arabe) :", ar: "نموذج وثيقة تونسية جاهز للتعمير (PDF، بالعربية والفرنسية):", mots: "#Documents #Tunisie #نماذج #وثائق" },
   // ajoutés le 13/10/2026 (demande d'Ahmed : deux publications par jour, avec d'autres sites)
   // 18/10/2026 : les pages rapports/ (articles du mois) ne sont pas dans le tour normal : elles passent par la file des ARTICLES (plus bas)
   immobilier: { hote: "immobilier.clicvia.com", garder: /^\/[a-z-]+\/[^/]+\/$/, sauf: /^\/(video|a-propos|deposer|alertes|rapports)\//, articles: true,
-    art_fr: "📊 Prix de l'immobilier en Tunisie — rapport du mois :", art_ar: "📊 أسعار العقارات في تونس — تقرير الشهر:",
+    art_fr: "📊 Prix de l'immobilier en Tunisie — rapport du mois :", art_ar: "أسعار العقارات في تونس — تقرير الشهر:",
     fr: "Immobilier en Tunisie — annonces de vente et de location, gratuites :", ar: "عقارات في تونس — إعلانات بيع وكراء، مجانًا:", mots: "#Immobilier #Tunisie #عقارات #تونس" },
   "appels-offres": { hote: "appels-offres.clicvia.com", garder: /^\/((gouvernorat|metier)\/[^/]+|encheres)\/$/, articles: true,
-    art_fr: "📊 Appels d'offres publics en Tunisie — rapport du mois :", art_ar: "📊 طلبات العروض العمومية في تونس — تقرير الشهر:",
+    art_fr: "📊 Appels d'offres publics en Tunisie — rapport du mois :", art_ar: "طلبات العروض العمومية في تونس — تقرير الشهر:",
     fr: "Appels d'offres publics en Tunisie, mis à jour chaque jour :", ar: "طلبات العروض العمومية في تونس، تُحيَّن كل يوم:", mots: "#AppelsDoffres #Tunisie #طلبات_العروض #تونس" },
   voiture: { hote: "voiture.clicvia.com", garder: /^\/(visite-technique|vignette|entretien|carburant|achat-vente)\/$/,
     fr: "Votre voiture en Tunisie — vignette, visite technique, carburant : calculez et n'oubliez plus rien :", ar: "سيارتك في تونس — معلوم الجولان، الفحص الفني، الوقود: احسب ولا تنسَ شيئًا:", mots: "#Voiture #Vignette #Tunisie #سيارة" },
@@ -49,12 +49,12 @@ const SITES = {
       "Terrain de 500 m² à Sousse", "Appartement S+3 à vendre à Sfax", "Local commercial à louer à Tunis", "Duplex vue mer à Bizerte",
       "Studio meublé à Monastir", "Maison avec jardin à Ariana", "Appartement à la nuit à Djerba", "S+2 neuf avec ascenseur à La Soukra",
       "Bureau à louer aux Berges du Lac"],
-    fr: "🔎 Cherchez votre bien en Tunisie en une phrase, comme à un agent :", ar: "🔎 ابحث عن عقارك في تونس بجملة واحدة، كما تفعل مع وكيل:",
+    fr: "🔎 Cherchez votre bien en Tunisie en une phrase, comme à un agent :", ar: "ابحث عن عقارك في تونس بجملة واحدة، كما تفعل مع وكيل:",
     mots: "#Immobilier #Tunisie #Recherche #عقارات #تونس" },
   // seulement ses ARTICLES (rapports du mois), pas dans le tour normal (18/10/2026)
   conferences: { hote: "conferences.clicvia.com", garder: /^$/, articles: true,
     fr: "Conférences scientifiques dans le monde :", ar: "مؤتمرات علمية في العالم:", mots: "#Conférences #Recherche #مؤتمرات",
-    art_fr: "📊 Conférences scientifiques — rapport du mois :", art_ar: "📊 المؤتمرات العلمية — تقرير الشهر:" },
+    art_fr: "📊 Conférences scientifiques — rapport du mois :", art_ar: "المؤتمرات العلمية — تقرير الشهر:" },
 };
 // deux sites par jour sur 7 jours : [matin, après-midi] × 7 (jamais le même site deux fois le même jour)
 // 15/10/2026 (Ahmed : « fais les deux ») : l'immobilier passe de 2 à 4 publications par semaine (une place de Documents et une de
@@ -65,6 +65,31 @@ const TOUR = ["monagent", "immobilier", "code", "appels-offres", "immobilier", "
   "concours", "outils", "immobilier", "mosquees", "eau", "immobilier", "tendances", "documents",
   "monagent", "outils", "prix-eau", "monagent"];   // 01/11/2026 : + tendances ; 02/11/2026 : + monagent (20 créneaux = 10 jours)
 const DEPART = Date.UTC(2026, 9, 12);
+
+// 29/11/2026 (règle commune § 59.7, « Fait » d'Ahmed) : PORTE commune juste avant de publier (phrases toutes faites, émojis, jeton durable,
+// bonne heure du créneau ; EXCEPTION voulue : une publication de LIEN n'a ni titre-lieu, ni crédit, ni famille : l'image est l'aperçu de notre
+// propre page) ; MÉMOIRE commune des publications (donnees/reseaux/memoire-facebook.json) ; créneau servi une seule fois par jour.
+import * as PORTE from "./publication-reseaux/porte.mjs";
+const MEMOIRE_RESEAUX = new URL("../donnees/reseaux/", import.meta.url).pathname;
+const PROGRAMME = process.env.GITHUB_EVENT_NAME === "schedule";
+const NOM_CRENEAU = PROGRAMME ? (process.env.CRENEAU_NOM || (process.env.ARTICLES === "1" ? "articles-midi" : process.env.CRENEAU === "1" ? "apres-midi" : "matin"))
+  : "manuel-" + new Date().toISOString().slice(11, 16).replace(":", "");
+const AUJ = new Date().toISOString().slice(0, 10);
+if (PROGRAMME && PORTE.dejaPublie(PORTE.lireMemoire(MEMOIRE_RESEAUX), "facebook", AUJ, NOM_CRENEAU)) { console.log(`créneau ${NOM_CRENEAU} déjà publié aujourd'hui (mémoire commune) : rien à faire`); process.exit(0); }
+const pubLien = message => ({ robot: "facebook", site: "clicvia", genre: "lien", date: AUJ, creneau: NOM_CRENEAU, programme: PROGRAMME, textes: [message] });
+// contenu seulement (étape fabrication) : un texte refusé fait passer à la page / l'article suivant
+const contenuRefuse = message => { const v = PORTE.verifier({ ...pubLien(message), etape: "fabrication" }, []); return v.ok ? null : v.refus.map(x => x.message).join(" ; "); };
+// juste avant de publier : jeton durable + bonne heure ; « pas maintenant » (heure) = rien, sans rouge (§ 55.6)
+async function porteFinale(message, jeton) {
+  const v = PORTE.verifier({ ...pubLien(message), etape: "publication", heure: new Date().toISOString(), jeton: await PORTE.examinerJeton(jeton) }, []);
+  if (v.ok) return;
+  console.log((v.refus.every(x => x.souple) ? "Pas de publication (porte, § 59.7) : " : "ÉCHEC : publication refusée par la porte (§ 59.7) : ") + v.refus.map(x => x.message).join(" ; "));
+  process.exit(v.refus.every(x => x.souple) ? 0 : 1);
+}
+function noterPublication(sujet, lien, id) {
+  PORTE.noter(MEMOIRE_RESEAUX, "facebook", { date: AUJ, creneau: NOM_CRENEAU, sujet, heure: new Date().toISOString(), site: "clicvia", genre: "lien", lien,
+    format: "lien", mise: "lien", reseaux: { facebook: { id, lien: "https://www.facebook.com/" + id } } }, "facebook-" + (PROGRAMME ? NOM_CRENEAU : "manuel"));   // un fichier par créneau : jamais de conflit git
+}
 
 const jour = process.env.JOUR ? new Date(process.env.JOUR + "T00:00:00Z") : new Date();
 const jours = Math.max(0, Math.floor((Date.UTC(jour.getUTCFullYear(), jour.getUTCMonth(), jour.getUTCDate()) - DEPART) / 864e5));
@@ -106,17 +131,25 @@ if (process.env.ARTICLES === "1") {
   file.sort((x, y) => (y.bilan - x.bilan) || x.mois.localeCompare(y.mois) || x.maj.localeCompare(y.maj) || x.url.localeCompare(y.url));
   console.log(`articles en attente : ${file.length}`);
   if (!file.length) { console.log("aucun nouvel article à publier"); process.exit(0); }
-  const art = file[0], s = SITES[art.site];
+  let art, s, message;
+  for (const essai of file.slice(0, 5)) {
+  art = essai; s = SITES[art.site];
   const h = await texte(art.url);
   const titre = propre((h.match(/<meta property="og:title" content="([^"]*)"/) || h.match(/<title>([^<]*)<\/title>/) || [])[1]).replace(/\s*\|[^|]*$/, "");
   const desc = propre((h.match(/<meta name="description" content="([^"]*)"/) || [])[1]);
   if (!titre) { console.log("article sans titre : " + art.url); process.exit(1); }
-  const message = [s.art_fr || "📊 Nouveau rapport du mois :", "", titre, desc && desc !== titre ? desc.slice(0, 260) : "", "", s.art_ar || "📊 تقرير الشهر الجديد:", "", "👉 " + art.url, "", s.mots]
+  message = [s.art_fr || "📊 Nouveau rapport du mois :", "", titre, desc && desc !== titre ? desc.slice(0, 260) : "", "", s.art_ar || "تقرير الشهر الجديد:", "", "👉 " + art.url, "", s.mots]
     .filter((x, i, a) => !(x === "" && a[i - 1] === "")).join("\n");
+  const non = contenuRefuse(message);
+  if (!non) break;
+  console.log(`article ${art.url} refusé par la porte (§ 59.7) : ${non} — article suivant`); message = null;
+  }
+  if (!message) { console.log("aucun article dont le texte passe la porte (§ 59.7) : rien n'est publié"); process.exit(0); }
   console.log(`ARTICLE — site : ${art.site} — ${art.url}\n---\n${message}\n---`);
-  if (process.env.ESSAI === "1") { console.log("ESSAI : rien n'est publié."); process.exit(0); }
+  if (process.env.ESSAI === "1") { console.log("ESSAI : rien n'est publié (porte : texte accepté)."); process.exit(0); }
   const ID = process.env.FB_PAGE_ID, JETON = process.env.FB_PAGE_TOKEN;
   if (!ID || !JETON) { console.log("ÉCHEC : secrets FB_PAGE_ID / FB_PAGE_TOKEN absents du dépôt : rien n'est publié."); process.exit(1); }
+  await porteFinale(message, JETON);
   // déjà sur la page (relance tardive de GitHub) : noté comme publié, sans republier
   try {
     const d = await (await fetch(`https://graph.facebook.com/${ID}/feed?fields=message&limit=25&access_token=${encodeURIComponent(JETON)}`)).json();
@@ -135,6 +168,7 @@ if (process.env.ARTICLES === "1") {
   memoire.publies[art.url] = jour.toISOString().slice(0, 10);
   mkdirSync(new URL("../donnees/", import.meta.url), { recursive: true });
   writeFileSync(F, JSON.stringify(memoire, null, 0) + "\n");
+  noterPublication("article:" + art.site, art.url, rep.id);
   console.log("Publié : https://www.facebook.com/" + rep.id);
   process.exit(0);
 }
@@ -168,19 +202,27 @@ let rang = passages % pages.length, saut = 0;
 while (saut < pages.length && recents.includes("👉 " + pages[rang].url + "\n")) { rang = (rang + 1) % pages.length; saut++; }
 if (saut === pages.length) { console.log(`toutes les pages de ${nom} sont dans les dernières publications : rien à publier`); process.exit(0); }
 if (saut) console.log(`page déjà publiée récemment : on passe à la suivante (${saut} saut(s))`);
-const page = pages[rang];
-
+let page, message, refusees = 0;
+while (refusees < 5) {
+page = pages[rang];
 const h = await texte(page.url);
 const titre = propre((h.match(/<meta property="og:title" content="([^"]*)"/) || h.match(/<title>([^<]*)<\/title>/) || [])[1]).replace(/\s*[|–—-]\s*[^|–—-]*$/, m => (m.length < 45 ? "" : m));
 const desc = propre((h.match(/<meta name="description" content="([^"]*)"/) || [])[1]);
 if (!titre) { console.log("page sans titre : " + page.url); process.exit(1); }
-const message = (page.ex ? [site.fr, "", `« ${page.ex} »`, "Écrivez votre recherche comme vous parlez, en français, en arabe ou en tunisien : toutes les annonces de Tunisie qui correspondent.", "", site.ar, "اكتب بحثك كما تتكلم، بالعربية أو الفرنسية أو التونسية.", "", "👉 " + page.url, "", site.mots]
+message = (page.ex ? [site.fr, "", `« ${page.ex} »`, "Écrivez votre recherche comme vous parlez, en français, en arabe ou en tunisien : toutes les annonces de Tunisie qui correspondent.", "", site.ar, "اكتب بحثك كما تتكلم، بالعربية أو الفرنسية أو التونسية.", "", "👉 " + page.url, "", site.mots]
   : [site.fr, "", titre, desc && desc !== titre ? desc.slice(0, 260) : "", "", site.ar, "", "👉 " + page.url, "", site.mots]).filter((x, i, a) => !(x === "" && a[i - 1] === "")).join("\n");
+const non = contenuRefuse(message);
+if (!non) break;
+console.log(`page ${page.url} refusée par la porte (§ 59.7) : ${non} — page suivante`);
+message = null; refusees++; rang = (rang + 1) % pages.length;
+}
+if (!message) { console.log("aucune page dont le texte passe la porte (§ 59.7) : rien n'est publié"); process.exit(0); }
 
 console.log(`Jour ${jours}, ${creneau ? "après-midi" : "matin"} — site : ${nom} — page ${rang + 1}/${pages.length} : ${page.url}\n---\n${message}\n---`);
-if (process.env.ESSAI === "1") { console.log("ESSAI : rien n'est publié."); process.exit(0); }
+if (process.env.ESSAI === "1") { console.log("ESSAI : rien n'est publié (porte : texte accepté)."); process.exit(0); }
 // 14/10/2026 (incident du robot Telegram de Conférences, resté vert sans exister) : secrets absents = ÉCHEC, jamais un vert silencieux
 if (!ID || !JETON) { console.log("ÉCHEC : secrets FB_PAGE_ID / FB_PAGE_TOKEN absents du dépôt : rien n'est publié."); process.exit(1); }
+await porteFinale(message, JETON);
 const r = await fetch(`https://graph.facebook.com/${ID}/feed`, { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" },
   body: new URLSearchParams({ message, link: page.url, access_token: JETON }) });
 const rep = await r.json().catch(() => ({}));
@@ -188,4 +230,5 @@ if (!r.ok || !rep.id) {     // le jeton n'est jamais affiché ; seulement le mes
   console.log("ÉCHEC : Facebook a refusé la publication — " + ((rep.error && (rep.error.message + " (code " + rep.error.code + ")")) || r.status));
   process.exit(1);
 }
+noterPublication(nom, page.url, rep.id);
 console.log("Publié : https://www.facebook.com/" + rep.id);

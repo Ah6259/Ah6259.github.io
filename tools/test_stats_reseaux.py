@@ -1,0 +1,55 @@
+"""Test des vues par publication (§ 59.7 point 3) : python3 tools/test_stats_reseaux.py — Graph simulé, aucun réseau, aucun jeton."""
+import pathlib
+import sys
+
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+import stats_reseaux as S  # noqa: E402
+
+ok = ko = 0
+
+
+def check(nom, c):
+    global ok, ko
+    ok, ko = (ok + 1, ko) if c else (ok, ko + 1)
+    if not c:
+        print("ÉCHEC " + nom)
+
+
+MEM = [
+    {"robot": "reels", "site": "immobilier", "date": "2026-11-27", "creneau": "matin", "format": "carte", "mise": "carte", "lieu": "tunis",
+     "reseaux": {"instagram": {"lien": "https://www.instagram.com/reel/AAA/"}, "facebook": {"lien": "https://www.facebook.com/reel/111", "id": "111"}}},
+    {"robot": "monagent-post", "site": "monagent", "date": "2026-11-28", "creneau": "jour", "format": "bulle-photo", "lieu": "sousse",
+     "reseaux": {"facebook": {"lien": "https://www.facebook.com/reel/222", "id": "222"}}},
+    {"robot": "facebook", "site": "clicvia", "date": "2026-11-28", "creneau": "matin", "format": "lien", "reseaux": {"facebook": {"id": "9_333"}}},
+    {"robot": "reels", "site": "immobilier", "date": "2026-08-01", "format": "duel", "reseaux": {"facebook": {"id": "444"}}},   # trop vieux
+]
+appels = []
+
+
+def faux(chemin, site, **p):
+    appels.append((chemin, site, p))
+    if chemin == "IGI/media":
+        return {"data": [{"id": "m1", "permalink": "https://www.instagram.com/reel/AAA/"}]}
+    if chemin == "m1/insights":
+        return {"data": [{"name": "views", "total_value": {"value": 120}}]}
+    if chemin.endswith("/video_insights"):
+        return {"data": [{"name": "blue_reels_play_count", "values": [{"value": 40 if "111" in chemin else 7}]}]}
+    if chemin == "9_333/insights":
+        return {"data": [{"name": "post_impressions_unique", "values": [{"value": 15}]}]}
+    return {"erreur": "404"}
+
+
+P = S.vues_publications(MEM, faux, {"immobilier": "IGI", "monagent": None}, aujourdhui="2026-11-30")
+v = {(p["robot"], p["reseau"]): p["vues"] for p in P}
+check("vues : Reel Instagram (lien -> id du compte -> views), Reel Facebook (lectures), publication de lien (personnes touchées) ; vieille publication ignorée",
+      v == {("reels", "instagram"): 120, ("reels", "facebook"): 40, ("monagent-post", "facebook"): 7, ("facebook", "facebook"): 15})
+check("vues : chaque ligne garde site, format, mise en page, lieu et créneau (jointure avec la mémoire commune)",
+      all(set(p) >= {"robot", "site", "date", "creneau", "format", "mise", "lieu", "reseau", "vues"} for p in P) and P[0]["format"] == "carte")
+check("vues : le jeton de Mon agent sert à Mon agent (site transmis à l'API)", any(a[1] == "monagent" and a[0] == "222/video_insights" for a in appels))
+R = S.resume_semaine(P + [{"site": "immobilier", "reseau": "instagram", "format": "duel", "vues": 30, "date": "2026-11-29"}], aujourdhui="2026-11-30")
+im = R["sites"]["immobilier"]["instagram"]
+check("résumé de la semaine : totaux et médianes par site, réseau et format (nombres seulement, jamais de texte ni de jeton)",
+      im["publications"] == 2 and im["vues"] == 150 and im["mediane"] == 75 and im["par_format"]["carte"]["mediane"] == 120 and R["semaine"] == ["2026-11-23", "2026-11-29"]
+      and "access_token" not in str(R))
+print(f"{ko} ÉCHEC(S), {ok} réussite(s)" if ko else f"{ok}/{ok} vérifications des vues réussies.")
+sys.exit(1 if ko else 0)

@@ -1,0 +1,67 @@
+{
+  "version": 1,
+  "_a_lire": "Règles de la PORTE commune des publications sur les réseaux (règle commune § 59.7, 29/11/2026). Une règle nouvelle s'ajoute ICI une seule fois : elle vaut pour tous les robots (Node : porte.mjs ; Python : porte.py qui appelle porte.mjs). Modifier ce fichier dans projets-ahmed puis lancer synchroniser.py.",
+  "phrases_toutes_faites": [
+    "d[ée]couvrez", "ne manquez pas", "plongez", "dans un monde o[ùu]", "incontournable", "n'attendez plus", "\\bvéritable joyau\\b",
+    "à couper le souffle", "\\bfoncez\\b", "ne ratez pas", "opportunit[ée] unique",
+    "اكتشف", "لا تفوّ?ت", "لا تفو[تّ]", "انغمس", "في عالم"
+  ],
+  "_phrases": "§ 59.6 : formules qui font « texte écrit par une IA » (français et arabe). Cherchées dans tous les textes ET dans le titre de chaque image.",
+  "emojis_max": 2,
+  "_emojis": "§ 59.6 : 1 ou 2 émojis au plus par texte. ©, ® et ™ ne comptent pas (ce sont des signes, pas des émojis : « © contributeurs OpenStreetMap »).",
+  "titre_mots": [3, 8],
+  "_titre": "§ 59.5 : 1re image d'un REEL = un gros titre de 3 à 8 mots qui contient le LIEU (un des noms donnés par le robot : français, arabe…).",
+  "infos_par_image_max": 1,
+  "_infos": "§ 59.5 : une seule grande information par image. Le robot compte ses grands chiffres par image ; une carte, un classement en barres ou une comparaison côte à côte (acheter OU louer ?) comptent pour UNE information : c'est une seule réponse à une seule question.",
+  "fonds_reel": ["photo", "carte"],
+  "_fonds": "§ 59.5 / 59.6 : derrière le titre d'un Reel, une vraie photo (licence libre, auteur et licence dans CHAQUE texte) ou une carte OpenStreetMap (« OpenStreetMap » dans chaque texte). Fond uni ou capture d'application = Reel refusé (le robot publie alors la photo de secours).",
+  "familles": {
+    "immobilier": {
+      "sites": ["immobilier", "monagent"],
+      "jours_meme_photo": 7,
+      "_": "§ 59.5 : deux sites de la même famille ne se ressemblent jamais (personne ne doit faire le lien) : jamais la même photo la même semaine, jamais le même lieu le même jour, chacun ses propres mises en page."
+    }
+  },
+  "mises": {
+    "immobilier": ["carte", "classement", "photo", "duel", "fiches"],
+    "monagent": ["bulle-photo", "ecran-partage", "carte-epingle", "conversation"]
+  },
+  "_mises": "Identité propre : chaque site de famille a SES mises en page (Reel ou photo) ; une mise en page inconnue ou celle d'un site de la même famille = refusée.",
+  "genres": {
+    "reel": ["texte", "emojis", "credit", "fond", "titre_lieu", "une_info", "famille", "mise", "jeton", "heure"],
+    "photo": ["texte", "emojis", "credit", "famille", "mise", "jeton", "heure"],
+    "lien": ["texte", "emojis", "jeton", "heure"]
+  },
+  "_genres": "EXCEPTIONS voulues : « photo » = la photo de secours quand le Reel est refusé ou raté (pas de titre-lieu ni d'une info par image : ce ne sont pas des Reels) ; « lien » = publication d'un lien vers une page de nos sites (robot facebook du portail) : l'image vient de l'aperçu de NOTRE page (og:image, pas de crédit à donner), pas de titre d'image, pas de famille (la page Clicvia présente tous les sites).",
+  "heure": { "avance_minutes": 20, "marge_minutes": 45, "attente_max_minutes": 330 },
+  "_heure": "§ 59.2 : un passage PROGRAMMÉ ne publie que dans la fenêtre de son créneau (de cible − avance à limite + marge, en UTC) ; trop tard = pas de publication SANS rouge (§ 55.6). Lancement à la main = pas de contrôle d'heure.",
+  "robots": {
+    "monagent-post": {
+      "site": "monagent", "par_jour": 1,
+      "autorisations": ["pages_manage_posts", "pages_read_engagement", "instagram_basic", "instagram_content_publish"],
+      "creneaux": { "jour": { "cible": "12:20", "limite": "20:30" } }
+    },
+    "reels": {
+      "site": "immobilier", "par_jour": 2,
+      "autorisations": ["pages_manage_posts", "instagram_basic", "instagram_content_publish"],
+      "creneaux": { "matin": { "cible": "07:20", "limite": "11:30" }, "soir": { "cible": "17:20", "limite": "21:30" } }
+    },
+    "facebook": {
+      "site": "clicvia", "par_jour": 2,
+      "autorisations": ["pages_manage_posts"],
+      "creneaux": {
+        "matin": { "cible": "07:10", "limite": "11:10" },
+        "articles-midi": { "cible": "09:10", "limite": "13:10" },
+        "apres-midi": { "cible": "12:40", "limite": "16:40" },
+        "articles-soir": { "cible": "18:10", "limite": "21:40" }
+      },
+      "_par_jour": "2 = les deux pages du tour (matin, après-midi) ; les articles (rapports du mois) ne sont pas attendus chaque jour."
+    },
+    "facebook-publication": {
+      "site": "clicvia", "par_jour": 0,
+      "autorisations": ["pages_manage_posts"],
+      "creneaux": {},
+      "_": "publication préparée, lancée à la main seulement"
+    }
+  }
+}

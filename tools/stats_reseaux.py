@@ -2,7 +2,8 @@
 une publication chaque jour ? »). Ne publie RIEN. Lit, pour la page Facebook Clicvia + @immobilier.clicvia et pour la page / le compte de
 Mon agent : vues et interactions des publications des 30 derniers jours (Reels Instagram, Reels et publications Facebook) et les clics sur
 le lien de la bio Instagram. N'affiche QUE des totaux et des moyennes (journal d'un dépôt public : ni texte de publication, ni jeton).
-Robot : .github/workflows/stats-reseaux.yml (lancé à la main). Secrets : FB_PAGE_ID, FB_PAGE_TOKEN, MONAGENT_FB_PAGE_ID,
+Robot : .github/workflows/stats-reseaux.yml (chaque lundi depuis le 29/11/2026, et à la main) ; avec --enregistrer : vues par publication
+(donnees/reseaux/vues.json + resume-semaine.json, voir plus bas). Secrets : FB_PAGE_ID, FB_PAGE_TOKEN, MONAGENT_FB_PAGE_ID,
 MONAGENT_FB_PAGE_TOKEN, MONAGENT_IG_USER_ID."""
 import datetime as dt
 import json
@@ -122,6 +123,100 @@ def facebook(nom, page, jeton):
     return (p.get("instagram_business_account") or {}).get("id")
 
 
+# ---------------------------------------------------------------- 29/11/2026 (règle commune § 59.7, point 3 : « apprendre des vues »)
+# Chaque semaine (robot stats-reseaux.yml, lundi), avec --enregistrer : les vues de CHAQUE publication de la mémoire commune (donnees/reseaux/)
+# sont lues et jointes à ses caractéristiques (site, format, mise en page, lieu, créneau) -> donnees/reseaux/vues.json (lu par les robots :
+# porte.poids / porte.choisir, le format le plus vu revient plus souvent, jamais un seul) et resume-semaine.json (totaux de la semaine, lus
+# par le tableau de bord privé). Que des nombres : ni texte de publication, ni jeton.
+import pathlib  # noqa: E402
+import statistics  # noqa: E402
+import sys  # noqa: E402
+
+ICI = pathlib.Path(__file__).resolve().parent
+MEMOIRE_RESEAUX = ICI.parent / "donnees" / "reseaux"
+
+
+def vues_publications(memoire, lire_api, comptes_ig, jours=60, aujourdhui=None):
+    """memoire : entrées de la mémoire commune ; lire_api(chemin, site, **p) -> dict ; comptes_ig : {site: id Instagram}.
+    Renvoie [{robot, site, date, creneau, format, mise, lieu, reseau, vues}] (une ligne par publication et par réseau, vues lues seulement)."""
+    auj = dt.date.fromisoformat(aujourdhui) if aujourdhui else dt.datetime.utcnow().date()
+    depuis = (auj - dt.timedelta(days=jours)).isoformat()
+    perm = {}                                    # lien Instagram -> id du média (la mémoire garde le lien public)
+    for site, ig in comptes_ig.items():
+        if ig:
+            r = lire_api(f"{ig}/media", site, fields="id,permalink", limit=100)
+            for m in (r.get("data") or []) if "erreur" not in r else []:
+                if m.get("permalink"):
+                    perm[m["permalink"].rstrip("/")] = (m["id"], site)
+    sortie = []
+    for e in memoire:
+        if (e.get("date") or "") < depuis:
+            continue
+        base = {k: e.get(k) for k in ("robot", "site", "date", "creneau", "format", "mise", "lieu")}
+        for reseau, x in (e.get("reseaux") or {}).items():
+            v = None
+            if reseau == "instagram":
+                trouve = perm.get((x.get("lien") or "").rstrip("/"))
+                if trouve:
+                    ins = lire_api(f"{trouve[0]}/insights", trouve[1], metric="views")
+                    v = None if "erreur" in ins else valeur(ins, "views")
+                    if v is None:
+                        ins = lire_api(f"{trouve[0]}/insights", trouve[1], metric="plays")
+                        v = None if "erreur" in ins else valeur(ins, "plays")
+            elif reseau == "facebook" and x.get("id"):
+                if "_" in str(x["id"]):            # publication (lien ou photo) : personnes touchées
+                    ins = lire_api(f"{x['id']}/insights", e.get("site"), metric="post_impressions_unique")
+                    v = None if "erreur" in ins else valeur(ins, "post_impressions_unique")
+                else:                              # Reel Facebook : lectures
+                    ins = lire_api(f"{x['id']}/video_insights", e.get("site"), metric="blue_reels_play_count")
+                    v = None if "erreur" in ins else valeur(ins, "blue_reels_play_count")
+            if isinstance(v, (int, float)):
+                sortie.append({**base, "reseau": reseau, "vues": int(v)})
+    return sortie
+
+
+def resume_semaine(posts, aujourdhui=None):
+    """totaux des 7 derniers jours par site et par réseau + médiane par format (nombres seulement)"""
+    auj = dt.date.fromisoformat(aujourdhui) if aujourdhui else dt.datetime.utcnow().date()
+    debut = (auj - dt.timedelta(days=7)).isoformat()
+    P = [p for p in posts if debut <= (p.get("date") or "") < auj.isoformat()]
+    sites = {}
+    for p in P:
+        r = sites.setdefault(p["site"], {}).setdefault(p["reseau"], {"publications": 0, "vues": 0, "_l": [], "_f": {}})
+        r["publications"] += 1
+        r["vues"] += p["vues"]
+        r["_l"].append(p["vues"])
+        r["_f"].setdefault(p.get("format") or "?", []).append(p["vues"])
+    for s in sites.values():
+        for r in s.values():
+            r["mediane"] = int(statistics.median(r.pop("_l")))
+            r["par_format"] = {f: {"publications": len(l), "mediane": int(statistics.median(l))} for f, l in sorted(r.pop("_f").items())}
+    return {"maj": auj.isoformat(), "semaine": [debut, (auj - dt.timedelta(days=1)).isoformat()], "sites": sites}
+
+
+def enregistrer():
+    sys.path.insert(0, str(ICI / "publication-reseaux"))
+    import porte
+    memoire = porte.lire(MEMOIRE_RESEAUX)
+    jetons = {"monagent": os.environ.get("MONAGENT_FB_PAGE_TOKEN") or os.environ.get("FB_PAGE_TOKEN", "")}
+    jeton_de = lambda site: jetons.get(site) or os.environ.get("FB_PAGE_TOKEN", "")
+    ig_clicvia = None
+    if os.environ.get("FB_PAGE_ID"):
+        ig_clicvia = (api(os.environ["FB_PAGE_ID"], jeton_de("immobilier"), fields="instagram_business_account").get("instagram_business_account") or {}).get("id")
+    comptes = {"immobilier": os.environ.get("IG_USER_ID") or ig_clicvia, "monagent": os.environ.get("MONAGENT_IG_USER_ID")}
+    posts = vues_publications(memoire, lambda chemin, site, **p: api(chemin, jeton_de(site), **p), comptes)
+    MEMOIRE_RESEAUX.mkdir(parents=True, exist_ok=True)
+    ecr = lambda f, d: (MEMOIRE_RESEAUX / f).write_text(json.dumps(d, ensure_ascii=False, indent=0) + "\n", encoding="utf-8", newline="\n")
+    ecr("vues.json", {"maj": dt.datetime.utcnow().date().isoformat(), "posts": posts})
+    res = resume_semaine(posts)
+    ecr("resume-semaine.json", res)
+    print(f"\n== Vues par publication (mémoire commune) : {len(posts)} lues sur {sum(len(e.get('reseaux') or {}) for e in memoire)} publications-réseaux")
+    for site, rs in res["sites"].items():
+        for reseau, r in rs.items():
+            print(f"   {site} / {reseau} : {r['publications']} publications cette semaine, {r['vues']} vues (médiane {r['mediane']})"
+                  + "".join(f" ; {f} {x['mediane']}" for f, x in r["par_format"].items()))
+
+
 if __name__ == "__main__":
     print("Statistiques des réseaux (lecture seule), " + dt.datetime.utcnow().strftime("%d/%m/%Y %H:%M UTC"))
     jeton = os.environ.get("FB_PAGE_TOKEN", "")
@@ -133,3 +228,5 @@ if __name__ == "__main__":
         facebook("Mon agent", os.environ["MONAGENT_FB_PAGE_ID"], j2)
     if os.environ.get("MONAGENT_IG_USER_ID"):
         instagram("Mon agent", os.environ["MONAGENT_IG_USER_ID"], j2)
+    if "--enregistrer" in sys.argv:
+        enregistrer()

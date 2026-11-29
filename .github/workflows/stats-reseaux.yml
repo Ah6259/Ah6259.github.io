@@ -1,20 +1,40 @@
 # STATISTIQUES DES RÉSEAUX, LECTURE SEULE (27/11/2026, enquête IMM.V) : ne publie rien ; journal = totaux seulement (tools/stats_reseaux.py).
+# 29/11/2026 (règle commune § 59.7, point 3) : chaque LUNDI, les vues de chaque publication de la mémoire commune sont lues et enregistrées
+# (donnees/reseaux/vues.json : les robots choisissent plus souvent les formats vus ; resume-semaine.json : totaux lus par le tableau de bord).
 name: stats-reseaux
 on:
+  schedule:
+    - cron: "37 3 * * 1"    # chaque lundi
   workflow_dispatch:
 permissions:
-  contents: read
+  contents: write     # donnees/reseaux/vues.json + resume-semaine.json (nombres seulement)
+concurrency:
+  group: stats-reseaux
+  cancel-in-progress: false
 jobs:
   lire:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
-      - name: Lire les statistiques (rien n est publie)
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Lire les statistiques et les vues par publication (rien n est publie)
         env:
           FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
           FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
           MONAGENT_FB_PAGE_ID: ${{ secrets.MONAGENT_FB_PAGE_ID }}
           MONAGENT_FB_PAGE_TOKEN: ${{ secrets.MONAGENT_FB_PAGE_TOKEN }}
           MONAGENT_IG_USER_ID: ${{ secrets.MONAGENT_IG_USER_ID }}
-        run: python3 tools/stats_reseaux.py
+        run: python3 tools/stats_reseaux.py --enregistrer
+      - name: Enregistrer les vues de la semaine
+        run: |
+          git config user.name "robot-stats"
+          git config user.email "robot-stats@users.noreply.github.com"
+          git add donnees/reseaux/vues.json donnees/reseaux/resume-semaine.json 2>/dev/null || exit 0
+          git diff --cached --quiet && exit 0
+          git commit -qm "Réseaux : vues de la semaine du $(date +%d/%m/%Y)"
+          for essai in 1 2 3 4; do git pull --rebase -X theirs --autostash -q && git push -q && exit 0; sleep $((essai * 5)); done
+          echo "ÉCHEC : vues non enregistrées"; exit 1
