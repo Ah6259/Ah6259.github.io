@@ -137,3 +137,9 @@ Le détail de chaque fonction est dans **README.md** (à tenir à jour en même 
   aucun effet brillant, légende datée (« Chiffres du JJ/MM/AAAA » = date des annonces). Test : 22 vérifications (lieu dans le titre, ≤ 8 grands mots,
   photo/carte + crédit, différent de l'Immobilier, photo de la semaine évitée, § 59.6, rendu MP4) ; sabotages attrapés (photo de l'Immobilier reprise,
   « Découvrez » dans une accroche).
+- **29/11/2026 (suite, « corrige les deux points » d'Ahmed après les essais)** : (1) photos RECONNAISSABLES seulement : sélection propre à Mon agent
+  `tools/monagent/photos-lieux.json` (titre Commons -> « reconnaissable » : centre-ville, monument connu, médina, port, plage, rue ; 50 sur 72) ; paysages
+  anonymes exclus (lac et campagne de Sidi Thabet pour Ariana, plaines, collines, désert, gorges, olivier) ; Gafsa, Kébili, Sidi Bouzid = toujours la carte ;
+  photo reconnaissable prise par l'Immobilier cette semaine = la carte. Robot reels non touché. (2) étiquette au-dessus du titre : « Question à Mon agent » /
+  « سؤال لوكيلي » (tunisien : en français, plus de « Sou2el l Mon agent ») ; plus aucun mot à chiffres « arabizi » dans les images. Test : 24 vérifications
+  (photos reconnaissables, étiquette ≤ 4 mots sans arabizi) ; sabotages attrapés (lac marqué reconnaissable, ancienne étiquette remise).

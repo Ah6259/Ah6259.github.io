@@ -104,13 +104,34 @@ const photos = M.lirePhotos(), g0 = Object.keys(photos)[0], nb0 = photos[g0].len
 pb = [];
 for (let s = 0; s < 6; s++) for (let n = 0; n < 6; n++) {
   const p = M.choisirPhoto(g0, n, "2026-11-30", [], [{ g: g0, date: "2026-11-27", format: "photo", style: s }]);
-  if (!p || p.index === s % nb0) pb.push(`style ${s}, jour ${n}`);
+  if (p && (p.index === s % nb0 || !M.reconnaissable(g0, p))) pb.push(`style ${s}, jour ${n}`);
 }
 const vieux = M.choisirPhoto(g0, 0, "2026-11-30", [], [{ g: g0, date: "2026-11-01", format: "photo", style: 0 }]);
 const toutes = M.choisirPhoto(g0, 0, "2026-11-30", [], [...Array(nb0).keys()].map(s => ({ g: g0, date: "2026-11-29", format: "photo", style: s })));
 check("B. photo du lieu : jamais celle que l'Immobilier a publiée pour ce gouvernorat les 7 derniers jours (donnees/reels.json), libre après ; toutes prises = la carte ; chaque photo a auteur + licence libre"
   + (pb.length ? " — " + pb.slice(0, 3).join(" ; ") : ""), pb.length === 0 && vieux && vieux.index === 0 && toutes === null
   && Object.values(photos).flat().every(p => p.auteur && /^(CC0|CC BY|CC BY-SA|Domaine public|Public domain)/i.test(p.licence) && !/NC|ND/.test(p.licence)));
+// 29/11/2026 (Ahmed : « le lac et la forêt ne sont pas Ariana ») : seulement des photos où un Tunisien reconnaît le lieu, sinon la carte
+const sel = M.lireSelection();
+pb = [];
+for (const [g, l] of Object.entries(photos)) {
+  if (!sel[g] || sel[g].length !== l.length || !l.every(p => sel[g].some(x => x.titre === p.titre && typeof x.reconnaissable === "boolean"))) pb.push(`${g} : sélection incomplète`);
+  for (let n = 0; n < 8; n++) { const p = M.choisirPhoto(g, n, "2026-11-30", [], []); if (p && !M.reconnaissable(g, p)) pb.push(`${g} : ${p.titre} non reconnaissable`); }
+  for (const x of sel[g] || []) if (x.reconnaissable && /^(lac|campagne|plaine|collines?|désert|gorges|olivier|dunes|palmeraie|champs|parc national|montagne|entrée des gorges|vallée)/i.test(x.sujet)) pb.push(`${g} : paysage anonyme marqué reconnaissable (${x.titre})`);
+}
+const ar0 = [0, 1, 2, 3, 4, 5].map(n => M.choisirPhoto("ariana", n, "2026-11-30", [], [])).filter(Boolean);
+check("B. photos reconnaissables : chaque photo que Mon agent peut prendre est marquée « reconnaissable » (centre-ville, monument, médina, port, plage), jamais un paysage anonyme ; Ariana = la rue du centre, jamais le lac de Sidi Thabet ; Gafsa, Kébili, Sidi Bouzid (aucune) = la carte"
+  + (pb.length ? " — " + pb.slice(0, 3).join(" ; ") : ""), pb.length === 0 && ar0.length && ar0.every(p => !/Sidi Thabet/.test(p.titre)) && ["gafsa", "kebili", "sidi-bouzid"].every(g => M.choisirPhoto(g, 0, "2026-11-30", [], []) === null)
+  && M.choisirPhoto("ariana", 0, "2026-11-30", [], [{ g: "ariana", date: "2026-11-29", format: "photo", style: 0 }]) === null);
+// étiquette au-dessus du titre : naturelle, 4 mots au plus, sans « arabizi » (Ahmed : « Sou2el l Mon agent » sonnait faux)
+pb = [];
+for (const lg of ["fr", "ar", "tn"]) {
+  const q = qs.find(x => x.langue === lg), h = M.scenes(q, M.reponse(D, M.filtrer(D, q.q), q.q, lg === "ar"), 0, 0, D, fondPhoto, "bulle-photo").map(x => x[1]);
+  const lab = (h[0].match(/<div class="lab">([^<]*)<\/div>/) || [, ""])[1];
+  if (!lab || lab.split(/\s+/).length > 4 || /[a-z][0-9]|[0-9][a-z]/i.test(lab) || /Sou2el/.test(lab)) pb.push(`${lg} : « ${lab} »`);
+  if (/\b[a-z]*[2379][a-z]+\b/i.test(h.join(" ").replace(/<[^>]+>|S\+\d|https?:\S+|\d[\d\s ]*/g, " ").replace(/[^\p{L}\p{N}\s]/gu, " ").split(/\s+/).filter(w => /[a-z]/i.test(w) && /\d/.test(w)).join(" "))) pb.push(`${lg} : mot « arabizi » dans les images`);
+}
+check("étiquette « Question à Mon agent » / « سؤال لوكيلي » : naturelle, 4 mots au plus, aucun mot à chiffres (« Sou2el ») dans les images" + (pb.length ? " — " + pb.join(" ; ") : ""), pb.length === 0);
 // § 59.6 (Ahmed, 29/11/2026) : rien qui fasse « fait par une IA »
 pb = [];
 for (let n = 0; n < 40; n++) {

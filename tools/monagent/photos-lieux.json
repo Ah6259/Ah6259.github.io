@@ -1,0 +1,411 @@
+{
+ "_lisezmoi": "Sélection PROPRE à Mon agent (29/11/2026, Ahmed : « une photo où un Tunisien reconnaît le lieu ») parmi tools/reels/photos.json (même licence et crédit) : centre-ville, monument connu, médina, port, plage, rue. Paysages anonymes (lac, campagne, plaine, collines, désert, gorges, olivier) exclus : gouvernorat sans photo reconnaissable = carte OpenStreetMap. Clé = titre Commons. Ne change rien au robot de l'Immobilier.",
+ "ariana": [
+  {
+   "titre": "Ariana - Tunisia.jpg",
+   "reconnaissable": true,
+   "sujet": "rue du centre d'Ariana"
+  },
+  {
+   "titre": "Sidi Thabet Lake.jpg",
+   "reconnaissable": false,
+   "sujet": "lac de Sidi Thabet"
+  },
+  {
+   "titre": "Sidi Thabet paysage.jpg",
+   "reconnaissable": false,
+   "sujet": "campagne verte de Sidi Thabet"
+  }
+ ],
+ "beja": [
+  {
+   "titre": "Dougga - Theatre view from above.jpg",
+   "reconnaissable": true,
+   "sujet": "théâtre romain de Dougga"
+  },
+  {
+   "titre": "Temple de Caelestis 03.jpg",
+   "reconnaissable": false,
+   "sujet": "Dougga et la plaine verdoyante"
+  },
+  {
+   "titre": "Temple de Caelestis 07.jpg",
+   "reconnaissable": true,
+   "sujet": "ruines antiques de Dougga"
+  }
+ ],
+ "ben-arous": [
+  {
+   "titre": "Parc National de Boukornine.jpg",
+   "reconnaissable": false,
+   "sujet": "montagne du Boukornine"
+  },
+  {
+   "titre": "Hôtel Casino Hammam Lif 07.jpg",
+   "reconnaissable": true,
+   "sujet": "hôtel Casino de Hammam-Lif"
+  },
+  {
+   "titre": "Amphithéâtre vue 2.jpg",
+   "reconnaissable": false,
+   "sujet": "amphithéâtre romain d'Oudna"
+  }
+ ],
+ "bizerte": [
+  {
+   "titre": "Kasbah of Bizerte.jpg",
+   "reconnaissable": true,
+   "sujet": "kasbah et vieux port de Bizerte"
+  },
+  {
+   "titre": "Plage de sidi ali el meki.jpg",
+   "reconnaissable": true,
+   "sujet": "plage de Sidi Ali El Mekki"
+  },
+  {
+   "titre": "Cap Blanc Bizerte.jpg",
+   "reconnaissable": false,
+   "sujet": "côte du Cap Blanc"
+  }
+ ],
+ "gabes": [
+  {
+   "titre": "Gabès port.jpg",
+   "reconnaissable": true,
+   "sujet": "port de Gabès"
+  },
+  {
+   "titre": "Grande Mosquée de Gabès 01.jpg",
+   "reconnaissable": true,
+   "sujet": "Grande Mosquée de Gabès"
+  },
+  {
+   "titre": "Ksar Beni Zalten.jpg",
+   "reconnaissable": false,
+   "sujet": "ksar Beni Zelten à Matmata"
+  }
+ ],
+ "gafsa": [
+  {
+   "titre": "L'entrée de la vallée des gorges de Thelja.jpg",
+   "reconnaissable": false,
+   "sujet": "entrée des gorges de Selja"
+  },
+  {
+   "titre": "Les gorges de Thelja , site Ramsar , Tunisie -4.jpg",
+   "reconnaissable": false,
+   "sujet": "gorges de Selja, désert rocheux"
+  },
+  {
+   "titre": "Les gorges de Thelja , site Ramsar , Tunisie - 2.jpg",
+   "reconnaissable": false,
+   "sujet": "vallée des gorges de Selja"
+  }
+ ],
+ "jendouba": [
+  {
+   "titre": "Le Fort Génois de Tabarka.jpg",
+   "reconnaissable": true,
+   "sujet": "fort génois de Tabarka"
+  },
+  {
+   "titre": "Vieux port tabarka 02.jpg",
+   "reconnaissable": true,
+   "sujet": "vieux port de Tabarka"
+  },
+  {
+   "titre": "Site archeologique de bulla regia.jpg",
+   "reconnaissable": true,
+   "sujet": "site antique de Bulla Regia"
+  }
+ ],
+ "kairouan": [
+  {
+   "titre": "Grande mosquee de Kairouan - vue cours.jpg",
+   "reconnaissable": true,
+   "sujet": "cour de la Grande Mosquée"
+  },
+  {
+   "titre": "Aghlabid cistern.jpg",
+   "reconnaissable": true,
+   "sujet": "bassins aghlabides de Kairouan"
+  },
+  {
+   "titre": "Interieur Grande Mosquée de Kairouan - vue Mihrab.jpg",
+   "reconnaissable": false,
+   "sujet": "salle de prière de la Grande Mosquée"
+  }
+ ],
+ "kasserine": [
+  {
+   "titre": "Trois temples de Sbeitla.jpg",
+   "reconnaissable": true,
+   "sujet": "trois temples de Sbeïtla"
+  },
+  {
+   "titre": "The three temples of Sbeitla 01.jpg",
+   "reconnaissable": true,
+   "sujet": "temples de Sbeïtla sous l'arc"
+  },
+  {
+   "titre": "Sbeitla 04.jpg",
+   "reconnaissable": true,
+   "sujet": "arc antique de Sbeïtla"
+  }
+ ],
+ "kebili": [
+  {
+   "titre": "Ksar Ghilane (4103846788).jpg",
+   "reconnaissable": false,
+   "sujet": "dunes et dromadaires de Ksar Ghilane"
+  },
+  {
+   "titre": "Le désert de Douz.jpg",
+   "reconnaissable": false,
+   "sujet": "désert de Douz"
+  },
+  {
+   "titre": "PALMERAIE DE DOUZ.jpg",
+   "reconnaissable": false,
+   "sujet": "palmeraie de Douz"
+  }
+ ],
+ "le-kef": [
+  {
+   "titre": "Entrée Kasbah du Kef.jpg",
+   "reconnaissable": true,
+   "sujet": "entrée de la kasbah du Kef"
+  },
+  {
+   "titre": "El Kef roman baths, mosque and casbah.jpg",
+   "reconnaissable": true,
+   "sujet": "vieille ville du Kef"
+  },
+  {
+   "titre": "Fort of El Kef.jpg",
+   "reconnaissable": true,
+   "sujet": "fort du Kef"
+  }
+ ],
+ "mahdia": [
+  {
+   "titre": "Skifa ElKahla 12.jpg",
+   "reconnaissable": true,
+   "sujet": "porte Skifa El Kahla"
+  },
+  {
+   "titre": "Costa de Mahdia, Túnez, 2016-09-03, DD 11.jpg",
+   "reconnaissable": true,
+   "sujet": "côte et maisons de Mahdia"
+  },
+  {
+   "titre": "Antiguo puerto, Mahdia, Túnez, 2016-09-03, DD 15.jpg",
+   "reconnaissable": true,
+   "sujet": "vieux port de Mahdia"
+  }
+ ],
+ "manouba": [
+  {
+   "titre": "Manouba Palais Kobbet Ennhas.JPG",
+   "reconnaissable": true,
+   "sujet": "palais Kobbet Ennhas à Manouba"
+  },
+  {
+   "titre": "Manouba Palais la rose 6.JPG",
+   "reconnaissable": true,
+   "sujet": "cour du palais de la Rose, Manouba"
+  },
+  {
+   "titre": "Big heart.jpg",
+   "reconnaissable": false,
+   "sujet": "olivier centenaire de Tebourba"
+  }
+ ],
+ "medenine": [
+  {
+   "titre": "Borj ghazi Mustapha003.jpg",
+   "reconnaissable": true,
+   "sujet": "Borj Ghazi Mustapha à Djerba"
+  },
+  {
+   "titre": "Mosquée Shikh Djerba 10.jpg",
+   "reconnaissable": true,
+   "sujet": "mosquée blanche de Djerba"
+  },
+  {
+   "titre": "Groupe de plusieurs barques de pécheur - djerba - tunisie.jpg",
+   "reconnaissable": true,
+   "sujet": "barques de pêcheurs à Djerba"
+  }
+ ],
+ "monastir": [
+  {
+   "titre": "Ribat de Monastir 111.jpg",
+   "reconnaissable": true,
+   "sujet": "ribat de Monastir et la mer"
+  },
+  {
+   "titre": "TUNISIE MONASTIR RIBAT 04.jpg",
+   "reconnaissable": true,
+   "sujet": "tour du ribat de Monastir"
+  },
+  {
+   "titre": "Great Mosque of Monastir.jpg",
+   "reconnaissable": true,
+   "sujet": "mosquée de Monastir"
+  }
+ ],
+ "nabeul": [
+  {
+   "titre": "Hammamet Kasba R01.jpg",
+   "reconnaissable": true,
+   "sujet": "kasbah de Hammamet"
+  },
+  {
+   "titre": "Hammamet Medina R01.jpg",
+   "reconnaissable": true,
+   "sujet": "médina de Hammamet"
+  },
+  {
+   "titre": "Hammamet-Sud beach R04.jpg",
+   "reconnaissable": true,
+   "sujet": "plage de Hammamet-Sud"
+  }
+ ],
+ "sfax": [
+  {
+   "titre": "Remparts Sfax006.jpg",
+   "reconnaissable": true,
+   "sujet": "remparts de la médina de Sfax"
+  },
+  {
+   "titre": "Grande Mosquée de Sfax 09.jpg",
+   "reconnaissable": true,
+   "sujet": "toits de la médina de Sfax"
+  },
+  {
+   "titre": "Fort Byzantin de Younga 03.jpg",
+   "reconnaissable": false,
+   "sujet": "fort byzantin de Younga"
+  }
+ ],
+ "sidi-bouzid": [
+  {
+   "titre": "Collines Parc National de Bouhedma.jpg",
+   "reconnaissable": false,
+   "sujet": "collines du parc de Bouhedma"
+  },
+  {
+   "titre": "Parc national de Bouhedma 1.jpg",
+   "reconnaissable": false,
+   "sujet": "parc national de Bouhedma"
+  },
+  {
+   "titre": "Parc national de Bouhedma 7.jpg",
+   "reconnaissable": false,
+   "sujet": "montagnes et acacias de Bouhedma"
+  }
+ ],
+ "siliana": [
+  {
+   "titre": "Makthar arc Trajan.jpg",
+   "reconnaissable": true,
+   "sujet": "arc de Trajan à Makthar"
+  },
+  {
+   "titre": "Makthar monument.jpg",
+   "reconnaissable": true,
+   "sujet": "colonnes antiques de Makthar"
+  },
+  {
+   "titre": "Plaine partiellement enneigé - region Makthar - Tunisie.jpg",
+   "reconnaissable": false,
+   "sujet": "plaine enneigée de Makthar"
+  }
+ ],
+ "sousse": [
+  {
+   "titre": "Great Mosque of Sousse.jpg",
+   "reconnaissable": true,
+   "sujet": "Grande Mosquée de Sousse"
+  },
+  {
+   "titre": "TUNISIE SOUSSE RIBAT 03.JPG",
+   "reconnaissable": true,
+   "sujet": "ribat de Sousse"
+  },
+  {
+   "titre": "Medina of Sousse, Sousse Governorate, Tunisia, January 2024 - Fortress against the sky.jpg",
+   "reconnaissable": true,
+   "sujet": "remparts de la médina de Sousse"
+  }
+ ],
+ "tataouine": [
+  {
+   "titre": "Ksar Chenini vue 6.jpg",
+   "reconnaissable": true,
+   "sujet": "village berbère de Chenini"
+  },
+  {
+   "titre": "Ksar Ouled Soltane Vue 3.jpg",
+   "reconnaissable": true,
+   "sujet": "ksar Ouled Soltane"
+  },
+  {
+   "titre": "Chenini , village berbere du sud tunisien.jpg",
+   "reconnaissable": true,
+   "sujet": "Chenini sur sa colline"
+  }
+ ],
+ "tozeur": [
+  {
+   "titre": "Oasis Chebika.jpg",
+   "reconnaissable": true,
+   "sujet": "oasis de montagne de Chebika"
+  },
+  {
+   "titre": "Chebika(js)1.jpg",
+   "reconnaissable": true,
+   "sujet": "oasis de Chebika"
+  },
+  {
+   "titre": "Marabout at Chebika, Tunisia.jpg",
+   "reconnaissable": false,
+   "sujet": "marabout de Chebika"
+  }
+ ],
+ "tunis": [
+  {
+   "titre": "Dome and Minaret of Jamaa Zitouna.jpg",
+   "reconnaissable": true,
+   "sujet": "mosquée Zitouna dans la médina"
+  },
+  {
+   "titre": "Théâtre municipal de Tunis 2017.jpg",
+   "reconnaissable": true,
+   "sujet": "avenue Habib-Bourguiba vue d'en haut"
+  },
+  {
+   "titre": "Sidi Bou Said 03.jpg",
+   "reconnaissable": true,
+   "sujet": "rue bleue et blanche de Sidi Bou Saïd"
+  }
+ ],
+ "zaghouan": [
+  {
+   "titre": "Front view of the Water Temple of Zaghouan..JPG",
+   "reconnaissable": true,
+   "sujet": "temple des Eaux de Zaghouan"
+  },
+  {
+   "titre": "Forum et ses annexes Thuburbo Majus vue1.jpg",
+   "reconnaissable": true,
+   "sujet": "forum de Thuburbo Majus"
+  },
+  {
+   "titre": "Paysage de Zaghouan au Printemps.jpg",
+   "reconnaissable": false,
+   "sujet": "champs de colza au printemps"
+  }
+ ]
+}

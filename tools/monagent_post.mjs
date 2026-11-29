@@ -424,13 +424,20 @@ export function photosImmoSemaine(g, date, reelsImmo, nombre) {
   for (const r of reelsImmo) if (r && r.g === g && r.format === "photo" && Number.isInteger(r.style) && r.date && Math.abs(jours(date, r.date)) <= 7) pris.add(r.style % nombre);
   return pris;
 }
-export function choisirPhoto(g, n, date, histo, reelsImmo = lireReelsImmo(), photos = lirePhotos()) {
+// 29/11/2026 (Ahmed : la photo d'un lac « n'est pas Ariana ») : seulement les photos où un Tunisien RECONNAÎT le lieu (centre-ville, monument
+// connu, médina, port, plage, rue) : sélection propre à Mon agent, tools/monagent/photos-lieux.json (« reconnaissable »), jamais un paysage anonyme ;
+// aucune = la carte OpenStreetMap. Le robot de l'Immobilier n'est pas touché.
+export const SELECTION = join(RACINE, "tools", "monagent", "photos-lieux.json");
+export function lireSelection() { try { return JSON.parse(readFileSync(SELECTION, "utf8")); } catch (e) { return {}; } }
+export const reconnaissable = (g, p, sel = lireSelection()) => (sel[g] || []).some(x => x.titre === p.titre && x.reconnaissable === true);
+export function choisirPhoto(g, n, date, histo, reelsImmo = lireReelsImmo(), photos = lirePhotos(), sel = lireSelection()) {
   const ph = photos[g] || [];
   if (!ph.length) return null;
-  const interdites = photosImmoSemaine(g, date, reelsImmo, ph.length);
+  const interdites = photosImmoSemaine(g, date, reelsImmo, ph.length);   // index d'origine : celui du robot de l'Immobilier
   const derniere = (histo.find(x => x.g === g && x.photo) || {}).photo;
-  let ok = ph.map((p, i) => i).filter(i => !interdites.has(i) && ph[i].url !== derniere);
-  if (!ok.length) ok = ph.map((p, i) => i).filter(i => !interdites.has(i));
+  const bonnes = ph.map((p, i) => i).filter(i => reconnaissable(g, ph[i], sel) && !interdites.has(i));
+  let ok = bonnes.filter(i => ph[i].url !== derniere);
+  if (!ok.length) ok = bonnes;
   if (!ok.length) return null;                                   // toutes prises par l'Immobilier cette semaine : la carte
   const i = ok[n % ok.length];
   return { ...ph[i], index: i };
@@ -496,7 +503,7 @@ export function scenes(choix, rep, style, n, D, fond, ouverture) {
   const pal = PALETTES[style % PALETTES.length], [pLat, pAr] = POLICES[style % POLICES.length];
   const [fondC, fond2, accent, texte, bulleV, bulleA, texteA] = pal, [sombre, clair] = duo(pal);
   const ar = choix.langue === "ar", tn = choix.langue === "tn", dir = ar ? "rtl" : "ltr";
-  const L = (fr, a, t = fr) => ar ? a : tn ? t : fr;
+  const L = (fr, a, t = fr) => ar ? a : tn ? t : fr;   // tunisien : textes de l'image en français (naturel, sans chiffres « arabizi »)
   const lieu = esc(lieuDe(choix, D)), titre = esc(titreLieu(choix, D)), credit = texteCredit(fond) ? `<span class="cr">${esc(texteCredit(fond))}</span>` : "";
   const fonts = `https://fonts.googleapis.com/css2?family=${encodeURIComponent(pLat).replace(/%20/g, "+")}:wght@500;700;800&family=${encodeURIComponent(pAr).replace(/%20/g, "+")}:wght@500;700;800&display=swap`;
   const tete = `<!doctype html><html lang="${ar ? "ar" : "fr"}" dir="${dir}"><head><meta charset="utf-8"><link rel="stylesheet" href="${fonts}"><style>
@@ -524,7 +531,8 @@ body{background:${fondC};color:${texte};font-family:"${ar ? pAr : pLat}","${ar ?
 .haut{position:absolute;left:90px;right:90px;top:150px}
 </style></head><body dir="${dir}">`;
   const qui = `<div class="qui"><span class="avatar">M</span><span>Mon agent</span><span class="en"></span></div>`;
-  const lab = L("Question à Mon agent", "سؤال لوكيلي", "Sou2el l Mon agent");
+  // étiquette au-dessus du titre (29/11/2026, Ahmed : « Sou2el l Mon agent » sonnait faux) : phrase naturelle, 4 mots au plus, sans chiffres « arabizi »
+  const lab = L("Question à Mon agent", "سؤال لوكيلي");
   const imgs = fond.type === "photo" ? `<img class="ph" src="${esc(fond.fichier)}" alt="">`
     : fond.type === "carte" ? fond.tuiles.map(t => `<img class="tu" src="${t.src}" style="left:${t.x}px;top:${t.y}px;width:256px;height:256px" alt="">`).join("") : "";
   let ouv;
@@ -543,21 +551,21 @@ body{background:${fondC};color:${texte};font-family:"${ar ? pAr : pLat}","${ar ?
 .bulle{border-bottom-left-radius:14px}[dir=rtl] .bulle{border-bottom-left-radius:56px;border-bottom-right-radius:14px}
 .credit{top:1220px;color:${clair};z-index:2;opacity:.95}.pied{position:absolute;bottom:110px;left:90px;right:90px;font-size:38px;font-weight:700;opacity:.8}</style>
 <div class="cadre">${imgs}</div><div class="credit" style="top:110px;left:100px;right:100px">${credit}</div><div class="bulle"><div class="lab">${esc(lab)}</div><div class="grand">${titre}</div></div><div class="av2"><span class="avatar">M</span></div>
-<div class="pied">Mon agent · ${esc(L("répond", "يجاوب", "yjeweb"))}</div>`;
+<div class="pied">Mon agent · ${esc(L("répond", "يجاوب"))}</div>`;
 
-  const unite = choix.tr === "v" ? L("DT", "د") : L("DT / mois", "د / الشهر", "DT / chhar");
+  const unite = choix.tr === "v" ? L("DT", "د") : L("DT / mois", "د / الشهر");
   const milieu = [];
-  milieu.push(["compte", 2.4, `<div class="haut">${qui}</div><div class="milieu"><div class="mot">${esc(L("J'ai trouvé", "لقيت", "L9it"))}</div>
-<div class="chiffre">${nb(rep.n)}</div><div class="mot">${esc(L("annonces", "إعلان", "annonces"))}</div><div class="sous"><span class="pastille">${lieu}</span></div></div>`]);
-  if (rep.min !== null) milieu.push(["prix", 2.4, `<div class="haut">${qui}</div><div class="milieu"><div class="mot">${esc(L("À partir de", "ابتداءً من", "Men"))}</div>
+  milieu.push(["compte", 2.4, `<div class="haut">${qui}</div><div class="milieu"><div class="mot">${esc(L("J'ai trouvé", "لقيت"))}</div>
+<div class="chiffre">${nb(rep.n)}</div><div class="mot">${esc(L("annonces", "إعلان"))}</div><div class="sous"><span class="pastille">${lieu}</span></div></div>`]);
+  if (rep.min !== null) milieu.push(["prix", 2.4, `<div class="haut">${qui}</div><div class="milieu"><div class="mot">${esc(L("À partir de", "ابتداءً من"))}</div>
 <div class="chiffre" style="font-size:${nb(rep.min).length > 7 ? 200 : 250}px">${nb(rep.min)}</div><div class="mot">${esc(unite)}</div>
-${rep.q1 !== null ? `<div class="sous">${esc(L(`la moitié entre ${nb(rep.q1)} et ${nb(rep.q3)}`, `النصف بين ${nb(rep.q1)} و ${nb(rep.q3)}`, `nos bin ${nb(rep.q1)} w ${nb(rep.q3)}`))}</div>` : ""}</div>`]);
-  if (rep.top.length >= 2) milieu.push(["quartiers", 2.4, `<div class="haut">${qui}</div><div class="milieu"><div class="mot">${esc(L("Surtout à", "خاصة في", "Akther fi"))}</div>
-${rep.top.slice(0, 2).map(x => `<div class="mot" style="color:${accent};font-size:96px;margin-top:26px">${esc(x[0])}</div><div class="sous" style="margin-top:6px">${nb(x[1])} ${esc(L("annonces", "إعلان", "annonces"))}</div>`).join("")}</div>`]);
+${rep.q1 !== null ? `<div class="sous">${esc(L(`la moitié entre ${nb(rep.q1)} et ${nb(rep.q3)}`, `النصف بين ${nb(rep.q1)} و ${nb(rep.q3)}`))}</div>` : ""}</div>`]);
+  if (rep.top.length >= 2) milieu.push(["quartiers", 2.4, `<div class="haut">${qui}</div><div class="milieu"><div class="mot">${esc(L("Surtout à", "خاصة في"))}</div>
+${rep.top.slice(0, 2).map(x => `<div class="mot" style="color:${accent};font-size:96px;margin-top:26px">${esc(x[0])}</div><div class="sous" style="margin-top:6px">${nb(x[1])} ${esc(L("annonces", "إعلان"))}</div>`).join("")}</div>`]);
   // ordre des scènes du milieu : il tourne d'un jour à l'autre (règle § 49)
   const ordres = [[0, 1, 2], [1, 0, 2], [0, 2, 1], [2, 0, 1], [1, 2, 0], [2, 1, 0]];
   const ordre = ordres[n % ordres.length].filter(i => i < milieu.length);
-  const fin = `<div class="haut">${qui}</div><div class="milieu" style="top:600px"><div class="mot" style="font-size:110px">${esc(L("Posez votre question", "اطرح سؤالك", "Es2el sou2alek"))}</div>
+  const fin = `<div class="haut">${qui}</div><div class="milieu" style="top:600px"><div class="mot" style="font-size:110px">${esc(L("Posez votre question", "اطرح سؤالك"))}</div>
 <div class="sous" style="margin-top:50px"><span class="pastille" style="background:${accent};color:${fondC};border-color:${accent};font-size:44px">monagent.clicvia.com</span></div>
 <div class="sous">français · عربي · tounsi</div></div><div class="credit" style="bottom:80px">${credit}</div>`;
   const page = c => tete + c + "</body></html>";
