@@ -34,14 +34,14 @@ def faux(chemin, site, **p):
         return {"data": [{"name": "views", "total_value": {"value": 120}}]}
     if chemin.endswith("/video_insights"):
         return {"data": [{"name": "blue_reels_play_count", "values": [{"value": 40 if "111" in chemin else 7}]}]}
-    if chemin == "9_333/insights":
-        return {"data": [{"name": "post_impressions_unique", "values": [{"value": 15}]}]}
+    if chemin == "9_333/insights":           # Meta a renommé la statistique : la 1re est refusée, la suivante est lue
+        return {"erreur": "400"} if p.get("metric") == "post_impressions_unique" else {"data": [{"name": p["metric"], "values": [{"value": 15}]}]}
     return {"erreur": "404"}
 
 
 P = S.vues_publications(MEM, faux, {"immobilier": "IGI", "monagent": None}, aujourdhui="2026-11-30")
 v = {(p["robot"], p["reseau"]): p["vues"] for p in P}
-check("vues : Reel Instagram (lien -> id du compte -> views), Reel Facebook (lectures), publication de lien (personnes touchées) ; vieille publication ignorée",
+check("vues : Reel Instagram (lien -> id du compte -> views), Reel Facebook (lectures), publication de lien (nom de statistique de secours) ; vieille publication ignorée",
       v == {("reels", "instagram"): 120, ("reels", "facebook"): 40, ("monagent-post", "facebook"): 7, ("facebook", "facebook"): 15})
 check("vues : chaque ligne garde site, format, mise en page, lieu et créneau (jointure avec la mémoire commune)",
       all(set(p) >= {"robot", "site", "date", "creneau", "format", "mise", "lieu", "reseau", "vues"} for p in P) and P[0]["format"] == "carte")

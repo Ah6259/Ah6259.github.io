@@ -136,6 +136,22 @@ ICI = pathlib.Path(__file__).resolve().parent
 MEMOIRE_RESEAUX = ICI.parent / "donnees" / "reseaux"
 
 
+# Meta change le nom de ses statistiques (29/11/2026 : « post_impressions_unique » refusé, « must be a valid insights metric ») : plusieurs noms
+# essayés dans l'ordre, le premier lu gagne ; aucune lue = publication sans chiffre (jamais 0 inventé)
+METRIQUES = {"instagram": ["views", "plays", "reach"], "facebook_reel": ["blue_reels_play_count", "fb_reels_total_plays", "post_video_views"],
+             "facebook_post": ["post_impressions_unique", "post_media_view", "post_total_media_view_unique"]}
+
+
+def premiere(lire_api, chemin, site, noms):
+    for nom in noms:
+        ins = lire_api(chemin, site, metric=nom)
+        if "erreur" not in ins:
+            v = valeur(ins, nom)
+            if isinstance(v, (int, float)):
+                return v
+    return None
+
+
 def vues_publications(memoire, lire_api, comptes_ig, jours=60, aujourdhui=None):
     """memoire : entrées de la mémoire commune ; lire_api(chemin, site, **p) -> dict ; comptes_ig : {site: id Instagram}.
     Renvoie [{robot, site, date, creneau, format, mise, lieu, reseau, vues}] (une ligne par publication et par réseau, vues lues seulement)."""
@@ -158,18 +174,12 @@ def vues_publications(memoire, lire_api, comptes_ig, jours=60, aujourdhui=None):
             if reseau == "instagram":
                 trouve = perm.get((x.get("lien") or "").rstrip("/"))
                 if trouve:
-                    ins = lire_api(f"{trouve[0]}/insights", trouve[1], metric="views")
-                    v = None if "erreur" in ins else valeur(ins, "views")
-                    if v is None:
-                        ins = lire_api(f"{trouve[0]}/insights", trouve[1], metric="plays")
-                        v = None if "erreur" in ins else valeur(ins, "plays")
+                    v = premiere(lire_api, f"{trouve[0]}/insights", trouve[1], METRIQUES["instagram"])
             elif reseau == "facebook" and x.get("id"):
-                if "_" in str(x["id"]):            # publication (lien ou photo) : personnes touchées
-                    ins = lire_api(f"{x['id']}/insights", e.get("site"), metric="post_impressions_unique")
-                    v = None if "erreur" in ins else valeur(ins, "post_impressions_unique")
+                if "_" in str(x["id"]):            # publication (lien ou photo) : personnes touchées / vues
+                    v = premiere(lire_api, f"{x['id']}/insights", e.get("site"), METRIQUES["facebook_post"])
                 else:                              # Reel Facebook : lectures
-                    ins = lire_api(f"{x['id']}/video_insights", e.get("site"), metric="blue_reels_play_count")
-                    v = None if "erreur" in ins else valeur(ins, "blue_reels_play_count")
+                    v = premiere(lire_api, f"{x['id']}/video_insights", e.get("site"), METRIQUES["facebook_reel"])
             if isinstance(v, (int, float)):
                 sortie.append({**base, "reseau": reseau, "vues": int(v)})
     return sortie
@@ -211,6 +221,9 @@ def enregistrer():
     res = resume_semaine(posts)
     ecr("resume-semaine.json", res)
     print(f"\n== Vues par publication (mémoire commune) : {len(posts)} lues sur {sum(len(e.get('reseaux') or {}) for e in memoire)} publications-réseaux")
+    if not posts:
+        print("   AUCUNE vue lue : le jeton n'a sans doute pas les autorisations de statistiques (read_insights, instagram_manage_insights,"
+              " pages_read_engagement) — geste d'Ahmed PUB.1b (GERER SANS CLAUDE / portail et facebook, § 3 ter) ; les robots gardent des poids égaux")
     for site, rs in res["sites"].items():
         for reseau, r in rs.items():
             print(f"   {site} / {reseau} : {r['publications']} publications cette semaine, {r['vues']} vues (médiane {r['mediane']})"
