@@ -1,29 +1,29 @@
 {
-"maj": "2026-11-29",
+"maj": "2026-11-30",
 "semaine": [
-"2026-11-22",
-"2026-11-28"
+"2026-11-23",
+"2026-11-29"
 ],
 "sites": {
 "monagent": {
 "instagram": {
-"publications": 7,
-"vues": 47,
-"mediane": 4,
+"publications": 6,
+"vues": 21,
+"mediane": 3,
 "par_format": {
 "conversation": {
-"publications": 7,
-"mediane": 4
+"publications": 6,
+"mediane": 3
 }
 }
 },
 "facebook": {
-"publications": 7,
+"publications": 6,
 "vues": 2,
 "mediane": 0,
 "par_format": {
 "conversation": {
-"publications": 7,
+"publications": 6,
 "mediane": 0
 }
 }
@@ -31,21 +31,21 @@
 },
 "immobilier": {
 "instagram": {
-"publications": 12,
-"vues": 191,
-"mediane": 12,
+"publications": 11,
+"vues": 174,
+"mediane": 10,
 "par_format": {
 "classement": {
 "publications": 1,
-"mediane": 16
+"mediane": 17
 },
 "duel": {
 "publications": 3,
-"mediane": 9
+"mediane": 10
 },
 "fiches": {
-"publications": 4,
-"mediane": 5
+"publications": 3,
+"mediane": 3
 },
 "photo": {
 "publications": 4,
@@ -54,8 +54,8 @@
 }
 },
 "facebook": {
-"publications": 12,
-"vues": 26,
+"publications": 11,
+"vues": 24,
 "mediane": 2,
 "par_format": {
 "classement": {
@@ -67,7 +67,7 @@
 "mediane": 2
 },
 "fiches": {
-"publications": 4,
+"publications": 3,
 "mediane": 1
 },
 "photo": {
