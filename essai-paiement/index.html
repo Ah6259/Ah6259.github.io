@@ -30,7 +30,7 @@ h2.apres{background:#0F7A48}
 .aide-une[open]>summary{animation:none}
 @media (prefers-reduced-motion:reduce){.aide-une>summary{animation:none}}
 .btn-appli{display:inline-flex;flex-direction:column;align-items:center;gap:4px;padding:6px 8px 5px;border-radius:14px;background:#fff;border:2px solid var(--p,#1F5FA8);box-shadow:0 3px 0 var(--p,#1F5FA8),0 4px 10px rgba(0,0,0,.18);text-decoration:none;transition:transform .08s,box-shadow .08s}
-.btn-appli img{width:44px;height:44px;border-radius:10px;display:block}
+.btn-appli img{width:56px;height:56px;border-radius:12px;display:block}
 .btn-appli span{font-size:13px;font-weight:800;color:#1A4F8C;line-height:1}
 .btn-appli:active{transform:translateY(3px);box-shadow:0 0 0 var(--p,#1F5FA8),0 1px 4px rgba(0,0,0,.18)}
 </style>
@@ -44,6 +44,7 @@ h2.apres{background:#0F7A48}
 <ul>
 <li>Un « ? » jaune juste à côté de chaque logo (D17 et IZI). Il montre seulement l'écran de cette application.</li>
 <li>Sur iPhone, les mêmes logos ouvrent l'App Store tout seuls.</li>
+<li>Les logos complets des deux applications (« D17 DIGIPOSTBANK » et « izi ZITOUNA PAYMENT »), un peu plus grands.</li>
 <li>Chaque logo devient un vrai bouton : relief, ombre et « Ouvrir › » écrit dessous ; il s'enfonce quand on le touche.</li>
 </ul>
 <b class="moins">Supprimé</b>
@@ -66,8 +67,8 @@ h2.apres{background:#0F7A48}
 <div class="paie"><ol class="paie-etapes">
 <li>Ouvrez l'application :
 <div class="applis2">
-<span class="appli-groupe"><a class="btn-appli" data-app="d17" href="https://play.google.com/store/apps/details?id=tn.mobipost" target="_blank" rel="noopener noreferrer"><img src="https://code.clicvia.com/assets/paiement/d17.png" alt="D17" width="44" height="44"><span>Ouvrir ›</span></a><details class="aide-une" data-aide="d17"><summary title="Comment payer avec D17">?</summary></details></span>
-<span class="appli-groupe"><a class="btn-appli" data-app="izi" href="https://play.google.com/store/apps/details?id=tn.izi.consumer" target="_blank" rel="noopener noreferrer"><img src="https://code.clicvia.com/assets/paiement/izi.png" alt="IZI" width="44" height="44"><span>Ouvrir ›</span></a><details class="aide-une" data-aide="izi"><summary title="Comment payer avec IZI">?</summary></details></span>
+<span class="appli-groupe"><a class="btn-appli" data-app="d17" href="https://play.google.com/store/apps/details?id=tn.mobipost" target="_blank" rel="noopener noreferrer"><img src="d17.png" alt="D17" width="44" height="44"><span>Ouvrir ›</span></a><details class="aide-une" data-aide="d17"><summary title="Comment payer avec D17">?</summary></details></span>
+<span class="appli-groupe"><a class="btn-appli" data-app="izi" href="https://play.google.com/store/apps/details?id=tn.izi.consumer" target="_blank" rel="noopener noreferrer"><img src="izi.png" alt="IZI" width="44" height="44"><span>Ouvrir ›</span></a><details class="aide-une" data-aide="izi"><summary title="Comment payer avec IZI">?</summary></details></span>
 </div>
 <div class="aide-zone" id="aide-zone"></div>
 </li>
