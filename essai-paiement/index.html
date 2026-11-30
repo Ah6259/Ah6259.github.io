@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="fr" translate="no">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Essai : étape de paiement, avant et après</title>
+<link rel="stylesheet" href="https://code.clicvia.com/assets/style.css?v=20261130a">
+<style>
+body{padding:16px;max-width:560px;margin:0 auto}
+h1{font-size:21px;margin:4px 0 10px}
+h2.cmp{font-size:18px;margin:26px 0 6px;padding:8px 12px;border-radius:10px;color:#fff}
+h2.avant{background:#6B7785}
+h2.apres{background:#0F7A48}
+.changes{background:var(--p-tres-clair,#EEF3F8);border-radius:12px;padding:10px 14px;font-size:15px;line-height:1.5}
+.changes b.plus{color:#0F7A48}.changes b.moins{color:#B23A29}
+.changes ul{margin:4px 0 8px;padding-inline-start:20px}
+/* Proposition : un « ? » à côté de chaque logo */
+.appli-groupe{display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap}
+.applis2{display:flex;flex-wrap:wrap;gap:14px;margin-top:6px}
+.aide-une{display:inline-block}
+.aide-une>summary{list-style:none;cursor:pointer;width:26px;height:26px;border-radius:50%;background:#F2B33D;color:#14202E;font-weight:800;display:inline-grid;place-items:center}
+.aide-une>summary::-webkit-details-marker{display:none}
+.aide-une>summary::after,.aide-une>summary::before{content:none!important}
+.aide-image{margin-top:8px}
+.aide-image img{width:100%;max-width:260px;height:auto;border-radius:12px;border:1px solid #E1E7EE;display:block}
+.aide-zone:empty{display:none}
+</style>
+</head>
+<body>
+<h1>Étape de paiement : aujourd'hui et ma proposition</h1>
+<p>Page d'essai (exemple : Pass à 19 DT, code ABCD-EF23). Ne payez rien.</p>
+
+<div class="changes">
+<b class="plus">Ajouté</b>
+<ul>
+<li>Un « ? » jaune juste à côté de chaque logo (D17 et IZI). Il montre seulement l'écran de cette application.</li>
+<li>Sur iPhone, les mêmes logos ouvrent l'App Store tout seuls.</li>
+</ul>
+<b class="moins">Supprimé</b>
+<ul>
+<li>La ligne « Sur iPhone : D17 · IZI » (les logos le font déjà).</li>
+<li>La longue phrase « Dans D17 : Transfert d'argent puis Transfert rapide… » (l'image du « ? » le montre).</li>
+<li>Le « ? » sous le montant, qui montrait les deux applications à la fois.</li>
+</ul>
+<b>Inchangé</b> : le numéro, le montant, le motif, le bouton WhatsApp et la phrase de confiance.
+</div>
+
+<h2 class="cmp avant">AUJOURD'HUI (sur les 8 sites)</h2>
+<div class="paie"><ol class="paie-etapes">
+<li>Ouvrez l'application : <span class="applis"><a class="appli-btn" href="https://play.google.com/store/apps/details?id=tn.mobipost" target="_blank" rel="noopener noreferrer"><img src="https://code.clicvia.com/assets/paiement/d17.png" alt="D17" width="44" height="44"></a><a class="appli-btn" href="https://play.google.com/store/apps/details?id=tn.izi.consumer" target="_blank" rel="noopener noreferrer"><img src="https://code.clicvia.com/assets/paiement/izi.png" alt="IZI" width="44" height="44"></a></span><br><span class="petit">Sur iPhone : <a class="appli" href="https://apps.apple.com/tn/app/digipostbank-d17/id1475640303" target="_blank" rel="noopener noreferrer">D17</a> · <a class="appli" href="https://apps.apple.com/tn/app/izi/id1603653941" target="_blank" rel="noopener noreferrer">IZI</a></span></li>
+<li>Dans D17 : « Transfert d’argent » puis « Transfert rapide ». Dans IZI : « Transfert ». Tapez le numéro <strong><bdi dir="ltr">24 321 390</bdi></strong>.<br>Montant : <strong>19 DT</strong><details class="aide-transfert"><summary title="Voir comment faire">?</summary><div class="aide-images"><figure><img src="https://code.clicvia.com/assets/paiement/transfert-d17.svg" alt="Exemple D17" width="240" height="300"><figcaption>D17</figcaption></figure><figure><img src="https://code.clicvia.com/assets/paiement/transfert-izi.svg" alt="Exemple IZI" width="240" height="300"><figcaption>IZI</figcaption></figure></div></details></li>
+<li>Motif : <strong><bdi dir="ltr">ABCD-EF23</bdi></strong> (votre numéro de commande). Puis envoyez la capture du paiement par WhatsApp (bouton vert).</li>
+</ol><p class="paie-confiance">Vous payez directement dans l'application officielle de La Poste Tunisienne (D17) ou de Zitouna Paiement (IZI) : nous ne voyons jamais vos codes.</p></div>
+
+<h2 class="cmp apres">PROPOSITION</h2>
+<div class="paie"><ol class="paie-etapes">
+<li>Ouvrez l'application :
+<div class="applis2">
+<span class="appli-groupe"><a class="appli-btn" data-app="d17" href="https://play.google.com/store/apps/details?id=tn.mobipost" target="_blank" rel="noopener noreferrer"><img src="https://code.clicvia.com/assets/paiement/d17.png" alt="D17" width="44" height="44"></a><details class="aide-une" data-aide="d17"><summary title="Comment payer avec D17">?</summary></details></span>
+<span class="appli-groupe"><a class="appli-btn" data-app="izi" href="https://play.google.com/store/apps/details?id=tn.izi.consumer" target="_blank" rel="noopener noreferrer"><img src="https://code.clicvia.com/assets/paiement/izi.png" alt="IZI" width="44" height="44"></a><details class="aide-une" data-aide="izi"><summary title="Comment payer avec IZI">?</summary></details></span>
+</div>
+<div class="aide-zone" id="aide-zone"></div>
+</li>
+<li>Faites un transfert au numéro <strong><bdi dir="ltr">24 321 390</bdi></strong>.<br>Montant : <strong>19 DT</strong></li>
+<li>Motif : <strong><bdi dir="ltr">ABCD-EF23</bdi></strong> (votre numéro de commande). Puis envoyez la capture du paiement par WhatsApp (bouton vert).</li>
+</ol><p class="paie-confiance">Vous payez directement dans l'application officielle de La Poste Tunisienne (D17) ou de Zitouna Paiement (IZI) : nous ne voyons jamais vos codes.</p></div>
+
+<script>
+(function () {
+  var ios = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  if (ios) {
+    document.querySelector('[data-app="d17"]').href = "https://apps.apple.com/tn/app/digipostbank-d17/id1475640303";
+    document.querySelector('[data-app="izi"]').href = "https://apps.apple.com/tn/app/izi/id1603653941";
+  }
+  var zone = document.getElementById("aide-zone");
+  var noms = { d17: "D17", izi: "IZI" };
+  document.querySelectorAll(".aide-une").forEach(function (d) {
+    d.addEventListener("toggle", function () {
+      if (d.open) {
+        document.querySelectorAll(".aide-une").forEach(function (x) { if (x !== d) x.open = false; });
+        var a = d.getAttribute("data-aide");
+        zone.innerHTML = '<figure class="aide-image" style="margin:8px 0 0"><img src="https://code.clicvia.com/assets/paiement/transfert-' + a + '.svg" alt="Comment payer avec ' + noms[a] + '" width="240" height="300"><figcaption style="font-weight:800;font-size:13px">' + noms[a] + '</figcaption></figure>';
+      } else if (!document.querySelector(".aide-une[open]")) {
+        zone.innerHTML = "";
+      }
+    });
+  });
+})();
+</script>
+</body>
+</html>
