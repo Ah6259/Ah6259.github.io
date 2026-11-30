@@ -16,10 +16,10 @@ h2.apres{background:#0F7A48}
 .changes b.plus{color:#0F7A48}.changes b.moins{color:#B23A29}
 .changes ul{margin:4px 0 8px;padding-inline-start:20px}
 /* Proposition : un « ? » à côté de chaque logo */
-.appli-groupe{display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap}
-.applis2{display:grid;grid-template-columns:repeat(2,max-content);gap:12px 18px;margin-top:8px}
-.aide-une{display:inline-block}
-.aide-une>summary{list-style:none;cursor:pointer;box-sizing:border-box;width:30px;height:30px;padding:0;margin:0;gap:0;border-radius:50%;background:#F2B33D;color:#14202E;font-weight:800;font-size:17px;line-height:1;display:flex;align-items:center;justify-content:center;text-align:center}
+.appli-groupe{position:relative;display:block}
+.applis2{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:10px;max-width:300px}
+.aide-une{position:absolute;top:-9px;right:-7px;z-index:2}
+.aide-une>summary{list-style:none;cursor:pointer;box-sizing:border-box;width:24px;height:24px;padding:0;margin:0;gap:0;border-radius:50%;background:#F2B33D;color:#14202E;font-weight:800;font-size:14px;box-shadow:0 0 0 2px #fff;line-height:1;display:flex;align-items:center;justify-content:center;text-align:center}
 .aide-une>summary::-webkit-details-marker{display:none}
 .aide-une>summary::after,.aide-une>summary::before{content:none!important}
 .aide-image{margin-top:8px}
@@ -29,9 +29,9 @@ h2.apres{background:#0F7A48}
 @keyframes attire{0%{box-shadow:0 0 0 0 rgba(242,179,61,.75);transform:scale(1)}35%{transform:scale(1.15)}70%{box-shadow:0 0 0 12px rgba(242,179,61,0);transform:scale(1)}100%{box-shadow:0 0 0 0 rgba(242,179,61,0)}}
 .aide-une[open]>summary{animation:none}
 @media (prefers-reduced-motion:reduce){.aide-une>summary{animation:none}}
-.btn-appli{display:inline-flex;flex-direction:column;align-items:center;gap:4px;padding:6px 8px 5px;border-radius:14px;background:#fff;border:2px solid var(--p,#1F5FA8);box-shadow:0 3px 0 var(--p,#1F5FA8),0 4px 10px rgba(0,0,0,.18);text-decoration:none;transition:transform .08s,box-shadow .08s}
-.btn-appli img{width:56px;height:56px;border-radius:12px;display:block}
-.btn-appli span{font-size:13px;font-weight:800;color:#1A4F8C;line-height:1}
+.btn-appli{display:flex;flex-direction:column;align-items:center;gap:3px;padding:5px 3px 4px;border-radius:14px;background:#fff;border:2px solid var(--p,#1F5FA8);box-shadow:0 3px 0 var(--p,#1F5FA8),0 4px 10px rgba(0,0,0,.18);text-decoration:none;transition:transform .08s,box-shadow .08s}
+.btn-appli img{width:100%;max-width:52px;height:auto;aspect-ratio:1;border-radius:10px;display:block}
+.btn-appli span{font-size:11.5px;white-space:nowrap;font-weight:800;color:#1A4F8C;line-height:1}
 .btn-appli:active{transform:translateY(3px);box-shadow:0 0 0 var(--p,#1F5FA8),0 1px 4px rgba(0,0,0,.18)}
 </style>
 </head>
@@ -44,6 +44,7 @@ h2.apres{background:#0F7A48}
 <ul>
 <li>Un « ? » jaune juste à côté de chaque logo (D17 et IZI). Il montre seulement l'écran de cette application.</li>
 <li>Sur iPhone, les mêmes logos ouvrent l'App Store tout seuls.</li>
+<li>Les 4 boutons sur une seule ligne ; le « ? » est posé sur le coin du logo.</li>
 <li>Deux nouveaux moyens de paiement : <b>Flouci</b> et <b>Wafacash</b> (4 en tout).</li>
 <li>Les logos complets des applications (« D17 DIGIPOSTBANK » et « izi ZITOUNA PAYMENT »), un peu plus grands.</li>
 <li>Chaque logo devient un vrai bouton : relief, ombre et « Ouvrir › » écrit dessous ; il s'enfonce quand on le touche.</li>
@@ -68,11 +69,11 @@ h2.apres{background:#0F7A48}
 <div class="paie"><ol class="paie-etapes">
 <li>Ouvrez l'application :
 <div class="applis2">
-<span class="appli-groupe"><a class="btn-appli" data-app="d17" href="https://play.google.com/store/apps/details?id=tn.mobipost" target="_blank" rel="noopener noreferrer"><img src="d17.png" alt="D17" width="44" height="44"><span>Ouvrir ›</span></a><details class="aide-une" data-aide="d17"><summary title="Comment payer avec D17">?</summary></details></span>
-<span class="appli-groupe"><a class="btn-appli" data-app="izi" href="https://play.google.com/store/apps/details?id=tn.izi.consumer" target="_blank" rel="noopener noreferrer"><img src="izi.png" alt="IZI" width="44" height="44"><span>Ouvrir ›</span></a><details class="aide-une" data-aide="izi"><summary title="Comment payer avec IZI">?</summary></details></span>
+<span class="appli-groupe"><a class="btn-appli" data-app="d17" href="https://play.google.com/store/apps/details?id=tn.mobipost" target="_blank" rel="noopener noreferrer"><img src="d17.webp" alt="D17" width="44" height="44"><span>Ouvrir ›</span></a><details class="aide-une" data-aide="d17"><summary title="Comment payer avec D17">?</summary></details></span>
+<span class="appli-groupe"><a class="btn-appli" data-app="izi" href="https://play.google.com/store/apps/details?id=tn.izi.consumer" target="_blank" rel="noopener noreferrer"><img src="izi.webp" alt="IZI" width="44" height="44"><span>Ouvrir ›</span></a><details class="aide-une" data-aide="izi"><summary title="Comment payer avec IZI">?</summary></details></span>
 
-<span class="appli-groupe"><a class="btn-appli" data-app="flouci" href="https://play.google.com/store/apps/details?id=com.kaoun.flouci" target="_blank" rel="noopener noreferrer"><img src="flouci.png" alt="Flouci" width="44" height="44"><span>Ouvrir ›</span></a></span>
-<span class="appli-groupe"><a class="btn-appli" data-app="wafacash" href="https://play.google.com/store/apps/details?id=com.b3g.wafacash.jibi" target="_blank" rel="noopener noreferrer"><img src="wafacash.png" alt="Wafacash" width="44" height="44"><span>Ouvrir ›</span></a></span>
+<span class="appli-groupe"><a class="btn-appli" data-app="flouci" href="https://play.google.com/store/apps/details?id=com.kaoun.flouci" target="_blank" rel="noopener noreferrer"><img src="flouci.webp" alt="Flouci" width="44" height="44"><span>Ouvrir ›</span></a></span>
+<span class="appli-groupe"><a class="btn-appli" data-app="wafacash" href="https://play.google.com/store/apps/details?id=com.b3g.wafacash.jibi" target="_blank" rel="noopener noreferrer"><img src="wafacash.webp" alt="Wafacash" width="44" height="44"><span>Ouvrir ›</span></a></span>
 </div>
 <div class="aide-zone" id="aide-zone"></div>
 </li>
