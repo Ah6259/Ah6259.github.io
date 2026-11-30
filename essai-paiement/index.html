@@ -4,30 +4,71 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>Essai : ouvrir D17 et IZI</title>
+<title>Essai : payer avec D17 ou IZI</title>
 <style>
-body{font-family:system-ui,sans-serif;margin:0;padding:16px;background:#F7F7F9;color:#1E2A30}
-h1{font-size:20px} h2{font-size:17px;margin-top:28px}
-a.b{display:block;margin:10px 0;padding:14px;border-radius:10px;text-align:center;font-weight:700;text-decoration:none;color:#fff;background:#1F5FA8}
-a.b.izi{background:#0F7A48} p{font-size:14px;line-height:1.4}
+body{font-family:system-ui,sans-serif;margin:0;padding:16px;background:#F7F7F9;color:#1E2A30;max-width:520px}
+h1{font-size:20px} p{font-size:15px;line-height:1.45}
+.etape{background:#fff;border:1px solid #DDE3E8;border-radius:12px;padding:14px;margin:12px 0}
+.num{display:inline-block;width:26px;height:26px;border-radius:50%;background:#1F5FA8;color:#fff;text-align:center;line-height:26px;font-weight:700;margin-inline-end:6px}
+.apps{display:flex;gap:10px;margin-top:10px}
+.apps a{flex:1;display:block;padding:13px 8px;border-radius:10px;text-align:center;font-weight:700;text-decoration:none;color:#fff;background:#1F5FA8}
+.apps a.izi{background:#0F7A48}
+.ligne{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0;border-top:1px solid #EEF1F4}
+.ligne:first-of-type{border-top:0}
+.val{font-size:18px;font-weight:700;direction:ltr}
+.lib{font-size:13px;color:#506878}
+button.copier{border:1px solid #1F5FA8;background:#fff;color:#1F5FA8;border-radius:8px;padding:9px 14px;font-weight:700;font-size:15px;min-width:92px}
+button.copier.ok{background:#0F7A48;border-color:#0F7A48;color:#fff}
+.aide{font-size:13px;color:#506878}
+@media (prefers-color-scheme:dark){body{background:#12181C;color:#E6EDF1}.etape{background:#1B2329;border-color:#2C3840}button.copier{background:#1B2329;color:#8FC1F0;border-color:#8FC1F0}.lib,.aide{color:#9FB2BE}.ligne{border-color:#2C3840}}
 </style>
 </head>
 <body>
-<h1>Essai : ouvrir D17 et IZI depuis un site</h1>
-<p>Touchez chaque bouton, puis revenez ici. Notez pour chacun ce qui s'est passé : l'application s'ouvre, Google Play s'ouvre, ou rien.</p>
+<h1>Essai : payer avec D17 ou IZI</h1>
+<p>Exemple pour un Pass à 19 DT, code de commande ABCD-EF23 (essai : ne payez rien).</p>
 
-<h2>1. Téléphone Android</h2>
-<a class="b" href="intent://#Intent;package=tn.mobipost;S.browser_fallback_url=https%3A%2F%2Fplay.google.com%2Fstore%2Fapps%2Fdetails%3Fid%3Dtn.mobipost;end">A — Ouvrir D17</a>
-<a class="b izi" href="intent://#Intent;package=tn.izi.consumer;S.browser_fallback_url=https%3A%2F%2Fplay.google.com%2Fstore%2Fapps%2Fdetails%3Fid%3Dtn.izi.consumer;end">B — Ouvrir IZI</a>
+<div class="etape">
+<span class="num">1</span><b>Ouvrez votre application</b>
+<div class="apps">
+<a data-app="d17" href="https://play.google.com/store/apps/details?id=tn.mobipost">Ouvrir D17</a>
+<a data-app="izi" class="izi" href="https://play.google.com/store/apps/details?id=tn.izi.consumer">Ouvrir IZI</a>
+</div>
+<p class="aide" id="aide-app">Si vous avez déjà l'application, touchez « Ouvrir » sur la page qui s'affiche.</p>
+</div>
 
-<h2>1 bis. Android, 2e façon</h2>
-<a class="b" href="intent:#Intent;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;package=tn.mobipost;S.browser_fallback_url=https%3A%2F%2Fplay.google.com%2Fstore%2Fapps%2Fdetails%3Fid%3Dtn.mobipost;end">A2 — Ouvrir D17</a>
-<a class="b izi" href="intent:#Intent;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;package=tn.izi.consumer;S.browser_fallback_url=https%3A%2F%2Fplay.google.com%2Fstore%2Fapps%2Fdetails%3Fid%3Dtn.izi.consumer;end">B2 — Ouvrir IZI</a>
-<a class="b" href="market://launch?id=tn.mobipost">A3 — Ouvrir D17</a>
-<a class="b izi" href="market://launch?id=tn.izi.consumer">B3 — Ouvrir IZI</a>
+<div class="etape">
+<span class="num">2</span><b>Copiez, puis collez dans l'application</b>
+<div class="ligne"><div><div class="lib">Numéro</div><div class="val">24 321 390</div></div><button class="copier" data-copie="24321390">Copier</button></div>
+<div class="ligne"><div><div class="lib">Montant</div><div class="val">19 DT</div></div><button class="copier" data-copie="19">Copier</button></div>
+<div class="ligne"><div><div class="lib">Motif : votre code</div><div class="val">ABCD-EF23</div></div><button class="copier" data-copie="ABCD-EF23">Copier</button></div>
+</div>
 
-<h2>2. iPhone</h2>
-<a class="b" href="https://apps.apple.com/tn/app/digipostbank-d17/id1475640303">C — D17 sur l'App Store</a>
-<a class="b izi" href="https://apps.apple.com/tn/app/izi/id1603653941">D — IZI sur l'App Store</a>
+<div class="etape">
+<span class="num">3</span><b>Envoyez la capture du reçu sur WhatsApp</b>
+<p class="aide">(Sur le vrai site : bouton vert « J'ai payé : envoyer la capture du reçu ».)</p>
+</div>
+
+<script>
+(function(){
+  var ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
+  if(ios){
+    document.querySelector('[data-app="d17"]').href="https://apps.apple.com/tn/app/digipostbank-d17/id1475640303";
+    document.querySelector('[data-app="izi"]').href="https://apps.apple.com/tn/app/izi/id1603653941";
+    document.getElementById("aide-app").textContent="Si vous avez déjà l'application, touchez « Ouvrir » sur la page de l'App Store.";
+  }
+  function copier(t){
+    if(navigator.clipboard&&window.isSecureContext){return navigator.clipboard.writeText(t);}
+    return new Promise(function(ok,ko){var z=document.createElement("textarea");z.value=t;z.setAttribute("readonly","");z.style.position="fixed";z.style.opacity="0";document.body.appendChild(z);z.select();try{document.execCommand("copy")?ok():ko();}catch(e){ko(e);}document.body.removeChild(z);});
+  }
+  document.querySelectorAll("button.copier").forEach(function(b){
+    b.addEventListener("click",function(){
+      copier(b.getAttribute("data-copie")).then(function(){
+        document.querySelectorAll("button.copier.ok").forEach(function(x){x.classList.remove("ok");x.textContent="Copier";});
+        b.classList.add("ok");b.textContent="Copié ✓";
+      },function(){b.textContent="Appuyez longuement sur le texte";});
+    });
+  });
+})();
+</script>
 </body>
 </html>
