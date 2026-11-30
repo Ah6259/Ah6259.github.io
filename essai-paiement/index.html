@@ -33,6 +33,10 @@ h2.apres{background:#0F7A48}
 .btn-appli img{width:100%;max-width:52px;height:auto;aspect-ratio:1;border-radius:10px;display:block}
 .btn-appli span{font-size:11.5px;white-space:nowrap;font-weight:800;color:#1A4F8C;line-height:1}
 .btn-appli:active{transform:translateY(3px);box-shadow:0 0 0 var(--p,#1F5FA8),0 1px 4px rgba(0,0,0,.18)}
+.a-taper{display:inline-block;background:#FFE08A;color:#14202E;border-radius:8px;padding:1px 9px;font-weight:800;letter-spacing:.3px;white-space:nowrap}
+.motif-ligne{white-space:nowrap}
+.motif-ligne small{font-size:11px;font-weight:600;opacity:.85;letter-spacing:-.1px}
+.motif-ligne .a-taper{padding:1px 6px}
 </style>
 </head>
 <body>
@@ -44,6 +48,8 @@ h2.apres{background:#0F7A48}
 <ul>
 <li>Un « ? » jaune juste à côté de chaque logo (D17 et IZI). Il montre seulement l'écran de cette application.</li>
 <li>Sur iPhone, les mêmes logos ouvrent l'App Store tout seuls.</li>
+<li>Le numéro, le montant et le code à taper sont sur un fond jaune, pour les voir tout de suite.</li>
+<li>« Motif : ABCD-EF23 (n° de commande) » sur une seule ligne.</li>
 <li>Les 4 boutons sur une seule ligne ; le « ? » est posé sur le coin du logo.</li>
 <li>Deux nouveaux moyens de paiement : <b>Flouci</b> et <b>Wafacash</b> (4 en tout).</li>
 <li>Les logos complets des applications (« D17 DIGIPOSTBANK » et « izi ZITOUNA PAYMENT »), un peu plus grands.</li>
@@ -77,8 +83,8 @@ h2.apres{background:#0F7A48}
 </div>
 <div class="aide-zone" id="aide-zone"></div>
 </li>
-<li>Faites un transfert :<br>Numéro : <strong><bdi dir="ltr">24 321 390</bdi></strong><br>Montant : <strong>19 DT</strong></li>
-<li>Motif : <strong><bdi dir="ltr">ABCD-EF23</bdi></strong> (votre numéro de commande). Puis envoyez la capture du paiement par WhatsApp (bouton vert).</li>
+<li>Faites un transfert :<br>Numéro : <span class="a-taper"><bdi dir="ltr">24 321 390</bdi></span><br>Montant : <span class="a-taper">19 DT</span></li>
+<li><span class="motif-ligne">Motif : <span class="a-taper"><bdi dir="ltr">ABCD-EF23</bdi></span> <small>(n° de commande)</small></span><br>Puis envoyez la capture du paiement par WhatsApp (bouton vert).</li>
 </ol><p class="paie-confiance">Vous payez directement dans l'application officielle (D17, izi, Flouci ou Wafacash) : nous ne voyons jamais vos codes.</p></div>
 
 <script>
