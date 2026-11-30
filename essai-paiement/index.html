@@ -17,7 +17,7 @@ h2.apres{background:#0F7A48}
 .changes ul{margin:4px 0 8px;padding-inline-start:20px}
 /* Proposition : un « ? » à côté de chaque logo */
 .appli-groupe{display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap}
-.applis2{display:flex;flex-wrap:wrap;gap:14px;margin-top:6px}
+.applis2{display:grid;grid-template-columns:repeat(2,max-content);gap:12px 18px;margin-top:8px}
 .aide-une{display:inline-block}
 .aide-une>summary{list-style:none;cursor:pointer;box-sizing:border-box;width:30px;height:30px;padding:0;margin:0;gap:0;border-radius:50%;background:#F2B33D;color:#14202E;font-weight:800;font-size:17px;line-height:1;display:flex;align-items:center;justify-content:center;text-align:center}
 .aide-une>summary::-webkit-details-marker{display:none}
@@ -44,7 +44,8 @@ h2.apres{background:#0F7A48}
 <ul>
 <li>Un « ? » jaune juste à côté de chaque logo (D17 et IZI). Il montre seulement l'écran de cette application.</li>
 <li>Sur iPhone, les mêmes logos ouvrent l'App Store tout seuls.</li>
-<li>Les logos complets des deux applications (« D17 DIGIPOSTBANK » et « izi ZITOUNA PAYMENT »), un peu plus grands.</li>
+<li>Deux nouveaux moyens de paiement : <b>Flouci</b> et <b>Wafacash</b> (4 en tout).</li>
+<li>Les logos complets des applications (« D17 DIGIPOSTBANK » et « izi ZITOUNA PAYMENT »), un peu plus grands.</li>
 <li>Chaque logo devient un vrai bouton : relief, ombre et « Ouvrir › » écrit dessous ; il s'enfonce quand on le touche.</li>
 </ul>
 <b class="moins">Supprimé</b>
@@ -69,12 +70,15 @@ h2.apres{background:#0F7A48}
 <div class="applis2">
 <span class="appli-groupe"><a class="btn-appli" data-app="d17" href="https://play.google.com/store/apps/details?id=tn.mobipost" target="_blank" rel="noopener noreferrer"><img src="d17.png" alt="D17" width="44" height="44"><span>Ouvrir ›</span></a><details class="aide-une" data-aide="d17"><summary title="Comment payer avec D17">?</summary></details></span>
 <span class="appli-groupe"><a class="btn-appli" data-app="izi" href="https://play.google.com/store/apps/details?id=tn.izi.consumer" target="_blank" rel="noopener noreferrer"><img src="izi.png" alt="IZI" width="44" height="44"><span>Ouvrir ›</span></a><details class="aide-une" data-aide="izi"><summary title="Comment payer avec IZI">?</summary></details></span>
+
+<span class="appli-groupe"><a class="btn-appli" data-app="flouci" href="https://play.google.com/store/apps/details?id=com.kaoun.flouci" target="_blank" rel="noopener noreferrer"><img src="flouci.png" alt="Flouci" width="44" height="44"><span>Ouvrir ›</span></a></span>
+<span class="appli-groupe"><a class="btn-appli" data-app="wafacash" href="https://play.google.com/store/apps/details?id=com.b3g.wafacash.jibi" target="_blank" rel="noopener noreferrer"><img src="wafacash.png" alt="Wafacash" width="44" height="44"><span>Ouvrir ›</span></a></span>
 </div>
 <div class="aide-zone" id="aide-zone"></div>
 </li>
 <li>Faites un transfert :<br>Numéro : <strong><bdi dir="ltr">24 321 390</bdi></strong><br>Montant : <strong>19 DT</strong></li>
 <li>Motif : <strong><bdi dir="ltr">ABCD-EF23</bdi></strong> (votre numéro de commande). Puis envoyez la capture du paiement par WhatsApp (bouton vert).</li>
-</ol><p class="paie-confiance">Vous payez directement dans l'application officielle de La Poste Tunisienne (D17) ou de Zitouna Paiement (IZI) : nous ne voyons jamais vos codes.</p></div>
+</ol><p class="paie-confiance">Vous payez directement dans l'application officielle (D17, izi, Flouci ou Wafacash) : nous ne voyons jamais vos codes.</p></div>
 
 <script>
 (function () {
@@ -82,6 +86,8 @@ h2.apres{background:#0F7A48}
   if (ios) {
     document.querySelector('[data-app="d17"]').href = "https://apps.apple.com/tn/app/digipostbank-d17/id1475640303";
     document.querySelector('[data-app="izi"]').href = "https://apps.apple.com/tn/app/izi/id1603653941";
+    document.querySelector('[data-app="flouci"]').href = "https://apps.apple.com/tn/app/flouci/id1486786024";
+    document.querySelector('[data-app="wafacash"]').href = "https://apps.apple.com/tn/app/wafacash/id1200782472";
   }
   var zone = document.getElementById("aide-zone");
   var noms = { d17: "D17", izi: "IZI" };
