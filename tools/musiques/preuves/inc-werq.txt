@@ -1,0 +1,30 @@
+Titre : Werq
+Auteur : Kevin MacLeod (incompetech.com)
+Licence : Creative Commons Attribution 4.0 International (CC BY 4.0) https://creativecommons.org/licenses/by/4.0/
+Source (fichier) : https://incompetech.com/music/royalty-free/mp3-royaltyfree/Werq.mp3
+Catalogue : https://incompetech.com/music/royalty-free/pieces.json (entrée ci-dessous)
+FAQ licence : https://incompetech.com/music/royalty-free/faq.html
+Vérifié le : 01/12/2026
+Crédit à afficher : "Werq" Kevin MacLeod (incompetech.com) — Licensed under Creative Commons: By Attribution 4.0 — https://creativecommons.org/licenses/by/4.0/
+
+Entrée du catalogue (pieces.json) :
+{
+ "title": "Werq",
+ "filename": "Werq.mp3",
+ "length": "00:02:42",
+ "instruments": "Synths, Drums",
+ "genre": "16",
+ "bpm": "125",
+ "description": "This is destined to be a podcast theme. If you're starting a podcast, get this now before someone else does. You know it's perfect. Plus is is easy to type the title in your credits. I'm looking out for you, podcaster! All hail the Podfather, Adam Curry. Yes, that Adam Curry. Yes, he really did invent podcasts.",
+ "feel": "Bright, Grooving, Relaxed",
+ "uploaded": "2018-08-05",
+ "isrc": "USUAN1800005",
+ "collection": "7",
+ "sheetmusic": null,
+ "video": "https://youtu.be/Mf9WroOPCwI",
+ "itunes": "https://itunes.apple.com/us/album/werq/1422505867?i=1422506654&app=itunes",
+ "filmmusicURL": "https://incompetech.filmmusic.io/song/4616-werq/"
+}
+
+Extrait de la FAQ (01/12/2026) :
+How do I place a credit for this music in my project? Title Kevin MacLeod (incompetech.com) Licensed under Creative Commons: By Attribution 4.0 https://creativecommons.org/licenses/by/4.0/ It is important that you replace the word Title with the Actual Title of the piece that you are using! The Licenses page has a quick copy-paste feature that makes it all very easy! Do I have to put the credit where people can see i

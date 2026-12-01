@@ -1,0 +1,30 @@
+Titre : Newer Wave
+Auteur : Kevin MacLeod (incompetech.com)
+Licence : Creative Commons Attribution 4.0 International (CC BY 4.0) https://creativecommons.org/licenses/by/4.0/
+Source (fichier) : https://incompetech.com/music/royalty-free/mp3-royaltyfree/Newer%20Wave.mp3
+Catalogue : https://incompetech.com/music/royalty-free/pieces.json (entrée ci-dessous)
+FAQ licence : https://incompetech.com/music/royalty-free/faq.html
+Vérifié le : 01/12/2026
+Crédit à afficher : "Newer Wave" Kevin MacLeod (incompetech.com) — Licensed under Creative Commons: By Attribution 4.0 — https://creativecommons.org/licenses/by/4.0/
+
+Entrée du catalogue (pieces.json) :
+{
+ "title": "Newer Wave",
+ "filename": "Newer Wave.mp3",
+ "length": "00:02:55",
+ "instruments": "Synths, Drums",
+ "genre": "7",
+ "bpm": "110",
+ "description": "The 80s Gallop, a rhythmic motive heard in this piece, was popularized by many synth pop bands of yesteryear. Legend has it, some of those bands may still exist - wandering the countryside in search of slap bracelets.",
+ "feel": "Grooving, Bright, Uplifting",
+ "uploaded": "2020-11-18",
+ "isrc": "USUAN2000024",
+ "collection": "18",
+ "sheetmusic": null,
+ "video": "https://youtu.be/T-4jRyT8lDc",
+ "itunes": "https://music.apple.com/us/album/newer-wave/1539983117?i=1539983122",
+ "filmmusicURL": "https://incompetech.filmmusic.io/song/7016-newer-wave"
+}
+
+Extrait de la FAQ (01/12/2026) :
+How do I place a credit for this music in my project? Title Kevin MacLeod (incompetech.com) Licensed under Creative Commons: By Attribution 4.0 https://creativecommons.org/licenses/by/4.0/ It is important that you replace the word Title with the Actual Title of the piece that you are using! The Licenses page has a quick copy-paste feature that makes it all very easy! Do I have to put the credit where people can see i

@@ -60,7 +60,7 @@ jobs:
         run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-noto-core > /dev/null && pip install -q pillow
       - name: Test de la porte commune (règles de toutes les publications)
         if: steps.heure.outputs.publier != 'non'
-        run: node tools/publication-reseaux/test_porte.mjs && python tools/publication-reseaux/test_porte.py
+        run: node tools/publication-reseaux/test_porte.mjs && python tools/publication-reseaux/test_porte.py && node tools/test_musiques.mjs
       - name: Fabriquer (et publier) la vidéo
         if: steps.heure.outputs.publier != 'non'
         run: python tools/reels.py

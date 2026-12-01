@@ -1,0 +1,30 @@
+Titre : At Launch
+Auteur : Kevin MacLeod (incompetech.com)
+Licence : Creative Commons Attribution 4.0 International (CC BY 4.0) https://creativecommons.org/licenses/by/4.0/
+Source (fichier) : https://incompetech.com/music/royalty-free/mp3-royaltyfree/At%20Launch.mp3
+Catalogue : https://incompetech.com/music/royalty-free/pieces.json (entrée ci-dessous)
+FAQ licence : https://incompetech.com/music/royalty-free/faq.html
+Vérifié le : 01/12/2026
+Crédit à afficher : "At Launch" Kevin MacLeod (incompetech.com) — Licensed under Creative Commons: By Attribution 4.0 — https://creativecommons.org/licenses/by/4.0/
+
+Entrée du catalogue (pieces.json) :
+{
+ "title": "At Launch",
+ "filename": "At Launch.mp3",
+ "length": "00:03:05",
+ "instruments": "Brass, Marching Snare, Harmon Mute Trumpet, Strings, Orchestral Percussion, Flute",
+ "genre": "22",
+ "bpm": "102",
+ "description": "An epic orchestral work featuring heavy brass and strings.  This piece takes the listener on a spirited journey through military might and hopeful adventure.",
+ "feel": "Epic, Intense, Suspenseful, Uplifting",
+ "uploaded": "2009-01-10",
+ "isrc": "USUAN1100539",
+ "collection": "42",
+ "sheetmusic": null,
+ "video": null,
+ "itunes": null,
+ "filmmusicURL": "https://incompetech.filmmusic.io/song/3387-at-launch/"
+}
+
+Extrait de la FAQ (01/12/2026) :
+How do I place a credit for this music in my project? Title Kevin MacLeod (incompetech.com) Licensed under Creative Commons: By Attribution 4.0 https://creativecommons.org/licenses/by/4.0/ It is important that you replace the word Title with the Actual Title of the piece that you are using! The Licenses page has a quick copy-paste feature that makes it all very easy! Do I have to put the credit where people can see i

@@ -1,0 +1,30 @@
+Titre : Carpe Diem
+Auteur : Kevin MacLeod (incompetech.com)
+Licence : Creative Commons Attribution 4.0 International (CC BY 4.0) https://creativecommons.org/licenses/by/4.0/
+Source (fichier) : https://incompetech.com/music/royalty-free/mp3-royaltyfree/Carpe%20Diem.mp3
+Catalogue : https://incompetech.com/music/royalty-free/pieces.json (entrée ci-dessous)
+FAQ licence : https://incompetech.com/music/royalty-free/faq.html
+Vérifié le : 01/12/2026
+Crédit à afficher : "Carpe Diem" Kevin MacLeod (incompetech.com) — Licensed under Creative Commons: By Attribution 4.0 — https://creativecommons.org/licenses/by/4.0/
+
+Entrée du catalogue (pieces.json) :
+{
+ "title": "Carpe Diem",
+ "filename": "Carpe Diem.mp3",
+ "length": "00:04:55",
+ "instruments": "Clarinet, Ukulele, Flute, Guitar, Xylophone, Percussion, Bass",
+ "genre": "5",
+ "bpm": "96",
+ "description": "Yeah Boyzzz! BGM Music in the HOUSE!!!! In this case, \"BGM Music\" means \"Background Music... Music\". You want royalty-free!? You got it! You want ukulele mastery!? You got that, too! You want a piece that's a GNDN piece!? DONE! It's like a whole new genre of undistinguished music! It is sort of bouncy, and cheery. So... somewhat distinguished. It is really hard to hype this piece, but it is wicked-useful!",
+ "feel": "Bouncy, Bright, Uplifting",
+ "uploaded": "2016-04-29",
+ "isrc": "USUAN1600023",
+ "collection": "17",
+ "sheetmusic": null,
+ "video": "https://youtu.be/q4hJGKmA8Qs",
+ "itunes": "https://itunes.apple.com/us/album/carpe-diem/id1185939426?i=1185939573",
+ "filmmusicURL": "https://incompetech.filmmusic.io/song/3478-carpe-diem/"
+}
+
+Extrait de la FAQ (01/12/2026) :
+How do I place a credit for this music in my project? Title Kevin MacLeod (incompetech.com) Licensed under Creative Commons: By Attribution 4.0 https://creativecommons.org/licenses/by/4.0/ It is important that you replace the word Title with the Actual Title of the piece that you are using! The Licenses page has a quick copy-paste feature that makes it all very easy! Do I have to put the credit where people can see i

@@ -1,0 +1,30 @@
+Titre : Loopster
+Auteur : Kevin MacLeod (incompetech.com)
+Licence : Creative Commons Attribution 4.0 International (CC BY 4.0) https://creativecommons.org/licenses/by/4.0/
+Source (fichier) : https://incompetech.com/music/royalty-free/mp3-royaltyfree/Loopster.mp3
+Catalogue : https://incompetech.com/music/royalty-free/pieces.json (entrée ci-dessous)
+FAQ licence : https://incompetech.com/music/royalty-free/faq.html
+Vérifié le : 01/12/2026
+Crédit à afficher : "Loopster" Kevin MacLeod (incompetech.com) — Licensed under Creative Commons: By Attribution 4.0 — https://creativecommons.org/licenses/by/4.0/
+
+Entrée du catalogue (pieces.json) :
+{
+ "title": "Loopster",
+ "filename": "Loopster.mp3",
+ "length": "00:03:02",
+ "instruments": "Bass, Electric Piano, Drums",
+ "genre": "8",
+ "bpm": "108",
+ "description": "One of the first hipster art forms, this is built by stacking simple phrases, and can be performed by one person. This makes it perfect for playing that Tuesday gig you managed to pull at Arlene’s Grocery. Sorry, man - I don't have any cloves. This is my last one.",
+ "feel": "Bright, Grooving, Driving",
+ "uploaded": "2018-08-05",
+ "isrc": "USUAN1800007",
+ "collection": "11",
+ "sheetmusic": null,
+ "video": "https://youtu.be/DaKcsdXEVSI",
+ "itunes": "https://itunes.apple.com/us/album/loopster/1422505867?i=1422506656&app=itunes",
+ "filmmusicURL": "https://incompetech.filmmusic.io/song/4991-loopster/"
+}
+
+Extrait de la FAQ (01/12/2026) :
+How do I place a credit for this music in my project? Title Kevin MacLeod (incompetech.com) Licensed under Creative Commons: By Attribution 4.0 https://creativecommons.org/licenses/by/4.0/ It is important that you replace the word Title with the Actual Title of the piece that you are using! The Licenses page has a quick copy-paste feature that makes it all very easy! Do I have to put the credit where people can see i

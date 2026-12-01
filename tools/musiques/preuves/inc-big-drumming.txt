@@ -1,0 +1,30 @@
+Titre : Big Drumming
+Auteur : Kevin MacLeod (incompetech.com)
+Licence : Creative Commons Attribution 4.0 International (CC BY 4.0) https://creativecommons.org/licenses/by/4.0/
+Source (fichier) : https://incompetech.com/music/royalty-free/mp3-royaltyfree/Big%20Drumming.mp3
+Catalogue : https://incompetech.com/music/royalty-free/pieces.json (entrée ci-dessous)
+FAQ licence : https://incompetech.com/music/royalty-free/faq.html
+Vérifié le : 01/12/2026
+Crédit à afficher : "Big Drumming" Kevin MacLeod (incompetech.com) — Licensed under Creative Commons: By Attribution 4.0 — https://creativecommons.org/licenses/by/4.0/
+
+Entrée du catalogue (pieces.json) :
+{
+ "title": "Big Drumming",
+ "filename": "Big Drumming.mp3",
+ "length": "00:03:42",
+ "instruments": "Percussion",
+ "genre": "25",
+ "bpm": "104",
+ "description": "4 players. 4 big drums. This is more of an ingredient than a stand-alone piece of music. Serving suggestions: \tAdd ambiance to your RPG. \tSpice up your next didgeridoo performance. \tUse as background beats for holiday caroling. \tEntertain with on-hold music for your telecommunications business.",
+ "feel": "Grooving, Driving, Intense",
+ "uploaded": "2021-02-11",
+ "isrc": "USUAN2100000",
+ "collection": "33",
+ "sheetmusic": null,
+ "video": "https://youtu.be/42s2UM1HjY4",
+ "itunes": "https://music.apple.com/us/album/world-single/1548210898",
+ "filmmusicURL": "https://incompetech.filmmusic.io/song/7524-big-drumming"
+}
+
+Extrait de la FAQ (01/12/2026) :
+How do I place a credit for this music in my project? Title Kevin MacLeod (incompetech.com) Licensed under Creative Commons: By Attribution 4.0 https://creativecommons.org/licenses/by/4.0/ It is important that you replace the word Title with the Actual Title of the piece that you are using! The Licenses page has a quick copy-paste feature that makes it all very easy! Do I have to put the credit where people can see i

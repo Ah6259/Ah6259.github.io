@@ -1,0 +1,30 @@
+Titre : Verano Sensual
+Auteur : Kevin MacLeod (incompetech.com)
+Licence : Creative Commons Attribution 4.0 International (CC BY 4.0) https://creativecommons.org/licenses/by/4.0/
+Source (fichier) : https://incompetech.com/music/royalty-free/mp3-royaltyfree/Verano%20Sensual.mp3
+Catalogue : https://incompetech.com/music/royalty-free/pieces.json (entrée ci-dessous)
+FAQ licence : https://incompetech.com/music/royalty-free/faq.html
+Vérifié le : 01/12/2026
+Crédit à afficher : "Verano Sensual" Kevin MacLeod (incompetech.com) — Licensed under Creative Commons: By Attribution 4.0 — https://creativecommons.org/licenses/by/4.0/
+
+Entrée du catalogue (pieces.json) :
+{
+ "title": "Verano Sensual",
+ "filename": "Verano Sensual.mp3",
+ "length": "00:05:01",
+ "instruments": "Piano, Bass, Drums, Percussion",
+ "genre": "12",
+ "bpm": "103",
+ "description": "This one was designed to be played at low volumes under people doing things like talking or fixing broken PS4s. Spicy, spicy broken PS4s. Mmmm....",
+ "feel": "Bouncy, Bright, Grooving",
+ "uploaded": "2019-07-18",
+ "isrc": "USUAN1900020",
+ "collection": "15",
+ "sheetmusic": null,
+ "video": "https://youtu.be/fBLZpNn5pwg",
+ "itunes": "https://music.apple.com/us/album/verano-sensual-single/1472929663?app=itunes",
+ "filmmusicURL": "https://incompetech.filmmusic.io/song/5049-verano-sensual/"
+}
+
+Extrait de la FAQ (01/12/2026) :
+How do I place a credit for this music in my project? Title Kevin MacLeod (incompetech.com) Licensed under Creative Commons: By Attribution 4.0 https://creativecommons.org/licenses/by/4.0/ It is important that you replace the word Title with the Actual Title of the piece that you are using! The Licenses page has a quick copy-paste feature that makes it all very easy! Do I have to put the credit where people can see i

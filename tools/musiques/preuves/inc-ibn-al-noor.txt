@@ -1,0 +1,30 @@
+Titre : Ibn Al-Noor
+Auteur : Kevin MacLeod (incompetech.com)
+Licence : Creative Commons Attribution 4.0 International (CC BY 4.0) https://creativecommons.org/licenses/by/4.0/
+Source (fichier) : https://incompetech.com/music/royalty-free/mp3-royaltyfree/Ibn%20Al-Noor.mp3
+Catalogue : https://incompetech.com/music/royalty-free/pieces.json (entrée ci-dessous)
+FAQ licence : https://incompetech.com/music/royalty-free/faq.html
+Vérifié le : 01/12/2026
+Crédit à afficher : "Ibn Al-Noor" Kevin MacLeod (incompetech.com) — Licensed under Creative Commons: By Attribution 4.0 — https://creativecommons.org/licenses/by/4.0/
+
+Entrée du catalogue (pieces.json) :
+{
+ "title": "Ibn Al-Noor",
+ "filename": "Ibn Al-Noor.mp3",
+ "length": "00:03:38",
+ "instruments": "Plucked Strings, Bow strings, Percussion",
+ "genre": "25",
+ "bpm": "100",
+ "description": "Evocative of the Arab world, the music begins stoically; the melody accentuated by simple percussive sounds. Within the first minute, the strings hypnotize with their sinuous melody, the tribal drumming awakening the senses. In the third minute the piece changes to a heavy, dangerous string and tribal drumming that builds until all of the instruments come together in a fitful way, until the abrupt ending.",
+ "feel": "Action, Eerie, Suspenseful",
+ "uploaded": "2010-05-26",
+ "isrc": "USUAN1100706",
+ "collection": "46",
+ "sheetmusic": null,
+ "video": null,
+ "itunes": "https://itunes.apple.com/us/album/ibn-al-noor/id945492319?i=945492342",
+ "filmmusicURL": "https://incompetech.filmmusic.io/song/3896-ibn-al-noor/"
+}
+
+Extrait de la FAQ (01/12/2026) :
+How do I place a credit for this music in my project? Title Kevin MacLeod (incompetech.com) Licensed under Creative Commons: By Attribution 4.0 https://creativecommons.org/licenses/by/4.0/ It is important that you replace the word Title with the Actual Title of the piece that you are using! The Licenses page has a quick copy-paste feature that makes it all very easy! Do I have to put the credit where people can see i

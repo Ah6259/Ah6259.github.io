@@ -41,6 +41,9 @@ check("contrôle : controle-publications.yml chaque jour (donnees/reseaux/contro
   && /schedule:/.test(lire(".github/workflows/controle-publications.yml")) && /controle_publications\.mjs/.test(lire(".github/workflows/controle-publications.yml")));
 check("les robots choisissent leurs formats avec les vues (porte.choisir), jamais Mon agent avec donnees/reels.json",
   /porte\.choisir\(/.test(lire("tools/reels.py")) && /PORTE\.choisir\(/.test(lire("tools/monagent_post.mjs")) && !/"donnees", "reels\.json"/.test(lire("tools/monagent_post.mjs")));
+check("PUB.3 (01/12/2026) : les deux robots de Reels prennent leur musique dans la banque commune (tools/musiques/musiques.mjs, la plus vue gardée) et la notent dans la mémoire commune",
+  /musiques\.mjs/.test(lire("tools/reels.py")) && /MUSIQUES\.choisirMusique\(/.test(lire("tools/monagent_post.mjs")) && /"musique": c\["musique"\]\["id"\]/.test(lire("tools/reels.py"))
+  && /musique: post\.musique/.test(lire("tools/monagent_post.mjs")) && /node tools\/test_musiques\.mjs/.test(lire(".github/workflows/tests.yml")));
 
 // 5. le contrôle du jour
 const M = [

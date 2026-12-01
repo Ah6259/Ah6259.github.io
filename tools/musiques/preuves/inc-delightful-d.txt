@@ -1,0 +1,30 @@
+Titre : Delightful D
+Auteur : Kevin MacLeod (incompetech.com)
+Licence : Creative Commons Attribution 4.0 International (CC BY 4.0) https://creativecommons.org/licenses/by/4.0/
+Source (fichier) : https://incompetech.com/music/royalty-free/mp3-royaltyfree/Delightful%20D.mp3
+Catalogue : https://incompetech.com/music/royalty-free/pieces.json (entrée ci-dessous)
+FAQ licence : https://incompetech.com/music/royalty-free/faq.html
+Vérifié le : 01/12/2026
+Crédit à afficher : "Delightful D" Kevin MacLeod (incompetech.com) — Licensed under Creative Commons: By Attribution 4.0 — https://creativecommons.org/licenses/by/4.0/
+
+Entrée du catalogue (pieces.json) :
+{
+ "title": "Delightful D",
+ "filename": "Delightful D.mp3",
+ "length": "00:03:04",
+ "instruments": "Synth, Percussion",
+ "genre": "7",
+ "bpm": "120",
+ "description": "Welcome to the Holiday Inn, Airport. The presentation will begin shortly.   SUCCESS starts with your ATTITUDE!   If you are not EARNING, make sure you are LEARNING!   AMBITION is the path to success. PERSISTENCE is the vehicle you arrive in.  Success is doing the OPPOSITE of what everyone else is DOING!   Actually... don't take this last one too literally. If everyone else is using the door, don't try walking through a wall (or whatever the opposite of a \"door\" is). I mean... there is a reason most people do the same things. Usually because they make sense. Oh, sure... it is okay to QUESTION what people are doing, but just doing the opposite... probably not great.   The future of NETWORK MARKETING is UNLIMITED!   Oh... Also a bit of hyperbole here. I mean, it literally cannot exceed the gross output of all the world's economies - and will likely top out far before that due to INEFFICIENCIES and REGULATION.",
+ "feel": "Bright, Driving, Grooving",
+ "uploaded": "2016-10-02",
+ "isrc": "USUAN1600057",
+ "collection": "39",
+ "sheetmusic": null,
+ "video": "https://youtu.be/7uBohM8hlds",
+ "itunes": null,
+ "filmmusicURL": "https://incompetech.filmmusic.io/song/3636-delightful-d/"
+}
+
+Extrait de la FAQ (01/12/2026) :
+How do I place a credit for this music in my project? Title Kevin MacLeod (incompetech.com) Licensed under Creative Commons: By Attribution 4.0 https://creativecommons.org/licenses/by/4.0/ It is important that you replace the word Title with the Actual Title of the piece that you are using! The Licenses page has a quick copy-paste feature that makes it all very easy! Do I have to put the credit where people can see i

@@ -1,0 +1,30 @@
+Titre : Island Meet and Greet
+Auteur : Kevin MacLeod (incompetech.com)
+Licence : Creative Commons Attribution 4.0 International (CC BY 4.0) https://creativecommons.org/licenses/by/4.0/
+Source (fichier) : https://incompetech.com/music/royalty-free/mp3-royaltyfree/Island%20Meet%20and%20Greet.mp3
+Catalogue : https://incompetech.com/music/royalty-free/pieces.json (entrée ci-dessous)
+FAQ licence : https://incompetech.com/music/royalty-free/faq.html
+Vérifié le : 01/12/2026
+Crédit à afficher : "Island Meet and Greet" Kevin MacLeod (incompetech.com) — Licensed under Creative Commons: By Attribution 4.0 — https://creativecommons.org/licenses/by/4.0/
+
+Entrée du catalogue (pieces.json) :
+{
+ "title": "Island Meet and Greet",
+ "filename": "Island Meet and Greet.mp3",
+ "length": "00:03:37",
+ "instruments": "Steel Drum, Marimba, Ukulele, Bass, Percussion",
+ "genre": "25",
+ "bpm": "100",
+ "description": "While this is a party, we caution all the lemmings out there against the formation of conga lines. Things can, and have, taken a turn for the tragic out by the cliffs, volcanos, quicksand pits, coconut groves, tidal pools, and most tragic of all… the gift shop.",
+ "feel": "Bouncy, Bright, Grooving",
+ "uploaded": "2020-09-23",
+ "isrc": "USUAN2000004",
+ "collection": "17",
+ "sheetmusic": null,
+ "video": "https://youtu.be/0Rc-uVYhQL0",
+ "itunes": "https://music.apple.com/us/album/island-meet-and-greet/1531199953?i=1531199954",
+ "filmmusicURL": "https://incompetech.filmmusic.io/song/6641-island-meet-and-greet"
+}
+
+Extrait de la FAQ (01/12/2026) :
+How do I place a credit for this music in my project? Title Kevin MacLeod (incompetech.com) Licensed under Creative Commons: By Attribution 4.0 https://creativecommons.org/licenses/by/4.0/ It is important that you replace the word Title with the Actual Title of the piece that you are using! The Licenses page has a quick copy-paste feature that makes it all very easy! Do I have to put the credit where people can see i

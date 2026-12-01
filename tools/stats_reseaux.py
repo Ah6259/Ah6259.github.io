@@ -154,7 +154,7 @@ def premiere(lire_api, chemin, site, noms):
 
 def vues_publications(memoire, lire_api, comptes_ig, jours=60, aujourdhui=None):
     """memoire : entrées de la mémoire commune ; lire_api(chemin, site, **p) -> dict ; comptes_ig : {site: id Instagram}.
-    Renvoie [{robot, site, date, creneau, format, mise, lieu, reseau, vues}] (une ligne par publication et par réseau, vues lues seulement)."""
+    Renvoie [{robot, site, date, creneau, format, mise, lieu, musique, reseau, vues}] (musique : PUB.3, 01/12/2026) (une ligne par publication et par réseau, vues lues seulement)."""
     auj = dt.date.fromisoformat(aujourdhui) if aujourdhui else dt.datetime.utcnow().date()
     depuis = (auj - dt.timedelta(days=jours)).isoformat()
     perm = {}                                    # lien Instagram -> id du média (la mémoire garde le lien public)
@@ -168,7 +168,7 @@ def vues_publications(memoire, lire_api, comptes_ig, jours=60, aujourdhui=None):
     for e in memoire:
         if (e.get("date") or "") < depuis:
             continue
-        base = {k: e.get(k) for k in ("robot", "site", "date", "creneau", "format", "mise", "lieu")}
+        base = {k: e.get(k) for k in ("robot", "site", "date", "creneau", "format", "mise", "lieu", "musique")}
         for reseau, x in (e.get("reseaux") or {}).items():
             v = None
             if reseau == "instagram":
@@ -197,10 +197,14 @@ def resume_semaine(posts, aujourdhui=None):
         r["vues"] += p["vues"]
         r["_l"].append(p["vues"])
         r["_f"].setdefault(p.get("format") or "?", []).append(p["vues"])
+        if p.get("musique"):                     # PUB.3 (01/12/2026) : médiane par musique (la plus vue est gardée par tools/musiques/musiques.mjs)
+            r.setdefault("_m", {}).setdefault(p["musique"], []).append(p["vues"])
     for s in sites.values():
         for r in s.values():
             r["mediane"] = int(statistics.median(r.pop("_l")))
             r["par_format"] = {f: {"publications": len(l), "mediane": int(statistics.median(l))} for f, l in sorted(r.pop("_f").items())}
+            if "_m" in r:
+                r["par_musique"] = {m: {"publications": len(l), "mediane": int(statistics.median(l))} for m, l in sorted(r.pop("_m").items())}
     return {"maj": auj.isoformat(), "semaine": [debut, (auj - dt.timedelta(days=1)).isoformat()], "sites": sites}
 
 
@@ -227,7 +231,8 @@ def enregistrer():
     for site, rs in res["sites"].items():
         for reseau, r in rs.items():
             print(f"   {site} / {reseau} : {r['publications']} publications cette semaine, {r['vues']} vues (médiane {r['mediane']})"
-                  + "".join(f" ; {f} {x['mediane']}" for f, x in r["par_format"].items()))
+                  + "".join(f" ; {f} {x['mediane']}" for f, x in r["par_format"].items())
+                  + "".join(f" ; musique {m} {x['mediane']}" for m, x in (r.get("par_musique") or {}).items()))
 
 
 if __name__ == "__main__":

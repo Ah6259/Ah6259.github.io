@@ -1,0 +1,30 @@
+Titre : Somewhere Sunny (ver 2)
+Auteur : Kevin MacLeod (incompetech.com)
+Licence : Creative Commons Attribution 4.0 International (CC BY 4.0) https://creativecommons.org/licenses/by/4.0/
+Source (fichier) : https://incompetech.com/music/royalty-free/mp3-royaltyfree/Somewhere%20Sunny%20%28ver%202%29.mp3
+Catalogue : https://incompetech.com/music/royalty-free/pieces.json (entrée ci-dessous)
+FAQ licence : https://incompetech.com/music/royalty-free/faq.html
+Vérifié le : 01/12/2026
+Crédit à afficher : "Somewhere Sunny (ver 2)" Kevin MacLeod (incompetech.com) — Licensed under Creative Commons: By Attribution 4.0 — https://creativecommons.org/licenses/by/4.0/
+
+Entrée du catalogue (pieces.json) :
+{
+ "title": "Somewhere Sunny (ver 2)",
+ "filename": "Somewhere Sunny (ver 2).mp3",
+ "length": "00:01:55",
+ "instruments": "Guitar",
+ "genre": "16",
+ "bpm": "106",
+ "description": "This is a longer version of the very popular \"Somewhere Sunny\". Simple, clean guitar duet.",
+ "feel": "Bright, Calming, Relaxed, Uplifting",
+ "uploaded": "2009-03-15",
+ "isrc": "USUAN1100567",
+ "collection": "17",
+ "sheetmusic": null,
+ "video": null,
+ "itunes": null,
+ "filmmusicURL": "https://incompetech.filmmusic.io/song/4389-somewhere-sunny-ver-2/"
+}
+
+Extrait de la FAQ (01/12/2026) :
+How do I place a credit for this music in my project? Title Kevin MacLeod (incompetech.com) Licensed under Creative Commons: By Attribution 4.0 https://creativecommons.org/licenses/by/4.0/ It is important that you replace the word Title with the Actual Title of the piece that you are using! The Licenses page has a quick copy-paste feature that makes it all very easy! Do I have to put the credit where people can see i

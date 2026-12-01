@@ -1,0 +1,30 @@
+Titre : Sunshine
+Auteur : Kevin MacLeod (incompetech.com)
+Licence : Creative Commons Attribution 4.0 International (CC BY 4.0) https://creativecommons.org/licenses/by/4.0/
+Source (fichier) : https://incompetech.com/music/royalty-free/mp3-royaltyfree/Sunshine%20A.mp3
+Catalogue : https://incompetech.com/music/royalty-free/pieces.json (entrée ci-dessous)
+FAQ licence : https://incompetech.com/music/royalty-free/faq.html
+Vérifié le : 01/12/2026
+Crédit à afficher : "Sunshine" Kevin MacLeod (incompetech.com) — Licensed under Creative Commons: By Attribution 4.0 — https://creativecommons.org/licenses/by/4.0/
+
+Entrée du catalogue (pieces.json) :
+{
+ "title": "Sunshine",
+ "filename": "Sunshine A.mp3",
+ "length": "00:03:22",
+ "instruments": "Guitar, Bass, Drum Kit, Piano",
+ "genre": "16",
+ "bpm": "88",
+ "description": "A bright piece with piano and rhythm guitar throughout.  Kit and Bass in the background.  Main melody carried by Piano.",
+ "feel": "Bright, Calming, Relaxed",
+ "uploaded": "2008-11-22",
+ "isrc": "USUAN1100517",
+ "collection": "17",
+ "sheetmusic": null,
+ "video": null,
+ "itunes": "https://itunes.apple.com/us/album/sunshine/id945454501?i=945454506",
+ "filmmusicURL": null
+}
+
+Extrait de la FAQ (01/12/2026) :
+How do I place a credit for this music in my project? Title Kevin MacLeod (incompetech.com) Licensed under Creative Commons: By Attribution 4.0 https://creativecommons.org/licenses/by/4.0/ It is important that you replace the word Title with the Actual Title of the piece that you are using! The Licenses page has a quick copy-paste feature that makes it all very easy! Do I have to put the credit where people can see i

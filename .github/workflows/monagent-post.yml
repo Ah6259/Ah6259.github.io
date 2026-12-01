@@ -60,7 +60,7 @@ jobs:
           MONAGENT_IG_USER_ID: ${{ secrets.MONAGENT_IG_USER_ID }}
       - name: Test du robot (données du site en ligne)
         if: steps.heure.outputs.publier != 'non' && github.event.inputs.verifier != '1'
-        run: node tools/publication-reseaux/test_porte.mjs && node tools/test_monagent_post.mjs
+        run: node tools/publication-reseaux/test_porte.mjs && node tools/test_monagent_post.mjs && node tools/test_musiques.mjs
       - name: Fabriquer l'image et la légende du jour
         if: steps.heure.outputs.publier != 'non' && github.event.inputs.verifier != '1'
         run: node tools/monagent_post.mjs

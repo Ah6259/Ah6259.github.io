@@ -1,0 +1,30 @@
+Titre : Old Road
+Auteur : Kevin MacLeod (incompetech.com)
+Licence : Creative Commons Attribution 4.0 International (CC BY 4.0) https://creativecommons.org/licenses/by/4.0/
+Source (fichier) : https://incompetech.com/music/royalty-free/mp3-royaltyfree/Old%20Road.mp3
+Catalogue : https://incompetech.com/music/royalty-free/pieces.json (entrée ci-dessous)
+FAQ licence : https://incompetech.com/music/royalty-free/faq.html
+Vérifié le : 01/12/2026
+Crédit à afficher : "Old Road" Kevin MacLeod (incompetech.com) — Licensed under Creative Commons: By Attribution 4.0 — https://creativecommons.org/licenses/by/4.0/
+
+Entrée du catalogue (pieces.json) :
+{
+ "title": "Old Road",
+ "filename": "Old Road.mp3",
+ "length": "00:01:54",
+ "instruments": "Double Reed, Percussion",
+ "genre": "25",
+ "bpm": "118",
+ "description": "This music is the introduction to your characters entering a Middle Eastern village for the first time. The tribal drumming is all hustle and bustle, while the melody is winding, forceful, and unfamiliar.",
+ "feel": "Driving, Suspenseful",
+ "uploaded": "2010-06-09",
+ "isrc": "USUAN1100725",
+ "collection": "46",
+ "sheetmusic": null,
+ "video": null,
+ "itunes": "https://itunes.apple.com/us/album/old-road/id945492319?i=945492346",
+ "filmmusicURL": "https://incompetech.filmmusic.io/song/4159-old-road/"
+}
+
+Extrait de la FAQ (01/12/2026) :
+How do I place a credit for this music in my project? Title Kevin MacLeod (incompetech.com) Licensed under Creative Commons: By Attribution 4.0 https://creativecommons.org/licenses/by/4.0/ It is important that you replace the word Title with the Actual Title of the piece that you are using! The Licenses page has a quick copy-paste feature that makes it all very easy! Do I have to put the credit where people can see i

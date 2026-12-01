@@ -158,3 +158,14 @@ Le détail de chaque fonction est dans **README.md** (à tenir à jour en même 
   un groupe de concurrence par créneau, timeout 360 min. Nouveau robot qui publie : se déclarer dans regles-publication.json (module), appeler
   la porte + noter la mémoire (test_reseaux_portail.mjs le BLOQUE sinon), ajouter son `git add donnees/reseaux`.
 - **29/11/2026 — robot facebook, Mosquées** : depuis la réduction du plan du site (VIS.3), les fiches `mosquee/…` ne sont plus dans le plan : `garder` de mosquees (tools/facebook.mjs) = ses pages de rubrique (grandes-mosquees, role-de-la-mosquee, histoires-des-mosquees, construire-une-mosquee, grandes-mosquees-du-monde). Leçon : un site qui réduit son plan du site doit être revérifié dans `garder` du robot facebook (ESSAI=1 SITE=<site>).
+- **01/12/2026 — PUB.3 : la musique des Reels change (Ahmed : « les visiteurs ferment la vidéo, c'est toujours la même musique ; garde celle
+  qui fait le plus de vues, change quand elle n'a plus d'effet »)** : banque `tools/musiques/` (35 extraits de 25 s de Kevin MacLeod,
+  CC BY 4.0, preuves de licence dans `preuves/`, liste `musiques.json` avec les sites permis ; LISEZMOI.md). Choix COMMUN aux deux robots :
+  `tools/musiques/musiques.mjs` (reels.py l'appelle en ligne de commande, monagent_post.mjs l'importe) : poids = `porte.poids` sur le champ
+  `musique` des vues (60 jours), musique « usée » (2 dernières publications sous la médiane) = poids 0,3 ; la meilleure est GARDÉE, jamais plus
+  de 3 fois de suite ; sinon tirage pondéré, jamais la précédente ni une des 5 dernières, jamais celle de l'autre site le même jour (mémoire
+  commune + fabrication du matin de Mon agent dans donnees/monagent-posts.json). La musique est notée dans la mémoire commune (`musique`),
+  recopiée dans vues.json par stats_reseaux.py (+ `par_musique` du résumé). Extrait lu en boucle (`-stream_loop -1`) ; crédit
+  `Musique : "Titre" – Kevin MacLeod (incompetech.com), CC BY 4.0` dans chaque légende (Mon agent : seulement si le Reel part, pas la photo).
+  Secours : anciens fichiers Bach / Vivaldi. Test `tools/test_musiques.mjs` (tests.yml, reels.yml, monagent-post.yml ; sabotages attrapés).
+  Porte commune NON modifiée. Tar Sahno (Free Music Archive) volontairement exclu (fichier pris sans compte : pas assez propre).

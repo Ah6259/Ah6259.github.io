@@ -1,0 +1,30 @@
+Titre : Almost Bliss
+Auteur : Kevin MacLeod (incompetech.com)
+Licence : Creative Commons Attribution 4.0 International (CC BY 4.0) https://creativecommons.org/licenses/by/4.0/
+Source (fichier) : https://incompetech.com/music/royalty-free/mp3-royaltyfree/Almost%20Bliss.mp3
+Catalogue : https://incompetech.com/music/royalty-free/pieces.json (entrée ci-dessous)
+FAQ licence : https://incompetech.com/music/royalty-free/faq.html
+Vérifié le : 01/12/2026
+Crédit à afficher : "Almost Bliss" Kevin MacLeod (incompetech.com) — Licensed under Creative Commons: By Attribution 4.0 — https://creativecommons.org/licenses/by/4.0/
+
+Entrée du catalogue (pieces.json) :
+{
+ "title": "Almost Bliss",
+ "filename": "Almost Bliss.mp3",
+ "length": "00:05:17",
+ "instruments": "Guitars, Percussion",
+ "genre": "5",
+ "bpm": "90",
+ "description": "I love sipping lemonade by the lake when a storm approaches. I love walking through apple orchards in the fall.  I love the squeak of minivan tires being dragged onto the flatbed truck of the repo man. Memories of simpler times... so wonderful.",
+ "feel": "Bright, Calming, Relaxed",
+ "uploaded": "2019-06-14",
+ "isrc": "USUAN1900015",
+ "collection": "20",
+ "sheetmusic": null,
+ "video": null,
+ "itunes": "https://music.apple.com/us/album/almost-bliss/1467566903?i=1467566904&app=itunes",
+ "filmmusicURL": "https://incompetech.filmmusic.io/song/5032-almost-bliss/"
+}
+
+Extrait de la FAQ (01/12/2026) :
+How do I place a credit for this music in my project? Title Kevin MacLeod (incompetech.com) Licensed under Creative Commons: By Attribution 4.0 https://creativecommons.org/licenses/by/4.0/ It is important that you replace the word Title with the Actual Title of the piece that you are using! The Licenses page has a quick copy-paste feature that makes it all very easy! Do I have to put the credit where people can see i

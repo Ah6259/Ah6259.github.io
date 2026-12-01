@@ -1,0 +1,30 @@
+Titre : Mystery Bazaar
+Auteur : Kevin MacLeod (incompetech.com)
+Licence : Creative Commons Attribution 4.0 International (CC BY 4.0) https://creativecommons.org/licenses/by/4.0/
+Source (fichier) : https://incompetech.com/music/royalty-free/mp3-royaltyfree/Mystery%20Bazaar.mp3
+Catalogue : https://incompetech.com/music/royalty-free/pieces.json (entrée ci-dessous)
+FAQ licence : https://incompetech.com/music/royalty-free/faq.html
+Vérifié le : 01/12/2026
+Crédit à afficher : "Mystery Bazaar" Kevin MacLeod (incompetech.com) — Licensed under Creative Commons: By Attribution 4.0 — https://creativecommons.org/licenses/by/4.0/
+
+Entrée du catalogue (pieces.json) :
+{
+ "title": "Mystery Bazaar",
+ "filename": "Mystery Bazaar.mp3",
+ "length": "00:02:38",
+ "instruments": "Santur, Strings, Percussion",
+ "genre": "25",
+ "bpm": "75",
+ "description": "Well met, traveller! Come warm by my brazier... Is that a Djinn in your pocket, or are you just happy to see me? Hah! I have a joke with you! ...unless it is a djinn - then you must leave immediately! ...unless that would offend the djinn - then you must stay! ...unless the djinn is going to kill me - then you must leave immediately! ...unless it will save me from a fate worse than death - then you must stay! Oh good... it was an erection. Uncompressed download comes with a faster version.",
+ "feel": "Calming, Dark, Mysterious",
+ "uploaded": "2017-01-09",
+ "isrc": "USUAN1700005",
+ "collection": "46",
+ "sheetmusic": null,
+ "video": "https://youtu.be/ZjQYnFX25kU",
+ "itunes": null,
+ "filmmusicURL": "https://incompetech.filmmusic.io/song/4107-mystery-bazaar/"
+}
+
+Extrait de la FAQ (01/12/2026) :
+How do I place a credit for this music in my project? Title Kevin MacLeod (incompetech.com) Licensed under Creative Commons: By Attribution 4.0 https://creativecommons.org/licenses/by/4.0/ It is important that you replace the word Title with the Actual Title of the piece that you are using! The Licenses page has a quick copy-paste feature that makes it all very easy! Do I have to put the credit where people can see i

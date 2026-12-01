@@ -1,0 +1,30 @@
+Titre : Finding the Balance
+Auteur : Kevin MacLeod (incompetech.com)
+Licence : Creative Commons Attribution 4.0 International (CC BY 4.0) https://creativecommons.org/licenses/by/4.0/
+Source (fichier) : https://incompetech.com/music/royalty-free/mp3-royaltyfree/Finding%20the%20Balance.mp3
+Catalogue : https://incompetech.com/music/royalty-free/pieces.json (entrée ci-dessous)
+FAQ licence : https://incompetech.com/music/royalty-free/faq.html
+Vérifié le : 01/12/2026
+Crédit à afficher : "Finding the Balance" Kevin MacLeod (incompetech.com) — Licensed under Creative Commons: By Attribution 4.0 — https://creativecommons.org/licenses/by/4.0/
+
+Entrée du catalogue (pieces.json) :
+{
+ "title": "Finding the Balance",
+ "filename": "Finding the Balance.mp3",
+ "length": "00:03:28",
+ "instruments": "Bass, Percussion, Synths, Voice",
+ "genre": "13",
+ "bpm": "75",
+ "description": "The beginning is calm with the Middle Eastern dudek playing the melody. As the electronic elements melt into the dudek and the plucked strings, the groove is established.  Just into the third minute the melody changes to beautiful and touching, but returns to the feel of the intro, while a woman?s voice sings a haunting melody in a distant language. This is music of wonder, and is best as exposition music for a film about nature or a group of people struggling to survive.",
+ "feel": "Bright, Grooving, Intense",
+ "uploaded": "2010-05-26",
+ "isrc": "USUAN1100708",
+ "collection": "45",
+ "sheetmusic": null,
+ "video": null,
+ "itunes": "https://itunes.apple.com/us/album/finding-the-balance/id945473364?i=945473379",
+ "filmmusicURL": "https://incompetech.filmmusic.io/song/3755-finding-the-balance/"
+}
+
+Extrait de la FAQ (01/12/2026) :
+How do I place a credit for this music in my project? Title Kevin MacLeod (incompetech.com) Licensed under Creative Commons: By Attribution 4.0 https://creativecommons.org/licenses/by/4.0/ It is important that you replace the word Title with the Actual Title of the piece that you are using! The Licenses page has a quick copy-paste feature that makes it all very easy! Do I have to put the credit where people can see i

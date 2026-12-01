@@ -1,0 +1,30 @@
+Titre : Voxel Revolution
+Auteur : Kevin MacLeod (incompetech.com)
+Licence : Creative Commons Attribution 4.0 International (CC BY 4.0) https://creativecommons.org/licenses/by/4.0/
+Source (fichier) : https://incompetech.com/music/royalty-free/mp3-royaltyfree/Voxel%20Revolution.mp3
+Catalogue : https://incompetech.com/music/royalty-free/pieces.json (entrée ci-dessous)
+FAQ licence : https://incompetech.com/music/royalty-free/faq.html
+Vérifié le : 01/12/2026
+Crédit à afficher : "Voxel Revolution" Kevin MacLeod (incompetech.com) — Licensed under Creative Commons: By Attribution 4.0 — https://creativecommons.org/licenses/by/4.0/
+
+Entrée du catalogue (pieces.json) :
+{
+ "title": "Voxel Revolution",
+ "filename": "Voxel Revolution.mp3",
+ "length": "00:02:10",
+ "instruments": "Synths, Percussion",
+ "genre": "7",
+ "bpm": "122",
+ "description": "Is it chiptunes? Nope. Is it 80s? Nope. We had to wait 40 years for this stupid fusion! 40 Years!!! It is really happy, though. Like when an underdog video game character is doing a level-up montage, or that song that plays in a 13 year old's head when they get an extra mozzarella stick.",
+ "feel": "Grooving, Bright, Bouncy",
+ "uploaded": "2020-11-18",
+ "isrc": "USUAN2000025",
+ "collection": "18",
+ "sheetmusic": null,
+ "video": "https://youtu.be/4XXqXWIIpCI",
+ "itunes": "https://music.apple.com/us/album/voxel-revolution/1539983117?i=1539983123",
+ "filmmusicURL": "https://incompetech.filmmusic.io/song/7017-voxel-revolution"
+}
+
+Extrait de la FAQ (01/12/2026) :
+How do I place a credit for this music in my project? Title Kevin MacLeod (incompetech.com) Licensed under Creative Commons: By Attribution 4.0 https://creativecommons.org/licenses/by/4.0/ It is important that you replace the word Title with the Actual Title of the piece that you are using! The Licenses page has a quick copy-paste feature that makes it all very easy! Do I have to put the credit where people can see i

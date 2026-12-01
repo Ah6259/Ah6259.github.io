@@ -16,7 +16,7 @@ def check(nom, c):
 
 
 MEM = [
-    {"robot": "reels", "site": "immobilier", "date": "2026-11-27", "creneau": "matin", "format": "carte", "mise": "carte", "lieu": "tunis",
+    {"robot": "reels", "site": "immobilier", "date": "2026-11-27", "creneau": "matin", "format": "carte", "mise": "carte", "lieu": "tunis", "musique": "inc-tabuk",
      "reseaux": {"instagram": {"lien": "https://www.instagram.com/reel/AAA/"}, "facebook": {"lien": "https://www.facebook.com/reel/111", "id": "111"}}},
     {"robot": "monagent-post", "site": "monagent", "date": "2026-11-28", "creneau": "jour", "format": "bulle-photo", "lieu": "sousse",
      "reseaux": {"facebook": {"lien": "https://www.facebook.com/reel/222", "id": "222"}}},
@@ -51,5 +51,9 @@ im = R["sites"]["immobilier"]["instagram"]
 check("résumé de la semaine : totaux et médianes par site, réseau et format (nombres seulement, jamais de texte ni de jeton)",
       im["publications"] == 2 and im["vues"] == 150 and im["mediane"] == 75 and im["par_format"]["carte"]["mediane"] == 120 and R["semaine"] == ["2026-11-23", "2026-11-29"]
       and "access_token" not in str(R))
+check("vues : la MUSIQUE de chaque publication est gardée (PUB.3 : la plus vue est gardée)", any(p.get("musique") == "inc-tabuk" for p in P))
+R2 = S.resume_semaine([{"site": "immobilier", "reseau": "instagram", "format": "carte", "musique": "inc-tabuk", "vues": 50, "date": "2026-11-29"},
+                       {"site": "immobilier", "reseau": "instagram", "format": "carte", "musique": "inc-tabuk", "vues": 70, "date": "2026-11-28"}], aujourdhui="2026-11-30")
+check("résumé de la semaine : médiane par musique", R2["sites"]["immobilier"]["instagram"]["par_musique"]["inc-tabuk"] == {"publications": 2, "mediane": 60})
 print(f"{ko} ÉCHEC(S), {ok} réussite(s)" if ko else f"{ok}/{ok} vérifications des vues réussies.")
 sys.exit(1 if ko else 0)

@@ -9,7 +9,7 @@ créneau, avec des listes de longueurs différentes, donc deux vidéos qui se su
 Chiffres LUS sur le site publié (immobilier.clicvia.com/donnees/...), jamais inventés : nombre d'annonces du gouvernorat, nouvelles
 du jour, prix médian du m² des appartements à vendre, loyer médian d'un S+2, et deux annonces que notre IA juge « peut-être une
 bonne affaire » (x % sous les biens semblables). Aucune photo d'annonce (elles appartiennent aux annonceurs), aucun nom de site
-source, aucun numéro de téléphone, aucune image générée ni voix ; musique Bach (Musopen, CC0 : tools/reels/musique-licence-CC0.json).
+source, aucun numéro de téléphone, aucune image générée ni voix ; musique libre qui change (tools/musiques/, PUB.3 01/12/2026 ; secours : Bach, Musopen, CC0).
 
 Images dessinées par Chrome sans écran (français + arabe bien formés), vidéo montée par ffmpeg, publiée sur le compte Instagram
 relié à la page Facebook Clicvia (API Instagram, envoi « resumable » : aucun fichier à héberger).
@@ -499,7 +499,26 @@ def photographier(fichiers):
 
 
 # ---------------------------------------------------------------- vidéo (ffmpeg)
-def monter(images, durees, n, sortie):
+# ---------------------------------------------------------------- musique du jour (PUB.3, 01/12/2026, règle d'Ahmed : « les visiteurs ferment la
+# vidéo, c'est toujours la même musique ») : banque tools/musiques/ (licences libres vérifiées), choix COMMUN aux deux robots
+# (tools/musiques/musiques.mjs : la plus vue est gardée, jamais plus de 3 fois de suite, jamais celle de Mon agent le même jour) ;
+# banque absente ou node injoignable : l'ancienne musique Bach (tools/reels/musique.m4a), jamais de vidéo sans son.
+MUSIQUE_SECOURS = ICI / "reels" / "musique.m4a"
+
+
+def musique_du_jour(date, n, creneau=None):
+    """{"id", "titre", "credit", "chemin", "raison"} ou None (secours)"""
+    try:
+        r = subprocess.run([porte.NODE, str(ICI / "musiques" / "musiques.mjs"), "choisir", "immobilier", date, str(n), *([creneau] if creneau else [])],
+                           capture_output=True, text=True, encoding="utf-8", timeout=60)
+        m = json.loads([l for l in r.stdout.splitlines() if l.strip()][-1])
+        return m if m.get("id") and pathlib.Path(m["chemin"]).exists() else None
+    except Exception as e:                       # jamais bloquant
+        print(f"choix de la musique impossible ({e}) : musique de secours")
+        return None
+
+
+def monter(images, durees, n, sortie, musique=None):
     ff = os.environ.get("FFMPEG") or shutil.which("ffmpeg") or "ffmpeg"
     entrees, filtres = [], []
     zoom_avant = n % 2 == 0
@@ -515,9 +534,9 @@ def monter(images, durees, n, sortie):
         filtres.append(f"[{courant}][v{i}]xfade=transition={t1 if i % 2 else t2}:duration={FONDU}:offset={decalage:.2f}[{sortie_i}]")
         courant = sortie_i
     total = sum(durees) - FONDU * (len(images) - 1)
-    musique = ICI / "reels" / "musique.m4a"
+    musique = musique or MUSIQUE_SECOURS         # extrait de 25 s lu en boucle si la vidéo est plus longue (fondus au début et à la fin)
     filtres.append(f"[{len(images)}:a]atrim=0:{total:.2f},afade=t=in:d=1,afade=t=out:st={total - 1.5:.2f}:d=1.5,volume=0.7[a]")
-    cmd = [ff, "-y", "-loglevel", "error", *entrees, "-i", str(musique), "-filter_complex", ";".join(filtres),
+    cmd = [ff, "-y", "-loglevel", "error", *entrees, "-stream_loop", "-1", "-i", str(musique), "-filter_complex", ";".join(filtres),
            "-map", f"[{courant}]", "-map", "[a]", "-c:v", "libx264", "-preset", "medium", "-crf", "21", "-pix_fmt", "yuv420p",
            "-r", str(FPS), "-c:a", "aac", "-b:a", "128k", "-movflags", "+faststart", "-t", f"{total:.2f}", str(sortie)]
     r = subprocess.run(cmd, capture_output=True, text=True)
@@ -743,13 +762,16 @@ def fabriquer_format(fmt, g, lieux, c, n, pal, pol, mise, dossier):
         fichiers.append(f)
     images = photographier(fichiers)
     video = dossier / f"reel-{g}.mp4"
-    duree = monter(images, [d for d, _ in S], n, video)
+    mq = c.get("musique")
+    duree = monter(images, [d for d, _ in S], n, video, mq["chemin"] if mq else None)
     texte = legende(g, lieux, c, n)
     cp = c.get("credit_photo")
     if cp:                                       # licence libre : crédit obligatoire
         texte = texte.replace("\n#Immobilier", f"\nPhoto : {cp['auteur']}, {cp['licence']}, Wikimedia Commons ({cp['page']})\n\n#Immobilier", 1)
     if fmt == "carte" or c.get("carte_titre"):
         texte = texte.replace("\n#Immobilier", "\nCarte : © contributeurs OpenStreetMap\n\n#Immobilier", 1)
+    if mq:                                       # CC BY 4.0 : titre, auteur et licence de la musique dans chaque texte (PUB.3)
+        texte = texte.replace("\n#Immobilier", f"\n{mq['credit']}\n\n#Immobilier", 1)
     (dossier / "legende.txt").write_text(texte, encoding="utf-8", newline="\n")
     print(f"vidéo : {video} ({duree:.1f} s, {video.stat().st_size // 1024} Ko)\n---\n{texte}\n---")
     nfr, nar = lieux["g"][g]
@@ -799,6 +821,8 @@ def main():
     print(f"créneau {n} ({cren}) — {g} — {c['total']} annonces (+{c['nouvelles']}), m² {c['m2']}, S+2 {c['s2']}, {len(c['annonces'])} bonne(s) affaire(s)"
           f" — couleurs {n % len(PALETTES)}, police {pol[0]}/{pol[1]}, mise en page {mise}")
     dossier, base = SORTIE / f"{c['maj']}-{g}", {"date": aujourdhui, "creneau": cren}
+    c["musique"] = None if os.environ.get("MUSIQUE") == "secours" else musique_du_jour(aujourdhui, n, cren)
+    print("musique : " + (f"{c['musique']['titre']} ({c['musique']['raison']})" if c["musique"] else "Bach (secours)"))
     for fmt in ordre_formats(n, g, c, histo)[:3]:
         print(f"format : {fmt}")
         try:
@@ -828,7 +852,7 @@ def main():
     h.insert(0, {"g": g, "date": c["maj"], "ig": lien_ig, "fb": "", "style": n, "format": fmt})
     ecrire_histo(h)
     entree = {**base, "heure": dt.datetime.now(dt.timezone.utc).isoformat(), "site": "immobilier", "genre": "reel", "lieu": g, "format": fmt, "mise": fmt,
-              "style": n, "fond": pub["fond"]["type"], **({"photo": pub["photo"]} if pub["photo"] else {}), "accroche": pub["titre"],
+              "style": n, "fond": pub["fond"]["type"], **({"musique": c["musique"]["id"]} if c.get("musique") else {}), **({"photo": pub["photo"]} if pub["photo"] else {}), "accroche": pub["titre"],
               "reseaux": {"instagram": {"lien": lien_ig}}}
     fichier = "reels-" + (cren if cren in ("matin", "soir") else "manuel")   # un fichier par créneau : jamais de conflit git entre matin et soir
     porte.noter(MEMOIRE_RESEAUX, "reels", entree, fichier)

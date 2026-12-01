@@ -1,0 +1,30 @@
+Titre : Chill Wave
+Auteur : Kevin MacLeod (incompetech.com)
+Licence : Creative Commons Attribution 4.0 International (CC BY 4.0) https://creativecommons.org/licenses/by/4.0/
+Source (fichier) : https://incompetech.com/music/royalty-free/mp3-royaltyfree/Chill%20Wave.mp3
+Catalogue : https://incompetech.com/music/royalty-free/pieces.json (entrée ci-dessous)
+FAQ licence : https://incompetech.com/music/royalty-free/faq.html
+Vérifié le : 01/12/2026
+Crédit à afficher : "Chill Wave" Kevin MacLeod (incompetech.com) — Licensed under Creative Commons: By Attribution 4.0 — https://creativecommons.org/licenses/by/4.0/
+
+Entrée du catalogue (pieces.json) :
+{
+ "title": "Chill Wave",
+ "filename": "Chill Wave.mp3",
+ "length": "00:04:00",
+ "instruments": "Synths, Bass, Drum, Guitar",
+ "genre": "8",
+ "bpm": "100",
+ "description": "I was looking for a subject to analogize the depth of my knowledge for the Chill Wave genre of music. Wikipedia was there for me with entire things that I didn't even know were things; Randle Cotgrave! Yeon Namgeon!  Digital Mammographic Imaging! Rebelj, Serbia! In brief... I know nothing about Chill Wave. Hope you enjoy the fruits of ignorance!",
+ "feel": "Grooving, Relaxed",
+ "uploaded": "2016-08-20",
+ "isrc": "USUAN1600048",
+ "collection": "7",
+ "sheetmusic": null,
+ "video": "https://youtu.be/TRiBpYgjFD4",
+ "itunes": "https://itunes.apple.com/us/album/chill-wave/id1187877605?i=1187877610",
+ "filmmusicURL": "https://incompetech.filmmusic.io/song/3498-chill-wave/"
+}
+
+Extrait de la FAQ (01/12/2026) :
+How do I place a credit for this music in my project? Title Kevin MacLeod (incompetech.com) Licensed under Creative Commons: By Attribution 4.0 https://creativecommons.org/licenses/by/4.0/ It is important that you replace the word Title with the Actual Title of the piece that you are using! The Licenses page has a quick copy-paste feature that makes it all very easy! Do I have to put the credit where people can see i

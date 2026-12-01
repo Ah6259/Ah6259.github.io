@@ -1,0 +1,30 @@
+Titre : Morning
+Auteur : Kevin MacLeod (incompetech.com)
+Licence : Creative Commons Attribution 4.0 International (CC BY 4.0) https://creativecommons.org/licenses/by/4.0/
+Source (fichier) : https://incompetech.com/music/royalty-free/mp3-royaltyfree/Morning.mp3
+Catalogue : https://incompetech.com/music/royalty-free/pieces.json (entrée ci-dessous)
+FAQ licence : https://incompetech.com/music/royalty-free/faq.html
+Vérifié le : 01/12/2026
+Crédit à afficher : "Morning" Kevin MacLeod (incompetech.com) — Licensed under Creative Commons: By Attribution 4.0 — https://creativecommons.org/licenses/by/4.0/
+
+Entrée du catalogue (pieces.json) :
+{
+ "title": "Morning",
+ "filename": "Morning.mp3",
+ "length": "00:02:33",
+ "instruments": "Classical Guitar, Harp, Flutes",
+ "genre": "5",
+ "bpm": "60",
+ "description": "Morning. The time of day when you can’t figure out how to get to your drive-thru coffee place because there’s new construction and the sun is super low, so you’re squinting at the signs, trying to figure out if you are supposed to turn left here or if you definitely should NOT turn left here, because you will get three tires shredded by sharp, metal chunks before you fall in a hole. \r\n\r\nThis piece of music is based on the old-timey concept of calm, beautiful, renewing mornings.",
+ "feel": "Bright, Calming, Relaxed",
+ "uploaded": "2023-08-15",
+ "isrc": "USUAN2300003",
+ "collection": "28",
+ "sheetmusic": null,
+ "video": null,
+ "itunes": "https://music.apple.com/us/album/morning/1701834244?i=1701834246",
+ "filmmusicURL": null
+}
+
+Extrait de la FAQ (01/12/2026) :
+How do I place a credit for this music in my project? Title Kevin MacLeod (incompetech.com) Licensed under Creative Commons: By Attribution 4.0 https://creativecommons.org/licenses/by/4.0/ It is important that you replace the word Title with the Actual Title of the piece that you are using! The Licenses page has a quick copy-paste feature that makes it all very easy! Do I have to put the credit where people can see i

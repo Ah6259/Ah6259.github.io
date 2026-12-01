@@ -1,0 +1,30 @@
+Titre : Digital Lemonade
+Auteur : Kevin MacLeod (incompetech.com)
+Licence : Creative Commons Attribution 4.0 International (CC BY 4.0) https://creativecommons.org/licenses/by/4.0/
+Source (fichier) : https://incompetech.com/music/royalty-free/mp3-royaltyfree/Digital%20Lemonade.mp3
+Catalogue : https://incompetech.com/music/royalty-free/pieces.json (entrée ci-dessous)
+FAQ licence : https://incompetech.com/music/royalty-free/faq.html
+Vérifié le : 01/12/2026
+Crédit à afficher : "Digital Lemonade" Kevin MacLeod (incompetech.com) — Licensed under Creative Commons: By Attribution 4.0 — https://creativecommons.org/licenses/by/4.0/
+
+Entrée du catalogue (pieces.json) :
+{
+ "title": "Digital Lemonade",
+ "filename": "Digital Lemonade.mp3",
+ "length": "00:03:00",
+ "instruments": "Synths, Percussion",
+ "genre": "7",
+ "bpm": "120",
+ "description": "Good good, goodness so good! Deeply satisfying analog synths alongside a jaunty beat. Nuff said.",
+ "feel": "Bouncy, Bright, Relaxed",
+ "uploaded": "2017-01-23",
+ "isrc": "USUAN1700010",
+ "collection": "18",
+ "sheetmusic": null,
+ "video": "https://youtu.be/nEMXCn9BGIc",
+ "itunes": null,
+ "filmmusicURL": "https://incompetech.filmmusic.io/song/3648-digital-lemonade/"
+}
+
+Extrait de la FAQ (01/12/2026) :
+How do I place a credit for this music in my project? Title Kevin MacLeod (incompetech.com) Licensed under Creative Commons: By Attribution 4.0 https://creativecommons.org/licenses/by/4.0/ It is important that you replace the word Title with the Actual Title of the piece that you are using! The Licenses page has a quick copy-paste feature that makes it all very easy! Do I have to put the credit where people can see i

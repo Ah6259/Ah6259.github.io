@@ -1,0 +1,30 @@
+Titre : BossaBossa
+Auteur : Kevin MacLeod (incompetech.com)
+Licence : Creative Commons Attribution 4.0 International (CC BY 4.0) https://creativecommons.org/licenses/by/4.0/
+Source (fichier) : https://incompetech.com/music/royalty-free/mp3-royaltyfree/BossaBossa.mp3
+Catalogue : https://incompetech.com/music/royalty-free/pieces.json (entrée ci-dessous)
+FAQ licence : https://incompetech.com/music/royalty-free/faq.html
+Vérifié le : 01/12/2026
+Crédit à afficher : "BossaBossa" Kevin MacLeod (incompetech.com) — Licensed under Creative Commons: By Attribution 4.0 — https://creativecommons.org/licenses/by/4.0/
+
+Entrée du catalogue (pieces.json) :
+{
+ "title": "BossaBossa",
+ "filename": "BossaBossa.mp3",
+ "length": "00:02:47",
+ "instruments": "Piano, Bass, Drums, Guitar",
+ "genre": "12",
+ "bpm": "77",
+ "description": "What makes a Bossa Nova a Bossa Nova? Whatever it is, this has it double! Or maybe it is just compensating for its relatively simple chord progression. Enjoy your Bossa! Probably. Probably a Bossa Nova.",
+ "feel": "Calming, Grooving, Bright",
+ "uploaded": "2016-10-02",
+ "isrc": "USUAN1600055",
+ "collection": "15",
+ "sheetmusic": null,
+ "video": "https://youtu.be/Hdnz8DRzntk",
+ "itunes": "https://itunes.apple.com/us/album/bossabossa/id1187877605?i=1187877860",
+ "filmmusicURL": "https://incompetech.filmmusic.io/song/3455-bossabossa/"
+}
+
+Extrait de la FAQ (01/12/2026) :
+How do I place a credit for this music in my project? Title Kevin MacLeod (incompetech.com) Licensed under Creative Commons: By Attribution 4.0 https://creativecommons.org/licenses/by/4.0/ It is important that you replace the word Title with the Actual Title of the piece that you are using! The Licenses page has a quick copy-paste feature that makes it all very easy! Do I have to put the credit where people can see i

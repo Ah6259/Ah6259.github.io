@@ -1,0 +1,30 @@
+Titre : Desert City
+Auteur : Kevin MacLeod (incompetech.com)
+Licence : Creative Commons Attribution 4.0 International (CC BY 4.0) https://creativecommons.org/licenses/by/4.0/
+Source (fichier) : https://incompetech.com/music/royalty-free/mp3-royaltyfree/Desert%20City.mp3
+Catalogue : https://incompetech.com/music/royalty-free/pieces.json (entrée ci-dessous)
+FAQ licence : https://incompetech.com/music/royalty-free/faq.html
+Vérifié le : 01/12/2026
+Crédit à afficher : "Desert City" Kevin MacLeod (incompetech.com) — Licensed under Creative Commons: By Attribution 4.0 — https://creativecommons.org/licenses/by/4.0/
+
+Entrée du catalogue (pieces.json) :
+{
+ "title": "Desert City",
+ "filename": "Desert City.mp3",
+ "length": "00:01:29",
+ "instruments": "Percussion, Dulcimer",
+ "genre": "25",
+ "bpm": "86",
+ "description": "Middle Eastern atmospheric, sort of chill. This piece is easy to loop.",
+ "feel": "Grooving, Mysterious, Relaxed",
+ "uploaded": "2009-03-08",
+ "isrc": "USUAN1100564",
+ "collection": "46",
+ "sheetmusic": null,
+ "video": null,
+ "itunes": "https://itunes.apple.com/us/album/desert-city/id945492319?i=945492334",
+ "filmmusicURL": "https://incompetech.filmmusic.io/song/3639-desert-city/"
+}
+
+Extrait de la FAQ (01/12/2026) :
+How do I place a credit for this music in my project? Title Kevin MacLeod (incompetech.com) Licensed under Creative Commons: By Attribution 4.0 https://creativecommons.org/licenses/by/4.0/ It is important that you replace the word Title with the Actual Title of the piece that you are using! The Licenses page has a quick copy-paste feature that makes it all very easy! Do I have to put the credit where people can see i

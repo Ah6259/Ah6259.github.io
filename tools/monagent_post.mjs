@@ -33,6 +33,7 @@ import { createRequire } from "module";
 // 29/11/2026 (règle commune § 59.7, « Fait » d'Ahmed) : PORTE commune (règles de toutes les publications, une seule fois pour tous les robots)
 // + MÉMOIRE commune des publications (donnees/reseaux/, tous les robots : remplace la lecture de donnees/reels.json) + choix appris des vues.
 import * as PORTE from "./publication-reseaux/porte.mjs";
+import * as MUSIQUES from "./musiques/musiques.mjs";
 
 const RACINE = join(dirname(fileURLToPath(import.meta.url)), "..");
 const SITE = "https://monagent.clicvia.com/";
@@ -364,7 +365,8 @@ export function enJpeg(png, jpg) {
 // L'extrait change chaque jour (règle § 49). Si la vidéo ne se fait pas ou est refusée : la photo est publiée comme avant (jamais rien perdu).
 export const VW = 1080, VH = 1920, VDUREE = 9, VHAUT = 170;
 export const MUSIQUE = join(RACINE, "tools", "monagent", "musique.m4a");
-export function commandeVideo(jpg, mp4, style, n, ff = process.env.FFMPEG || "ffmpeg") {
+// PUB.3 (01/12/2026) : la musique vient de la banque commune tools/musiques/ (choix de musiques.mjs, la plus vue gardée) ; MUSIQUE = secours
+export function commandeVideo(jpg, mp4, style, n, ff = process.env.FFMPEG || "ffmpeg", musique = null) {
   const fond = "0x" + PALETTES[style % PALETTES.length][0].slice(1);
   const debut = (n * 7) % 48, avant = n % 2 === 0;           // extrait de musique et sens du zoom différents chaque jour
   const z = avant ? `(1+0.05*t/${VDUREE})` : `(1.05-0.05*t/${VDUREE})`;
@@ -373,7 +375,7 @@ export function commandeVideo(jpg, mp4, style, n, ff = process.env.FFMPEG || "ff
     `color=c=${fond}:s=${VW}x${VH}:d=${VDUREE}:r=30[fond]`,
     `[fond][img]overlay=0:${VHAUT}:shortest=1,fade=t=in:st=0:d=0.5:color=${fond},format=yuv420p[v]`,
     `[1:a]afade=t=in:d=0.6,afade=t=out:st=${VDUREE - 1.3}:d=1.3,volume=0.8[a]`];
-  return [ff, "-y", "-loglevel", "error", "-loop", "1", "-t", String(VDUREE), "-i", jpg, "-ss", String(debut), "-t", String(VDUREE), "-i", MUSIQUE,
+  return [ff, "-y", "-loglevel", "error", "-loop", "1", "-t", String(VDUREE), "-i", jpg, ...(musique ? ["-stream_loop", "-1", "-i", musique] : ["-ss", String(debut), "-t", String(VDUREE), "-i", MUSIQUE]),
     "-filter_complex", filtres.join(";"), "-map", "[v]", "-map", "[a]", "-c:v", "libx264", "-preset", "medium", "-crf", "21", "-pix_fmt", "yuv420p", "-color_range", "tv",
     "-r", "30", "-c:a", "aac", "-b:a", "128k", "-movflags", "+faststart", "-t", String(VDUREE), mp4];
 }
@@ -587,11 +589,12 @@ export function photographierScene(fichierHtml, sortiePng) {
   return sortiePng;
 }
 export const TRANSITIONS = ["slideup", "smoothleft", "circleopen", "fade", "slideleft", "wiperight"];
-export function commandeReel(pngs, durees, n, mp4, ff = process.env.FFMPEG || "ffmpeg") {
+export function commandeReel(pngs, durees, n, mp4, ff = process.env.FFMPEG || "ffmpeg", musique = null) {
   const T = 0.4, total = durees.reduce((a, b) => a + b, 0) - T * (durees.length - 1), debut = (n * 7) % 48;
   const args = [ff, "-y", "-loglevel", "error"];
   pngs.forEach((p, i) => args.push("-loop", "1", "-t", String(durees[i] + T), "-i", p));
-  args.push("-ss", String(debut), "-t", String(Math.ceil(total)), "-i", MUSIQUE);
+  if (musique) args.push("-stream_loop", "-1", "-i", musique);          // extrait de 25 s de la banque (en boucle si besoin)
+  else args.push("-ss", String(debut), "-t", String(Math.ceil(total)), "-i", MUSIQUE);
   const f = pngs.map((p, i) => `[${i}:v]crop=${RW}:${RH}:0:0,fps=30,setsar=1,format=yuv420p[s${i}]`);
   let prec = "s0", off = 0;
   for (let i = 1; i < pngs.length; i++) {
@@ -607,7 +610,7 @@ export function commandeReel(pngs, durees, n, mp4, ff = process.env.FFMPEG || "f
   return args;
 }
 // fabrique le Reel : scènes -> PNG -> MP4 ; la 1re scène devient la couverture (JPEG 1080 × 1920)
-export function fabriquerReel(choix, rep, style, n, D, date, histo, base, dossierTravail) {
+export function fabriquerReel(choix, rep, style, n, D, date, histo, base, dossierTravail, musique = null) {
   const ouverture = choisirOuverture(n, histo);
   const fond = preparerFond(choix, n, date, histo, dossierTravail, ouverture);
   const S = scenes(choix, rep, style, n, D, fond, ouverture);
@@ -616,7 +619,7 @@ export function fabriquerReel(choix, rep, style, n, D, date, histo, base, dossie
   const cov = base + "-couverture.jpg";
   const c = spawnSync(process.env.FFMPEG || "ffmpeg", ["-y", "-loglevel", "error", "-i", pngs[0], "-vf", `crop=${RW}:${RH}:0:0`, "-q:v", "3", cov]);
   if (c.status !== 0) throw new Error("couverture non fabriquée");
-  const [ff, ...args] = commandeReel(pngs, S.map(x => x[0]), n, base + ".mp4");
+  const [ff, ...args] = commandeReel(pngs, S.map(x => x[0]), n, base + ".mp4", undefined, musique ? MUSIQUES.fichierDe(musique) : null);
   const r = spawnSync(ff, args, { timeout: 300000 });
   if (r.status !== 0 || !existsSync(base + ".mp4") || statSync(base + ".mp4").size < 50000) throw new Error("vidéo non fabriquée — " + String(r.stderr || r.error || "").slice(-300));
   // grandes informations par image (porte § 59.5 : une seule) : les grands chiffres ; la liste des quartiers compte pour une
@@ -643,7 +646,8 @@ export function verifierTexte(t) {
   return null;
 }
 export function ajouterCredit(texte, fond) {
-  const ligne = fond.type === "photo" ? `Photo : ${fond.credit.auteur}, ${fond.credit.licence}, Wikimedia Commons (${fond.credit.page})` : "Carte : © contributeurs OpenStreetMap";
+  const ligne = typeof fond === "string" ? fond      // ligne toute faite (crédit de la musique, PUB.3)
+    : fond.type === "photo" ? `Photo : ${fond.credit.auteur}, ${fond.credit.licence}, Wikimedia Commons (${fond.credit.page})` : "Carte : © contributeurs OpenStreetMap";
   const i = texte.lastIndexOf("\n\n#");
   return i < 0 ? texte + "\n\n" + ligne : texte.slice(0, i) + "\n\n" + ligne + texte.slice(i);
 }
@@ -808,8 +812,13 @@ export function fabriquer(date, D, comprendre, dossier = DOSSIER) {
   enJpeg(base + ".png", base + ".jpg");
   // 29/11/2026 : Reel en scènes (titre avec le lieu, photo duotone ou carte, un grand chiffre par image) ; secours : l'ancien Reel de l'image
   let reel = null;
+  // PUB.3 (01/12/2026) : musique du jour (banque commune, la plus vue gardée, jamais celle de l'Immobilier le même jour) ; secours : Vivaldi
+  let musique = null;
+  try { musique = MUSIQUES.choisirMusique({ site: "monagent", date, n, memoire: memo, vues: PORTE.lireVues(MEMOIRE_RESEAUX), postsMonagent: histo, exclure: { date, creneau: "jour" } }); }
+  catch (e) { console.log("choix de la musique impossible (" + e.message + ") : musique de secours"); }
+  console.log("musique : " + (musique ? `${musique.titre} (${musique.raison})` : "Vivaldi (secours)"));
   const travail = mkdtempSync(join(tmpdir(), "monagent-reel-"));
-  try { reel = fabriquerReel(choix, rep, style, n, D, date, histo, base, travail); console.log(`Reel du jour : ${base}.mp4 (${reel.ouverture}, fond ${reel.fond.type}, scènes ${reel.scenes.join(" > ")})`); }
+  try { reel = fabriquerReel(choix, rep, style, n, D, date, histo, base, travail, musique); console.log(`Reel du jour : ${base}.mp4 (${reel.ouverture}, fond ${reel.fond.type}, scènes ${reel.scenes.join(" > ")})`); }
   // 29/11/2026 (§ 59.5 / 59.7) : plus de Reel « image animée » en secours (= capture d'application en 1re image, refusée par la porte) : la photo
   catch (e) { console.log("Reel en scènes non fabriqué (" + e.message + ") : la PHOTO sera publiée"); reel = null; }
   finally { rmSync(travail, { recursive: true, force: true }); }
@@ -821,6 +830,7 @@ export function fabriquer(date, D, comprendre, dossier = DOSSIER) {
   if (reel && reel.fond.type !== "uni") {                     // licence libre / OpenStreetMap : crédit obligatoire dans la légende
     for (const k of ["facebook", "instagram"]) textes[k] = ajouterCredit(textes[k], reel.fond);
   }
+  if (reel && musique) for (const k of ["facebook", "instagram"]) textes[k] = ajouterCredit(textes[k], MUSIQUES.creditLegende(musique));   // CC BY 4.0
   for (const t of [textes.facebook, textes.instagram]) { const m = verifierTexte(t); if (m) throw new Error("légende refusée : " + m); }
   // PORTE commune (§ 59.7), étape fabrication (jeton et heure examinés juste avant de publier) : le Reel, sinon la photo de secours
   const porteBase = { robot: "monagent-post", site: "monagent", date, creneau: "jour", lieu: choix.g, noms_lieu: [...new Set([lieuDe(choix, D), D.g[choix.gi][1], D.g[choix.gi][2]].filter(Boolean))] };
@@ -841,6 +851,7 @@ export function fabriquer(date, D, comprendre, dossier = DOSSIER) {
   writeFileSync(base + ".txt", textes.facebook + "\n\n=== Instagram ===\n" + textes.instagram, "utf8");
   const post = { date, style, question: choix.texte, langue: choix.langue, g: choix.g, type: choix.type, tr: choix.tr, pieces: choix.pieces, n: rep.n,
     palette: style % PALETTES.length, mise: MISES[style % MISES.length], police: POLICES[style % POLICES.length][0], image: date + ".jpg",
+    ...(reel && musique ? { musique: musique.id } : {}),
     ...(reel ? { ouverture: reel.ouverture, fond: reel.fond.type, scenes: reel.scenes, couverture: date + "-couverture.jpg", ...(reel.fond.type === "photo" ? { photo: reel.fond.url } : {}) } : {}),
     porte: porteReel || portePhoto };
   memoire.posts = [post, ...histo.filter(x => x.date !== date)].slice(0, 400);
@@ -881,7 +892,7 @@ export function noterCommune(post, pub, dossier = MEMOIRE_RESEAUX) {
   const reel = /\/reel\//.test(post.fb || post.ig || "");
   return PORTE.noter(dossier, "monagent-post", { date: post.date, creneau: "jour", heure: new Date().toISOString(), site: "monagent", genre: reel ? "reel" : "photo",
     lieu: post.g, mise: reel ? pub.mise : "conversation", format: reel ? pub.mise : "conversation", style: post.style, fond: reel ? (pub.fond || {}).type : "maison",
-    ...(reel && pub.photo ? { photo: pub.photo } : {}), accroche: post.question, reseaux: r });
+    ...(reel && pub.photo ? { photo: pub.photo } : {}), ...(reel && post.musique ? { musique: post.musique } : {}), accroche: post.question, reseaux: r });
 }
 
 async function main() {
