@@ -860,7 +860,7 @@ async function publier(date) {
   // PORTE commune (§ 59.7) juste avant de publier : toutes les règles + jeton durable + bonne heure ; « pas maintenant » (heure) = rien, sans rouge
   const pt = post.porte || { robot: "monagent-post", site: "monagent", genre: "photo", date, creneau: "jour", lieu: post.g, mise: "conversation", fond: { type: "maison" } };
   const pub = { ...pt, genre: pt.genre === "reel" && existsSync(video) ? "reel" : "photo", ...(pt.genre === "reel" && !existsSync(video) ? { mise: "conversation", fond: { type: "maison" } } : {}),
-    etape: "publication", heure: new Date().toISOString(), programme: process.env.GITHUB_EVENT_NAME === "schedule", textes, jeton };
+    etape: "publication", heure: new Date().toISOString(), programme: process.env.GITHUB_EVENT_NAME === "schedule" || !!process.env.REVEIL, textes, jeton };
   const v = PORTE.verifier(pub, lireMemoireCommune().filter(e => !(e.robot === "monagent-post" && e.date === date)));
   if (!v.ok && v.refus.every(x => x.souple)) { console.log("Pas de publication (porte, § 59.7) : " + v.refus.map(x => x.message).join(" ; ")); return; }
   if (!v.ok) throw new Error("publication refusée par la porte (§ 59.7) : " + v.refus.map(x => x.message).join(" ; "));

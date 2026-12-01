@@ -13,6 +13,9 @@ on:
     - cron: "23 8 * * *"
   workflow_dispatch:
     inputs:
+      reveil:
+        description: "Créneau donné par le réveil Cloudflare (vide = lancement normal)"
+        default: ""
       essai:
         description: "1 = fabriquer l'image et la légende sans publier (dans Artifacts)"
         default: "1"
@@ -38,7 +41,7 @@ jobs:
           node-version: "22"
       - name: Attendre l'heure de publication (13h20 à Tunis ; lancement à la main = pas d'attente)
         id: heure
-        if: github.event_name == 'schedule'
+        if: github.event_name == 'schedule' || github.event.inputs.reveil != ''
         run: node tools/monagent_post.mjs && git pull -q --rebase -X theirs --autostash
         env:
           PHASE: attendre
@@ -92,6 +95,7 @@ jobs:
         run: node tools/monagent_post.mjs
         env:
           PHASE: publier
+          REVEIL: ${{ github.event.inputs.reveil }}
           JOUR: ${{ github.event.inputs.jour }}
           FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
           FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}

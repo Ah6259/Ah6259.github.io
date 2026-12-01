@@ -72,7 +72,7 @@ const DEPART = Date.UTC(2026, 9, 12);
 // propre page) ; MÉMOIRE commune des publications (donnees/reseaux/memoire-facebook.json) ; créneau servi une seule fois par jour.
 import * as PORTE from "./publication-reseaux/porte.mjs";
 const MEMOIRE_RESEAUX = new URL("../donnees/reseaux/", import.meta.url).pathname;
-const PROGRAMME = process.env.GITHUB_EVENT_NAME === "schedule";
+const PROGRAMME = process.env.GITHUB_EVENT_NAME === "schedule" || !!process.env.REVEIL;   // REVEIL : lancé par le réveil Cloudflare (01/12/2026) = passage programmé
 const NOM_CRENEAU = PROGRAMME ? (process.env.CRENEAU_NOM || (process.env.ARTICLES === "1" ? "articles-midi" : process.env.CRENEAU === "1" ? "apres-midi" : "matin"))
   : "manuel-" + new Date().toISOString().slice(11, 16).replace(":", "");
 const AUJ = new Date().toISOString().slice(0, 10);

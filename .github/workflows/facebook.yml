@@ -17,6 +17,9 @@ on:
     - cron: "17 15 * * *"   # articles (soir)
   workflow_dispatch:
     inputs:
+      reveil:
+        description: "Créneau donné par le réveil Cloudflare (vide = lancement normal)"
+        default: ""
       site:
         description: "Site à publier (vide = celui du créneau) : concours, code, prix-eau, documents, immobilier, appels-offres, voiture, outils, mosquees, eau"
         default: ""
@@ -45,8 +48,8 @@ jobs:
           node-version: "22"
       - name: Attendre l'heure du créneau (lancement à la main = pas d'attente)
         id: heure
-        if: github.event_name == 'schedule'
-        run: node tools/publication-reseaux/porte.mjs attendre facebook "${{ (contains('|13 23 * * *|11 4 * * *|', format('|{0}|', github.event.schedule)) && 'matin') || (contains('|9 1 * * *|7 6 * * *|', format('|{0}|', github.event.schedule)) && 'articles-midi') || (contains('|43 4 * * *|41 9 * * *|', format('|{0}|', github.event.schedule)) && 'apres-midi') || (contains('|19 10 * * *|17 15 * * *|', format('|{0}|', github.event.schedule)) && 'articles-soir') || 'manuel' }}" && git pull -q --rebase -X theirs --autostash
+        if: github.event_name == 'schedule' || github.event.inputs.reveil != ''
+        run: node tools/publication-reseaux/porte.mjs attendre facebook "${{ github.event.inputs.reveil || (contains('|13 23 * * *|11 4 * * *|', format('|{0}|', github.event.schedule)) && 'matin') || (contains('|9 1 * * *|7 6 * * *|', format('|{0}|', github.event.schedule)) && 'articles-midi') || (contains('|43 4 * * *|41 9 * * *|', format('|{0}|', github.event.schedule)) && 'apres-midi') || (contains('|19 10 * * *|17 15 * * *|', format('|{0}|', github.event.schedule)) && 'articles-soir') || 'manuel' }}" && git pull -q --rebase -X theirs --autostash
       - name: Publier (porte commune juste avant)
         if: steps.heure.outputs.publier != 'non'
         run: node tools/facebook.mjs
@@ -55,7 +58,8 @@ jobs:
           FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
           SITE: ${{ github.event.inputs.site }}
           ESSAI: ${{ github.event.inputs.essai || '0' }}
-          CRENEAU_NOM: ${{ (contains('|13 23 * * *|11 4 * * *|', format('|{0}|', github.event.schedule)) && 'matin') || (contains('|9 1 * * *|7 6 * * *|', format('|{0}|', github.event.schedule)) && 'articles-midi') || (contains('|43 4 * * *|41 9 * * *|', format('|{0}|', github.event.schedule)) && 'apres-midi') || (contains('|19 10 * * *|17 15 * * *|', format('|{0}|', github.event.schedule)) && 'articles-soir') || 'manuel' }}
+          REVEIL: ${{ github.event.inputs.reveil }}
+          CRENEAU_NOM: ${{ github.event.inputs.reveil || (contains('|13 23 * * *|11 4 * * *|', format('|{0}|', github.event.schedule)) && 'matin') || (contains('|9 1 * * *|7 6 * * *|', format('|{0}|', github.event.schedule)) && 'articles-midi') || (contains('|43 4 * * *|41 9 * * *|', format('|{0}|', github.event.schedule)) && 'apres-midi') || (contains('|19 10 * * *|17 15 * * *|', format('|{0}|', github.event.schedule)) && 'articles-soir') || 'manuel' }}
           CRENEAU: ${{ github.event.inputs.creneau || (contains('|43 4 * * *|41 9 * * *|', format('|{0}|', github.event.schedule)) && '1') || '0' }}
           ARTICLES: ${{ github.event.inputs.articles || (contains('|9 1 * * *|7 6 * * *||19 10 * * *|17 15 * * *|', format('|{0}|', github.event.schedule)) && '1') || '0' }}
       - name: Garder la mémoire des articles et des publications (mémoire commune donnees/reseaux/)

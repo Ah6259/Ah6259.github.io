@@ -771,7 +771,7 @@ def main():
     if os.environ.get("VERIFIER") == "1":
         verifier_jeton(); return
     # 29/11/2026 (§ 59.7) : un passage PROGRAMMÉ sert un créneau (matin / soir, après l'attente du workflow) une seule fois par jour
-    programme = os.environ.get("GITHUB_EVENT_NAME") == "schedule"
+    programme = os.environ.get("GITHUB_EVENT_NAME") == "schedule" or bool(os.environ.get("REVEIL"))  # réveil Cloudflare (01/12/2026)
     aujourdhui = dt.datetime.now(dt.timezone.utc).date().isoformat()
     cren = ("soir" if os.environ.get("CRENEAU") == "1" else "matin") if programme else "manuel-" + dt.datetime.now(dt.timezone.utc).strftime("%H%M")
     memoire = porte.lire(MEMOIRE_RESEAUX)

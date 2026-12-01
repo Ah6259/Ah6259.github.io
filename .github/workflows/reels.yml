@@ -19,6 +19,9 @@ on:
     - cron: "11 15 * * *"   # soir
   workflow_dispatch:
     inputs:
+      reveil:
+        description: "Créneau donné par le réveil Cloudflare (vide = lancement normal)"
+        default: ""
       gouv:
         description: "Gouvernorat (vide = celui du créneau) : tunis, sousse, sfax, nabeul…"
         default: ""
@@ -50,8 +53,8 @@ jobs:
           node-version: "22"
       - name: Attendre l'heure du créneau (lancement à la main = pas d'attente)
         id: heure
-        if: github.event_name == 'schedule'
-        run: node tools/publication-reseaux/porte.mjs attendre reels "${{ (contains('|37 6 * * *|19 10 * * *|11 15 * * *|', format('|{0}|', github.event.schedule)) && 'soir') || 'matin' }}" && git pull -q --rebase -X theirs --autostash
+        if: github.event_name == 'schedule' || github.event.inputs.reveil != ''
+        run: node tools/publication-reseaux/porte.mjs attendre reels "${{ github.event.inputs.reveil || (contains('|37 6 * * *|19 10 * * *|11 15 * * *|', format('|{0}|', github.event.schedule)) && 'soir') || 'matin' }}" && git pull -q --rebase -X theirs --autostash
       - name: Outils (ffmpeg, polices arabes de secours)
         if: steps.heure.outputs.publier != 'non'
         run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-noto-core > /dev/null && pip install -q pillow
@@ -66,6 +69,7 @@ jobs:
           FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
           IG_USER_ID: ${{ secrets.IG_USER_ID }}
           GOUV: ${{ github.event.inputs.gouv }}
+          REVEIL: ${{ github.event.inputs.reveil }}
           VERIFIER: ${{ github.event.inputs.verifier || '0' }}
           ESSAI: ${{ github.event.inputs.essai || '0' }}
           CRENEAU: ${{ github.event.inputs.creneau || (contains('|37 6 * * *|19 10 * * *|11 15 * * *|', format('|{0}|', github.event.schedule)) && '1') || '0' }}
