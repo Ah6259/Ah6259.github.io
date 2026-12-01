@@ -1,5 +1,13 @@
 [
 {
+"g": "siliana",
+"date": "2026-11-30",
+"ig": "https://www.instagram.com/reel/DgZzXMvI_gp/",
+"fb": "https://www.facebook.com/reel/1496273722641689",
+"style": 67,
+"format": "photo"
+},
+{
 "g": "le-kef",
 "date": "2026-11-30",
 "ig": "https://www.instagram.com/reel/DgYLxb5T_Qi/",
@@ -470,13 +478,5 @@
 "fb": "https://www.facebook.com/reel/1129919546413957",
 "style": 3,
 "format": "duel"
-},
-{
-"g": "ariana",
-"date": "2026-10-29",
-"ig": "https://www.instagram.com/reel/DfGA8TdlfIR/",
-"fb": "https://www.facebook.com/reel/985986194553624",
-"style": 2,
-"format": "photo"
 }
 ]
