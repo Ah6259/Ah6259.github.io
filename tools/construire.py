@@ -669,6 +669,7 @@ VIDEOS = {
     "avocats": ["video/", "video-pro/"], "outils": ["video/"], "comptables": ["video/", "video-pro/"], "appels-offres": ["video/"],
     "pros": ["video/", "video-pro/"], "immobilier": ["video/", "instagram"], "mariage": ["video/", "video-pro/"],
     "prix-eau": ["video/"], "hygiene": ["video/"], "eau": ["video/"], "mosquees": ["video/"], "conferences": ["video/"],
+    "concours": ["video/"], "tendances": ["video/"], "comptes": ["video/"],   # 02/12/2026 : vidéos de présentation faites
 }
 VIDEO_LIBELLES = {
     "video/": "Présentation · فيديو تقديمي",
