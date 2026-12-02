@@ -37,7 +37,7 @@ Données fraîches au format JSON (concours ouverts, appels d'offres, prix de l'
 
 - [Code de la route Tunisie](https://code.clicvia.com/) : Leçons, panneaux, entraînement, examen blanc et amendes.
 - [Auto-écoles Tunisie](https://auto-ecoles.clicvia.com/) : Trouver une auto-école près de chez vous, dans les 24 gouvernorats.
-- [Ma voiture Tunisie](https://voiture.clicvia.com/) : Vignette, visite technique, assurance, vidange : vos échéances et des rappels dans l'agenda. Prix des carburants.
+- [Ma voiture Tunisie](https://voiture.clicvia.com/) : Annonces de véhicules avec avis de prix, prix du marché et du neuf, pièces et garages ; vos échéances et rappels.
 
 ## Artisans, fêtes et services
 
