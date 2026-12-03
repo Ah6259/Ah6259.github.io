@@ -6,7 +6,7 @@
 // écrit dans la mémoire commune par chaque robot et recopié dans vues.json par tools/stats_reseaux.py).
 //
 // Règle du choix (choisirMusique) :
-//   1. candidates = musiques de musiques.json permises pour ce site (immobilier / monagent) dont le fichier existe ;
+//   1. candidates = musiques de musiques.json permises pour ce site (immobilier / monagent / voiture) dont le fichier existe ;
 //   2. poids = vues des 60 derniers jours (porte.poids : médiane de la musique ÷ médiane du site, entre 0,5 et 2 ; une musique pas encore
 //      essayée (ou essayée une fois) garde le poids 1 : elle a sa chance) ; une musique dont les 2 DERNIÈRES publications sont toutes
 //      les deux sous la médiane du site n'a « plus d'effet » : poids 0,3 et jamais « meilleure » ;
@@ -24,7 +24,7 @@ export const BANQUE = JSON.parse(readFileSync(join(ICI, "musiques.json"), "utf8"
 export const MEMOIRE_RESEAUX = join(RACINE, "donnees", "reseaux");
 export const MEMOIRE_MONAGENT = join(RACINE, "donnees", "monagent-posts.json");   // Mon agent choisit sa musique tôt le matin (fabrication)
 export const SUITE_MAX = 3, RECENTES = 5, POIDS_USEE = 0.3;
-const ROBOT_DU_SITE = { immobilier: "reels", monagent: "monagent-post" };
+const ROBOT_DU_SITE = { immobilier: "reels", monagent: "monagent-post", voiture: "voiture-post" };   // 03/12/2026 : + voiture (Reel du site voiture.clicvia.com)
 
 export const parId = id => BANQUE.find(m => m.id === id) || null;
 export const fichierDe = m => join(ICI, m.fichier);

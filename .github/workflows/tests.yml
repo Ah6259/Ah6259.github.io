@@ -37,6 +37,7 @@ jobs:
           node tools/test_reseaux_portail.mjs
           python3 tools/test_stats_reseaux.py
           node tools/test_musiques.mjs
+          node tools/test_voiture_post.mjs
       - name: Test du robot « publication du jour de Mon agent » (données du site en ligne, image avec Chrome et ffmpeg)
         run: |
           sudo apt-get update -qq > /dev/null || true   # 25/11/2026 : index apt périmé = paquets 404 (robot rouge sans faute du site)

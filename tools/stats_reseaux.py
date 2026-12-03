@@ -4,7 +4,7 @@ Mon agent : vues et interactions des publications des 30 derniers jours (Reels I
 le lien de la bio Instagram. N'affiche QUE des totaux et des moyennes (journal d'un dépôt public : ni texte de publication, ni jeton).
 Robot : .github/workflows/stats-reseaux.yml (chaque lundi depuis le 29/11/2026, et à la main) ; avec --enregistrer : vues par publication
 (donnees/reseaux/vues.json + resume-semaine.json, voir plus bas). Secrets : FB_PAGE_ID, FB_PAGE_TOKEN, MONAGENT_FB_PAGE_ID,
-MONAGENT_FB_PAGE_TOKEN, MONAGENT_IG_USER_ID."""
+MONAGENT_FB_PAGE_TOKEN, MONAGENT_IG_USER_ID, VOITURE_FB_PAGE_ID, VOITURE_FB_PAGE_TOKEN, VOITURE_IG_USER_ID."""
 import datetime as dt
 import json
 import os
@@ -212,12 +212,14 @@ def enregistrer():
     sys.path.insert(0, str(ICI / "publication-reseaux"))
     import porte
     memoire = porte.lire(MEMOIRE_RESEAUX)
-    jetons = {"monagent": os.environ.get("MONAGENT_FB_PAGE_TOKEN") or os.environ.get("FB_PAGE_TOKEN", "")}
+    jetons = {"monagent": os.environ.get("MONAGENT_FB_PAGE_TOKEN") or os.environ.get("FB_PAGE_TOKEN", ""),
+              "voiture": os.environ.get("VOITURE_FB_PAGE_TOKEN") or os.environ.get("FB_PAGE_TOKEN", "")}   # 03/12/2026 : + Reel du site voiture
     jeton_de = lambda site: jetons.get(site) or os.environ.get("FB_PAGE_TOKEN", "")
     ig_clicvia = None
     if os.environ.get("FB_PAGE_ID"):
         ig_clicvia = (api(os.environ["FB_PAGE_ID"], jeton_de("immobilier"), fields="instagram_business_account").get("instagram_business_account") or {}).get("id")
-    comptes = {"immobilier": os.environ.get("IG_USER_ID") or ig_clicvia, "monagent": os.environ.get("MONAGENT_IG_USER_ID")}
+    comptes = {"immobilier": os.environ.get("IG_USER_ID") or ig_clicvia, "monagent": os.environ.get("MONAGENT_IG_USER_ID"),
+               "voiture": os.environ.get("VOITURE_IG_USER_ID")}
     posts = vues_publications(memoire, lambda chemin, site, **p: api(chemin, jeton_de(site), **p), comptes)
     MEMOIRE_RESEAUX.mkdir(parents=True, exist_ok=True)
     ecr = lambda f, d: (MEMOIRE_RESEAUX / f).write_text(json.dumps(d, ensure_ascii=False, indent=0) + "\n", encoding="utf-8", newline="\n")
@@ -246,5 +248,10 @@ if __name__ == "__main__":
         facebook("Mon agent", os.environ["MONAGENT_FB_PAGE_ID"], j2)
     if os.environ.get("MONAGENT_IG_USER_ID"):
         instagram("Mon agent", os.environ["MONAGENT_IG_USER_ID"], j2)
+    j3 = os.environ.get("VOITURE_FB_PAGE_TOKEN") or jeton
+    if os.environ.get("VOITURE_FB_PAGE_ID"):
+        facebook("Voiture", os.environ["VOITURE_FB_PAGE_ID"], j3)
+    if os.environ.get("VOITURE_IG_USER_ID"):
+        instagram("Voiture", os.environ["VOITURE_IG_USER_ID"], j3)
     if "--enregistrer" in sys.argv:
         enregistrer()

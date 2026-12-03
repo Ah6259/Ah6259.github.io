@@ -24,7 +24,8 @@
   },
   "mises": {
     "immobilier": ["carte", "classement", "photo", "duel", "fiches"],
-    "monagent": ["bulle-photo", "ecran-partage", "carte-epingle", "conversation"]
+    "monagent": ["bulle-photo", "ecran-partage", "carte-epingle", "conversation"],
+    "voiture": ["carte-repere", "plaque", "photo-ville", "fiche"]
   },
   "_mises": "Identité propre : chaque site de famille a SES mises en page (Reel ou photo) ; une mise en page inconnue ou celle d'un site de la même famille = refusée.",
   "genres": {
@@ -56,6 +57,12 @@
         "articles-soir": { "cible": "18:10", "limite": "21:40" }
       },
       "_par_jour": "2 = les deux pages du tour (matin, après-midi) ; les articles (rapports du mois) ne sont pas attendus chaque jour."
+    },
+    "voiture-post": {
+      "site": "voiture", "par_jour": 1,
+      "autorisations": ["pages_manage_posts", "pages_read_engagement", "instagram_basic", "instagram_content_publish"],
+      "creneaux": { "jour": { "cible": "19:20", "limite": "21:30" } },
+      "_": "03/12/2026 (Ahmed) : un Reel par jour du site voiture.clicvia.com à 20h20 (heure de Tunis), bonne affaire du jour ; photo de secours (mise « fiche »)."
     },
     "facebook-publication": {
       "site": "clicvia", "par_jour": 0,

@@ -28,6 +28,9 @@ jobs:
           MONAGENT_FB_PAGE_ID: ${{ secrets.MONAGENT_FB_PAGE_ID }}
           MONAGENT_FB_PAGE_TOKEN: ${{ secrets.MONAGENT_FB_PAGE_TOKEN }}
           MONAGENT_IG_USER_ID: ${{ secrets.MONAGENT_IG_USER_ID }}
+          VOITURE_FB_PAGE_ID: ${{ secrets.VOITURE_FB_PAGE_ID }}
+          VOITURE_FB_PAGE_TOKEN: ${{ secrets.VOITURE_FB_PAGE_TOKEN }}
+          VOITURE_IG_USER_ID: ${{ secrets.VOITURE_IG_USER_ID }}
         run: python3 tools/stats_reseaux.py --enregistrer
       - name: Enregistrer les vues de la semaine
         run: |

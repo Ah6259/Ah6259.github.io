@@ -1,0 +1,109 @@
+# Robot « Reel du jour du site voiture.clicvia.com » (03/12/2026, Ahmed : « un Reel publié chaque jour, Instagram + Facebook, à une heure fixe
+# garantie comme Mon agent immobilier ; photo seulement en secours »). Code : tools/voiture_post.mjs ; test : tools/test_voiture_post.mjs.
+# Heure : 19:20 UTC = 20h20 à Tunis (créneau « jour » de voiture-post dans tools/publication-reseaux/regles-publication.json) ; le réveil
+# Cloudflare (outils communs/reveil-publications de projets-ahmed) le lance à 19:15 UTC ; 3 lancements programmés de secours plus tôt, qui attendent.
+# Secrets : FB_PAGE_ID / FB_PAGE_TOKEN (page Clicvia, par défaut) ou VOITURE_FB_PAGE_ID / VOITURE_FB_PAGE_TOKEN (page propre au site voiture),
+# VOITURE_IG_USER_ID (compte Instagram propre au site voiture). L'image est enregistrée dans voiture-post/ et servie par clicvia.com.
+name: voiture-post
+on:
+  schedule:
+    - cron: "11 9 * * *"
+    - cron: "43 11 * * *"
+    - cron: "27 15 * * *"
+  workflow_dispatch:
+    inputs:
+      reveil:
+        description: "Créneau donné par le réveil Cloudflare (vide = lancement normal)"
+        default: ""
+      essai:
+        description: "1 = fabriquer le Reel, la photo et la légende sans publier (dans Artifacts)"
+        default: "1"
+      verifier:
+        description: "1 = seulement vérifier le jeton (durable, page et Instagram reliés), sans rien publier"
+        default: "0"
+      jour:
+        description: "Date simulée AAAA-MM-JJ (vide = aujourd'hui)"
+        default: ""
+permissions:
+  contents: write     # image du jour (voiture-post/<date>.jpg) + mémoire (donnees/voiture-posts.json + mémoire commune donnees/reseaux/)
+concurrency:
+  group: voiture-post
+  cancel-in-progress: false
+jobs:
+  publier:
+    runs-on: ubuntu-latest
+    timeout-minutes: 360   # attente de l'heure de publication comprise (dépôt public : minutes gratuites)
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Attendre l'heure de publication (20h20 à Tunis ; lancement à la main = pas d'attente)
+        id: heure
+        if: github.event_name == 'schedule' || github.event.inputs.reveil != ''
+        run: node tools/publication-reseaux/porte.mjs attendre voiture-post jour && git pull -q --rebase -X theirs --autostash
+      - name: Outils (ffmpeg, polices arabes de secours)
+        if: steps.heure.outputs.publier != 'non'
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-noto-core > /dev/null
+      - name: Vérifier le jeton seulement (verifier = 1)
+        if: github.event.inputs.verifier == '1'
+        run: node tools/voiture_post.mjs
+        env:
+          VERIFIER: "1"
+          FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
+          FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
+          VOITURE_FB_PAGE_ID: ${{ secrets.VOITURE_FB_PAGE_ID }}
+          VOITURE_FB_PAGE_TOKEN: ${{ secrets.VOITURE_FB_PAGE_TOKEN }}
+          VOITURE_IG_USER_ID: ${{ secrets.VOITURE_IG_USER_ID }}
+      - name: Test du robot
+        if: steps.heure.outputs.publier != 'non' && github.event.inputs.verifier != '1'
+        run: node tools/publication-reseaux/test_porte.mjs && node tools/test_voiture_post.mjs
+      - name: Fabriquer le Reel, la photo de secours et la légende du jour
+        if: steps.heure.outputs.publier != 'non' && github.event.inputs.verifier != '1'
+        run: node tools/voiture_post.mjs
+        env:
+          PHASE: fabriquer
+          ESSAI: ${{ github.event.inputs.essai || '0' }}
+          JOUR: ${{ github.event.inputs.jour }}
+      - name: Garder le Reel du jour (Artifacts, 7 jours)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: publication-voiture
+          path: |
+            voiture-post/*.jpg
+            voiture-post/*.mp4
+            voiture-post/*.txt
+          retention-days: 7
+          if-no-files-found: ignore
+      - name: Enregistrer l'image dans le dépôt (servie par clicvia.com, lue là par Facebook et Instagram)
+        if: steps.heure.outputs.publier != 'non' && github.event.inputs.essai != '1' && github.event.inputs.verifier != '1'
+        run: |
+          git config user.name "robot-voiture"
+          git config user.email "robot-voiture@users.noreply.github.com"
+          rm -f voiture-post/*.png voiture-post/*.html
+          git add voiture-post/*.jpg voiture-post/*.txt donnees/voiture-posts.json donnees/reseaux 2>/dev/null || true
+          git diff --cached --quiet && exit 0
+          git commit -qm "Voiture : Reel du $(date +%d/%m/%Y)"
+          for essai in 1 2 3 4; do git pull --rebase -X theirs --autostash -q && git push -q && exit 0; sleep $((essai * 5)); done
+          echo "ÉCHEC : image non enregistrée (rien ne peut être publié)"; exit 1
+      - name: Publier (Reel Facebook ; Instagram si le site voiture a son compte)
+        if: steps.heure.outputs.publier != 'non' && github.event.inputs.essai != '1' && github.event.inputs.verifier != '1'
+        run: node tools/voiture_post.mjs
+        env:
+          PHASE: publier
+          REVEIL: ${{ github.event.inputs.reveil }}
+          JOUR: ${{ github.event.inputs.jour }}
+          FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
+          FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
+          VOITURE_FB_PAGE_ID: ${{ secrets.VOITURE_FB_PAGE_ID }}
+          VOITURE_FB_PAGE_TOKEN: ${{ secrets.VOITURE_FB_PAGE_TOKEN }}
+          VOITURE_IG_USER_ID: ${{ secrets.VOITURE_IG_USER_ID }}
+      - name: Noter les liens de la publication
+        if: always() && steps.heure.outputs.publier != 'non' && github.event.inputs.essai != '1' && github.event.inputs.verifier != '1'
+        run: |
+          git add donnees/voiture-posts.json donnees/reseaux 2>/dev/null || true
+          git diff --cached --quiet && exit 0
+          git commit -qm "Voiture : liens du Reel du $(date +%d/%m/%Y)"
+          for essai in 1 2 3 4; do git pull --rebase -X theirs --autostash -q && git push -q && exit 0; sleep $((essai * 5)); done
+          echo "ÉCHEC : mémoire non enregistrée (risque de republier demain la même annonce)"; exit 1

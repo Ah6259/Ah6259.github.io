@@ -22,9 +22,9 @@ const pb = robots.filter(f => {
     || (!/^(async )?function|^def /m.test(s.slice(0, publie)) && publie < finale);
 });
 check(`chaque robot qui publie passe la porte commune et note sa publication dans la mémoire commune (${robots.join(", ")})` + (pb.length ? " — SANS porte : " + pb.join(", ") : ""),
-  robots.length >= 4 && pb.length === 0 && ["facebook.mjs", "facebook-publication.mjs", "monagent_post.mjs", "reels.py"].every(f => robots.includes(f)));
+  robots.length >= 4 && pb.length === 0 && ["facebook.mjs", "facebook-publication.mjs", "monagent_post.mjs", "reels.py", "voiture_post.mjs"].every(f => robots.includes(f)));
 // 2. chaque workflow qui lance un robot de publication est déclaré dans les règles (créneaux, autorisations) et enregistre la mémoire commune
-const wf = { "monagent-post.yml": "monagent-post", "reels.yml": "reels", "facebook.yml": "facebook", "facebook-publication.yml": "facebook-publication" };
+const wf = { "monagent-post.yml": "monagent-post", "reels.yml": "reels", "facebook.yml": "facebook", "facebook-publication.yml": "facebook-publication", "voiture-post.yml": "voiture-post" };
 const manque = Object.entries(wf).filter(([f, r]) => !PORTE.REGLES.robots[r] || !/git add [^\n]*donnees\/reseaux/.test(lire(".github/workflows/" + f)));
 check("chaque workflow de publication est déclaré dans regles-publication.json et enregistre donnees/reseaux/", manque.length === 0);
 const sansAttente = ["reels.yml", "facebook.yml"].filter(f => !/porte\.mjs attendre/.test(lire(".github/workflows/" + f)));

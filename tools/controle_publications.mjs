@@ -50,11 +50,13 @@ async function pagePublique(lien) {
   } catch (e) { return { ok: true, detail: "page publique non vérifiable (réseau)" }; }   // jamais un faux défaut
 }
 export function visibiliteReelle(env = process.env) {
-  const jetonDe = robot => robot === "monagent-post" ? (env.MONAGENT_FB_PAGE_TOKEN || env.FB_PAGE_TOKEN) : env.FB_PAGE_TOKEN;
+  const jetonDe = robot => robot === "monagent-post" ? (env.MONAGENT_FB_PAGE_TOKEN || env.FB_PAGE_TOKEN)
+    : robot === "voiture-post" ? (env.VOITURE_FB_PAGE_TOKEN || env.FB_PAGE_TOKEN) : env.FB_PAGE_TOKEN;   // 03/12/2026 : + Reel du site voiture
   const listes = {};
   async function compteIg(robot) {
     const j = jetonDe(robot);
     if (robot === "monagent-post") return env.MONAGENT_IG_USER_ID;
+    if (robot === "voiture-post") return env.VOITURE_IG_USER_ID;
     if (env.IG_USER_ID) return env.IG_USER_ID;
     if (!env.FB_PAGE_ID || !j) return null;
     return ((await graph(env.FB_PAGE_ID, j, { fields: "instagram_business_account" })).instagram_business_account || {}).id || null;

@@ -169,3 +169,11 @@ Le détail de chaque fonction est dans **README.md** (à tenir à jour en même 
   `Musique : "Titre" – Kevin MacLeod (incompetech.com), CC BY 4.0` dans chaque légende (Mon agent : seulement si le Reel part, pas la photo).
   Secours : anciens fichiers Bach / Vivaldi. Test `tools/test_musiques.mjs` (tests.yml, reels.yml, monagent-post.yml ; sabotages attrapés).
   Porte commune NON modifiée. Tar Sahno (Free Music Archive) volontairement exclu (fichier pris sans compte : pas assez propre).
+- **03/12/2026 — robot `voiture-post` (Ahmed : « un Reel chaque jour pour le site voiture, Instagram + Facebook, heure fixe comme Mon agent »)** :
+  `tools/voiture_post.mjs` (importe carte / photo / JPEG de monagent_post.mjs), 19:20 UTC = 20h20 à Tunis (réveil Cloudflare 19:15 + 3 crons de secours qui attendent),
+  bonne affaire du jour lue dans https://voiture.clicvia.com/donnees/ (annonces-accueil.json, marche.json, neuf.json), 8 à 40 % sous l'estimation, ≥ 3 semblables ;
+  données de plus de 2 jours = rien publié. 3 ouvertures propres (carte-repere, plaque, photo-ville) + photo de secours « fiche » (regles-publication.json, mises.voiture),
+  6 palettes, 4 polices, 20 musiques de la banque (`"voiture": true`). Garde-fou `concurrent()` (aucun nom de site d'annonces, aucune photo d'annonce).
+  Facebook : page Clicvia tant que `VOITURE_FB_PAGE_ID` manque ; Instagram : seulement avec `VOITURE_IG_USER_ID` (geste d'Ahmed VO.PUB). facebook.mjs : la place
+  « voiture » du tour publie maintenant les pages annonces / marche / neuf / location / pièces. Essai à blanc sur le PC : voir l'en-tête de voiture_post.mjs
+  (VO_PNG_PIL=1 : le ffmpeg 6.1 du PC ne lit pas certains PNG de Chrome). Test : tools/test_voiture_post.mjs (20).

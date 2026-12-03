@@ -31,8 +31,10 @@ const SITES = {
   "appels-offres": { hote: "appels-offres.clicvia.com", garder: /^\/((gouvernorat|metier)\/[^/]+|encheres)\/$/, articles: true,
     art_fr: "📊 Appels d'offres publics en Tunisie — rapport du mois :", art_ar: "طلبات العروض العمومية في تونس — تقرير الشهر:",
     fr: "Appels d'offres publics en Tunisie, mis à jour chaque jour :", ar: "طلبات العروض العمومية في تونس، تُحيَّن كل يوم:", mots: "#AppelsDoffres #Tunisie #طلبات_العروض #تونس" },
-  voiture: { hote: "voiture.clicvia.com", garder: /^\/(visite-technique|vignette|entretien|carburant|achat-vente)\/$/,
-    fr: "Votre voiture en Tunisie — vignette, visite technique, carburant : calculez et n'oubliez plus rien :", ar: "سيارتك في تونس — معلوم الجولان، الفحص الفني، الوقود: احسب ولا تنسَ شيئًا:", mots: "#Voiture #Vignette #Tunisie #سيارة" },
+  // 03/12/2026 : voiture.clicvia.com est devenu le site des ANNONCES de véhicules (accueil = annonces, prix du marché, neuf, location, pièces) ;
+  // les anciennes pages (vignette, visite…) restent en ligne mais ne sont plus publiées ici. Reel quotidien à part : robot voiture-post.yml.
+  voiture: { hote: "voiture.clicvia.com", garder: /^\/((marche|neuf|location|pieces-reparateurs)\/)?$/,
+    fr: "Voitures d'occasion en Tunisie — annonces du jour avec l'avis de l'IA sur le prix, prix du marché et du neuf :", ar: "سيارات مستعملة في تونس — إعلانات اليوم مع رأي الذكاء الاصطناعي في السوم، أسعار السوق والجديد:", mots: "#Voiture #Occasion #Tunisie #سيارات" },
   outils: { hote: "outils.clicvia.com", garder: /^\/(salaire-net|retenue-source|impot-revenu|credit|auto-entrepreneur)\/$/,
     fr: "Calculateur gratuit pour la Tunisie (salaire, impôt, crédit) :", ar: "حاسبة مجانية لتونس (الأجر، الضريبة، القرض):", mots: "#Salaire #Impot #Tunisie #حاسبة" },
   // 29/11/2026 : depuis la réduction du plan du site (VIS.3), les fiches mosquee/… sont hors du plan : on publie ses pages de rubrique
