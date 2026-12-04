@@ -1,9 +1,11 @@
-# contrôle du 2026-12-02 (lu par controle-visibilite de projets-ahmed -> defauts a reparer.json)
+# contrôle du 2026-12-03 (lu par controle-visibilite de projets-ahmed -> defauts a reparer.json)
 ok reseaux/monagent-post-publiees
 ok reseaux/reels-publiees
 ok reseaux/facebook-publiees
+ok reseaux/voiture-post-publiees
 ok reseaux/facebook-facebook-visible
 ok reseaux/monagent-post-facebook-visible
 ok reseaux/monagent-post-instagram-visible
 ok reseaux/reels-facebook-visible
 ok reseaux/reels-instagram-visible
+ok reseaux/voiture-post-facebook-visible
