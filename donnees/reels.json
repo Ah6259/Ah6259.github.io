@@ -1,5 +1,13 @@
 [
 {
+"g": "tunis",
+"date": "2026-12-03",
+"ig": "https://www.instagram.com/reel/DghKCtsNkV8/",
+"fb": "https://www.facebook.com/reel/2069661940388456",
+"style": 72,
+"format": "fiches"
+},
+{
 "g": "tataouine",
 "date": "2026-12-03",
 "ig": "https://www.instagram.com/reel/Dgfp4yCA6LZ/",
@@ -470,13 +478,5 @@
 "fb": "https://www.facebook.com/reel/1104978485489254",
 "style": 8,
 "format": "fiches"
-},
-{
-"g": "bizerte",
-"date": "2026-11-01",
-"ig": "https://www.instagram.com/reel/DfM8BO4EUTl/",
-"fb": "https://www.facebook.com/reel/1665847341731680",
-"style": 7,
-"format": "duel"
 }
 ]
