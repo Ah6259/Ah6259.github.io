@@ -171,6 +171,12 @@ nav.raccourcis{margin:12px 2px 0;font-size:14px;line-height:1.9;color:var(--doux
 nav.raccourcis span:first-child{font-weight:700;color:var(--encre)}
 nav.raccourcis a{color:var(--encre);text-decoration:none;border-bottom:1px dotted var(--ligne-forte);white-space:nowrap}
 nav.raccourcis a:hover{border-bottom-color:currentColor}
+/* DESIGN.1 (05/12/2026, règle § 77 : amélioration de voiture.clicvia.com reprise sur tous les sites) : raccourcis (gouvernorats, marques…)
+   assez hauts pour le doigt (18 px avant ; règle : 24 px au moins) ; menu des catégories qui défile estompé au bout (classe deborde-fin,
+   posée par assets/accueil.js) : le visiteur voit qu'il peut glisser. */
+nav.raccourcis a{display:inline-block;min-height:24px;line-height:24px}
+.deborde-fin{-webkit-mask-image:linear-gradient(to right,#000 82%,transparent);mask-image:linear-gradient(to right,#000 82%,transparent)}
+[dir="rtl"] .deborde-fin{-webkit-mask-image:linear-gradient(to left,#000 82%,transparent);mask-image:linear-gradient(to left,#000 82%,transparent)}
 /* 23/11/2026 : « Vos projets » = parcours de vie (CE.5 du cercle économique), parties repliées (règle § 66) */
 .parcours-liste{display:grid;gap:10px;max-width:760px}
 details.parcours{background:var(--surface);border:1px solid var(--ligne);border-radius:var(--rayon);min-width:0}

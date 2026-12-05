@@ -161,5 +161,12 @@ for (const [fr, ar, en] of [["confidentialite/index.html", "ar/confidentialite/i
   check("assets/accueil.js : clic d'un parcours compté dans GoatCounter (\"lien-site/\" + data-lien, event: true), sans bloquer la navigation",
     /closest\("\.parcours a\[data-lien\]"\)/.test(js) && /path: "lien-site\/" \+ a\.getAttribute\("data-lien"\)/.test(js) && /event: true/.test(js));
 }
+// DESIGN.1 (05/12/2026, règle § 77) : raccourcis (gouvernorats, marques…) d'au moins 24 px à toucher (18 px avant) ; menu des catégories qui
+// défile estompé au bout (classe deborde-fin posée par assets/accueil.js, aussi en arabe de droite à gauche). Contrôle commun : audit_accueils.mjs.
+{ const js = lire("assets/accueil.js");
+  for (const [l, f] of Object.entries(PAGES)) { const h = lire(f);
+    check(`${f} : DESIGN.1, raccourcis d'au moins 24 px à toucher`, /nav\.raccourcis a\{[^}]*display:inline-block[^}]*min-height:(2[4-9]|[3-9]\d)px/.test(h));
+    check(`${f} : DESIGN.1, rangée des catégories estompée au bout (deborde-fin, aussi de droite à gauche)`, /\.deborde-fin\{[^}]*mask-image:linear-gradient\(to right/.test(h) && /\[dir="rtl"\] \.deborde-fin\{[^}]*to left/.test(h) && h.includes("/assets/accueil.js")); }
+  check("assets/accueil.js : DESIGN.1, classe deborde-fin posée sur .cats-in tant qu'il reste à voir", /querySelectorAll\("\.cats-in"\)/.test(js) && /classList\.toggle\("deborde-fin"/.test(js)); }
 console.log(pb ? `\n${pb} PROBLÈME(S)` : "\nTOUT PASSE");
 process.exit(pb ? 1 : 0);

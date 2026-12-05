@@ -177,3 +177,6 @@ Le détail de chaque fonction est dans **README.md** (à tenir à jour en même 
   Facebook : page Clicvia tant que `VOITURE_FB_PAGE_ID` manque ; Instagram : seulement avec `VOITURE_IG_USER_ID` (geste d'Ahmed VO.PUB). facebook.mjs : la place
   « voiture » du tour publie maintenant les pages annonces / marche / neuf / location / pièces. Essai à blanc sur le PC : voir l'en-tête de voiture_post.mjs
   (VO_PNG_PIL=1 : le ffmpeg 6.1 du PC ne lit pas certains PNG de Chrome). Test : tools/test_voiture_post.mjs (20).
+- **05/12/2026 — DESIGN.1 (§ 77, amélioration de voiture.clicvia.com reprise ici)** : raccourcis des cartes (gouvernorats, marques, leçons…) à 24 px
+  à toucher (18 px avant) ; menu des catégories qui défile estompé au bout (`deborde-fin`, posée par assets/accueil.js, aussi en arabe) ; bloc
+  DESIGN.1 de tools/gabarit.html ; tests DESIGN.1 de tools/test_portail.mjs (vérifiés par sabotage) ; `audit_accueils.mjs` : 0 défaut (fr, ar, en).

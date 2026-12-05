@@ -85,3 +85,17 @@
   }, { rootMargin: "-45% 0px -50% 0px" });
   cats.forEach(function (c) { obs.observe(c); });
 })();
+// DESIGN.1 (05/12/2026, règle § 77) : menu des catégories qui défile -> classe « deborde-fin » tant qu'il reste à voir au bout
+(function () {
+  function maj() {
+    document.querySelectorAll(".cats-in").forEach(function (el) {
+      var reste = el.scrollWidth - el.clientWidth - Math.abs(el.scrollLeft);
+      el.classList.toggle("deborde-fin", reste > 4);
+    });
+  }
+  window.majDebordement = maj;   // crochet des tests
+  document.addEventListener("scroll", maj, true);
+  window.addEventListener("resize", maj);
+  window.addEventListener("load", maj);
+  maj(); setTimeout(maj, 800);
+})();
