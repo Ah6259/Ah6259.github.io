@@ -1,5 +1,13 @@
 [
 {
+"g": "nabeul",
+"date": "2026-12-06",
+"ig": "https://www.instagram.com/reel/DgmTknnhfCt/",
+"fb": "https://www.facebook.com/reel/1735262624865012",
+"style": 76,
+"format": "photo"
+},
+{
 "g": "sfax",
 "date": "2026-12-05",
 "ig": "https://www.instagram.com/reel/Dgkzhwoql5g/",
@@ -470,13 +478,5 @@
 "fb": "https://www.facebook.com/reel/988087961020786",
 "style": 12,
 "format": "photo"
-},
-{
-"g": "kairouan",
-"date": "2026-11-03",
-"ig": "https://www.instagram.com/reel/DfSMU9UD93X/",
-"fb": "https://www.facebook.com/reel/1458538829564314",
-"style": 11,
-"format": "fiches"
 }
 ]
