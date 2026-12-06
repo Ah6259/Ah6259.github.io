@@ -1,5 +1,13 @@
 [
 {
+"g": "monastir",
+"date": "2026-12-06",
+"ig": "https://www.instagram.com/reel/DgnYQEnPSgj/",
+"fb": "https://www.facebook.com/reel/1143949508262612",
+"style": 77,
+"format": "fiches"
+},
+{
 "g": "nabeul",
 "date": "2026-12-06",
 "ig": "https://www.instagram.com/reel/DgmTnf1t_W8/",
@@ -470,13 +478,5 @@
 "fb": "https://www.facebook.com/reel/1166378502730727",
 "style": 13,
 "format": "duel"
-},
-{
-"g": "gabes",
-"date": "2026-11-03",
-"ig": "https://www.instagram.com/reel/DfS8YcoEyNO/",
-"fb": "https://www.facebook.com/reel/988087961020786",
-"style": 12,
-"format": "photo"
 }
 ]
