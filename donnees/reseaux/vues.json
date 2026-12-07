@@ -1,14 +1,747 @@
 {
-"maj": "2026-11-30",
+"maj": "2026-12-07",
 "posts": [
+{
+"robot": "facebook",
+"site": "clicvia",
+"date": "2026-12-07",
+"creneau": "apres-midi",
+"format": "lien",
+"mise": "lien",
+"lieu": null,
+"musique": null,
+"reseau": "facebook",
+"vues": 0
+},
 {
 "robot": "monagent-post",
 "site": "monagent",
-"date": "2026-11-30",
+"date": "2026-12-07",
+"creneau": "jour",
+"format": "bulle-photo",
+"mise": "bulle-photo",
+"lieu": "tunis",
+"musique": "inc-almost-bliss",
+"reseau": "facebook",
+"vues": 0
+},
+{
+"robot": "monagent-post",
+"site": "monagent",
+"date": "2026-12-07",
+"creneau": "jour",
+"format": "bulle-photo",
+"mise": "bulle-photo",
+"lieu": "tunis",
+"musique": "inc-almost-bliss",
+"reseau": "instagram",
+"vues": 0
+},
+{
+"robot": "reels",
+"site": "immobilier",
+"date": "2026-12-07",
+"creneau": "matin",
+"format": "classement",
+"mise": "classement",
+"lieu": "ben-arous",
+"musique": "inc-werq",
+"reseau": "instagram",
+"vues": 3
+},
+{
+"robot": "reels",
+"site": "immobilier",
+"date": "2026-12-07",
+"creneau": "matin",
+"format": "classement",
+"mise": "classement",
+"lieu": "ben-arous",
+"musique": "inc-werq",
+"reseau": "facebook",
+"vues": 0
+},
+{
+"robot": "facebook",
+"site": "clicvia",
+"date": "2026-12-07",
+"creneau": "matin",
+"format": "lien",
+"mise": "lien",
+"lieu": null,
+"musique": null,
+"reseau": "facebook",
+"vues": 0
+},
+{
+"robot": "reels",
+"site": "immobilier",
+"date": "2026-12-06",
+"creneau": "soir",
+"format": "fiches",
+"mise": "fiches",
+"lieu": "monastir",
+"musique": "inc-ibn-al-noor",
+"reseau": "instagram",
+"vues": 4
+},
+{
+"robot": "reels",
+"site": "immobilier",
+"date": "2026-12-06",
+"creneau": "soir",
+"format": "fiches",
+"mise": "fiches",
+"lieu": "monastir",
+"musique": "inc-ibn-al-noor",
+"reseau": "facebook",
+"vues": 1
+},
+{
+"robot": "facebook",
+"site": "clicvia",
+"date": "2026-12-06",
+"creneau": "apres-midi",
+"format": "lien",
+"mise": "lien",
+"lieu": null,
+"musique": null,
+"reseau": "facebook",
+"vues": 2
+},
+{
+"robot": "monagent-post",
+"site": "monagent",
+"date": "2026-12-06",
+"creneau": "jour",
+"format": "ecran-partage",
+"mise": "ecran-partage",
+"lieu": "manouba",
+"musique": "inc-island-meet-and-greet",
+"reseau": "facebook",
+"vues": 0
+},
+{
+"robot": "monagent-post",
+"site": "monagent",
+"date": "2026-12-06",
+"creneau": "jour",
+"format": "ecran-partage",
+"mise": "ecran-partage",
+"lieu": "manouba",
+"musique": "inc-island-meet-and-greet",
+"reseau": "instagram",
+"vues": 0
+},
+{
+"robot": "reels",
+"site": "immobilier",
+"date": "2026-12-06",
+"creneau": "matin",
+"format": "photo",
+"mise": "photo",
+"lieu": "nabeul",
+"musique": "inc-life-of-riley",
+"reseau": "instagram",
+"vues": 16
+},
+{
+"robot": "reels",
+"site": "immobilier",
+"date": "2026-12-06",
+"creneau": "matin",
+"format": "photo",
+"mise": "photo",
+"lieu": "nabeul",
+"musique": "inc-life-of-riley",
+"reseau": "facebook",
+"vues": 0
+},
+{
+"robot": "facebook",
+"site": "clicvia",
+"date": "2026-12-06",
+"creneau": "matin",
+"format": "lien",
+"mise": "lien",
+"lieu": null,
+"musique": null,
+"reseau": "facebook",
+"vues": 1
+},
+{
+"robot": "voiture-post",
+"site": "voiture",
+"date": "2026-12-05",
+"creneau": "jour",
+"format": "carte-repere",
+"mise": "carte-repere",
+"lieu": "tunis",
+"musique": "inc-voxel-revolution",
+"reseau": "facebook",
+"vues": 0
+},
+{
+"robot": "reels",
+"site": "immobilier",
+"date": "2026-12-05",
+"creneau": "soir",
+"format": "duel",
+"mise": "duel",
+"lieu": "sfax",
+"musique": "inc-glitter-blast",
+"reseau": "instagram",
+"vues": 9
+},
+{
+"robot": "reels",
+"site": "immobilier",
+"date": "2026-12-05",
+"creneau": "soir",
+"format": "duel",
+"mise": "duel",
+"lieu": "sfax",
+"musique": "inc-glitter-blast",
+"reseau": "facebook",
+"vues": 1
+},
+{
+"robot": "facebook",
+"site": "clicvia",
+"date": "2026-12-05",
+"creneau": "apres-midi",
+"format": "lien",
+"mise": "lien",
+"lieu": null,
+"musique": null,
+"reseau": "facebook",
+"vues": 1
+},
+{
+"robot": "monagent-post",
+"site": "monagent",
+"date": "2026-12-05",
 "creneau": "jour",
 "format": "carte-epingle",
 "mise": "carte-epingle",
+"lieu": "ben-arous",
+"musique": "inc-funky-chunk",
+"reseau": "facebook",
+"vues": 0
+},
+{
+"robot": "monagent-post",
+"site": "monagent",
+"date": "2026-12-05",
+"creneau": "jour",
+"format": "carte-epingle",
+"mise": "carte-epingle",
+"lieu": "ben-arous",
+"musique": "inc-funky-chunk",
+"reseau": "instagram",
+"vues": 33
+},
+{
+"robot": "facebook",
+"site": "clicvia",
+"date": "2026-12-05",
+"creneau": "articles-midi",
+"format": "lien",
+"mise": "lien",
+"lieu": null,
+"musique": null,
+"reseau": "facebook",
+"vues": 2
+},
+{
+"robot": "reels",
+"site": "immobilier",
+"date": "2026-12-05",
+"creneau": "matin",
+"format": "carte",
+"mise": "carte",
 "lieu": "ariana",
+"musique": "inc-late-night-radio",
+"reseau": "instagram",
+"vues": 11
+},
+{
+"robot": "reels",
+"site": "immobilier",
+"date": "2026-12-05",
+"creneau": "matin",
+"format": "carte",
+"mise": "carte",
+"lieu": "ariana",
+"musique": "inc-late-night-radio",
+"reseau": "facebook",
+"vues": 0
+},
+{
+"robot": "facebook",
+"site": "clicvia",
+"date": "2026-12-05",
+"creneau": "matin",
+"format": "lien",
+"mise": "lien",
+"lieu": null,
+"musique": null,
+"reseau": "facebook",
+"vues": 0
+},
+{
+"robot": "voiture-post",
+"site": "voiture",
+"date": "2026-12-04",
+"creneau": "jour",
+"format": "photo-ville",
+"mise": "photo-ville",
+"lieu": "ariana",
+"musique": "inc-life-of-riley",
+"reseau": "facebook",
+"vues": 1
+},
+{
+"robot": "facebook",
+"site": "clicvia",
+"date": "2026-12-04",
+"creneau": "articles-soir",
+"format": "lien",
+"mise": "lien",
+"lieu": null,
+"musique": null,
+"reseau": "facebook",
+"vues": 1
+},
+{
+"robot": "reels",
+"site": "immobilier",
+"date": "2026-12-04",
+"creneau": "soir",
+"format": "photo",
+"mise": "photo",
+"lieu": "sousse",
+"musique": "inc-digital-lemonade",
+"reseau": "instagram",
+"vues": 3
+},
+{
+"robot": "reels",
+"site": "immobilier",
+"date": "2026-12-04",
+"creneau": "soir",
+"format": "photo",
+"mise": "photo",
+"lieu": "sousse",
+"musique": "inc-digital-lemonade",
+"reseau": "facebook",
+"vues": 1
+},
+{
+"robot": "facebook",
+"site": "clicvia",
+"date": "2026-12-04",
+"creneau": "apres-midi",
+"format": "lien",
+"mise": "lien",
+"lieu": null,
+"musique": null,
+"reseau": "facebook",
+"vues": 2
+},
+{
+"robot": "monagent-post",
+"site": "monagent",
+"date": "2026-12-04",
+"creneau": "jour",
+"format": "ecran-partage",
+"mise": "ecran-partage",
+"lieu": "bizerte",
+"musique": "inc-neon-laser-horizon",
+"reseau": "facebook",
+"vues": 1
+},
+{
+"robot": "monagent-post",
+"site": "monagent",
+"date": "2026-12-04",
+"creneau": "jour",
+"format": "ecran-partage",
+"mise": "ecran-partage",
+"lieu": "bizerte",
+"musique": "inc-neon-laser-horizon",
+"reseau": "instagram",
+"vues": 44
+},
+{
+"robot": "facebook",
+"site": "clicvia",
+"date": "2026-12-04",
+"creneau": "articles-midi",
+"format": "lien",
+"mise": "lien",
+"lieu": null,
+"musique": null,
+"reseau": "facebook",
+"vues": 1
+},
+{
+"robot": "reels",
+"site": "immobilier",
+"date": "2026-12-04",
+"creneau": "matin",
+"format": "fiches",
+"mise": "fiches",
+"lieu": "tunis",
+"musique": "inc-delightful-d",
+"reseau": "instagram",
+"vues": 3
+},
+{
+"robot": "reels",
+"site": "immobilier",
+"date": "2026-12-04",
+"creneau": "matin",
+"format": "fiches",
+"mise": "fiches",
+"lieu": "tunis",
+"musique": "inc-delightful-d",
+"reseau": "facebook",
+"vues": 2
+},
+{
+"robot": "facebook",
+"site": "clicvia",
+"date": "2026-12-04",
+"creneau": "matin",
+"format": "lien",
+"mise": "lien",
+"lieu": null,
+"musique": null,
+"reseau": "facebook",
+"vues": 0
+},
+{
+"robot": "voiture-post",
+"site": "voiture",
+"date": "2026-12-03",
+"creneau": "jour",
+"format": "carte-repere",
+"mise": "carte-repere",
+"lieu": "ben-arous",
+"musique": "inc-delightful-d",
+"reseau": "facebook",
+"vues": 2
+},
+{
+"robot": "facebook",
+"site": "clicvia",
+"date": "2026-12-03",
+"creneau": "articles-soir",
+"format": "lien",
+"mise": "lien",
+"lieu": null,
+"musique": null,
+"reseau": "facebook",
+"vues": 1
+},
+{
+"robot": "reels",
+"site": "immobilier",
+"date": "2026-12-03",
+"creneau": "soir",
+"format": "duel",
+"mise": "duel",
+"lieu": "tataouine",
+"musique": "inc-return-of-the-mummy",
+"reseau": "instagram",
+"vues": 3
+},
+{
+"robot": "reels",
+"site": "immobilier",
+"date": "2026-12-03",
+"creneau": "soir",
+"format": "duel",
+"mise": "duel",
+"lieu": "tataouine",
+"musique": "inc-return-of-the-mummy",
+"reseau": "facebook",
+"vues": 2
+},
+{
+"robot": "facebook",
+"site": "clicvia",
+"date": "2026-12-03",
+"creneau": "apres-midi",
+"format": "lien",
+"mise": "lien",
+"lieu": null,
+"musique": null,
+"reseau": "facebook",
+"vues": 1
+},
+{
+"robot": "monagent-post",
+"site": "monagent",
+"date": "2026-12-03",
+"creneau": "jour",
+"format": "bulle-photo",
+"mise": "bulle-photo",
+"lieu": "sfax",
+"musique": "inc-inspired",
+"reseau": "facebook",
+"vues": 0
+},
+{
+"robot": "monagent-post",
+"site": "monagent",
+"date": "2026-12-03",
+"creneau": "jour",
+"format": "bulle-photo",
+"mise": "bulle-photo",
+"lieu": "sfax",
+"musique": "inc-inspired",
+"reseau": "instagram",
+"vues": 0
+},
+{
+"robot": "facebook",
+"site": "clicvia",
+"date": "2026-12-03",
+"creneau": "articles-midi",
+"format": "lien",
+"mise": "lien",
+"lieu": null,
+"musique": null,
+"reseau": "facebook",
+"vues": 0
+},
+{
+"robot": "reels",
+"site": "immobilier",
+"date": "2026-12-03",
+"creneau": "matin",
+"format": "photo",
+"mise": "photo",
+"lieu": "kebili",
+"musique": "inc-almost-bliss",
+"reseau": "instagram",
+"vues": 10
+},
+{
+"robot": "reels",
+"site": "immobilier",
+"date": "2026-12-03",
+"creneau": "matin",
+"format": "photo",
+"mise": "photo",
+"lieu": "kebili",
+"musique": "inc-almost-bliss",
+"reseau": "facebook",
+"vues": 1
+},
+{
+"robot": "facebook",
+"site": "clicvia",
+"date": "2026-12-03",
+"creneau": "matin",
+"format": "lien",
+"mise": "lien",
+"lieu": null,
+"musique": null,
+"reseau": "facebook",
+"vues": 0
+},
+{
+"robot": "facebook",
+"site": "clicvia",
+"date": "2026-12-02",
+"creneau": "articles-soir",
+"format": "lien",
+"mise": "lien",
+"lieu": null,
+"musique": null,
+"reseau": "facebook",
+"vues": 0
+},
+{
+"robot": "reels",
+"site": "immobilier",
+"date": "2026-12-02",
+"creneau": "soir",
+"format": "fiches",
+"mise": "fiches",
+"lieu": "tozeur",
+"musique": "inc-island-meet-and-greet",
+"reseau": "instagram",
+"vues": 8
+},
+{
+"robot": "reels",
+"site": "immobilier",
+"date": "2026-12-02",
+"creneau": "soir",
+"format": "fiches",
+"mise": "fiches",
+"lieu": "tozeur",
+"musique": "inc-island-meet-and-greet",
+"reseau": "facebook",
+"vues": 1
+},
+{
+"robot": "facebook",
+"site": "clicvia",
+"date": "2026-12-02",
+"creneau": "apres-midi",
+"format": "lien",
+"mise": "lien",
+"lieu": null,
+"musique": null,
+"reseau": "facebook",
+"vues": 2
+},
+{
+"robot": "monagent-post",
+"site": "monagent",
+"date": "2026-12-02",
+"creneau": "jour",
+"format": "conversation",
+"mise": "conversation",
+"lieu": "mahdia",
+"musique": null,
+"reseau": "instagram",
+"vues": 0
+},
+{
+"robot": "facebook",
+"site": "clicvia",
+"date": "2026-12-02",
+"creneau": "articles-midi",
+"format": "lien",
+"mise": "lien",
+"lieu": null,
+"musique": null,
+"reseau": "facebook",
+"vues": 1
+},
+{
+"robot": "reels",
+"site": "immobilier",
+"date": "2026-12-02",
+"creneau": "matin",
+"format": "duel",
+"mise": "duel",
+"lieu": "sidi-bouzid",
+"musique": "inc-mystery-bazaar",
+"reseau": "instagram",
+"vues": 11
+},
+{
+"robot": "reels",
+"site": "immobilier",
+"date": "2026-12-02",
+"creneau": "matin",
+"format": "duel",
+"mise": "duel",
+"lieu": "sidi-bouzid",
+"musique": "inc-mystery-bazaar",
+"reseau": "facebook",
+"vues": 0
+},
+{
+"robot": "facebook",
+"site": "clicvia",
+"date": "2026-12-02",
+"creneau": "matin",
+"format": "lien",
+"mise": "lien",
+"lieu": null,
+"musique": null,
+"reseau": "facebook",
+"vues": 1
+},
+{
+"robot": "monagent-post",
+"site": "monagent",
+"date": "2026-12-01",
+"creneau": "jour",
+"format": "ecran-partage",
+"mise": "ecran-partage",
+"lieu": "nabeul",
+"musique": null,
+"reseau": "facebook",
+"vues": 1
+},
+{
+"robot": "monagent-post",
+"site": "monagent",
+"date": "2026-12-01",
+"creneau": "jour",
+"format": "ecran-partage",
+"mise": "ecran-partage",
+"lieu": "nabeul",
+"musique": null,
+"reseau": "instagram",
+"vues": 6
+},
+{
+"robot": "reels",
+"site": "immobilier",
+"date": "2026-12-01",
+"creneau": "matin",
+"format": "photo",
+"mise": "photo",
+"lieu": "siliana",
+"musique": null,
+"reseau": "instagram",
+"vues": 16
+},
+{
+"robot": "reels",
+"site": "immobilier",
+"date": "2026-12-01",
+"creneau": "matin",
+"format": "photo",
+"mise": "photo",
+"lieu": "siliana",
+"musique": null,
+"reseau": "facebook",
+"vues": 1
+},
+{
+"robot": "reels",
+"site": "immobilier",
+"date": "2026-11-30",
+"creneau": "soir",
+"format": "fiches",
+"mise": "fiches",
+"lieu": "le-kef",
+"musique": null,
+"reseau": "instagram",
+"vues": 29
+},
+{
+"robot": "reels",
+"site": "immobilier",
+"date": "2026-11-30",
+"creneau": "soir",
+"format": "fiches",
+"mise": "fiches",
+"lieu": "le-kef",
+"musique": null,
+"reseau": "facebook",
+"vues": 1
+},
+{
+"robot": "facebook",
+"site": "clicvia",
+"date": "2026-11-30",
+"creneau": "manuel-1759",
+"format": "lien",
+"mise": "lien",
+"lieu": null,
+"musique": null,
 "reseau": "facebook",
 "vues": 0
 },
@@ -20,19 +753,21 @@
 "format": "carte-epingle",
 "mise": "carte-epingle",
 "lieu": "ariana",
-"reseau": "instagram",
+"musique": null,
+"reseau": "facebook",
 "vues": 0
 },
 {
-"robot": "reels",
-"site": "immobilier",
+"robot": "monagent-post",
+"site": "monagent",
 "date": "2026-11-30",
-"creneau": "matin",
-"format": "duel",
-"mise": "duel",
-"lieu": "jendouba",
+"creneau": "jour",
+"format": "carte-epingle",
+"mise": "carte-epingle",
+"lieu": "ariana",
+"musique": null,
 "reseau": "instagram",
-"vues": 25
+"vues": 1
 },
 {
 "robot": "reels",
@@ -42,6 +777,19 @@
 "format": "duel",
 "mise": "duel",
 "lieu": "jendouba",
+"musique": null,
+"reseau": "instagram",
+"vues": 31
+},
+{
+"robot": "reels",
+"site": "immobilier",
+"date": "2026-11-30",
+"creneau": "matin",
+"format": "duel",
+"mise": "duel",
+"lieu": "jendouba",
+"musique": null,
 "reseau": "facebook",
 "vues": 1
 },
@@ -53,6 +801,7 @@
 "format": "lien",
 "mise": "lien",
 "lieu": null,
+"musique": null,
 "reseau": "facebook",
 "vues": 0
 },
@@ -64,6 +813,7 @@
 "format": "conversation",
 "mise": "conversation",
 "lieu": "manouba",
+"musique": null,
 "reseau": "instagram",
 "vues": 5
 },
@@ -75,6 +825,7 @@
 "format": "conversation",
 "mise": "conversation",
 "lieu": "manouba",
+"musique": null,
 "reseau": "facebook",
 "vues": 0
 },
@@ -86,6 +837,7 @@
 "format": "photo",
 "mise": "photo",
 "lieu": "beja",
+"musique": null,
 "reseau": "instagram",
 "vues": 16
 },
@@ -97,6 +849,7 @@
 "format": "photo",
 "mise": "photo",
 "lieu": "beja",
+"musique": null,
 "reseau": "facebook",
 "vues": 1
 },
@@ -108,6 +861,7 @@
 "format": "fiches",
 "mise": "fiches",
 "lieu": "gabes",
+"musique": null,
 "reseau": "instagram",
 "vues": 1
 },
@@ -119,6 +873,7 @@
 "format": "fiches",
 "mise": "fiches",
 "lieu": "gabes",
+"musique": null,
 "reseau": "facebook",
 "vues": 1
 },
@@ -130,6 +885,7 @@
 "format": "conversation",
 "mise": "conversation",
 "lieu": "sousse",
+"musique": null,
 "reseau": "instagram",
 "vues": 1
 },
@@ -141,6 +897,7 @@
 "format": "conversation",
 "mise": "conversation",
 "lieu": "sousse",
+"musique": null,
 "reseau": "facebook",
 "vues": 0
 },
@@ -152,6 +909,7 @@
 "format": "duel",
 "mise": "duel",
 "lieu": "zaghouan",
+"musique": null,
 "reseau": "instagram",
 "vues": 10
 },
@@ -163,6 +921,7 @@
 "format": "duel",
 "mise": "duel",
 "lieu": "zaghouan",
+"musique": null,
 "reseau": "facebook",
 "vues": 2
 },
@@ -174,6 +933,7 @@
 "format": "photo",
 "mise": "photo",
 "lieu": "medenine",
+"musique": null,
 "reseau": "instagram",
 "vues": 2
 },
@@ -185,6 +945,7 @@
 "format": "photo",
 "mise": "photo",
 "lieu": "medenine",
+"musique": null,
 "reseau": "facebook",
 "vues": 5
 },
@@ -196,6 +957,7 @@
 "format": "conversation",
 "mise": "conversation",
 "lieu": "bizerte",
+"musique": null,
 "reseau": "instagram",
 "vues": 3
 },
@@ -207,6 +969,7 @@
 "format": "conversation",
 "mise": "conversation",
 "lieu": "bizerte",
+"musique": null,
 "reseau": "facebook",
 "vues": 0
 },
@@ -218,6 +981,7 @@
 "format": "fiches",
 "mise": "fiches",
 "lieu": "kairouan",
+"musique": null,
 "reseau": "instagram",
 "vues": 7
 },
@@ -229,6 +993,7 @@
 "format": "fiches",
 "mise": "fiches",
 "lieu": "kairouan",
+"musique": null,
 "reseau": "facebook",
 "vues": 3
 },
@@ -240,6 +1005,7 @@
 "format": "duel",
 "mise": "duel",
 "lieu": "mahdia",
+"musique": null,
 "reseau": "instagram",
 "vues": 8
 },
@@ -251,6 +1017,7 @@
 "format": "duel",
 "mise": "duel",
 "lieu": "mahdia",
+"musique": null,
 "reseau": "facebook",
 "vues": 3
 },
@@ -262,6 +1029,7 @@
 "format": "conversation",
 "mise": "conversation",
 "lieu": "ben-arous",
+"musique": null,
 "reseau": "instagram",
 "vues": 6
 },
@@ -273,6 +1041,7 @@
 "format": "conversation",
 "mise": "conversation",
 "lieu": "ben-arous",
+"musique": null,
 "reseau": "facebook",
 "vues": 0
 },
@@ -284,6 +1053,7 @@
 "format": "photo",
 "mise": "photo",
 "lieu": "manouba",
+"musique": null,
 "reseau": "instagram",
 "vues": 61
 },
@@ -295,6 +1065,7 @@
 "format": "photo",
 "mise": "photo",
 "lieu": "manouba",
+"musique": null,
 "reseau": "facebook",
 "vues": 2
 },
@@ -306,6 +1077,7 @@
 "format": "fiches",
 "mise": "fiches",
 "lieu": "ben-arous",
+"musique": null,
 "reseau": "instagram",
 "vues": 3
 },
@@ -317,6 +1089,7 @@
 "format": "fiches",
 "mise": "fiches",
 "lieu": "ben-arous",
+"musique": null,
 "reseau": "facebook",
 "vues": 1
 },
@@ -328,6 +1101,7 @@
 "format": "conversation",
 "mise": "conversation",
 "lieu": "nabeul",
+"musique": null,
 "reseau": "instagram",
 "vues": 4
 },
@@ -339,6 +1113,7 @@
 "format": "conversation",
 "mise": "conversation",
 "lieu": "nabeul",
+"musique": null,
 "reseau": "facebook",
 "vues": 1
 },
@@ -350,6 +1125,7 @@
 "format": "duel",
 "mise": "duel",
 "lieu": "bizerte",
+"musique": null,
 "reseau": "instagram",
 "vues": 26
 },
@@ -361,6 +1137,7 @@
 "format": "duel",
 "mise": "duel",
 "lieu": "bizerte",
+"musique": null,
 "reseau": "facebook",
 "vues": 2
 },
@@ -372,6 +1149,7 @@
 "format": "photo",
 "mise": "photo",
 "lieu": "nabeul",
+"musique": null,
 "reseau": "instagram",
 "vues": 23
 },
@@ -383,6 +1161,7 @@
 "format": "photo",
 "mise": "photo",
 "lieu": "nabeul",
+"musique": null,
 "reseau": "facebook",
 "vues": 2
 },
@@ -394,6 +1173,7 @@
 "format": "conversation",
 "mise": "conversation",
 "lieu": "tunis",
+"musique": null,
 "reseau": "instagram",
 "vues": 2
 },
@@ -405,6 +1185,7 @@
 "format": "conversation",
 "mise": "conversation",
 "lieu": "tunis",
+"musique": null,
 "reseau": "facebook",
 "vues": 1
 },
@@ -416,6 +1197,7 @@
 "format": "classement",
 "mise": "classement",
 "lieu": "ariana",
+"musique": null,
 "reseau": "instagram",
 "vues": 17
 },
@@ -427,6 +1209,7 @@
 "format": "classement",
 "mise": "classement",
 "lieu": "ariana",
+"musique": null,
 "reseau": "facebook",
 "vues": 2
 },
@@ -438,6 +1221,7 @@
 "format": "conversation",
 "mise": "conversation",
 "lieu": "sfax",
+"musique": null,
 "reseau": "instagram",
 "vues": 26
 },
@@ -449,6 +1233,7 @@
 "format": "conversation",
 "mise": "conversation",
 "lieu": "sfax",
+"musique": null,
 "reseau": "facebook",
 "vues": 0
 },
@@ -460,6 +1245,7 @@
 "format": "fiches",
 "mise": "fiches",
 "lieu": "sousse",
+"musique": null,
 "reseau": "instagram",
 "vues": 20
 },
@@ -471,6 +1257,7 @@
 "format": "fiches",
 "mise": "fiches",
 "lieu": "sousse",
+"musique": null,
 "reseau": "facebook",
 "vues": 2
 },
@@ -482,6 +1269,7 @@
 "format": "conversation",
 "mise": "conversation",
 "lieu": "manouba",
+"musique": null,
 "reseau": "instagram",
 "vues": 3
 },
@@ -493,6 +1281,7 @@
 "format": "conversation",
 "mise": "conversation",
 "lieu": "manouba",
+"musique": null,
 "reseau": "facebook",
 "vues": 0
 },
@@ -504,6 +1293,7 @@
 "format": "carte",
 "mise": "carte",
 "lieu": "tunis",
+"musique": null,
 "reseau": "instagram",
 "vues": 119
 },
@@ -515,6 +1305,7 @@
 "format": "carte",
 "mise": "carte",
 "lieu": "tunis",
+"musique": null,
 "reseau": "facebook",
 "vues": 2
 },
@@ -526,6 +1317,7 @@
 "format": "fiches",
 "mise": "fiches",
 "lieu": "kebili",
+"musique": null,
 "reseau": "instagram",
 "vues": 12
 },
@@ -537,6 +1329,7 @@
 "format": "fiches",
 "mise": "fiches",
 "lieu": "kebili",
+"musique": null,
 "reseau": "facebook",
 "vues": 1
 },
@@ -548,6 +1341,7 @@
 "format": "conversation",
 "mise": "conversation",
 "lieu": "mahdia",
+"musique": null,
 "reseau": "instagram",
 "vues": 2
 },
@@ -559,6 +1353,7 @@
 "format": "conversation",
 "mise": "conversation",
 "lieu": "mahdia",
+"musique": null,
 "reseau": "facebook",
 "vues": 1
 },
@@ -570,6 +1365,7 @@
 "format": "photo",
 "mise": "photo",
 "lieu": "tozeur",
+"musique": null,
 "reseau": "instagram",
 "vues": 128
 },
@@ -581,6 +1377,7 @@
 "format": "photo",
 "mise": "photo",
 "lieu": "tozeur",
+"musique": null,
 "reseau": "facebook",
 "vues": 2
 },
@@ -592,6 +1389,7 @@
 "format": "duel",
 "mise": "duel",
 "lieu": "sidi-bouzid",
+"musique": null,
 "reseau": "instagram",
 "vues": 4
 },
@@ -603,6 +1401,7 @@
 "format": "duel",
 "mise": "duel",
 "lieu": "sidi-bouzid",
+"musique": null,
 "reseau": "facebook",
 "vues": 1
 },
@@ -614,6 +1413,7 @@
 "format": "conversation",
 "mise": "conversation",
 "lieu": "ariana",
+"musique": null,
 "reseau": "instagram",
 "vues": 9
 },
@@ -625,6 +1425,7 @@
 "format": "conversation",
 "mise": "conversation",
 "lieu": "ariana",
+"musique": null,
 "reseau": "facebook",
 "vues": 2
 },
@@ -636,6 +1437,7 @@
 "format": "fiches",
 "mise": "fiches",
 "lieu": "kasserine",
+"musique": null,
 "reseau": "instagram",
 "vues": 31
 },
@@ -647,6 +1449,7 @@
 "format": "fiches",
 "mise": "fiches",
 "lieu": "kasserine",
+"musique": null,
 "reseau": "facebook",
 "vues": 1
 },
@@ -658,6 +1461,7 @@
 "format": "photo",
 "mise": "photo",
 "lieu": "siliana",
+"musique": null,
 "reseau": "instagram",
 "vues": 6
 },
@@ -669,6 +1473,7 @@
 "format": "photo",
 "mise": "photo",
 "lieu": "siliana",
+"musique": null,
 "reseau": "facebook",
 "vues": 1
 },
@@ -680,6 +1485,7 @@
 "format": "duel",
 "mise": "duel",
 "lieu": "le-kef",
+"musique": null,
 "reseau": "instagram",
 "vues": 8
 },
@@ -691,6 +1497,7 @@
 "format": "duel",
 "mise": "duel",
 "lieu": "le-kef",
+"musique": null,
 "reseau": "facebook",
 "vues": 2
 },
@@ -702,6 +1509,7 @@
 "format": "fiches",
 "mise": "fiches",
 "lieu": "jendouba",
+"musique": null,
 "reseau": "instagram",
 "vues": 9
 },
@@ -713,6 +1521,7 @@
 "format": "fiches",
 "mise": "fiches",
 "lieu": "jendouba",
+"musique": null,
 "reseau": "facebook",
 "vues": 2
 },
@@ -724,6 +1533,7 @@
 "format": "conversation",
 "mise": "conversation",
 "lieu": "bizerte",
+"musique": null,
 "reseau": "instagram",
 "vues": 0
 },
@@ -735,6 +1545,7 @@
 "format": "photo",
 "mise": "photo",
 "lieu": "beja",
+"musique": null,
 "reseau": "instagram",
 "vues": 13
 },
@@ -746,6 +1557,7 @@
 "format": "photo",
 "mise": "photo",
 "lieu": "beja",
+"musique": null,
 "reseau": "facebook",
 "vues": 1
 },
@@ -757,6 +1569,7 @@
 "format": "conversation",
 "mise": "conversation",
 "lieu": "jendouba",
+"musique": null,
 "reseau": "instagram",
 "vues": 0
 },
@@ -768,6 +1581,7 @@
 "format": "duel",
 "mise": "duel",
 "lieu": "gafsa",
+"musique": null,
 "reseau": "instagram",
 "vues": 9
 },
@@ -779,6 +1593,7 @@
 "format": "duel",
 "mise": "duel",
 "lieu": "gafsa",
+"musique": null,
 "reseau": "facebook",
 "vues": 2
 },
@@ -790,6 +1605,7 @@
 "format": "fiches",
 "mise": "fiches",
 "lieu": "gabes",
+"musique": null,
 "reseau": "instagram",
 "vues": 3
 },
@@ -801,6 +1617,7 @@
 "format": "fiches",
 "mise": "fiches",
 "lieu": "gabes",
+"musique": null,
 "reseau": "facebook",
 "vues": 1
 },
@@ -812,6 +1629,7 @@
 "format": "conversation",
 "mise": "conversation",
 "lieu": "ben-arous",
+"musique": null,
 "reseau": "instagram",
 "vues": 0
 },
@@ -823,6 +1641,7 @@
 "format": "photo",
 "mise": "photo",
 "lieu": "kairouan",
+"musique": null,
 "reseau": "instagram",
 "vues": 19
 },
@@ -834,6 +1653,7 @@
 "format": "photo",
 "mise": "photo",
 "lieu": "kairouan",
+"musique": null,
 "reseau": "facebook",
 "vues": 0
 },
@@ -845,6 +1665,7 @@
 "format": "duel",
 "mise": "duel",
 "lieu": "medenine",
+"musique": null,
 "reseau": "instagram",
 "vues": 15
 },
@@ -856,6 +1677,7 @@
 "format": "duel",
 "mise": "duel",
 "lieu": "medenine",
+"musique": null,
 "reseau": "facebook",
 "vues": 0
 },
@@ -867,6 +1689,7 @@
 "format": "fiches",
 "mise": "fiches",
 "lieu": "manouba",
+"musique": null,
 "reseau": "instagram",
 "vues": 25
 },
@@ -878,6 +1701,7 @@
 "format": "fiches",
 "mise": "fiches",
 "lieu": "manouba",
+"musique": null,
 "reseau": "facebook",
 "vues": 2
 },
@@ -889,6 +1713,7 @@
 "format": "photo",
 "mise": "photo",
 "lieu": "mahdia",
+"musique": null,
 "reseau": "instagram",
 "vues": 17
 },
@@ -900,6 +1725,7 @@
 "format": "photo",
 "mise": "photo",
 "lieu": "mahdia",
+"musique": null,
 "reseau": "facebook",
 "vues": 1
 },
@@ -911,6 +1737,7 @@
 "format": "duel",
 "mise": "duel",
 "lieu": "bizerte",
+"musique": null,
 "reseau": "instagram",
 "vues": 35
 },
@@ -922,6 +1749,7 @@
 "format": "duel",
 "mise": "duel",
 "lieu": "bizerte",
+"musique": null,
 "reseau": "facebook",
 "vues": 2
 },
@@ -933,6 +1761,7 @@
 "format": "carte",
 "mise": "carte",
 "lieu": "ben-arous",
+"musique": null,
 "reseau": "instagram",
 "vues": 91
 },
@@ -944,6 +1773,7 @@
 "format": "carte",
 "mise": "carte",
 "lieu": "ben-arous",
+"musique": null,
 "reseau": "facebook",
 "vues": 1
 },
@@ -955,6 +1785,7 @@
 "format": "photo",
 "mise": "photo",
 "lieu": "monastir",
+"musique": null,
 "reseau": "instagram",
 "vues": 126
 },
@@ -966,6 +1797,7 @@
 "format": "photo",
 "mise": "photo",
 "lieu": "monastir",
+"musique": null,
 "reseau": "facebook",
 "vues": 2
 },
@@ -977,6 +1809,7 @@
 "format": "fiches",
 "mise": "fiches",
 "lieu": "nabeul",
+"musique": null,
 "reseau": "instagram",
 "vues": 10
 },
@@ -988,6 +1821,7 @@
 "format": "fiches",
 "mise": "fiches",
 "lieu": "nabeul",
+"musique": null,
 "reseau": "facebook",
 "vues": 1
 },
@@ -999,6 +1833,7 @@
 "format": "duel",
 "mise": "duel",
 "lieu": "sfax",
+"musique": null,
 "reseau": "instagram",
 "vues": 26
 },
@@ -1010,6 +1845,7 @@
 "format": "duel",
 "mise": "duel",
 "lieu": "sfax",
+"musique": null,
 "reseau": "facebook",
 "vues": 0
 },
@@ -1021,6 +1857,7 @@
 "format": "photo",
 "mise": "photo",
 "lieu": "ariana",
+"musique": null,
 "reseau": "instagram",
 "vues": 35
 },
@@ -1032,6 +1869,7 @@
 "format": "photo",
 "mise": "photo",
 "lieu": "ariana",
+"musique": null,
 "reseau": "facebook",
 "vues": 2
 },
@@ -1043,6 +1881,7 @@
 "format": "classement",
 "mise": "classement",
 "lieu": "tunis",
+"musique": null,
 "reseau": "instagram",
 "vues": 158
 },
@@ -1054,6 +1893,7 @@
 "format": "classement",
 "mise": "classement",
 "lieu": "tunis",
+"musique": null,
 "reseau": "facebook",
 "vues": 4
 },
@@ -1065,6 +1905,7 @@
 "format": "conversation",
 "mise": "conversation",
 "lieu": "sousse",
+"musique": null,
 "reseau": "instagram",
 "vues": 0
 },
@@ -1076,6 +1917,7 @@
 "format": "carte",
 "mise": "carte",
 "lieu": "sousse",
+"musique": null,
 "reseau": "instagram",
 "vues": 55
 },
@@ -1087,6 +1929,7 @@
 "format": "carte",
 "mise": "carte",
 "lieu": "sousse",
+"musique": null,
 "reseau": "facebook",
 "vues": 2
 },
@@ -1098,6 +1941,7 @@
 "format": "fiches",
 "mise": "fiches",
 "lieu": "tataouine",
+"musique": null,
 "reseau": "instagram",
 "vues": 14
 },
@@ -1109,6 +1953,7 @@
 "format": "fiches",
 "mise": "fiches",
 "lieu": "tataouine",
+"musique": null,
 "reseau": "facebook",
 "vues": 3
 },
@@ -1120,6 +1965,7 @@
 "format": "duel",
 "mise": "duel",
 "lieu": "kebili",
+"musique": null,
 "reseau": "instagram",
 "vues": 68
 },
@@ -1131,6 +1977,7 @@
 "format": "duel",
 "mise": "duel",
 "lieu": "kebili",
+"musique": null,
 "reseau": "facebook",
 "vues": 0
 },
@@ -1142,6 +1989,7 @@
 "format": "photo",
 "mise": "photo",
 "lieu": "tozeur",
+"musique": null,
 "reseau": "instagram",
 "vues": 74
 },
@@ -1153,6 +2001,7 @@
 "format": "photo",
 "mise": "photo",
 "lieu": "tozeur",
+"musique": null,
 "reseau": "facebook",
 "vues": 0
 },
@@ -1164,6 +2013,7 @@
 "format": "fiches",
 "mise": "fiches",
 "lieu": "sidi-bouzid",
+"musique": null,
 "reseau": "instagram",
 "vues": 53
 },
@@ -1175,6 +2025,7 @@
 "format": "fiches",
 "mise": "fiches",
 "lieu": "sidi-bouzid",
+"musique": null,
 "reseau": "facebook",
 "vues": 1
 },
@@ -1186,6 +2037,7 @@
 "format": "duel",
 "mise": "duel",
 "lieu": "kasserine",
+"musique": null,
 "reseau": "instagram",
 "vues": 51
 },
@@ -1197,6 +2049,7 @@
 "format": "duel",
 "mise": "duel",
 "lieu": "kasserine",
+"musique": null,
 "reseau": "facebook",
 "vues": 3
 },
@@ -1208,6 +2061,7 @@
 "format": "photo",
 "mise": "photo",
 "lieu": "siliana",
+"musique": null,
 "reseau": "instagram",
 "vues": 29
 },
@@ -1219,6 +2073,7 @@
 "format": "photo",
 "mise": "photo",
 "lieu": "siliana",
+"musique": null,
 "reseau": "facebook",
 "vues": 0
 },
@@ -1230,6 +2085,7 @@
 "format": "fiches",
 "mise": "fiches",
 "lieu": "le-kef",
+"musique": null,
 "reseau": "instagram",
 "vues": 40
 },
@@ -1241,6 +2097,7 @@
 "format": "fiches",
 "mise": "fiches",
 "lieu": "le-kef",
+"musique": null,
 "reseau": "facebook",
 "vues": 1
 },
@@ -1252,6 +2109,7 @@
 "format": "duel",
 "mise": "duel",
 "lieu": "jendouba",
+"musique": null,
 "reseau": "instagram",
 "vues": 32
 },
@@ -1263,6 +2121,7 @@
 "format": "duel",
 "mise": "duel",
 "lieu": "jendouba",
+"musique": null,
 "reseau": "facebook",
 "vues": 3
 },
@@ -1274,6 +2133,7 @@
 "format": "photo",
 "mise": "photo",
 "lieu": "gafsa",
+"musique": null,
 "reseau": "instagram",
 "vues": 18
 },
@@ -1285,6 +2145,7 @@
 "format": "photo",
 "mise": "photo",
 "lieu": "gafsa",
+"musique": null,
 "reseau": "facebook",
 "vues": 1
 },
@@ -1296,6 +2157,7 @@
 "format": "duel",
 "mise": "duel",
 "lieu": "zaghouan",
+"musique": null,
 "reseau": "instagram",
 "vues": 17
 },
@@ -1307,6 +2169,7 @@
 "format": "duel",
 "mise": "duel",
 "lieu": "zaghouan",
+"musique": null,
 "reseau": "facebook",
 "vues": 1
 },
@@ -1318,6 +2181,7 @@
 "format": "photo",
 "mise": "photo",
 "lieu": "gabes",
+"musique": null,
 "reseau": "instagram",
 "vues": 52
 },
@@ -1329,6 +2193,7 @@
 "format": "photo",
 "mise": "photo",
 "lieu": "gabes",
+"musique": null,
 "reseau": "facebook",
 "vues": 1
 },
@@ -1340,6 +2205,7 @@
 "format": "fiches",
 "mise": "fiches",
 "lieu": "kairouan",
+"musique": null,
 "reseau": "instagram",
 "vues": 16
 },
@@ -1351,6 +2217,7 @@
 "format": "fiches",
 "mise": "fiches",
 "lieu": "kairouan",
+"musique": null,
 "reseau": "facebook",
 "vues": 1
 },
@@ -1362,6 +2229,7 @@
 "format": "duel",
 "mise": "duel",
 "lieu": "medenine",
+"musique": null,
 "reseau": "instagram",
 "vues": 24
 },
@@ -1373,6 +2241,7 @@
 "format": "duel",
 "mise": "duel",
 "lieu": "medenine",
+"musique": null,
 "reseau": "facebook",
 "vues": 1
 },
@@ -1384,6 +2253,7 @@
 "format": "photo",
 "mise": "photo",
 "lieu": "manouba",
+"musique": null,
 "reseau": "instagram",
 "vues": 120
 },
@@ -1395,6 +2265,7 @@
 "format": "photo",
 "mise": "photo",
 "lieu": "manouba",
+"musique": null,
 "reseau": "facebook",
 "vues": 1
 },
@@ -1406,6 +2277,7 @@
 "format": "fiches",
 "mise": "fiches",
 "lieu": "mahdia",
+"musique": null,
 "reseau": "instagram",
 "vues": 49
 },
@@ -1417,6 +2289,7 @@
 "format": "fiches",
 "mise": "fiches",
 "lieu": "mahdia",
+"musique": null,
 "reseau": "facebook",
 "vues": 0
 },
@@ -1428,6 +2301,7 @@
 "format": "duel",
 "mise": "duel",
 "lieu": "bizerte",
+"musique": null,
 "reseau": "instagram",
 "vues": 55
 },
@@ -1439,6 +2313,7 @@
 "format": "duel",
 "mise": "duel",
 "lieu": "bizerte",
+"musique": null,
 "reseau": "facebook",
 "vues": 2
 },
@@ -1450,6 +2325,7 @@
 "format": "classement",
 "mise": "classement",
 "lieu": "ben-arous",
+"musique": null,
 "reseau": "instagram",
 "vues": 74
 },
@@ -1461,6 +2337,7 @@
 "format": "classement",
 "mise": "classement",
 "lieu": "ben-arous",
+"musique": null,
 "reseau": "facebook",
 "vues": 2
 },
@@ -1472,6 +2349,7 @@
 "format": "photo",
 "mise": "photo",
 "lieu": "monastir",
+"musique": null,
 "reseau": "instagram",
 "vues": 75
 },
@@ -1483,6 +2361,7 @@
 "format": "photo",
 "mise": "photo",
 "lieu": "monastir",
+"musique": null,
 "reseau": "facebook",
 "vues": 1
 },
@@ -1494,6 +2373,7 @@
 "format": "fiches",
 "mise": "fiches",
 "lieu": "nabeul",
+"musique": null,
 "reseau": "instagram",
 "vues": 130
 },
@@ -1505,6 +2385,7 @@
 "format": "fiches",
 "mise": "fiches",
 "lieu": "nabeul",
+"musique": null,
 "reseau": "facebook",
 "vues": 3
 },
@@ -1516,6 +2397,7 @@
 "format": "duel",
 "mise": "duel",
 "lieu": "sfax",
+"musique": null,
 "reseau": "instagram",
 "vues": 37
 },
@@ -1527,6 +2409,7 @@
 "format": "duel",
 "mise": "duel",
 "lieu": "sfax",
+"musique": null,
 "reseau": "facebook",
 "vues": 2
 },
@@ -1538,6 +2421,7 @@
 "format": "photo",
 "mise": "photo",
 "lieu": "ariana",
+"musique": null,
 "reseau": "instagram",
 "vues": 64
 },
@@ -1549,6 +2433,7 @@
 "format": "photo",
 "mise": "photo",
 "lieu": "ariana",
+"musique": null,
 "reseau": "facebook",
 "vues": 5
 },
@@ -1560,6 +2445,7 @@
 "format": null,
 "mise": null,
 "lieu": "tunis",
+"musique": null,
 "reseau": "instagram",
 "vues": 118
 },
@@ -1571,6 +2457,7 @@
 "format": null,
 "mise": null,
 "lieu": "tunis",
+"musique": null,
 "reseau": "facebook",
 "vues": 3
 },
@@ -1582,6 +2469,7 @@
 "format": null,
 "mise": null,
 "lieu": "sousse",
+"musique": null,
 "reseau": "instagram",
 "vues": 218
 }

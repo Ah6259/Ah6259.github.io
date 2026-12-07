@@ -1,78 +1,262 @@
 {
-"maj": "2026-11-30",
+"maj": "2026-12-07",
 "semaine": [
-"2026-11-23",
-"2026-11-29"
+"2026-11-30",
+"2026-12-06"
 ],
 "sites": {
-"monagent": {
+"immobilier": {
 "instagram": {
-"publications": 6,
-"vues": 21,
-"mediane": 3,
+"publications": 13,
+"vues": 154,
+"mediane": 10,
 "par_format": {
-"conversation": {
-"publications": 6,
+"carte": {
+"publications": 1,
+"mediane": 11
+},
+"duel": {
+"publications": 4,
+"mediane": 10
+},
+"fiches": {
+"publications": 4,
+"mediane": 6
+},
+"photo": {
+"publications": 4,
+"mediane": 13
+}
+},
+"par_musique": {
+"inc-almost-bliss": {
+"publications": 1,
+"mediane": 10
+},
+"inc-delightful-d": {
+"publications": 1,
+"mediane": 3
+},
+"inc-digital-lemonade": {
+"publications": 1,
+"mediane": 3
+},
+"inc-glitter-blast": {
+"publications": 1,
+"mediane": 9
+},
+"inc-ibn-al-noor": {
+"publications": 1,
+"mediane": 4
+},
+"inc-island-meet-and-greet": {
+"publications": 1,
+"mediane": 8
+},
+"inc-late-night-radio": {
+"publications": 1,
+"mediane": 11
+},
+"inc-life-of-riley": {
+"publications": 1,
+"mediane": 16
+},
+"inc-mystery-bazaar": {
+"publications": 1,
+"mediane": 11
+},
+"inc-return-of-the-mummy": {
+"publications": 1,
 "mediane": 3
 }
 }
 },
+"facebook": {
+"publications": 13,
+"vues": 12,
+"mediane": 1,
+"par_format": {
+"carte": {
+"publications": 1,
+"mediane": 0
+},
+"duel": {
+"publications": 4,
+"mediane": 1
+},
+"fiches": {
+"publications": 4,
+"mediane": 1
+},
+"photo": {
+"publications": 4,
+"mediane": 1
+}
+},
+"par_musique": {
+"inc-almost-bliss": {
+"publications": 1,
+"mediane": 1
+},
+"inc-delightful-d": {
+"publications": 1,
+"mediane": 2
+},
+"inc-digital-lemonade": {
+"publications": 1,
+"mediane": 1
+},
+"inc-glitter-blast": {
+"publications": 1,
+"mediane": 1
+},
+"inc-ibn-al-noor": {
+"publications": 1,
+"mediane": 1
+},
+"inc-island-meet-and-greet": {
+"publications": 1,
+"mediane": 1
+},
+"inc-late-night-radio": {
+"publications": 1,
+"mediane": 0
+},
+"inc-life-of-riley": {
+"publications": 1,
+"mediane": 0
+},
+"inc-mystery-bazaar": {
+"publications": 1,
+"mediane": 0
+},
+"inc-return-of-the-mummy": {
+"publications": 1,
+"mediane": 2
+}
+}
+}
+},
+"clicvia": {
+"facebook": {
+"publications": 19,
+"vues": 16,
+"mediane": 1,
+"par_format": {
+"lien": {
+"publications": 19,
+"mediane": 1
+}
+}
+}
+},
+"monagent": {
 "facebook": {
 "publications": 6,
 "vues": 2,
 "mediane": 0,
 "par_format": {
-"conversation": {
-"publications": 6,
+"bulle-photo": {
+"publications": 1,
 "mediane": 0
-}
-}
-}
 },
-"immobilier": {
-"instagram": {
-"publications": 11,
-"vues": 174,
-"mediane": 10,
-"par_format": {
-"classement": {
-"publications": 1,
-"mediane": 17
+"carte-epingle": {
+"publications": 2,
+"mediane": 0
 },
-"duel": {
-"publications": 3,
-"mediane": 10
-},
-"fiches": {
-"publications": 3,
-"mediane": 3
-},
-"photo": {
-"publications": 4,
-"mediane": 19
-}
-}
-},
-"facebook": {
-"publications": 11,
-"vues": 24,
-"mediane": 2,
-"par_format": {
-"classement": {
-"publications": 1,
-"mediane": 2
-},
-"duel": {
-"publications": 3,
-"mediane": 2
-},
-"fiches": {
+"ecran-partage": {
 "publications": 3,
 "mediane": 1
+}
 },
-"photo": {
-"publications": 4,
+"par_musique": {
+"inc-funky-chunk": {
+"publications": 1,
+"mediane": 0
+},
+"inc-inspired": {
+"publications": 1,
+"mediane": 0
+},
+"inc-island-meet-and-greet": {
+"publications": 1,
+"mediane": 0
+},
+"inc-neon-laser-horizon": {
+"publications": 1,
+"mediane": 1
+}
+}
+},
+"instagram": {
+"publications": 7,
+"vues": 84,
+"mediane": 1,
+"par_format": {
+"bulle-photo": {
+"publications": 1,
+"mediane": 0
+},
+"carte-epingle": {
+"publications": 2,
+"mediane": 17
+},
+"conversation": {
+"publications": 1,
+"mediane": 0
+},
+"ecran-partage": {
+"publications": 3,
+"mediane": 6
+}
+},
+"par_musique": {
+"inc-funky-chunk": {
+"publications": 1,
+"mediane": 33
+},
+"inc-inspired": {
+"publications": 1,
+"mediane": 0
+},
+"inc-island-meet-and-greet": {
+"publications": 1,
+"mediane": 0
+},
+"inc-neon-laser-horizon": {
+"publications": 1,
+"mediane": 44
+}
+}
+}
+},
+"voiture": {
+"facebook": {
+"publications": 3,
+"vues": 3,
+"mediane": 1,
+"par_format": {
+"carte-repere": {
+"publications": 2,
+"mediane": 1
+},
+"photo-ville": {
+"publications": 1,
+"mediane": 1
+}
+},
+"par_musique": {
+"inc-delightful-d": {
+"publications": 1,
 "mediane": 2
+},
+"inc-life-of-riley": {
+"publications": 1,
+"mediane": 1
+},
+"inc-voxel-revolution": {
+"publications": 1,
+"mediane": 0
 }
 }
 }
