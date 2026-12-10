@@ -5,61 +5,14 @@ date 2026-12-10
 == https://prix-eau.clicvia.com : 29 pages relues sur 93, 60 liens internes — DÉFAUTS 0 · chantiers du plan 1
   - /video/ : page pauvre (175 caractères de texte)
 
-== https://eau.clicvia.com : 28 pages relues sur 106, 0 liens internes — DÉFAUTS 29 · chantiers du plan 0
-  - / : réponse 429
-  - /ar/ : réponse 429
-  - /en/ : réponse 429
-  - /tr/ : réponse 429
-  - /id/ : réponse 429
-  - /ur/ : réponse 429
-  - /de/ : réponse 429
-  - /es/ : réponse 429
-  - /it/ : réponse 429
-  - /pt/ : réponse 429
-  - /nl/ : réponse 429
-  - /zh/ : réponse 429
-  - /ja/ : réponse 429
-  - /tl/ : réponse 429
-  - /tr/a-propos/ : réponse 429
-  - /pt/a-propos/ : réponse 429
-  - /ru/a-propos/ : réponse 429
-  - /citerne/ : réponse 429
-  - /de/citerne/ : réponse 429
-  - /ja/citerne/ : réponse 429
-  - /tl/citerne/ : réponse 429
-  - /tr/coran-et-eau/ : réponse 429
-  - /pt/coran-et-eau/ : réponse 429
-  - /ru/coran-et-eau/ : réponse 429
-  - /majels-et-puits/ : réponse 429
-  … et 4 autres
+== https://eau.clicvia.com : 28 pages relues sur 106, 60 liens internes — DÉFAUTS 0 · chantiers du plan 3
+  - / : français et arabe mêlés dans la même page (lang="fr")
+  - /citerne/ : français et arabe mêlés dans la même page (lang="fr")
+  - /majels-et-puits/ : français et arabe mêlés dans la même page (lang="fr")
 
-== https://mosquees.clicvia.com : 29 pages relues sur 148, 0 liens internes — DÉFAUTS 30 · chantiers du plan 0
-  - / : réponse 429
-  - /ar/ : réponse 429
-  - /en/ : réponse 429
-  - /tr/ : réponse 429
-  - /id/ : réponse 429
-  - /ur/ : réponse 429
-  - /de/ : réponse 429
-  - /es/ : réponse 429
-  - /it/ : réponse 429
-  - /pt/ : réponse 429
-  - /nl/ : réponse 429
-  - /zh/ : réponse 429
-  - /ja/ : réponse 429
-  - /ro/ : réponse 429
-  - /es/grandes-mosquees/ : réponse 429
-  - /ru/grandes-mosquees/ : réponse 429
-  - /en/a-propos/ : réponse 429
-  - /nl/a-propos/ : réponse 429
-  - /tl/a-propos/ : réponse 429
-  - /ur/role-de-la-mosquee/ : réponse 429
-  - /ko/role-de-la-mosquee/ : réponse 429
-  - /histoires-des-mosquees/ : réponse 429
-  - /it/histoires-des-mosquees/ : réponse 429
-  - /vi/histoires-des-mosquees/ : réponse 429
-  - /tr/construire-une-mosquee/ : réponse 429
-  … et 5 autres
+== https://mosquees.clicvia.com : 29 pages relues sur 148, 60 liens internes — DÉFAUTS 0 · chantiers du plan 2
+  - / : français et arabe mêlés dans la même page (lang="fr")
+  - /histoires-des-mosquees/ : français et arabe mêlés dans la même page (lang="fr")
 
 == https://concours.clicvia.com : 29 pages relues sur 128, 60 liens internes — DÉFAUTS 0 · chantiers du plan 0
 
@@ -108,117 +61,117 @@ date 2026-12-10
   - /fiche/osm-n6959692371/ : français et arabe mêlés dans la même page (lang="fr")
   … et 5 autres
 
-== https://auto-ecoles.clicvia.com : 30 pages relues sur 152, 0 liens internes — DÉFAUTS 31 · chantiers du plan 0
-  - / : réponse 429
-  - /gouvernorat/ariana/ : réponse 429
-  - /gouvernorat/beja/ : réponse 429
-  - /gouvernorat/ben-arous/ : réponse 429
-  - /gouvernorat/bizerte/ : réponse 429
-  - /gouvernorat/gabes/ : réponse 429
-  - /gouvernorat/gafsa/ : réponse 429
-  - /gouvernorat/jendouba/ : réponse 429
-  - /gouvernorat/kairouan/ : réponse 429
-  - /gouvernorat/kasserine/ : réponse 429
-  - /gouvernorat/kebili/ : réponse 429
-  - /gouvernorat/le-kef/ : réponse 429
-  - /gouvernorat/mahdia/ : réponse 429
-  - /gouvernorat/sousse/ : réponse 429
-  - /fiche/web-gabes-abderrazak-habassi/ : réponse 429
-  - /fiche/web-bizerte-bechir/ : réponse 429
-  - /fiche/web-ben-arous-el-houda/ : réponse 429
-  - /fiche/web-mahdia-haj-khelil-hamza/ : réponse 429
-  - /fiche/web-bizerte-mohamed-hanini/ : réponse 429
-  - /fiche/web-kebili-salem/ : réponse 429
-  - /fiche/web-nabeul-jeribi-amine/ : réponse 429
-  - /fiche/web-la-manouba-araar/ : réponse 429
-  - /fiche/web-kasserine-elyes-samaali/ : réponse 429
-  - /fiche/web-tunis-harrabi-fathi/ : réponse 429
-  - /fiche/web-tunis-khchini/ : réponse 429
-  … et 6 autres
-
-== https://avocats.clicvia.com : 30 pages relues sur 2710, 0 liens internes — DÉFAUTS 31 · chantiers du plan 0
-  - / : réponse 429
-  - /gouvernorat/ariana/ : réponse 429
-  - /gouvernorat/beja/ : réponse 429
-  - /gouvernorat/ben-arous/ : réponse 429
-  - /gouvernorat/bizerte/ : réponse 429
-  - /gouvernorat/gabes/ : réponse 429
-  - /gouvernorat/gafsa/ : réponse 429
-  - /gouvernorat/jendouba/ : réponse 429
-  - /gouvernorat/kairouan/ : réponse 429
-  - /gouvernorat/kasserine/ : réponse 429
-  - /gouvernorat/kebili/ : réponse 429
-  - /gouvernorat/le-kef/ : réponse 429
-  - /gouvernorat/mahdia/ : réponse 429
-  - /fiche/off-mj-traducteur-tunis-7da6f1f2/ : réponse 429
-  - /fiche/off-mj-traducteur-monastir-cfeef9b6/ : réponse 429
-  - /fiche/off-mj-notaire-sousse-5a69b039/ : réponse 429
-  - /fiche/off-mj-traducteur-tunis-fcbc5dcd/ : réponse 429
-  - /fiche/off-mj-notaire-sfax-55930e81/ : réponse 429
-  - /fiche/off-mj-traducteur-medenine-afb90469/ : réponse 429
-  - /fiche/off-mj-huissier-ben-arous-50639bb9/ : réponse 429
-  - /fiche/off-mj-notaire-le-kef-36f5fb76/ : réponse 429
-  - /fiche/off-mj-notaire-sfax-eaa5d863/ : réponse 429
-  - /fiche/off-mj-traducteur-tunis-1b6ba1dd/ : réponse 429
-  - /fiche/off-mj-notaire-jendouba-01d107c0/ : réponse 429
-  - /fiche/off-mj-notaire-kasserine-8a2cc0a3/ : réponse 429
-  … et 6 autres
-
-== https://comptables.clicvia.com : 29 pages relues sur 180, 0 liens internes — DÉFAUTS 30 · chantiers du plan 0
-  - / : réponse 429
-  - /gouvernorat/ariana/ : réponse 429
-  - /gouvernorat/beja/ : réponse 429
-  - /gouvernorat/ben-arous/ : réponse 429
-  - /gouvernorat/bizerte/ : réponse 429
-  - /gouvernorat/gabes/ : réponse 429
-  - /gouvernorat/gafsa/ : réponse 429
-  - /gouvernorat/jendouba/ : réponse 429
-  - /gouvernorat/kairouan/ : réponse 429
-  - /gouvernorat/kasserine/ : réponse 429
-  - /gouvernorat/kebili/ : réponse 429
-  - /gouvernorat/le-kef/ : réponse 429
-  - /gouvernorat/mahdia/ : réponse 429
-  - /gouvernorat/tozeur/ : réponse 429
-  - /metier/comptable/jendouba/ : réponse 429
-  - /metier/comptable/sfax/ : réponse 429
-  - /metier/conseiller-fiscal/tunis/ : réponse 429
-  - /fiche/web-zaghouan-oct-ahmed-rahali/ : réponse 429
-  - /fiche/web-kebili-oct-belgacem-ben-said/ : réponse 429
-  - /fiche/web-ariana-cha-expertise-et-conseil/ : réponse 429
-  - /fiche/web-kairouan-oect-excelco-financial-and-advisory-services/ : réponse 429
-  - /fiche/web-bizerte-oct-hichem-ben-gara/ : réponse 429
-  - /fiche/web-medenine-oect-kamel-cherif/ : réponse 429
-  - /fiche/web-le-kef-oct-lotfi-salhi/ : réponse 429
-  - /fiche/web-medenine-oect-moez-ellafi/ : réponse 429
+== https://auto-ecoles.clicvia.com : 30 pages relues sur 152, 60 liens internes — DÉFAUTS 0 · chantiers du plan 30
+  - / : français et arabe mêlés dans la même page (lang="fr")
+  - /gouvernorat/ariana/ : français et arabe mêlés dans la même page (lang="fr")
+  - /gouvernorat/beja/ : français et arabe mêlés dans la même page (lang="fr")
+  - /gouvernorat/ben-arous/ : français et arabe mêlés dans la même page (lang="fr")
+  - /gouvernorat/bizerte/ : français et arabe mêlés dans la même page (lang="fr")
+  - /gouvernorat/gabes/ : français et arabe mêlés dans la même page (lang="fr")
+  - /gouvernorat/gafsa/ : français et arabe mêlés dans la même page (lang="fr")
+  - /gouvernorat/jendouba/ : français et arabe mêlés dans la même page (lang="fr")
+  - /gouvernorat/kairouan/ : français et arabe mêlés dans la même page (lang="fr")
+  - /gouvernorat/kasserine/ : français et arabe mêlés dans la même page (lang="fr")
+  - /gouvernorat/kebili/ : français et arabe mêlés dans la même page (lang="fr")
+  - /gouvernorat/le-kef/ : français et arabe mêlés dans la même page (lang="fr")
+  - /gouvernorat/mahdia/ : français et arabe mêlés dans la même page (lang="fr")
+  - /gouvernorat/sousse/ : français et arabe mêlés dans la même page (lang="fr")
+  - /fiche/web-gabes-abderrazak-habassi/ : français et arabe mêlés dans la même page (lang="fr")
+  - /fiche/web-bizerte-bechir/ : français et arabe mêlés dans la même page (lang="fr")
+  - /fiche/web-ben-arous-el-houda/ : français et arabe mêlés dans la même page (lang="fr")
+  - /fiche/web-mahdia-haj-khelil-hamza/ : français et arabe mêlés dans la même page (lang="fr")
+  - /fiche/web-bizerte-mohamed-hanini/ : français et arabe mêlés dans la même page (lang="fr")
+  - /fiche/web-kebili-salem/ : français et arabe mêlés dans la même page (lang="fr")
+  - /fiche/web-nabeul-jeribi-amine/ : français et arabe mêlés dans la même page (lang="fr")
+  - /fiche/web-la-manouba-araar/ : français et arabe mêlés dans la même page (lang="fr")
+  - /fiche/web-kasserine-elyes-samaali/ : français et arabe mêlés dans la même page (lang="fr")
+  - /fiche/web-tunis-harrabi-fathi/ : français et arabe mêlés dans la même page (lang="fr")
+  - /fiche/web-tunis-khchini/ : français et arabe mêlés dans la même page (lang="fr")
   … et 5 autres
 
-== https://mariage.clicvia.com : 30 pages relues sur 402, 0 liens internes — DÉFAUTS 31 · chantiers du plan 0
-  - / : réponse 429
-  - /gouvernorat/ariana/ : réponse 429
-  - /gouvernorat/beja/ : réponse 429
-  - /gouvernorat/ben-arous/ : réponse 429
-  - /gouvernorat/bizerte/ : réponse 429
-  - /gouvernorat/gabes/ : réponse 429
-  - /gouvernorat/gafsa/ : réponse 429
-  - /gouvernorat/jendouba/ : réponse 429
-  - /gouvernorat/kairouan/ : réponse 429
-  - /gouvernorat/kasserine/ : réponse 429
-  - /gouvernorat/kebili/ : réponse 429
-  - /gouvernorat/le-kef/ : réponse 429
-  - /gouvernorat/mahdia/ : réponse 429
-  - /metier/salle-des-fetes/le-kef/ : réponse 429
-  - /metier/photographe/le-kef/ : réponse 429
-  - /metier/traiteur/sfax/ : réponse 429
-  - /metier/patisserie/tataouine/ : réponse 429
-  - /metier/coiffure-beaute/siliana/ : réponse 429
-  - /fiche/web-sfax-centre-faten-amouri/ : réponse 429
-  - /fiche/web-gabes-complexe-antar-palace/ : réponse 429
-  - /fiche/web-mahdia-espace-mariee-hamida/ : réponse 429
-  - /fiche/osm-n7474213719/ : réponse 429
-  - /fiche/web-monastir-la-vallee/ : réponse 429
-  - /fiche/osm-n5292665537/ : réponse 429
-  - /fiche/web-medenine-masmoudi-djerba/ : réponse 429
-  … et 6 autres
+== https://avocats.clicvia.com : 30 pages relues sur 2710, 60 liens internes — DÉFAUTS 0 · chantiers du plan 30
+  - / : français et arabe mêlés dans la même page (lang="fr")
+  - /gouvernorat/ariana/ : français et arabe mêlés dans la même page (lang="fr")
+  - /gouvernorat/beja/ : français et arabe mêlés dans la même page (lang="fr")
+  - /gouvernorat/ben-arous/ : français et arabe mêlés dans la même page (lang="fr")
+  - /gouvernorat/bizerte/ : français et arabe mêlés dans la même page (lang="fr")
+  - /gouvernorat/gabes/ : français et arabe mêlés dans la même page (lang="fr")
+  - /gouvernorat/gafsa/ : français et arabe mêlés dans la même page (lang="fr")
+  - /gouvernorat/jendouba/ : français et arabe mêlés dans la même page (lang="fr")
+  - /gouvernorat/kairouan/ : français et arabe mêlés dans la même page (lang="fr")
+  - /gouvernorat/kasserine/ : français et arabe mêlés dans la même page (lang="fr")
+  - /gouvernorat/kebili/ : français et arabe mêlés dans la même page (lang="fr")
+  - /gouvernorat/le-kef/ : français et arabe mêlés dans la même page (lang="fr")
+  - /gouvernorat/mahdia/ : français et arabe mêlés dans la même page (lang="fr")
+  - /fiche/off-mj-traducteur-tunis-7da6f1f2/ : français et arabe mêlés dans la même page (lang="fr")
+  - /fiche/off-mj-traducteur-monastir-cfeef9b6/ : français et arabe mêlés dans la même page (lang="fr")
+  - /fiche/off-mj-notaire-sousse-5a69b039/ : français et arabe mêlés dans la même page (lang="fr")
+  - /fiche/off-mj-traducteur-tunis-fcbc5dcd/ : français et arabe mêlés dans la même page (lang="fr")
+  - /fiche/off-mj-notaire-sfax-55930e81/ : français et arabe mêlés dans la même page (lang="fr")
+  - /fiche/off-mj-traducteur-medenine-afb90469/ : français et arabe mêlés dans la même page (lang="fr")
+  - /fiche/off-mj-huissier-ben-arous-50639bb9/ : français et arabe mêlés dans la même page (lang="fr")
+  - /fiche/off-mj-notaire-le-kef-36f5fb76/ : français et arabe mêlés dans la même page (lang="fr")
+  - /fiche/off-mj-notaire-sfax-eaa5d863/ : français et arabe mêlés dans la même page (lang="fr")
+  - /fiche/off-mj-traducteur-tunis-1b6ba1dd/ : français et arabe mêlés dans la même page (lang="fr")
+  - /fiche/off-mj-notaire-jendouba-01d107c0/ : français et arabe mêlés dans la même page (lang="fr")
+  - /fiche/off-mj-notaire-kasserine-8a2cc0a3/ : français et arabe mêlés dans la même page (lang="fr")
+  … et 5 autres
+
+== https://comptables.clicvia.com : 29 pages relues sur 180, 60 liens internes — DÉFAUTS 0 · chantiers du plan 29
+  - / : français et arabe mêlés dans la même page (lang="fr")
+  - /gouvernorat/ariana/ : français et arabe mêlés dans la même page (lang="fr")
+  - /gouvernorat/beja/ : français et arabe mêlés dans la même page (lang="fr")
+  - /gouvernorat/ben-arous/ : français et arabe mêlés dans la même page (lang="fr")
+  - /gouvernorat/bizerte/ : français et arabe mêlés dans la même page (lang="fr")
+  - /gouvernorat/gabes/ : français et arabe mêlés dans la même page (lang="fr")
+  - /gouvernorat/gafsa/ : français et arabe mêlés dans la même page (lang="fr")
+  - /gouvernorat/jendouba/ : français et arabe mêlés dans la même page (lang="fr")
+  - /gouvernorat/kairouan/ : français et arabe mêlés dans la même page (lang="fr")
+  - /gouvernorat/kasserine/ : français et arabe mêlés dans la même page (lang="fr")
+  - /gouvernorat/kebili/ : français et arabe mêlés dans la même page (lang="fr")
+  - /gouvernorat/le-kef/ : français et arabe mêlés dans la même page (lang="fr")
+  - /gouvernorat/mahdia/ : français et arabe mêlés dans la même page (lang="fr")
+  - /gouvernorat/tozeur/ : français et arabe mêlés dans la même page (lang="fr")
+  - /metier/comptable/jendouba/ : français et arabe mêlés dans la même page (lang="fr")
+  - /metier/comptable/sfax/ : français et arabe mêlés dans la même page (lang="fr")
+  - /metier/conseiller-fiscal/tunis/ : français et arabe mêlés dans la même page (lang="fr")
+  - /fiche/web-zaghouan-oct-ahmed-rahali/ : français et arabe mêlés dans la même page (lang="fr")
+  - /fiche/web-kebili-oct-belgacem-ben-said/ : français et arabe mêlés dans la même page (lang="fr")
+  - /fiche/web-ariana-cha-expertise-et-conseil/ : français et arabe mêlés dans la même page (lang="fr")
+  - /fiche/web-kairouan-oect-excelco-financial-and-advisory-services/ : français et arabe mêlés dans la même page (lang="fr")
+  - /fiche/web-bizerte-oct-hichem-ben-gara/ : français et arabe mêlés dans la même page (lang="fr")
+  - /fiche/web-medenine-oect-kamel-cherif/ : français et arabe mêlés dans la même page (lang="fr")
+  - /fiche/web-le-kef-oct-lotfi-salhi/ : français et arabe mêlés dans la même page (lang="fr")
+  - /fiche/web-medenine-oect-moez-ellafi/ : français et arabe mêlés dans la même page (lang="fr")
+  … et 4 autres
+
+== https://mariage.clicvia.com : 30 pages relues sur 402, 60 liens internes — DÉFAUTS 0 · chantiers du plan 30
+  - / : français et arabe mêlés dans la même page (lang="fr")
+  - /gouvernorat/ariana/ : français et arabe mêlés dans la même page (lang="fr")
+  - /gouvernorat/beja/ : français et arabe mêlés dans la même page (lang="fr")
+  - /gouvernorat/ben-arous/ : français et arabe mêlés dans la même page (lang="fr")
+  - /gouvernorat/bizerte/ : français et arabe mêlés dans la même page (lang="fr")
+  - /gouvernorat/gabes/ : français et arabe mêlés dans la même page (lang="fr")
+  - /gouvernorat/gafsa/ : français et arabe mêlés dans la même page (lang="fr")
+  - /gouvernorat/jendouba/ : français et arabe mêlés dans la même page (lang="fr")
+  - /gouvernorat/kairouan/ : français et arabe mêlés dans la même page (lang="fr")
+  - /gouvernorat/kasserine/ : français et arabe mêlés dans la même page (lang="fr")
+  - /gouvernorat/kebili/ : français et arabe mêlés dans la même page (lang="fr")
+  - /gouvernorat/le-kef/ : français et arabe mêlés dans la même page (lang="fr")
+  - /gouvernorat/mahdia/ : français et arabe mêlés dans la même page (lang="fr")
+  - /metier/salle-des-fetes/le-kef/ : français et arabe mêlés dans la même page (lang="fr")
+  - /metier/photographe/le-kef/ : français et arabe mêlés dans la même page (lang="fr")
+  - /metier/traiteur/sfax/ : français et arabe mêlés dans la même page (lang="fr")
+  - /metier/patisserie/tataouine/ : français et arabe mêlés dans la même page (lang="fr")
+  - /metier/coiffure-beaute/siliana/ : français et arabe mêlés dans la même page (lang="fr")
+  - /fiche/web-sfax-centre-faten-amouri/ : français et arabe mêlés dans la même page (lang="fr")
+  - /fiche/web-gabes-complexe-antar-palace/ : français et arabe mêlés dans la même page (lang="fr")
+  - /fiche/web-mahdia-espace-mariee-hamida/ : français et arabe mêlés dans la même page (lang="fr")
+  - /fiche/osm-n7474213719/ : français et arabe mêlés dans la même page (lang="fr")
+  - /fiche/web-monastir-la-vallee/ : français et arabe mêlés dans la même page (lang="fr")
+  - /fiche/osm-n5292665537/ : français et arabe mêlés dans la même page (lang="fr")
+  - /fiche/web-medenine-masmoudi-djerba/ : français et arabe mêlés dans la même page (lang="fr")
+  … et 5 autres
 
 == https://comptes.clicvia.com : 4 pages relues sur 4, 6 liens internes — DÉFAUTS 0 · chantiers du plan 0
 
@@ -250,43 +203,21 @@ date 2026-12-10
   - /pays/cl/ : français et arabe mêlés dans la même page (lang="en")
   … et 4 autres
 
-== https://immobilier.clicvia.com : 29 pages relues sur 111, 60 liens internes — DÉFAUTS 8 · chantiers du plan 0
-  - /ar/tunis/carthage/ : réponse 429
-  - /ar/ben-arous/ : réponse 429
-  - /ar/zaghouan/ : réponse 429
-  - /ar/siliana/ : réponse 429
-  - /ar/monastir/ : réponse 429
-  - /ar/gabes/ : réponse 429
-  - /ar/investir/ : réponse 429
-  - /ar/a-propos/ : réponse 429
+== https://immobilier.clicvia.com : 29 pages relues sur 111, 60 liens internes — DÉFAUTS 0 · chantiers du plan 0
 
 == https://message.clicvia.com : 28 pages relues sur 140, 60 liens internes — DÉFAUTS 0 · chantiers du plan 0
 
 == https://monagent.clicvia.com : 1 pages relues sur 1, 1 liens internes — DÉFAUTS 0 · chantiers du plan 0
 
-TOTAL DÉFAUTS : 190 (à réparer) · chantiers du plan : 65
+TOTAL DÉFAUTS : 0 (à réparer) · chantiers du plan : 189
 
 ok seo/portail
 ok seo/prix-eau
 chantier seo/prix-eau 1 page(s) : page pauvre (175 caractères de texte)
-DÉFAUT seo/eau 29 défaut(s) sur 28 pages relues
-   / : réponse 429
-   /ar/ : réponse 429
-   /en/ : réponse 429
-   /tr/ : réponse 429
-   /id/ : réponse 429
-   /ur/ : réponse 429
-   /de/ : réponse 429
-   /es/ : réponse 429
-DÉFAUT seo/mosquees 30 défaut(s) sur 29 pages relues
-   / : réponse 429
-   /ar/ : réponse 429
-   /en/ : réponse 429
-   /tr/ : réponse 429
-   /id/ : réponse 429
-   /ur/ : réponse 429
-   /de/ : réponse 429
-   /es/ : réponse 429
+ok seo/eau
+chantier seo/eau 3 page(s) : français et arabe mêlés dans la même page (lang="fr")
+ok seo/mosquees
+chantier seo/mosquees 2 page(s) : français et arabe mêlés dans la même page (lang="fr")
 ok seo/concours
 ok seo/tendances
 ok seo/documents
@@ -300,53 +231,18 @@ chantier seo/outils 1 page(s) : page pauvre (146 caractères de texte)
 ok seo/appels-offres
 ok seo/pros
 chantier seo/pros 30 page(s) : français et arabe mêlés dans la même page (lang="fr")
-DÉFAUT seo/auto-ecoles 31 défaut(s) sur 30 pages relues
-   / : réponse 429
-   /gouvernorat/ariana/ : réponse 429
-   /gouvernorat/beja/ : réponse 429
-   /gouvernorat/ben-arous/ : réponse 429
-   /gouvernorat/bizerte/ : réponse 429
-   /gouvernorat/gabes/ : réponse 429
-   /gouvernorat/gafsa/ : réponse 429
-   /gouvernorat/jendouba/ : réponse 429
-DÉFAUT seo/avocats 31 défaut(s) sur 30 pages relues
-   / : réponse 429
-   /gouvernorat/ariana/ : réponse 429
-   /gouvernorat/beja/ : réponse 429
-   /gouvernorat/ben-arous/ : réponse 429
-   /gouvernorat/bizerte/ : réponse 429
-   /gouvernorat/gabes/ : réponse 429
-   /gouvernorat/gafsa/ : réponse 429
-   /gouvernorat/jendouba/ : réponse 429
-DÉFAUT seo/comptables 30 défaut(s) sur 29 pages relues
-   / : réponse 429
-   /gouvernorat/ariana/ : réponse 429
-   /gouvernorat/beja/ : réponse 429
-   /gouvernorat/ben-arous/ : réponse 429
-   /gouvernorat/bizerte/ : réponse 429
-   /gouvernorat/gabes/ : réponse 429
-   /gouvernorat/gafsa/ : réponse 429
-   /gouvernorat/jendouba/ : réponse 429
-DÉFAUT seo/mariage 31 défaut(s) sur 30 pages relues
-   / : réponse 429
-   /gouvernorat/ariana/ : réponse 429
-   /gouvernorat/beja/ : réponse 429
-   /gouvernorat/ben-arous/ : réponse 429
-   /gouvernorat/bizerte/ : réponse 429
-   /gouvernorat/gabes/ : réponse 429
-   /gouvernorat/gafsa/ : réponse 429
-   /gouvernorat/jendouba/ : réponse 429
+ok seo/auto-ecoles
+chantier seo/auto-ecoles 30 page(s) : français et arabe mêlés dans la même page (lang="fr")
+ok seo/avocats
+chantier seo/avocats 30 page(s) : français et arabe mêlés dans la même page (lang="fr")
+ok seo/comptables
+chantier seo/comptables 29 page(s) : français et arabe mêlés dans la même page (lang="fr")
+ok seo/mariage
+chantier seo/mariage 30 page(s) : français et arabe mêlés dans la même page (lang="fr")
 ok seo/comptes
 ok seo/conferences
 chantier seo/conferences 29 page(s) : français et arabe mêlés dans la même page (lang="en")
-DÉFAUT seo/immobilier 8 défaut(s) sur 29 pages relues
-   /ar/tunis/carthage/ : réponse 429
-   /ar/ben-arous/ : réponse 429
-   /ar/zaghouan/ : réponse 429
-   /ar/siliana/ : réponse 429
-   /ar/monastir/ : réponse 429
-   /ar/gabes/ : réponse 429
-   /ar/investir/ : réponse 429
-   /ar/a-propos/ : réponse 429
+ok seo/immobilier
 ok seo/message
 ok seo/monagent
+régulateur : 1502 pages clicvia, attente 559 s, 0 429 réessayé(s), 0 limite(s) de vitesse
