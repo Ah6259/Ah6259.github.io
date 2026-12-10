@@ -245,4 +245,4 @@ chantier seo/conferences 29 page(s) : français et arabe mêlés dans la même p
 ok seo/immobilier
 ok seo/message
 ok seo/monagent
-régulateur : 1502 pages clicvia, attente 559 s, 0 429 réessayé(s), 0 limite(s) de vitesse
+régulateur : 1502 pages clicvia, attente 588 s, 0 429 réessayé(s), 0 limite(s) de vitesse

@@ -1,12 +1,13 @@
 date 2026-12-10
-DÉFAUT 20points/portail limite de vitesse (réponse 429 après 3 essais) : 1 adresse(s) non relue(s) (régulateur à revoir, pas un défaut du site)
+ok 20points/portail
 ok 20points/prix-eau
 ok 20points/hygiene
 ok 20points/eau
 ok 20points/mosquees
 ok 20points/concours
 ok 20points/tendances
-ok 20points/documents
+DÉFAUT 20points/documents points 15
+   15 : cassés : http://www.attt.com.tn/ -> EAI_AGAIN | 72 liens internes, 1 vers d'autres sites clicvia, 9 externes testés ; externes qui refusent les robots (à vérifier à la main, pas un défaut) : http://ww
 ok 20points/code
 ok 20points/voiture
 ok 20points/outils

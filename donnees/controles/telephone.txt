@@ -101,13 +101,11 @@ ok     https://immobilier.clicvia.com/tunis/
 ok     https://immobilier.clicvia.com/tunis/la-marsa/
 ok     https://immobilier.clicvia.com/deposer/
 ok     https://immobilier.clicvia.com/video/
+ok     https://immobilier.clicvia.com/investir/
 ok     https://message.clicvia.com/
 ok     https://message.clicvia.com/paroles-du-prophete/
 ok     https://message.clicvia.com/pourquoi-avons-nous-ete-crees/
 ok     https://monagent.clicvia.com/
 
-1 page(s) douteuse(s) : nouvel essai dans 180 s…
-ok     https://immobilier.clicvia.com/investir/
-
 Tout est bon. Captures à regarder : captures-telephone
-régulateur : 677 pages clicvia, attente 654 s, 0 429 réessayé(s), 0 limite(s) de vitesse
+régulateur : 676 pages clicvia, attente 630 s, 0 429 réessayé(s), 0 limite(s) de vitesse
