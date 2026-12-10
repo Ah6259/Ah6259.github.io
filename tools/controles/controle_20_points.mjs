@@ -15,7 +15,7 @@ import { readFileSync, writeFileSync } from "fs";
 import { AsyncLocalStorage } from "node:async_hooks";
 // 10/12/2026 : RÉGULATEUR commun (limite de vitesse § 81 : 20 pages par 10 s au plus pour TOUTE la zone, 429 réessayé 3 fois) ;
 // un 429 qui reste = état « limite de vitesse » (lettre L du résumé), jamais « défaut » ni « lien cassé ».
-import { LIMITE } from "./regulateur.mjs";
+import { LIMITE, estNotreSite } from "./regulateur.mjs";
 const limitesDuSite = new AsyncLocalStorage();   // adresses en 429 pendant le contrôle d'UN site (4 sites en parallèle)
 import { dirname, join } from "path";
 import { fileURLToPath } from "url";
@@ -37,7 +37,7 @@ async function lire(u, { methode = "GET", suivre = true, texte = true } = {}) {
   const t0 = Date.now();
   try {
     const r = await fetch(u, { method: methode, redirect: suivre ? "follow" : "manual", headers: { "User-Agent": UA }, signal: AbortSignal.timeout(25000) });
-    if (r.status === 429) limitesDuSite.getStore()?.push(u);
+    if (r.status === 429 && estNotreSite(u)) limitesDuSite.getStore()?.push(u);   // un 429 d'Instagram (site externe) n'est pas notre limite
     let t = "", n = +(r.headers.get("content-length") || 0);
     if (methode === "GET") { if (texte) { t = await r.text(); n = Buffer.byteLength(t); } else { const b = await r.arrayBuffer(); n = b.byteLength; } }
     return { s: r.status, h: r.headers, t, n, ms: Date.now() - t0, url: r.url || u };
