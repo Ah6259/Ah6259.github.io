@@ -19,10 +19,10 @@ TEXTES = {
     "titre": {"fr": "Clicvia — sites pratiques pour la Tunisie : immobilier, prix de l'eau, code de la route, appels d'offres, documents",
               "ar": "Clicvia — مواقع عملية لتونس: عقارات، أسعار الماء، مجلة الطرقات، طلبات العروض، وثائق",
               "en": "Clicvia — practical websites for Tunisia: property, water prices, highway code, tenders, documents"},
-    "description": {
-        "fr": "Clicvia : des services gratuits pour la Tunisie, en français et en arabe : annonces immobilières dans les 24 gouvernorats, prix de l'eau minérale comparés chaque jour, calculateurs (salaire, impôt, crédit), appels d'offres et concours publics, code de la route, documents prêts à remplir, annuaires de professionnels.",
-        "ar": "Clicvia: خدمات مجانية لتونس، بالعربية والفرنسية: إعلانات عقارية في الولايات الـ24، مقارنة يومية لأسعار المياه المعدنية، حاسبات (الأجر، الضريبة، القرض)، طلبات العروض والمناظرات العمومية، مجلة الطرقات، وثائق جاهزة للتعمير، ودلائل المهنيين.",
-        "en": "Clicvia: free services for Tunisia: property listings in all 24 governorates, mineral water prices compared every day, calculators (salary, income tax, loan), public tenders and civil-service competitions, the highway code, ready-to-fill documents and directories of professionals."},
+    "description": {   # <= 155 caractères, sans coupe (LANGUES.LIENS, 10/12/2026)
+        "fr": "Clicvia : services gratuits pour la Tunisie en français et en arabe : immobilier, prix de l'eau, calculateurs, appels d'offres, concours, documents.",
+        "ar": "Clicvia: خدمات مجانية لتونس بالعربية والفرنسية: عقارات، أسعار المياه، حاسبات، طلبات العروض، المناظرات، مجلة الطرقات، وثائق جاهزة ودلائل المهنيين.",
+        "en": "Clicvia: free services for Tunisia: property listings, water prices, calculators, public tenders, competitions, the highway code and documents."},
     # {n} = nombre de sites (18/11/2026 : l'aperçu de partage disait encore « 18 » alors qu'il y en avait 20)
     "og_titre": {"fr": "Clicvia : {n} services gratuits pour la Tunisie", "ar": "Clicvia: {n} خدمة مجانية لتونس", "en": "Clicvia: {n} free services for Tunisia"},
     "og_description": {
@@ -351,38 +351,44 @@ def ecrire(p, t):
     io.open(os.path.join(RACINE, p), "w", encoding="utf-8", newline="\n").write(t)
 
 
-def titre_seo(t, maxi=70):
-    """SEO (08/11/2026, plan d'Ahmed pour tous les sites) : Google coupe les titres vers 60-70 caractères : coupe au dernier séparateur
-    (« : », « — », « (») avant la limite, sinon au dernier mot entier avec « … »."""
+def titre_seo(t, maxi=60):
+    """SEO (08/11/2026, plan d'Ahmed pour tous les sites) ; LANGUES.LIENS (10/12/2026) : titre <= 60 caractères (70 en arabe), jamais de « … » :
+    coupe au dernier séparateur (« : », « — », « (») avant la limite, sinon au dernier mot entier."""
     if len(t) <= maxi:
         return t
     for sep in (" : ", ": ", " — ", " (", " – ", " | "):
         i = t.rfind(sep, 0, maxi)
         if i >= 25:
             return t[:i].rstrip(" ,;:—-")
-    return t[:maxi - 1].rsplit(" ", 1)[0].rstrip(" ,;:—-(") + "…"
+    return t[:maxi + 1].rsplit(" ", 1)[0].rstrip(" ,;:—-(")
 
 
-def desc_seo(d, maxi=165):
-    """Description <= 165 caractères : fin de la dernière phrase entière si possible, sinon dernier mot entier + « … »."""
+def desc_seo(d, maxi=155):
+    """Description <= 155 caractères (LANGUES.LIENS, 10/12/2026 ; 165 avant) : fin de la dernière phrase entière si possible,
+    sinon dernier morceau de phrase entier (« , »), jamais de « … »."""
     if len(d) <= maxi:
         return d
-    coupe = d[:maxi]
+    coupe = d[:maxi + 1]
     i = max(coupe.rfind(". "), coupe.rfind("۔ "), coupe.rfind("。"))
     if i >= 60:
         return coupe[:i + 1]
-    return coupe[:maxi - 1].rsplit(" ", 1)[0].rstrip(" ,;:—-(،") + "…"
+    j = max(coupe.rfind(", "), coupe.rfind("، "), coupe.rfind(" ; "), coupe.rfind(" — "))
+    if j >= 60:
+        return coupe[:j].rstrip(" ,;:—-(،") + "."
+    return d[:maxi].rsplit(" ", 1)[0].rstrip(" ,;:—-(،") + "."
 
 
 def tete_page(l, gabarit, titre, description, og_titre, og_description, url_de, ld):
     """En-tête technique (meta, CSP, GoatCounter, scripts) commun à l'accueil et à « Comment fonctionne le site ? »."""
     url = url_de(l)
-    titre, description = titre_seo(titre), desc_seo(description)
+    titre, description = titre_seo(titre, 70 if l == "ar" else 60), desc_seo(description)
     tete, _, _ = gabarit.partition("<body>")
     hreflang = "".join(f'<link rel="alternate" hreflang="{x}" href="{url_de(x)}">\n' for x in LANGUES) \
         + f'<link rel="alternate" hreflang="x-default" href="{url_de("fr")}">\n'
     rempl = [
         (r'<html lang="fr" translate="no">', f'<html lang="{l}"{RTL if l == "ar" else ""} translate="no">'),
+        # LANGUES.LIENS (10/12/2026) : Bing lit d'abord content-language et <html lang> (hreflang n'est pour lui qu'un indice faible)
+        (r'<meta charset="utf-8">', f'<meta charset="utf-8">\n<meta http-equiv="content-language" content="{l}">'),
         (r"<title>.*?</title>", f"<title>{E(titre)}</title>"),
         (r'<meta name="description" content="[^"]*">', f'<meta name="description" content="{E(description)}">'),
         (r'<link rel="canonical" href="[^"]*">\n(?:<link rel="alternate"[^\n]*\n)*', f'<link rel="canonical" href="{url}">\n' + hreflang),
@@ -418,7 +424,9 @@ def accueil(l):
 def barre(l, chemin_de):
     """Barre du haut commune (18/11/2026) : logo Clicvia (retour à l'accueil) et choix de la langue (une adresse par langue)."""
     T = lambda k: TEXTES[k][l]
-    choix = "".join(f'<a href="{chemin_de(x)}" lang="{code}" data-langue="{x}"{COURANT if x == l else ""}>{nom}</a>' for x, nom, code in NOM_LANGUE)
+    # LANGUES.LIENS (10/12/2026) : les liens vers les AUTRES langues portent hreflang + rel="alternate" (lisibles sans script par Bing)
+    choix = "".join(f'<a href="{chemin_de(x)}" lang="{code}"' + ("" if x == l else f' hreflang="{x}" rel="alternate"')
+                    + f' data-langue="{x}"{COURANT if x == l else ""}>{nom}</a>' for x, nom, code in NOM_LANGUE)
     return (f'<div class="barre"><a class="logo" href="{accueil(l)}" aria-label="{E(T("accueil_aria"))}"><img src="/assets/logo.svg" alt="" width="36" height="36">'
             f'<span lang="en" dir="ltr">Clicvia</span></a>\n  <nav class="langues" aria-label="{E(T("langue_aria"))}">{choix}</nav></div>')
 
@@ -720,10 +728,12 @@ def main():
             ecrire(chemin_page(l, slug).strip("/") + "/index.html", page_a_propos(l, gabarit, dict(D[l], maj=MAJ[l]), slug, "WebPage"))
     liens = "".join(f'<xhtml:link rel="alternate" hreflang="{x}" href="{BASE if x == "fr" else BASE + x + "/"}"/>' for x in LANGUES) \
         + f'<xhtml:link rel="alternate" hreflang="x-default" href="{BASE}"/>'
+    liens_de = lambda slug: "".join(f'<xhtml:link rel="alternate" hreflang="{x}" href="{BASE}{chemin_page(x, slug)[1:]}"/>' for x in LANGUES) \
+        + f'<xhtml:link rel="alternate" hreflang="x-default" href="{BASE}{chemin_page("fr", slug)[1:]}"/>'
     ecrire("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'
            + "".join(f'<url><loc>{BASE if l == "fr" else BASE + l + "/"}</loc><lastmod>{jour}</lastmod>{liens}</url>\n' for l in LANGUES)
-           + "".join(f'<url><loc>{BASE}{chemin_a_propos(l)[1:]}</loc><lastmod>{jour}</lastmod></url>\n' for l in LANGUES)
-           + "".join(f'<url><loc>{BASE}{chemin_page(l, x)[1:]}</loc></url>\n' for x in ("confidentialite", "conditions") for l in LANGUES)
+           # LANGUES.LIENS (10/12/2026) : chaque page de texte a aussi ses xhtml:link (mêmes adresses que les <link hreflang> de son <head>)
+           + "".join(f'<url><loc>{BASE}{chemin_page(l, x)[1:]}</loc><lastmod>{jour}</lastmod>{liens_de(x)}</url>\n' for x in ("a-propos", "confidentialite", "conditions") for l in LANGUES)
            + f'  <url><loc>{BASE}video/</loc></url>\n</urlset>\n')
     # plan Google du 25/11/2026 (B.2) : date du dernier VRAI changement de chaque page (empreinte du contenu gardée dans
     # donnees/lastmod.json, outil commun tools/lastmod.py) au lieu de la date du jour ; chaque adresse a sa date ; noindex = hors du plan

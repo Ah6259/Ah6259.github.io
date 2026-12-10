@@ -180,3 +180,10 @@ Le détail de chaque fonction est dans **README.md** (à tenir à jour en même 
 - **05/12/2026 — DESIGN.1 (§ 77, amélioration de voiture.clicvia.com reprise ici)** : raccourcis des cartes (gouvernorats, marques, leçons…) à 24 px
   à toucher (18 px avant) ; menu des catégories qui défile estompé au bout (`deborde-fin`, posée par assets/accueil.js, aussi en arabe) ; bloc
   DESIGN.1 de tools/gabarit.html ; tests DESIGN.1 de tools/test_portail.mjs (vérifiés par sabotage) ; `audit_accueils.mjs` : 0 défaut (fr, ar, en).
+- **10/12/2026 — LANGUES.LIENS (Bing montrait une page d'une autre langue, vu sur Documents)** : cause = le menu de langue (`barre()`) liait déjà
+  les 3 adresses mais SANS `hreflang`, aucun `content-language`, plan du site sans xhtml:link pour a-propos / confidentialite / conditions, descriptions
+  des accueils de 158 à 162 caractères. Réparé dans tools/construire.py : liens vers les AUTRES langues avec `hreflang="xx" rel="alternate"`,
+  `<meta http-equiv="content-language">` posé par `tete_page()`, `titre_seo()` <= 60 (70 en arabe) et `desc_seo()` <= 155 sans « … », xhtml:link
+  fr/ar/en/x-default pour chaque page de texte, descriptions des accueils raccourcies ; page vidéo : tools/page_video.json raccourci (titre 57, description 145).
+  Test « LANGUES.LIENS » de tools/test_portail.mjs (12 pages + vidéo + plan), vérifié par 2 sabotages (hreflang/content-language retirés, titre à 90).
+  Contrôle commun : `python "outils visibilite/liens_langues.py" portail --pages 4` (projets-ahmed).

@@ -2,10 +2,11 @@
 <html lang="fr" translate="no">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="content-language" content="fr">
 <meta name="google" content="notranslate">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Vidéo de présentation | Des services gratuits pour la Tunisie</title>
-<meta name="description" content="Vidéo de présentation : des services gratuits pour la Tunisie, en français et en arabe — prix de l'eau, calculs, appels d'offres, code de la route, documents et…">
+<title>Vidéo de présentation | Services gratuits pour la Tunisie</title>
+<meta name="description" content="En vidéo : des services gratuits pour la Tunisie, en français et en arabe : prix de l'eau, calculs, appels d'offres, code de la route, documents.">
 <meta name="robots" content="noai, noimageai">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://prix-eaux-tunisie.goatcounter.com; connect-src https://prix-eaux-tunisie.goatcounter.com; script-src 'self' https://gc.zgo.at; media-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
@@ -159,6 +160,12 @@ nav.raccourcis{margin:12px 2px 0;font-size:14px;line-height:1.9;color:var(--doux
 nav.raccourcis span:first-child{font-weight:700;color:var(--encre)}
 nav.raccourcis a{color:var(--encre);text-decoration:none;border-bottom:1px dotted var(--ligne-forte);white-space:nowrap}
 nav.raccourcis a:hover{border-bottom-color:currentColor}
+/* DESIGN.1 (05/12/2026, règle § 77 : amélioration de voiture.clicvia.com reprise sur tous les sites) : raccourcis (gouvernorats, marques…)
+   assez hauts pour le doigt (18 px avant ; règle : 24 px au moins) ; menu des catégories qui défile estompé au bout (classe deborde-fin,
+   posée par assets/accueil.js) : le visiteur voit qu'il peut glisser. */
+nav.raccourcis a{display:inline-block;min-height:24px;line-height:24px}
+.deborde-fin{-webkit-mask-image:linear-gradient(to right,#000 82%,transparent);mask-image:linear-gradient(to right,#000 82%,transparent)}
+[dir="rtl"] .deborde-fin{-webkit-mask-image:linear-gradient(to left,#000 82%,transparent);mask-image:linear-gradient(to left,#000 82%,transparent)}
 /* 23/11/2026 : « Vos projets » = parcours de vie (CE.5 du cercle économique), parties repliées (règle § 66) */
 .parcours-liste{display:grid;gap:10px;max-width:760px}
 details.parcours{background:var(--surface);border:1px solid var(--ligne);border-radius:var(--rayon);min-width:0}
@@ -224,9 +231,9 @@ footer.pied{margin-top:40px;background:var(--surface);border-top:1px solid var(-
 <link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
 <link rel="canonical" href="https://clicvia.com/video/">
 <meta property="og:type" content="video.other">
-<meta property="og:site_name" content="Des services gratuits pour la Tunisie">
-<meta property="og:title" content="Vidéo de présentation — Des services gratuits pour la Tunisie">
-<meta property="og:description" content="Vidéo de présentation : des services gratuits pour la Tunisie, en français et en arabe — prix de l'eau, calculs, appels d'offres, code de la route, documents et…">
+<meta property="og:site_name" content="Services gratuits pour la Tunisie">
+<meta property="og:title" content="Vidéo de présentation — Services gratuits pour la Tunisie">
+<meta property="og:description" content="En vidéo : des services gratuits pour la Tunisie, en français et en arabe : prix de l'eau, calculs, appels d'offres, code de la route, documents.">
 <meta property="og:url" content="https://clicvia.com/video/">
 <meta property="og:image" content="https://clicvia.com/assets/video/apercu-video.jpg">
 <meta property="og:image:type" content="image/jpeg">
@@ -242,7 +249,7 @@ footer.pied{margin-top:40px;background:var(--surface);border-top:1px solid var(-
 <body>
 <main class="wrap video-main">
 <section class="video-page" id="video">
-  <div class="video-tete"><p class="video-nom" data-vfr="Des services gratuits pour la Tunisie">Des services gratuits pour la Tunisie</p></div>
+  <div class="video-tete"><p class="video-nom" data-vfr="Services gratuits pour la Tunisie">Services gratuits pour la Tunisie</p></div>
   <h1 data-vfr="Vidéo de présentation">Vidéo de présentation</h1>
   <p class="video-texte" data-vfr="En une minute, découvrez tous nos services gratuits pour la Tunisie : prix de l'eau, mosquées, points d'eau, code de la route, concours, appels d'offres, immobilier, documents et annuaires de professionnels. · في دقيقة واحدة: كل خدماتنا المجانية لتونس.">En une minute, découvrez tous nos services gratuits pour la Tunisie : prix de l'eau, mosquées, points d'eau, code de la route, concours, appels d'offres, immobilier, documents et annuaires de professionnels. · في دقيقة واحدة: كل خدماتنا المجانية لتونس.</p>
   <video class="video-lecteur" controls playsinline preload="metadata" width="1080" height="1920" poster="../assets/video/couverture.jpg" src="../assets/video/presentation.mp4" autoplay muted></video>
@@ -250,8 +257,6 @@ footer.pied{margin-top:40px;background:var(--surface);border-top:1px solid var(-
   <a class="btn-video-site" href="../" data-vfr="Ouvrir le site · افتح الموقع">Ouvrir le site · افتح الموقع</a>
   <button class="btn-video-partager" type="button" data-partager-video data-vfr="Partager la vidéo · شارك الفيديو">Partager la vidéo · شارك الفيديو</button>
 </section>
-
-
 
 
 

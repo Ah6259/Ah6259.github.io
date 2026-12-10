@@ -168,5 +168,33 @@ for (const [fr, ar, en] of [["confidentialite/index.html", "ar/confidentialite/i
     check(`${f} : DESIGN.1, raccourcis d'au moins 24 px à toucher`, /nav\.raccourcis a\{[^}]*display:inline-block[^}]*min-height:(2[4-9]|[3-9]\d)px/.test(h));
     check(`${f} : DESIGN.1, rangée des catégories estompée au bout (deborde-fin, aussi de droite à gauche)`, /\.deborde-fin\{[^}]*mask-image:linear-gradient\(to right/.test(h) && /\[dir="rtl"\] \.deborde-fin\{[^}]*to left/.test(h) && h.includes("/assets/accueil.js")); }
   check("assets/accueil.js : DESIGN.1, classe deborde-fin posée sur .cats-in tant qu'il reste à voir", /querySelectorAll\("\.cats-in"\)/.test(js) && /classList\.toggle\("deborde-fin"/.test(js)); }
+// LANGUES.LIENS (10/12/2026) : Bing montrait une page d'une autre langue (vu sur Documents) ; chaque page servie doit avoir, SANS script :
+// content-language = <html lang>, un vrai lien <a hreflang rel="alternate"> vers chaque autre version listée dans le <head>, titre <= 60
+// (70 en arabe) sans « … », description 40-155 ; le plan du site a, pour chaque page de langue, les xhtml:link fr/ar/en/x-default du <head>.
+{ const ent = t => t.replace(/&#x27;/g, "'").replace(/&quot;/g, '"').replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">");
+  const plan = lire("sitemap.xml"), urls = Object.fromEntries([...plan.matchAll(/<url>\s*<loc>([^<]+)<\/loc>([\s\S]*?)<\/url>/g)].map(m => [m[1], m[2]]));
+  for (const slug of ["", "a-propos/", "confidentialite/", "conditions/"]) for (const l of ["fr", "ar", "en"]) {
+    const f = (l === "fr" ? "" : l + "/") + slug + "index.html", h = lire(f), fautes = [];
+    const lang = (h.match(/<html lang="([^"]+)"/) || [])[1];
+    if (lang !== l || !h.includes(`<meta http-equiv="content-language" content="${l}">`)) fautes.push("content-language");
+    const alt = [...h.matchAll(/<link rel="alternate" hreflang="([^"]+)" href="([^"]+)">/g)];
+    if (alt.length !== 4) fautes.push("hreflang du <head>");
+    const corps = h.slice(h.indexOf("<body"));
+    for (const [, x, u] of alt) {
+      if (x === "x-default" || x === l) continue;
+      const a = [...corps.matchAll(/<a href="([^"]+)"[^>]*>/g)].find(m => new URL(m[1], BASE + f.replace(/index\.html$/, "")).href === u && m[0].includes(` hreflang="${x}"`) && m[0].includes('rel="alternate"'));
+      if (!a) fautes.push("pas de lien <a hreflang> vers " + x);
+    }
+    const t = ent((h.match(/<title>([^<]*)<\/title>/) || [, ""])[1]), d = ent((h.match(/<meta name="description" content="([^"]*)"/) || [, ""])[1]);
+    if (t.length > (l === "ar" ? 70 : 60) || /…|\.\.\./.test(t)) fautes.push(`titre ${t.length} car.`);
+    if (d.length > 155 || d.length < 40 || /…/.test(d)) fautes.push(`description ${d.length} car.`);
+    const u = urls[BASE + (l === "fr" ? "" : l + "/") + slug];
+    if (!u || !alt.every(([, x, v]) => u.includes(`<xhtml:link rel="alternate" hreflang="${x}" href="${v}"/>`))) fautes.push("plan du site sans xhtml:link");
+    check(`LANGUES.LIENS ${f} : content-language, liens <a hreflang> vers les autres langues, titre et description, plan du site` + (fautes.length ? " — " + fautes.join(" ; ") : ""), !fautes.length);
+  }
+  const v = lire("video/index.html"), tv = ent((v.match(/<title>([^<]*)<\/title>/) || [, ""])[1]), dv = ent((v.match(/<meta name="description" content="([^"]*)"/) || [, ""])[1]);
+  check(`LANGUES.LIENS video/ : titre ${tv.length} <= 60 et description ${dv.length} entre 40 et 155, sans « … »`, tv.length <= 60 && dv.length >= 40 && dv.length <= 155 && !/…/.test(tv + dv));
+  check("LANGUES.LIENS : plan du site avec xmlns:xhtml", plan.includes('xmlns:xhtml="http://www.w3.org/1999/xhtml"'));
+}
 console.log(pb ? `\n${pb} PROBLÈME(S)` : "\nTOUT PASSE");
 process.exit(pb ? 1 : 0);

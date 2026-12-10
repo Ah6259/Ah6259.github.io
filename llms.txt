@@ -1,6 +1,6 @@
 # Clicvia — services pratiques gratuits pour la Tunisie
 
-> Clicvia : des services gratuits pour la Tunisie, en français et en arabe : annonces immobilières dans les 24 gouvernorats, prix de l'eau minérale comparés chaque jour, calculateurs (salaire, impôt, crédit), appels d'offres et concours publics, code de la route, documents prêts à remplir, annuaires de professionnels.
+> Clicvia : services gratuits pour la Tunisie en français et en arabe : immobilier, prix de l'eau, calculateurs, appels d'offres, concours, documents.
 
 Portail de 21 sites gratuits et indépendants (non officiels), en français et en arabe pour la plupart ; adresse : https://clicvia.com/ (aussi https://clicvia.com/ar/ et https://clicvia.com/en/).
 Chaque site a son propre fichier llms.txt à sa racine (exemple : https://concours.clicvia.com/llms.txt).
