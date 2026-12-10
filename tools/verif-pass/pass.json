@@ -1,0 +1,252 @@
+{
+ "_aide": "Pages où un visiteur tape son code Pass, une par site (règle commune § Pass). cle = clé localStorage du code ; autre = valeur d'un AUTRE code déjà gardé ; champ / form = sélecteurs ; code_test = un code au bon format (non payé) ; essai = le site propose-t-il un vrai essai gratuit ?",
+ "pages": [
+  {
+   "site": "Immobilier — Pass Investisseur",
+   "url": "https://immobilier.clicvia.com/investir/pass/",
+   "cle": "pass-immobilier",
+   "autre": {
+    "code": "INV-ZZZZ22",
+    "debut": null
+   },
+   "champ": "#pass-code-saisi",
+   "form": "#pass-code-form",
+   "code_test": "INV-TEST22",
+   "essai": false
+  },
+  {
+   "site": "Immobilier — Pass Propriétaire (vente)",
+   "url": "https://immobilier.clicvia.com/vendre/",
+   "cle": "pass-vendeur",
+   "autre": {
+    "code": "VEN-ABC234",
+    "debut": null
+   },
+   "champ": "#v-code",
+   "form": "#v-code-form",
+   "code_test": "VEN-TEST22",
+   "essai": false
+  },
+  {
+   "site": "Immobilier — Pass Propriétaire (location)",
+   "url": "https://immobilier.clicvia.com/louer/",
+   "cle": "pass-vendeur",
+   "autre": {
+    "code": "VEN-ABC234",
+    "debut": null
+   },
+   "champ": "#v-code",
+   "form": "#v-code-form",
+   "code_test": "VEN-TEST22",
+   "essai": false
+  },
+  {
+   "site": "Appels d'offres — abonnement",
+   "url": "https://appels-offres.clicvia.com/abonnement/",
+   "champ": null,
+   "essai": true,
+   "interdit": [
+    "motif[^.]{0,30}(votre nom|le nom de votre entreprise|nom et prénom)",
+    "name as (payment )?reference"
+   ]
+  },
+  {
+   "site": "Concours — alertes",
+   "url": "https://concours.clicvia.com/alertes/",
+   "champ": null,
+   "essai": true,
+   "interdit": [
+    "motif[^.]{0,30}(votre nom|le nom de votre entreprise|nom et prénom)",
+    "name as (payment )?reference"
+   ]
+  },
+  {
+   "site": "Conférences — abonnement",
+   "url": "https://conferences.clicvia.com/abonnement/",
+   "champ": null,
+   "essai": true,
+   "interdit": [
+    "motif[^.]{0,30}(votre nom|le nom de votre entreprise|nom et prénom)",
+    "name as (payment )?reference"
+   ]
+  },
+  {
+   "site": "Code de la route — Pass Examen",
+   "url": "https://code.clicvia.com/pass/",
+   "cle": "crt-pass-v1",
+   "autre": {
+    "code": "ZZZZZZ22",
+    "fin": "2026-01-01",
+    "verifie": "2026-01-01"
+   },
+   "champ": "#code-saisie",
+   "form": "#code-form",
+   "statut": "#code-status",
+   "code_test": "TESTAB23",
+   "essai": true
+  },
+  {
+   "site": "Documents — Pass Journée",
+   "url": "https://documents.clicvia.com/pass/",
+   "cle": "dt-pass-v1",
+   "autre": {
+    "code": "ZZZZZZ22",
+    "fin": "2026-01-01",
+    "verifie": "2026-01-01"
+   },
+   "champ": "#code-pass-saisie",
+   "form": "#code-pass",
+   "statut": "#code-pass .code-status",
+   "code_test": "TESTAB23",
+   "essai": false
+  },
+  {
+   "site": "Outils pratiques — Pass Journée",
+   "url": "https://outils.clicvia.com/pass/",
+   "cle": "opt-pass-v1",
+   "autre": {
+    "code": "ZZZZZZ22",
+    "fin": "2026-01-01",
+    "verifie": "2026-01-01"
+   },
+   "champ": "#code-saisie",
+   "form": "#code-form",
+   "statut": "#code-status",
+   "code_test": "TESTAB23",
+   "essai": false
+  },
+  {
+   "site": "Ma voiture — Pass",
+   "url": "https://voiture.clicvia.com/pass/",
+   "cle": "mv-pass-v1",
+   "autre": {
+    "code": "ZZZZZZ22",
+    "fin": "2026-01-01",
+    "verifie": "2026-01-01"
+   },
+   "champ": "#code-saisie",
+   "form": "#code-form",
+   "statut": "#code-status",
+   "code_test": "TESTAB23",
+   "essai": true
+  }
+ ],
+ "_aide_clics": "P9 (28/11/2026, PASS.3, règle commune § 71) : chaque page de contenu listée dans « clics » doit avoir AU MOINS un lien vers sa page d'achat (cible = expression du chemin) portant data-clic (clic compté dans GoatCounter). Exceptions voulues par Ahmed : AUCUN lien vers le Pass sur l'accueil d'Outils pratiques, de Documents et de Ma voiture (« le visiteur partirait ») : ces accueils ne sont PAS listés.",
+ "clics": [
+  {
+   "site": "Immobilier",
+   "url": "https://immobilier.clicvia.com/",
+   "cible": "/(investir/pass|vendre|louer)/"
+  },
+  {
+   "site": "Immobilier",
+   "url": "https://immobilier.clicvia.com/tunis/la-marsa/",
+   "cible": "/(investir/pass|vendre|louer)/"
+  },
+  {
+   "site": "Code de la route",
+   "url": "https://code.clicvia.com/lecons/",
+   "cible": "/pass/"
+  },
+  {
+   "site": "Code de la route",
+   "url": "https://code.clicvia.com/panneaux/",
+   "cible": "/pass/"
+  },
+  {
+   "site": "Code de la route",
+   "url": "https://code.clicvia.com/amendes/",
+   "cible": "/pass/"
+  },
+  {
+   "site": "Code de la route",
+   "url": "https://code.clicvia.com/entrainement/",
+   "cible": "/pass/"
+  },
+  {
+   "site": "Code de la route",
+   "url": "https://code.clicvia.com/permis/",
+   "cible": "/pass/"
+  },
+  {
+   "site": "Documents",
+   "url": "https://documents.clicvia.com/attestation-de-travail/",
+   "cible": "/pass/"
+  },
+  {
+   "site": "Documents",
+   "url": "https://documents.clicvia.com/fr/attestation-de-travail/",
+   "cible": "/pass/"
+  },
+  {
+   "site": "Outils pratiques",
+   "url": "https://outils.clicvia.com/salaire-net/",
+   "cible": "/pass/"
+  },
+  {
+   "site": "Outils pratiques",
+   "url": "https://outils.clicvia.com/credit/",
+   "cible": "/pass/"
+  },
+  {
+   "site": "Ma voiture",
+   "url": "https://voiture.clicvia.com/vignette/",
+   "cible": "/pass/"
+  },
+  {
+   "site": "Ma voiture",
+   "url": "https://voiture.clicvia.com/visite-technique/",
+   "cible": "/pass/"
+  },
+  {
+   "site": "Ma voiture",
+   "url": "https://voiture.clicvia.com/carburant/",
+   "cible": "/pass/"
+  },
+  {
+   "site": "Ma voiture",
+   "url": "https://voiture.clicvia.com/achat-vente/",
+   "cible": "/pass/"
+  },
+  {
+   "site": "Appels d'offres",
+   "url": "https://appels-offres.clicvia.com/",
+   "cible": "/abonnement/"
+  },
+  {
+   "site": "Appels d'offres",
+   "url": "https://appels-offres.clicvia.com/metier/btp-genie-civil/",
+   "cible": "/abonnement/"
+  },
+  {
+   "site": "Appels d'offres",
+   "url": "https://appels-offres.clicvia.com/gouvernorat/ariana/",
+   "cible": "/abonnement/"
+  },
+  {
+   "site": "Concours",
+   "url": "https://concours.clicvia.com/",
+   "cible": "/alertes/"
+  },
+  {
+   "site": "Concours",
+   "url": "https://concours.clicvia.com/gouvernorat/tunis/",
+   "cible": "/alertes/"
+  },
+  {
+   "site": "Concours",
+   "url": "https://concours.clicvia.com/metier/ingenieur/",
+   "cible": "/alertes/"
+  },
+  {
+   "site": "Conférences",
+   "url": "https://conferences.clicvia.com/",
+   "cible": "/abonnement/"
+  },
+  {
+   "site": "Conférences",
+   "url": "https://conferences.clicvia.com/specialite/compta-generale/",
+   "cible": "/abonnement/"
+  }
+ ]
+}

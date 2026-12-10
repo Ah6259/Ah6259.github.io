@@ -1,0 +1,34 @@
+# ROBOT DES PASS (18/10/2026, demande d'Ahmed ; déplacé ICI depuis projets-ahmed le 10/12/2026, MIN.ALLEGER piste 5, « minutes public
+# oui » d'Ahmed) : chaque jour, ouvre les pages Pass EN LIGNE de tous les sites (tools/verif-pass/pass.json) dans Chrome à 390 px, comme
+# un visiteur, et vérifie la règle commune § 11.10 (case du code toujours visible, même avec un autre code gardé ; code tapé qui remplace
+# l'ancien ; pas d'« essai gratuit » faux ; rien qui dépasse ; liens d'achat comptés). Rouge = e-mail de GitHub (comme avant).
+# Dépôt PUBLIC : minutes gratuites. Aucun secret, aucune donnée client : il ne lit que des pages publiques ; les codes de pass.json sont
+# des codes d'essai inventés (jamais un code payé) ; le journal ne montre que les adresses des pages et les règles non respectées.
+name: verif-pass
+on:
+  schedule:
+    - cron: "17 6 * * *"   # chaque jour 7h17 à Tunis
+  push:
+    paths:
+      - "tools/verif-pass/**"
+      - "tools/controles/ua_clicvia.mjs"
+      - ".github/workflows/verif-pass.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: verif-pass
+  cancel-in-progress: true
+jobs:
+  verifier:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: tools
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Pages Pass vérifiées comme un visiteur
+        run: node tools/verif-pass/verifier_pass.mjs

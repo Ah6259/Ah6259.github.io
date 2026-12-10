@@ -1,0 +1,67 @@
+# CONTRÔLE LOURD DU LUNDI de TOUS les sites clicvia.com (10/12/2026, MIN.ALLEGER piste 4, « minutes public oui » d'Ahmed) : déplacé ICI
+# (dépôt PUBLIC, minutes gratuites) depuis le robot privé controle-visibilite de projets-ahmed, qui y passait 20 à 27 minutes chaque lundi.
+# LECTURE SEULE de pages publiques, AUCUN secret : mode téléphone (une page de chaque sorte de chaque site), SEO (règle § 56), 20 points (§ 58).
+# Outils = COPIE de « outils visibilite/ » de projets-ahmed dans tools/controles/ (ne pas les modifier ici : modifier la source puis
+# « python "outils visibilite/copier_vers_portail.py" » ; le robot privé signale chaque jour une copie pas à jour).
+# Résultat : donnees/controles/{telephone,seo,points20}.txt (1re ligne « date AAAA-MM-JJ »), relus par controle-visibilite (privé), qui les
+# range UNE fois dans « defauts a reparer.json » (règle § 22 : vert tant qu'un défaut a moins de 3 jours). Captures : artefact de 14 jours.
+# Jamais rouge pour un défaut de site ; rouge seulement si le contrôle lui-même ne tourne pas ou ne s'enregistre pas.
+name: controle-lundi
+on:
+  schedule:
+    - cron: "11 3 * * 1"   # lundi 4h11 à Tunis (GitHub peut le lancer des heures plus tard : le robot privé le relit quand il est prêt)
+  workflow_dispatch:
+permissions:
+  contents: write     # donnees/controles/*.txt
+concurrency:
+  group: controle-lundi
+  cancel-in-progress: false
+jobs:
+  controle:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Mode telephone de tous les sites
+        run: |
+          mkdir -p donnees/controles
+          node tools/controles/telephone.mjs tous captures-telephone 6 > telephone-brut.txt 2>&1 || true
+          cat telephone-brut.txt
+          { echo "date $(date -u +%F)"; cat telephone-brut.txt; } > donnees/controles/telephone.txt
+      - name: SEO de tous les sites (regle commune 56)
+        run: |
+          MAX_PAGES=30 node tools/controles/controle_seo.mjs > seo-brut.txt 2>&1 || true
+          cat seo-brut.txt
+          { echo "date $(date -u +%F)"; cat seo-brut.txt; } > donnees/controles/seo.txt
+      - name: Les 20 points de chaque site (regle commune 58)
+        run: |
+          CARNET=1 node tools/controles/controle_20_points.mjs > points20-detail.txt 2>&1 || true
+          cat points20-detail.txt
+          { echo "date $(date -u +%F)"; grep -E "^(ok|DÉFAUT) 20points/|^   " points20-detail.txt | grep -A3 -E "^(ok|DÉFAUT) 20points/" | grep -v "^--$" || true; } > donnees/controles/points20.txt
+      - name: Le controle a-t-il vraiment tourne
+        run: |
+          # aucun contrôle vert qui ne fait rien (règle § 17) : chaque fichier doit contenir des lignes ok / DÉFAUT
+          for f in telephone seo points20; do
+            n=$(grep -cE "^(ok|DÉFAUT) " "donnees/controles/$f.txt" || true)
+            echo "$f : $n ligne(s) ok / DÉFAUT"
+            if [ "$n" = "0" ]; then echo "ÉCHEC : le contrôle $f n'a rien contrôlé"; exit 1; fi
+          done
+      - name: Enregistrer le resultat
+        run: |
+          git config user.name "robot-controle"
+          git config user.email "robot-controle@users.noreply.github.com"
+          git add donnees/controles
+          git diff --cached --quiet && exit 0
+          git commit -qm "Contrôle du lundi des sites du $(date -u +%d/%m/%Y)"
+          for essai in 1 2 3 4; do git pull --rebase -X theirs --autostash -q && git push -q && exit 0; sleep $((essai * 5)); done
+          echo "ÉCHEC : contrôle non enregistré"; exit 1
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: captures-telephone
+          path: captures-telephone
+          if-no-files-found: ignore
+          retention-days: 14
