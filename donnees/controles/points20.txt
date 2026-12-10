@@ -1,0 +1,37 @@
+date 2026-12-10
+DÉFAUT 20points/portail points 15
+   15 : cassés : https://immobilier.clicvia.com/ -> 429 ; https://monagent.clicvia.com/ -> 429 ; https://avocats.clicvia.com/ -> 429 ; https://pros.clicvia.com/ -> 429 ; https://mariage.clicvia.com/ -> 429 ; 
+DÉFAUT 20points/prix-eau points 15
+   15 : cassés : / -> 429 ; /ar/ -> 429 ; /a-propos/ -> 429 ; /prix-stika/ -> 429 ; /quelle-eau/ -> 429 ; /marque/aqualine/ -> 429 ; /marque/aziz/ -> 429 ; /marque/ain-oktor/ -> 429 | 80 liens internes (sur 8
+ok 20points/hygiene
+DÉFAUT 20points/eau points 15
+   15 : cassés : /ar/coran-et-eau/ -> 429 ; / -> 429 ; /ar/ -> 429 ; https://prix-eau.clicvia.com/ -> 429 ; https://mosquees.clicvia.com/ -> 429 | 10 liens internes, 2 vers d'autres sites clicvia, 10 externes
+DÉFAUT 20points/mosquees points 4, 14, 15
+   4 : http://mosquees.clicvia.com/ -> 429 
+   14 : statut 429, titre « Access denied | mosquees.clicvia.com used Cloudflare to rest »
+   15 : cassés : /mosquee/zitouna/ -> 429 ; /mosquee/sousse/ -> 429 ; /grandes-mosquees-du-monde/ -> 429 ; /grandes-mosquees/ -> 429 ; /ar/mosquee/kairouan/ -> 429 ; /ar/mosquee/zitouna/ -> 429 ; /ar/mosquee/
+ok 20points/concours
+ok 20points/tendances
+ok 20points/documents
+ok 20points/code
+DÉFAUT 20points/voiture points 15
+   15 : cassés : /?modele=Kawasaki%20Z -> 429 ; /?modele=Malaguti%20F12 -> 429 ; /?modele=Vespa%20Sprint -> 429 ; /?modele=Piaggio%20Ciao -> 429 ; /?modele=Peugeot%20103 -> 429 ; /?modele=Forza%20Max -> 429 ;
+DÉFAUT 20points/outils points 15
+   15 : cassés : https://comptables.clicvia.com/ -> 429 ; https://immobilier.clicvia.com/ -> 429 | 8 liens internes, 4 vers d'autres sites clicvia, 10 externes testés ; externes qui refusent les robots (à vér
+ok 20points/appels-offres
+DÉFAUT 20points/pros points 4, 14, 15
+   4 : http://pros.clicvia.com/ -> 429 
+   14 : statut 429, titre « Access denied | pros.clicvia.com used Cloudflare to restrict »
+   15 : cassés : /a-propos/ -> 429 ; /inscription/ -> 429 ; /gouvernorat/ariana/ -> 429 ; /gouvernorat/beja/ -> 429 ; /gouvernorat/ben-arous/ -> 429 ; /gouvernorat/bizerte/ -> 429 ; /gouvernorat/gabes/ -> 429
+DÉFAUT 20points/auto-ecoles points 15
+   15 : cassés : /gouvernorat/siliana/ -> 429 ; /gouvernorat/sousse/ -> 429 ; /gouvernorat/tataouine/ -> 429 ; /gouvernorat/tozeur/ -> 429 ; /gouvernorat/tunis/ -> 429 ; /gouvernorat/zaghouan/ -> 429 ; /fiche
+DÉFAUT 20points/avocats points 15
+   15 : cassés : /a-propos/ -> 429 ; /inscription/ -> 429 ; /gouvernorat/ariana/ -> 429 ; /gouvernorat/beja/ -> 429 ; /gouvernorat/ben-arous/ -> 429 ; /gouvernorat/bizerte/ -> 429 ; /gouvernorat/gabes/ -> 429
+ok 20points/comptables
+ok 20points/mariage
+ok 20points/comptes
+ok 20points/conferences
+ok 20points/immobilier
+ok 20points/message
+DÉFAUT 20points/monagent points 15
+   15 : cassés : /?q=%C3%A0%20vendre%20%C3%A0%20Bizerte -> 429 ; /?q=%C3%A0%20louer%20%C3%A0%20Bizerte -> 429 ; /?q=S%2B2%20%C3%A0%20louer%20%C3%A0%20Bizerte -> 429 ; /?q=S%2B2%20%C3%A0%20vendre%20%C3%A0%20Bi
