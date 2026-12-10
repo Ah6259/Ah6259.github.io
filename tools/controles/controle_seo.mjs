@@ -7,6 +7,7 @@
 //   hors menus) · plan du site avec des dates (lastmod) · liens internes sans redirection ni 404 (§ 72, 27/11/2026) · textes cachés
 //   (titres SVG, alt, aria-label, title, meta) dans la langue de la page (§ 73, 28/11/2026). Sortie : un bloc par site, « DÉFAUTS n » ; code 1 s'il y a un défaut.
 import "./ua_clicvia.mjs";   // nos contrôles se présentent « clicvia » (bouclier anti-robots, 02/12/2026)
+import { LIMITE } from "./regulateur.mjs";   // 10/12/2026 : limite de vitesse § 81 respectée ; un 429 qui reste = « limite de vitesse », jamais un défaut SEO
 const SITES_PAR_DEFAUT = ["", "prix-eau", "eau", "mosquees", "concours", "tendances", "documents", "code", "voiture", "outils", "appels-offres",
   "pros", "auto-ecoles", "avocats", "comptables", "mariage", "comptes", "conferences", "immobilier", "message", "monagent"];
 const MAX_PAGES = +(process.env.MAX_PAGES || 40);
@@ -61,7 +62,8 @@ async function controler(site) {
   const base = "https://" + (site ? site + "." : "") + "clicvia.com";
   const sm = await lire(base + "/sitemap.xml");
   const locs = [...sm.t.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1]);
-  const pb = [], titres = new Map(), descs = new Map();
+  const pb = [], titres = new Map(), descs = new Map(), limites = [];
+  if (sm.s === 429) return { site, base, pages: 0, total: 0, pb, limites: ["/sitemap.xml"] };
   if (sm.s !== 200 || !locs.length) { pb.push("plan du site absent ou vide"); return { site, base, pages: 0, total: 0, pb }; }
   if (!/<lastmod>/.test(sm.t)) pb.push("plan du site sans dates (lastmod)");
   const pages = echantillon(locs);
@@ -70,6 +72,7 @@ async function controler(site) {
   for (const u of pages) {
     const r = await lire(u); n++;
     const court = u.replace(base, "") || "/";
+    if (r.s === 429) { limites.push(court); n--; continue; }   // non relue      // limite de vitesse (après 3 essais du régulateur) : pas un défaut du site
     if (r.s !== 200) { pb.push(`${court} : réponse ${r.s}`); continue; }
     const h = r.t;
     const lang = attr(h, /<html[^>]*\slang="([^"]+)"/);
@@ -116,11 +119,12 @@ async function controler(site) {
   for (const [l, depuis] of [...liens].slice(0, MAX_LIENS)) {
     let s = 0; try { s = (await fetch(l, { method: "HEAD", redirect: "manual", signal: AbortSignal.timeout(20000) })).status; } catch (e) { continue; }
     const court = l.replace(base, "");
+    if (s === 429) { limites.push(court); continue; }
     if (s >= 300 && s < 400) pb.push(`${depuis} : lien interne qui redirige (${court}${/\/$/.test(court) ? "" : " : « / » final manquant"})`);
     else if (s === 404) pb.push(`${depuis} : lien interne vers une page introuvable (${court})`);
   }
   if (n > 1 && !liens.size) pb.push("aucun lien interne lu (contrôle des liens à revoir)");
-  return { site, base, pages: n, total: locs.length, liens: Math.min(liens.size, MAX_LIENS), pb };
+  return { site, base, pages: n, total: locs.length, liens: Math.min(liens.size, MAX_LIENS), pb, limites };
 }
 const sites = process.argv.slice(2).length ? process.argv.slice(2).map(s => s === "portail" ? "" : s) : SITES_PAR_DEFAUT;
 // Deux sortes de défauts : ceux qu'on RÉPARE (titres, descriptions, H1, canonical, ALT, lastmod…) vont au carnet commun des défauts
@@ -135,10 +139,13 @@ for (const s of sites) {
   const aReparer = r.pb.filter(x => !CHANTIER.test(x)), chantier = r.pb.filter(x => CHANTIER.test(x));
   console.log(`\n== ${r.base} : ${r.pages} pages relues sur ${r.total}, ${r.liens || 0} liens internes — DÉFAUTS ${aReparer.length} · chantiers du plan ${chantier.length}`);
   for (const x of r.pb.slice(0, 25)) console.log("  - " + x);
+  const lim = r.limites || [];
+  if (lim.length) console.log(`  ! ${LIMITE} : ${lim.length} adresse(s) non relue(s) (${lim.slice(0, 4).join(" ")})`);
   if (r.pb.length > 25) console.log(`  … et ${r.pb.length - 25} autres`);
   total += aReparer.length; chantiers += chantier.length;
   const nom = "seo/" + (s || "portail");
   if (aReparer.length) { carnet.push(`DÉFAUT ${nom} ${aReparer.length} défaut(s) sur ${r.pages} pages relues`); for (const x of aReparer.slice(0, 8)) carnet.push("   " + x); }
+  else if (lim.length) carnet.push(`DÉFAUT ${nom} ${LIMITE} : ${lim.length} adresse(s) non relue(s) (régulateur à revoir, pas un défaut du site)`);
   else carnet.push(`ok ${nom}`);
   if (chantier.length) carnet.push(`chantier ${nom} ${chantier.length} page(s) : ${CHANTIER.test(chantier[0]) ? chantier[0].replace(/^[^:]*: /, "") : ""}`);
 }

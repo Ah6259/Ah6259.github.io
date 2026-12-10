@@ -6,6 +6,9 @@
 # Résultat : donnees/controles/{telephone,seo,points20}.txt (1re ligne « date AAAA-MM-JJ »), relus par controle-visibilite (privé), qui les
 # range UNE fois dans « defauts a reparer.json » (règle § 22 : vert tant qu'un défaut a moins de 3 jours). Captures : artefact de 14 jours.
 # Jamais rouge pour un défaut de site ; rouge seulement si le contrôle lui-même ne tourne pas ou ne s'enregistre pas.
+# 10/12/2026 (panne « réponse 429 ») : nos outils respectent la limite de vitesse § 81 (régulateur commun tools/controles/regulateur.mjs :
+# 20 pages par 10 s au plus, 429 réessayé 3 fois). Pour ne pas tripler la durée, les 3 contrôles tournent en 3 travaux PARALLÈLES
+# (3 machines = 3 adresses, chacune sous la limite), puis un 4e enregistre les 3 résultats ensemble.
 name: controle-lundi
 on:
   schedule:
@@ -17,9 +20,9 @@ concurrency:
   group: controle-lundi
   cancel-in-progress: false
 jobs:
-  controle:
+  telephone:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 50
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -27,20 +30,71 @@ jobs:
           node-version: "22"
       - name: Mode telephone de tous les sites
         run: |
-          mkdir -p donnees/controles
+          mkdir -p resultat
           node tools/controles/telephone.mjs tous captures-telephone 6 > telephone-brut.txt 2>&1 || true
           cat telephone-brut.txt
-          { echo "date $(date -u +%F)"; cat telephone-brut.txt; } > donnees/controles/telephone.txt
+          { echo "date $(date -u +%F)"; cat telephone-brut.txt; } > resultat/telephone.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: resultat-telephone
+          path: resultat
+          retention-days: 2
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: captures-telephone
+          path: captures-telephone
+          if-no-files-found: ignore
+          retention-days: 14
+  seo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
       - name: SEO de tous les sites (regle commune 56)
         run: |
+          mkdir -p resultat
           MAX_PAGES=30 node tools/controles/controle_seo.mjs > seo-brut.txt 2>&1 || true
           cat seo-brut.txt
-          { echo "date $(date -u +%F)"; cat seo-brut.txt; } > donnees/controles/seo.txt
+          { echo "date $(date -u +%F)"; cat seo-brut.txt; } > resultat/seo.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: resultat-seo
+          path: resultat
+          retention-days: 2
+  points20:
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
       - name: Les 20 points de chaque site (regle commune 58)
         run: |
+          mkdir -p resultat
           CARNET=1 node tools/controles/controle_20_points.mjs > points20-detail.txt 2>&1 || true
           cat points20-detail.txt
-          { echo "date $(date -u +%F)"; grep -E "^(ok|DÉFAUT) 20points/|^   " points20-detail.txt | grep -A3 -E "^(ok|DÉFAUT) 20points/" | grep -v "^--$" || true; } > donnees/controles/points20.txt
+          { echo "date $(date -u +%F)"; grep -E "^(ok|DÉFAUT) 20points/|^   " points20-detail.txt | grep -A3 -E "^(ok|DÉFAUT) 20points/" | grep -v "^--$" || true; } > resultat/points20.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: resultat-points20
+          path: resultat
+          retention-days: 2
+  enregistrer:
+    needs: [telephone, seo, points20]
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: resultat-*
+          path: donnees/controles
+          merge-multiple: true
       - name: Le controle a-t-il vraiment tourne
         run: |
           # aucun contrôle vert qui ne fait rien (règle § 17) : chaque fichier doit contenir des lignes ok / DÉFAUT
@@ -49,6 +103,8 @@ jobs:
             echo "$f : $n ligne(s) ok / DÉFAUT"
             if [ "$n" = "0" ]; then echo "ÉCHEC : le contrôle $f n'a rien contrôlé"; exit 1; fi
           done
+          # 10/12/2026 : nos contrôles ne doivent plus jamais se faire bloquer (limite de vitesse § 81)
+          if grep -l "limite de vitesse" donnees/controles/*.txt; then echo "ATTENTION : limite de vitesse atteinte malgré le régulateur (notée à part dans le carnet)"; fi
       - name: Enregistrer le resultat
         run: |
           git config user.name "robot-controle"
@@ -58,10 +114,3 @@ jobs:
           git commit -qm "Contrôle du lundi des sites du $(date -u +%d/%m/%Y)"
           for essai in 1 2 3 4; do git pull --rebase -X theirs --autostash -q && git push -q && exit 0; sleep $((essai * 5)); done
           echo "ÉCHEC : contrôle non enregistré"; exit 1
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: captures-telephone
-          path: captures-telephone
-          if-no-files-found: ignore
-          retention-days: 14

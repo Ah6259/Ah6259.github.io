@@ -4,6 +4,7 @@
 // la ligne Sitemap, plan du site sans adresse étrangère, AUCUN lien vers l'ancienne adresse ah6259.github.io,
 // lien vers le portail, données structurées (JSON-LD), compteur GoatCounter permis par la CSP, clé IndexNow, adresses de langue (ar/, en/…). Sortie 1 s'il y a un défaut.
 import "./ua_clicvia.mjs";   // nos contrôles se présentent « clicvia » (bouclier anti-robots, 02/12/2026)
+import { stats, limitesDepuis, LIMITE } from "./regulateur.mjs";   // limite de vitesse § 81 respectée (10/12/2026)
 const CLE = "377f054ba9c5ed40d6796adc8d87d1e8";   // clé IndexNow (publique), voir portail tools/indexnow.mjs
 const SITES = ["", "prix-eau", "hygiene", "eau", "mosquees", "concours", "tendances", "documents", "code", "voiture", "outils", "appels-offres", "pros",
   "auto-ecoles", "avocats", "comptables", "mariage", "comptes", "conferences", "immobilier", "message", "monagent"];   // nouveau site : l'ajouter ICI
@@ -31,6 +32,7 @@ if (NOUVEAUX.length) console.log("Sites trouvés automatiquement (pas encore dan
 let defauts = 0;
 for (const s of [...SITES, ...NOUVEAUX]) {
   const hote = (s ? s + "." : "") + "clicvia.com", base = "https://" + hote;
+  const n0 = stats.limites.length;   // 429 qui restent après 3 essais pendant CE site
   const [p, rb, sm, cle, http] = await Promise.all([lire(base + "/"), lire(base + "/robots.txt"), lire(base + "/sitemap.xml"), lire(`${base}/${CLE}.txt`), lire("http://" + hote + "/")]);
   const ia = await lire(base + "/llms.txt");       // présentation du site pour les assistants IA (python "outils visibilite/llms.py")
   const js = (await Promise.all([...p.t.matchAll(/<script[^>]+src="([^"]*(?:page|protection|portail)\.js[^"]*)"/g)].map(m => lire(new URL(m[1], base + "/").href)))).map(x => x.t).join("");
@@ -80,6 +82,10 @@ for (const s of [...SITES, ...NOUVEAUX]) {
     const mail = f.match(/<input[^>]*name="email"[^>]*>/);
     if (mail && !/\srequired[\s>=]/.test(mail[0])) pb.push("formulaire « Votre avis » : e-mail facultatif (il doit être obligatoire)");
   }
+  // 10/12/2026 : un 429 qui reste = notre limite de vitesse (§ 81), pas un défaut du site : on ne compte pas ses conséquences
+  // (« canonical absent », « noindex »… lus sur la page de blocage) et on le dit tel quel.
+  const lim = limitesDepuis(n0);
+  if (lim.length) pb.splice(0, pb.length, `${LIMITE} sur ${lim.length} adresse(s) : ${lim.slice(0, 3).map(u => u.replace(/^https?:\/\/[^/]+/, "")).join(" ")}`);
   defauts += pb.length;
   console.log((pb.length ? "DÉFAUT " : "ok     ") + hote.padEnd(26) + String(locs.length).padStart(5) + " pages" + (pb.length ? "  → " + pb.join(" ; ") : ""));
 }

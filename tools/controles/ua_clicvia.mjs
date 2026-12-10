@@ -6,6 +6,8 @@
 //     import "./ua_clicvia.mjs";
 // Il ajoute « clicvia-controle » à chaque demande qui n'a pas déjà son propre User-Agent. test_ua_clicvia.mjs le vérifie (robot
 // controle-visibilite, chaque jour) : un nouvel outil qui l'oublie rend le robot ROUGE avant même de contrôler.
+// 10/12/2026 : il importe aussi le RÉGULATEUR commun (limite de vitesse § 81 : 20 pages par 10 s au plus, 429 réessayé) -> regulateur.mjs
+import "./regulateur.mjs";
 export const UA = "clicvia-controle/1.0 (robot de controle Clicvia, lecture seule)";
 const brut = globalThis.fetch;
 if (brut && !brut.__clicvia) {

@@ -12,6 +12,11 @@
 //   et toute adresse GoatCounter (*.goatcounter.com, gc.zgo.at) est refusée par la fonction lire() : rien n'est jamais envoyé au compteur.
 // Le tableau de bord privé (clicvia.com/tableau-bord/) n'est jamais ouvert. Sortie : code 1 s'il y a au moins un défaut.
 import { readFileSync, writeFileSync } from "fs";
+import { AsyncLocalStorage } from "node:async_hooks";
+// 10/12/2026 : RÉGULATEUR commun (limite de vitesse § 81 : 20 pages par 10 s au plus pour TOUTE la zone, 429 réessayé 3 fois) ;
+// un 429 qui reste = état « limite de vitesse » (lettre L du résumé), jamais « défaut » ni « lien cassé ».
+import { LIMITE } from "./regulateur.mjs";
+const limitesDuSite = new AsyncLocalStorage();   // adresses en 429 pendant le contrôle d'UN site (4 sites en parallèle)
 import { dirname, join } from "path";
 import { fileURLToPath } from "url";
 const PAR_WHATSAPP = { "prix-eau.clicvia.com": ["order-form"] };   // id ou classe des formulaires qui ouvrent WhatsApp (pas de piège anti-robots à exiger)
@@ -32,6 +37,7 @@ async function lire(u, { methode = "GET", suivre = true, texte = true } = {}) {
   const t0 = Date.now();
   try {
     const r = await fetch(u, { method: methode, redirect: suivre ? "follow" : "manual", headers: { "User-Agent": UA }, signal: AbortSignal.timeout(25000) });
+    if (r.status === 429) limitesDuSite.getStore()?.push(u);
     let t = "", n = +(r.headers.get("content-length") || 0);
     if (methode === "GET") { if (texte) { t = await r.text(); n = Buffer.byteLength(t); } else { const b = await r.arrayBuffer(); n = b.byteLength; } }
     return { s: r.status, h: r.headers, t, n, ms: Date.now() - t0, url: r.url || u };
@@ -129,6 +135,15 @@ function choisirPages(base, locs) {
 
 // ---------- contrôle d'un site ----------
 async function controler(site) {
+  const limites = [];
+  const R = await limitesDuSite.run(limites, () => controlerSite(site));
+  if (limites.length) {             // ce qui n'a pu être lu à cause de la limite de vitesse n'est pas un défaut du site
+    R.limites = [...new Set(limites)];
+    for (const p of Object.values(R.points)) if (p.etat === "défaut" && /\b429\b/.test(p.detail)) { p.etat = "limite de vitesse"; p.detail = LIMITE + " : " + p.detail; }
+  }
+  return R;
+}
+async function controlerSite(site) {
   const hote = (site ? site + "." : "") + "clicvia.com", base = "https://" + hote;
   const R = { site: hote, points: {} };
   const P = (n, etat, detail, preuves) => { R.points[n] = { etat, detail, ...(preuves ? { preuves } : {}) }; };
@@ -295,11 +310,11 @@ async function controler(site) {
     const h = new URL(sansAncre).hostname;
     if (h === hote) internesL.add(sansAncre); else if (/(^|\.)clicvia\.com$/.test(h)) autresSites.add(sansAncre); else externes.add(sansAncre);
   }
-  const casses = [], aVerifier = [];
+  const casses = [], aVerifier = [], limites15 = [];
   const listeInt = [...internesL].slice(0, MAX_LIENS), listeAutres = [...autresSites].slice(0, 25), listeExt = [...externes].slice(0, MAX_EXTERNES);
-  for (const u of [...listeInt, ...listeAutres]) { let r = await lireUneFois(u, { methode: "HEAD" }); if (r.s === 405 || r.s === 0) r = await lire(u); if (r.s === 0) { await dormir(3000); r = await lire(u); } if (r.s !== 200) casses.push(`${u.replace(base, "")} -> ${r.s}`); }
+  for (const u of [...listeInt, ...listeAutres]) { let r = await lireUneFois(u, { methode: "HEAD" }); if (r.s === 405 || r.s === 0) r = await lire(u); if (r.s === 0) { await dormir(3000); r = await lire(u); } if (r.s === 429) limites15.push(u.replace(base, "")); else if (r.s !== 200) casses.push(`${u.replace(base, "")} -> ${r.s}`); }
   for (const u of listeExt) { let r = await lireUneFois(u, { methode: "HEAD" }); if (r.s >= 400 || r.s === 0) r = await lireUneFois(u); if (r.s === 404 || r.s === 410 || (r.s === 0 && /ENOTFOUND|EAI_AGAIN/.test(r.err || ""))) casses.push(`${u} -> ${r.s || r.err}`); else if (r.s !== 200) aVerifier.push(`${u} -> ${r.s || r.err}`); }
-  P("15", casses.length ? "défaut" : "ok", (casses.length ? "cassés : " + casses.slice(0, 8).join(" ; ") + " | " : "") + `${listeInt.length} liens internes${internesL.size > MAX_LIENS ? ` (sur ${internesL.size})` : ""}, ${listeAutres.length} vers d'autres sites clicvia, ${listeExt.length} externes testés` + (aVerifier.length ? " ; externes qui refusent les robots (à vérifier à la main, pas un défaut) : " + aVerifier.slice(0, 4).join(", ") : ""));
+  P("15", casses.length ? "défaut" : "ok", (casses.length ? "cassés : " + casses.slice(0, 8).join(" ; ") + " | " : "") + `${listeInt.length} liens internes${internesL.size > MAX_LIENS ? ` (sur ${internesL.size})` : ""}, ${listeAutres.length} vers d'autres sites clicvia, ${listeExt.length} externes testés` + (limites15.length ? ` ; ${limites15.length} non relu(s), ${LIMITE}` : "") + (aVerifier.length ? " ; externes qui refusent les robots (à vérifier à la main, pas un défaut) : " + aVerifier.slice(0, 4).join(", ") : ""));
 
   // 16 et 17 : formulaires
   const formes = [];
@@ -370,8 +385,8 @@ for (const r of resultats) {
   if (r.points["0"]) console.log("  " + r.points["0"].detail);
   for (const n of ORDRE) { const p = r.points[n]; if (p) console.log(`  ${n.padEnd(3)} ${p.etat.padEnd(14)} ${p.detail}`); }
 }
-console.log("\nRÉSUMÉ (point × site : . = ok, X = défaut, ? = à vérifier / non calculé, - = sans objet / pas nécessaire, j = à juger)");
-const sym = e => ({ ok: ".", "défaut": "X", "à vérifier": "?", "non calculé": "?", "sans objet": "-", "pas nécessaire": "-", "à juger": "j" }[e] || " ");
+console.log("\nRÉSUMÉ (point × site : . = ok, X = défaut, ? = à vérifier / non calculé, - = sans objet / pas nécessaire, j = à juger, L = limite de vitesse : non relu)");
+const sym = e => ({ ok: ".", "défaut": "X", "à vérifier": "?", "non calculé": "?", "sans objet": "-", "pas nécessaire": "-", "à juger": "j", "limite de vitesse": "L" }[e] || " ");
 const noms = resultats.map(r => r.site.replace(/\.clicvia\.com$/, "") || "portail");
 console.log("pt   " + noms.map((n, k) => String(k + 1).padStart(3)).join(""));
 for (const n of ORDRE) console.log(n.padEnd(5) + resultats.map(r => sym(r.points?.[n]?.etat).padStart(3)).join(""));
@@ -382,6 +397,8 @@ if (process.env.CARNET) for (const r of resultats) {
   if (nom === "data") continue;
   if (r.erreur) { console.log(`ok 20points/${nom}`); continue; }   // site injoignable : déjà signalé par controle.mjs (§ 51, pas de double alerte)
   const pb = BLOQUANTS.filter(n => r.points[n]?.etat === "défaut");
+  const lim = r.limites || [];
+  if (!pb.length && lim.length) { console.log(`DÉFAUT 20points/${nom} ${LIMITE} : ${lim.length} adresse(s) non relue(s) (régulateur à revoir, pas un défaut du site)`); continue; }
   console.log(pb.length ? `DÉFAUT 20points/${nom} points ${pb.join(", ")}` + pb.map(n => `\n   ${n} : ${String(r.points[n].detail).slice(0, 200)}`).join("") : `ok 20points/${nom}`);
 }
 console.log(defauts ? `\n${defauts} défaut(s).` : "\nTout est bon.");

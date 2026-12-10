@@ -13,6 +13,7 @@
 //         node "outils visibilite/telephone.mjs" carnet [dossier]          -> seulement les pages notées dans « defauts a reparer.json »
 // Sortie : une ligne « ok <page> » ou « DÉFAUT <page> » par page (lue par a_reparer.py) ; code 1 s'il reste un défaut.
 import "./ua_clicvia.mjs";   // nos contrôles se présentent « clicvia » (bouclier anti-robots, 02/12/2026)
+import { ouvrirPage, STATUT_PAGE, LIMITE } from "./regulateur.mjs";   // 10/12/2026 : limite de vitesse § 81 (20 pages / 10 s au plus, 429 réessayé)
 import { spawn } from "child_process";
 import { writeFileSync, mkdirSync, mkdtempSync, existsSync, readFileSync } from "fs";
 import { tmpdir } from "os";
@@ -48,14 +49,23 @@ async function sortes(base) {
   let urls = [base];
   try { urls = [...(await (await fetch(base + "sitemap.xml")).text()).matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1].trim()); } catch { /* l'accueil seul */ }
   if (!urls.length) urls = [base];
-  const vu = new Map(), liste = urls.slice(0, 400);
-  for (let i = 0; i < liste.length; i += 8) {
-    await Promise.all(liste.slice(i, i + 8).map(async u => {
+  // 10/12/2026 (limite de vitesse § 81, régulateur à 2 pages par seconde) : on ne relit plus 400 pages par site. Les adresses sont
+  // prises à tour de rôle dans chaque « famille » (profondeur + 1er dossier : /gouvernorat/…, /fiche/…, /ar/…) pour trouver vite
+  // chaque sorte, et on s'arrête dès MAXI sortes trouvées ou après SANS_NOUVELLE pages d'affilée sans sorte nouvelle.
+  const familles = new Map();
+  for (const u of urls.slice(0, 2000)) { let k = "?"; try { const p = new URL(u).pathname.split("/").filter(Boolean); k = p.length + ":" + (p[0] || ""); } catch {}
+    if (!familles.has(k)) familles.set(k, []); familles.get(k).push(u); }
+  const liste = [], files = [...familles.values()];
+  for (let i = 0; liste.length < 400 && files.some(f => i < f.length); i++) for (const f of files) if (i < f.length && liste.length < 400) liste.push(f[i]);
+  const SANS_NOUVELLE = +(process.env.SANS_NOUVELLE || 40);
+  const vu = new Map(); let sansNouvelle = 0;
+  for (let i = 0; i < liste.length && vu.size < MAXI && sansNouvelle < SANS_NOUVELLE; i += 4) {
+    await Promise.all(liste.slice(i, i + 4).map(async u => {
       let h = "";
-      try { h = await (await fetch(u)).text(); } catch { return; }
+      try { const r = await fetch(u); if (r.status === 429) return; h = await r.text(); } catch { return; }   // 429 restant : page de blocage, pas une sorte
       const dp = h.match(/<body[^>]*\sdata-page="([^"]+)"/);
       const forme = dp ? "page:" + dp[1] : "blocs:" + [...h.matchAll(/<(section|main)[^>]*class="([^"]*)"/g)].map(m => m[2]).join("|").slice(0, 300);
-      if (!vu.has(forme)) vu.set(forme, u);
+      if (!vu.has(forme)) { vu.set(forme, u); sansNouvelle = 0; } else sansNouvelle++;
     }));
   }
   return [...vu.values()].slice(0, MAXI);
@@ -110,8 +120,11 @@ const MESURE = String.raw`(() => {
 
 async function controler(u) {
   erreurs = [];
-  await cmd("Page.navigate", { url: u + (u.includes("?") ? "&" : "?") + "controle=" + Date.now() });
-  await pause(7000);
+  const o = await ouvrirPage(u, async x => {
+    await cmd("Page.navigate", { url: x + (x.includes("?") ? "&" : "?") + "controle=" + Date.now() });
+    await pause(7000);
+    return (await cmd("Runtime.evaluate", { returnByValue: true, expression: STATUT_PAGE })).result?.value || 0; });
+  if (o.limite) return [LIMITE];
   const r = (await cmd("Runtime.evaluate", { returnByValue: true, expression: MESURE })).result?.value || { vw: 0, sw: 0, trop: [], texte: 0 };
   const nom = (new URL(u).hostname.split(".")[0] + "_" + (new URL(u).pathname.replace(/^\/|\/$/g, "").replace(/\//g, "_") || "accueil")).slice(0, 120);
   const cap = await cmd("Page.captureScreenshot", { format: "png" });

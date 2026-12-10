@@ -11,6 +11,7 @@
 //  P9 (28/11/2026, PASS.3, règle § 71) : chaque page de contenu de « clics » a au moins un lien vers la page d'achat portant data-clic.
 // Sans dépendance : Node 22 (WebSocket intégré) + protocole DevTools de Chrome. Rouge (exit 1) si une règle n'est pas respectée.
 import "../controles/ua_clicvia.mjs";   // se présenter « clicvia » (bouclier anti-robots, 02/12/2026)
+import { ouvrirPage, STATUT_PAGE, LIMITE } from "../controles/regulateur.mjs";   // 10/12/2026 : limite de vitesse § 81 (20 pages / 10 s, 429 réessayé)
 import { spawn } from "node:child_process";
 import { readFileSync, mkdtempSync } from "node:fs";
 import { tmpdir } from "node:os";
@@ -38,7 +39,10 @@ async function evaluer(js) {
   if (r.exceptionDetails) throw new Error(r.exceptionDetails.text + " " + ((r.exceptionDetails.exception || {}).description || ""));
   return r.result.value;
 }
-async function aller(url) { await cdp("Page.navigate", { url }); await attendre(4500); }
+async function aller(url) {
+  const o = await ouvrirPage(url, async u => { await cdp("Page.navigate", { url: u }); await attendre(4500); return (await evaluer(STATUT_PAGE)) || 0; });
+  if (o.limite) throw new Error(LIMITE);
+}
 
 // la page de la règle : une seule fonction lue dans la page (case visible ? texte ? largeur ?)
 const ETAT = (champ, form) => `(() => { const c = document.querySelector(${JSON.stringify(champ)}); let vis = !!c;
