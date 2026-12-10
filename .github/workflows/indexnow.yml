@@ -23,6 +23,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
+      - run: node tools/test_indexnow.mjs
       - run: node tools/indexnow.mjs
         env:
           TOUT: ${{ github.event.inputs.tout || '0' }}
