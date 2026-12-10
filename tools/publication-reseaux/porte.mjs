@@ -88,8 +88,9 @@ export function verifier(pub, memoire = [], R = REGLES) {
       const j = pub.jeton;
       if (!j) non("jeton", "jeton non examiné avant la publication (examinerJeton)");
       else {
-        if (j.valide === false) non("jeton", "jeton refusé par Facebook : le refaire (GERER SANS CLAUDE)");
-        if (j.durable !== true) non("jeton", "jeton d'une durée limitée : l'étape « Étendre le token d'accès » a été manquée");
+        if (j.valide === false) non("jeton", "jeton refusé par Facebook : le refaire (GERER SANS CLAUDE)" + (j.raison ? " — " + j.raison : ""));
+        else if (j.valide == null) non("jeton", "examen du jeton impossible (Facebook ou réseau en panne, pas un jeton à refaire)" + (j.raison ? " — " + j.raison : ""));
+        else if (j.durable !== true) non("jeton", "jeton d'une durée limitée : l'étape « Étendre le token d'accès » a été manquée");
         const manque = (robot && j.autorisations && j.autorisations.length) ? robot.autorisations.filter(x => !j.autorisations.includes(x)) : [];
         if (manque.length) non("jeton", "autorisations manquantes : " + manque.join(", "));
         if (j.autorisations && !j.autorisations.length) notes.push("autorisations du jeton non lues");
@@ -182,15 +183,33 @@ export function choisir(options, w, n, exclus = []) {
 }
 
 // ---------------------------------------------------------------- jeton (Facebook /debug_token ; jamais affiché)
-export async function examinerJeton(jeton, f = fetch) {
+// 10/12/2026 (défaut reseaux/voiture-post-publiees : 0 Reel le 09/12) : le 09/12 à 19h21 UTC, /debug_token a répondu une erreur
+// PASSAGÈRE (même jeton durable et valide la veille et le lendemain, secret inchangé depuis le 29/11) et la porte l'a prise pour
+// « jeton refusé » : Reel perdu. Désormais : seule l'erreur 190 (jeton invalide ou expiré) dit « jeton refusé » ; toute autre
+// erreur (limite d'appels 4/17/32, erreur 1/2 « temporaire », 5xx, réseau) est RÉESSAYÉE (4 essais, pauses 20 s, 60 s, 120 s) ;
+// si elle dure, « examen impossible » (refus gardé, avec le vrai message de Facebook dans le journal, jamais le jeton).
+export const PAUSES_JETON = [20000, 60000, 120000];
+export async function examinerJeton(jeton, f = fetch, pauses = PAUSES_JETON) {
   if (!jeton) return { valide: false, durable: false, autorisations: [], raison: "jeton absent" };
   const u = `${GRAPH}/debug_token?input_token=${encodeURIComponent(jeton)}&access_token=${encodeURIComponent(jeton)}`;
-  try {
-    const r = await f(u), d = ((await r.json()) || {}).data || {};
-    if (!r.ok) return { valide: false, durable: false, autorisations: [], raison: "refusé par Facebook" };
-    return { valide: d.is_valid !== false, durable: !d.expires_at, autorisations: d.scopes || [], expire: d.expires_at ? new Date(d.expires_at * 1000).toISOString() : null,
-      acces_donnees: d.data_access_expires_at ? new Date(d.data_access_expires_at * 1000).toISOString().slice(0, 10) : null };
-  } catch (e) { return { valide: null, durable: null, autorisations: [], raison: "examen impossible (" + e.message + ")" }; }
+  const net = t => String(t || "").split(jeton).join("***").slice(0, 200);
+  let raison = "";
+  for (let essai = 0; essai <= pauses.length; essai++) {
+    if (essai) {
+      console.log(`jeton : examen impossible (${raison}), nouvel essai dans ${Math.round(pauses[essai - 1] / 1000)} s`);
+      await new Promise(ok => setTimeout(ok, pauses[essai - 1]));
+    }
+    try {
+      const r = await f(u), corps = (await r.json().catch(() => ({}))) || {}, d = corps.data || {}, err = corps.error || d.error || null;
+      const code = err && Number(err.code);
+      if (code === 190 || (r.ok && d.is_valid === false && !(err && code !== 190)))   // jeton invalide / expiré : définitif
+        return { valide: false, durable: false, autorisations: [], raison: "refusé par Facebook (" + net(err ? `#${err.code} ${err.message}` : "is_valid false") + ")" };
+      if (r.ok && !err) return { valide: d.is_valid !== false, durable: !d.expires_at, autorisations: d.scopes || [], expire: d.expires_at ? new Date(d.expires_at * 1000).toISOString() : null,
+        acces_donnees: d.data_access_expires_at ? new Date(d.data_access_expires_at * 1000).toISOString().slice(0, 10) : null };
+      raison = "HTTP " + r.status + (err ? ` #${err.code} ${net(err.message)}` : "");
+    } catch (e) { raison = net(e.message); }
+  }
+  return { valide: null, durable: null, autorisations: [], raison: "examen impossible après " + (pauses.length + 1) + " essais (" + raison + ")" };
 }
 
 // ---------------------------------------------------------------- ligne de commande (utilisée par porte.py et par les workflows)

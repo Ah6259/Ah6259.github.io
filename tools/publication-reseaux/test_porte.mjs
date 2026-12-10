@@ -79,6 +79,26 @@ try {
   spawnSync(process.execPath, [join(ICI, "porte.mjs"), "attendre", "monagent-post", "jour"], { env: { ...env, PORTE_MAINTENANT: "2026-11-30T22:00:00Z" }, encoding: "utf8", input: "" });
   check("ligne de commande : verifier, attente ; « attendre » écrit publier=oui|non (jamais 0/1)", r.ok === true && r2.minutes === 140 && /^publier=non$/m.test(readFileSync(join(tmp, "sortie"), "utf8")));
 } finally { rmSync(tmp, { recursive: true, force: true }); }
+// 5 bis. examen du jeton (10/12/2026 : une erreur passagère de Facebook le 09/12 avait été prise pour « jeton refusé » -> Reel voiture perdu)
+{
+  const faux = reponses => { let n = 0; const f = async () => { const x = reponses[Math.min(n++, reponses.length - 1)]; if (x instanceof Error) throw x;
+    return { ok: x.status === 200, status: x.status, json: async () => x.corps }; }; f.appels = () => n; return f; };
+  const bon = { status: 200, corps: { data: { is_valid: true, scopes: ["pages_manage_posts"] } } };
+  const f1 = faux([{ status: 500, corps: { error: { code: 2, message: "Service temporarily unavailable" } } }, new Error("fetch failed"), bon]);
+  const j1 = await P.examinerJeton("SECRET123", f1, [0, 0, 0]);
+  const f2 = faux([{ status: 400, corps: { error: { code: 190, message: "Error validating access token: Session has expired" } } }, bon]);
+  const j2 = await P.examinerJeton("SECRET123", f2, [0, 0, 0]);
+  const f3 = faux([{ status: 400, corps: { error: { code: 4, message: "Application request limit reached SECRET123" } } }]);
+  const j3 = await P.examinerJeton("SECRET123", f3, [0, 0, 0]);
+  check("jeton : une erreur passagère de Facebook est RÉESSAYÉE (jeton durable et valide au 3e essai)", j1.valide === true && j1.durable === true && f1.appels() === 3);
+  check("jeton : erreur 190 = jeton refusé tout de suite (1 seul appel, raison lisible)", j2.valide === false && f2.appels() === 1 && /190/.test(j2.raison));
+  check("jeton : erreur qui dure = « examen impossible » (4 essais), jamais pris pour un jeton à refaire, jeton jamais dans le journal",
+    j3.valide === null && f3.appels() === 4 && !/SECRET123/.test(j3.raison) && /limit/.test(j3.raison));
+  const base = { ...V.find(x => x.attendu.ok).pub, etape: "publication", essai: false };
+  const m3 = P.verifier({ ...base, jeton: j3 }, []).refus.map(x => x.message).join(" | ");
+  check("porte : examen impossible = refus « examen du jeton impossible », pas « durée limitée » ni « le refaire »",
+    /examen du jeton impossible/.test(m3) && !/durée limitée|le refaire/.test(m3));
+}
 const src = readFileSync(join(ICI, "porte.mjs"), "utf8");
 check("rien ne publie dans la porte (aucun POST, media_publish, video_reels, /feed)", !/method:\s*"POST"|media_publish|video_reels|\/feed|\/photos/.test(src));
 
