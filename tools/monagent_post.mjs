@@ -691,21 +691,19 @@ async function attendreEnLigne(url, minutes = 8) {
 async function examinerJeton() {
   const page = process.env.MONAGENT_FB_PAGE_ID || process.env.FB_PAGE_ID, jeton = process.env.MONAGENT_FB_PAGE_TOKEN || process.env.FB_PAGE_TOKEN;
   if (!page || !jeton) throw new Error("secrets FB_PAGE_ID / FB_PAGE_TOKEN absents : rien n'est publié");
-  let d;
-  try { d = (await api("GET", `debug_token?input_token=${encodeURIComponent(jeton)}`, jeton)).data || {}; }
-  catch (e) {
-    if (/code 190/.test(e.message)) throw new Error("JETON EXPIRÉ ou invalide — refaire le jeton : Explorateur de l'API Graph → Generate Access Token → ⓘ → Ouvrir dans l'outil Token d'accès → « Étendre le token d'accès » (OBLIGATOIRE) → coller le jeton ÉTENDU dans l'Explorateur → <numéro de la page>?fields=access_token → vérifier « Expiration : Jamais » dans le débogueur → secret MONAGENT_FB_PAGE_TOKEN (fiche GERER SANS CLAUDE / mon agent immobilier)");
-    console.log("examen du jeton impossible (" + e.message + ") : la porte refusera (jeton non examiné)"); return null;
-  }
-  const expire = d.expires_at ? new Date(d.expires_at * 1000) : null;
-  const manque = ["pages_manage_posts", "pages_read_engagement", "instagram_basic", "instagram_content_publish"].filter(x => (d.scopes || []).length && !(d.scopes || []).includes(x));
-  console.log(`jeton : type ${d.type || "?"}, expiration : ${expire ? expire.toISOString().slice(0, 16).replace("T", " ") + " UTC" : "jamais"}, valide : ${d.is_valid}` + (manque.length ? `, autorisations manquantes : ${manque.join(", ")}` : ""));
-  if (d.is_valid === false) throw new Error("JETON INVALIDE (refusé par Facebook) : refaire le jeton — voir la fiche GERER SANS CLAUDE / mon agent immobilier");
+  // 10/12/2026 (§ 77, même réparation que voiture-post) : examen par la PORTE commune (PORTE.examinerJeton) : seule l'erreur 190 = jeton
+  // refusé ; toute autre erreur de Facebook ou du réseau est réessayée 4 fois (20 s, 60 s, 120 s), puis « examen impossible » (pas un jeton à refaire).
+  const j = await PORTE.examinerJeton(jeton);
+  if (j.valide == null) { console.log("examen du jeton impossible (" + j.raison + ") : la porte refusera, nouvel essai au prochain passage (pas un jeton à refaire)"); return j; }
+  if (j.valide === false) throw new Error("JETON EXPIRÉ ou invalide (" + j.raison + ") — refaire le jeton : Explorateur de l'API Graph → Generate Access Token → ⓘ → Ouvrir dans l'outil Token d'accès → « Étendre le token d'accès » (OBLIGATOIRE) → coller le jeton ÉTENDU dans l'Explorateur → <numéro de la page>?fields=access_token → vérifier « Expiration : Jamais » dans le débogueur → secret MONAGENT_FB_PAGE_TOKEN (fiche GERER SANS CLAUDE / mon agent immobilier)");
+  const expire = j.expire ? new Date(j.expire) : null, scopes = j.autorisations || [];
+  const manque = ["pages_manage_posts", "pages_read_engagement", "instagram_basic", "instagram_content_publish"].filter(x => scopes.length && !scopes.includes(x));
+  console.log(`jeton : expiration : ${expire ? expire.toISOString().slice(0, 16).replace("T", " ") + " UTC" : "jamais"}, valide : ${j.valide}` + (manque.length ? `, autorisations manquantes : ${manque.join(", ")}` : ""));
   if (expire) throw new Error(`JETON D'UNE DURÉE LIMITÉE (expire le ${expire.toISOString().slice(0, 16).replace("T", " ")} UTC) : l'étape « Étendre le token d'accès » a été manquée. Refaire : Generate Access Token → ⓘ → Ouvrir dans l'outil Token d'accès → Étendre → coller le jeton étendu → <numéro de la page>?fields=access_token → débogueur « Expiration : Jamais » → secret MONAGENT_FB_PAGE_TOKEN`);
   if (manque.length) throw new Error("JETON SANS LES AUTORISATIONS " + manque.join(", ") + " : les cocher dans l'Explorateur avant Generate Access Token");
   // 15/11/2026 : un jeton « Expiration : Jamais » garde quand même un ACCÈS AUX DONNÉES de 90 jours (data_access_expires_at, renouvelé
   // quand Ahmed réutilise l'application). Prévenir 15 jours avant, dans le journal ET en avertissement GitHub, pour refaire le jeton à temps.
-  const acces = d.data_access_expires_at ? new Date(d.data_access_expires_at * 1000) : null;
+  const acces = j.acces_donnees ? new Date(j.acces_donnees + "T00:00:00Z") : null;
   if (acces) {
     const jours = Math.round((acces - Date.now()) / 864e5);
     console.log(`accès aux données jusqu'au ${acces.toISOString().slice(0, 10)} (dans ${jours} jours)`);
@@ -715,7 +713,7 @@ async function examinerJeton() {
     const p = await api("GET", `${page}?fields=name,instagram_business_account{username}`, jeton);
     console.log(`page : ${p.name} ; Instagram relié : @${(p.instagram_business_account || {}).username || "?"} (secret MONAGENT_IG_USER_ID : ${process.env.MONAGENT_IG_USER_ID || "absent"})`);
   }
-  return { valide: d.is_valid !== false, durable: !expire, autorisations: d.scopes || [] };   // pour la porte (§ 59.7)
+  return j;   // pour la porte (§ 59.7)
 }
 
 // 18/11/2026 (Ahmed : « l'Immobilier publie aussi sur Facebook, pas Mon agent ») : l'Immobilier publie un REEL sur Facebook (montré aux

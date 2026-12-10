@@ -63,5 +63,46 @@ check("contrôle du jour : lignes « ok … » / « DÉFAUT … » au format du 
 check("mémoire commune du portail : migrée (Immobilier et Mon agent), lisible, sans jeton", PORTE.lireMemoire(join(RACINE, "donnees/reseaux")).length >= 40
   && readdirSync(join(RACINE, "donnees/reseaux")).filter(f => f.startsWith("memoire-")).every(f => !/access_token|EAA[A-Za-z0-9]{20}/.test(lire("donnees/reseaux/" + f))));
 
+// 10/12/2026 (§ 77 : Reel voiture perdu le 09/12, erreur PASSAGÈRE de /debug_token prise pour « jeton refusé ») : AUCUN robot n'examine le
+// jeton lui-même sans nouveaux essais. Les robots Node passent par PORTE.examinerJeton ; reels.py (Python) a examiner_debug, même règle :
+// seule l'erreur 190 = jeton refusé, les autres réessayées 4 fois, jeton jamais écrit.
+for (const f of readdirSync(ICI).filter(f => /\.(mjs|js)$/.test(f) && !f.startsWith("test_"))) {
+  const s = lire("tools/" + f).replace(/\/\/.*$/gm, "");
+  if (/debug_token/.test(s)) check(`${f} : examine le jeton lui-même (/debug_token) au lieu de PORTE.examinerJeton`, false);
+}
+check("monagent_post.mjs : examen du jeton par la porte commune", /PORTE\.examinerJeton\(/.test(lire("tools/monagent_post.mjs")));
+{
+  const { spawnSync } = await import("child_process");
+  const r = spawnSync(process.env.PYTHON || (process.platform === "win32" ? "python" : "python3"), ["-"], { cwd: RACINE, encoding: "utf8", input: `import io, json, sys, urllib.error
+sys.path.insert(0, "tools")
+import reels
+class R(io.BytesIO):
+    def __enter__(self): return self
+    def __exit__(self, *a): pass
+def faux(reps):
+    n = {"k": 0}
+    def ouvrir(req):
+        x = reps[min(n["k"], len(reps) - 1)]; n["k"] += 1
+        x = x() if callable(x) else x
+        if isinstance(x, Exception): raise x
+        return R(json.dumps(x).encode())
+    return ouvrir, n
+def http(code, err):
+    return urllib.error.HTTPError("u", code, "x", {}, io.BytesIO(json.dumps({"error": err}).encode()))
+bon = {"data": {"is_valid": True, "expires_at": 0, "scopes": ["pages_manage_posts"]}}
+o1, n1 = faux([lambda: http(500, {"code": 2, "message": "temporarily unavailable"}), OSError("reset"), bon])
+d1 = reels.examiner_debug("SECRET9", (0, 0, 0), o1, lambda s: None)
+o2, n2 = faux([lambda: http(400, {"code": 190, "message": "Session has expired SECRET9"}), bon])
+d2 = reels.examiner_debug("SECRET9", (0, 0, 0), o2, lambda s: None)
+o3, n3 = faux([lambda: http(400, {"code": 4, "message": "Application request limit reached"})])
+d3 = reels.examiner_debug("SECRET9", (0, 0, 0), o3, lambda s: None)
+ok = (d1[0] and d1[0]["is_valid"] and n1["k"] == 3 and d2[0] is None and d2[2] and n2["k"] == 1 and "SECRET9" not in d2[1]
+      and d3[0] is None and not d3[2] and n3["k"] == 4 and "limit" in d3[1])
+print("OK" if ok else f"KO {d1} {n1} {d2} {n2} {d3} {n3}")
+`, env: { ...process.env, PYTHONUTF8: "1" } });
+  check("reels.py examiner_debug : erreur passagère réessayée, 190 = refusé tout de suite, 4 essais puis « examen impossible », jeton jamais écrit ("
+    + ((r.stdout || "").trim().split("\n").pop() || (r.stderr || "").slice(-200)) + ")", /^OK$/m.test(r.stdout || ""));
+}
+
 console.log(ko ? `${ko} ÉCHEC(S), ${ok} réussite(s)` : `${ok}/${ok} vérifications § 59.7 du portail réussies.`);
 process.exit(ko ? 1 : 0);

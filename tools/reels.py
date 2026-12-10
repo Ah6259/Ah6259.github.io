@@ -701,6 +701,43 @@ def publier_facebook(video, texte):
     return lien
 
 
+PAUSES_JETON = (20, 60, 120)
+
+
+def examiner_debug(jeton, pauses=PAUSES_JETON, ouvrir=None, dormir=time.sleep):
+    """10/12/2026 (§ 77, même réparation que la porte commune après le Reel voiture perdu le 09/12) : /debug_token peut répondre une erreur
+    PASSAGÈRE (limite d'appels, erreur 1/2 « temporaire », 5xx, réseau). Seule l'erreur 190 = jeton refusé ; les autres sont réessayées
+    (4 essais, pauses 20 s, 60 s, 120 s). Renvoie (data, raison, refuse) ; data None si l'examen a échoué. Le jeton n'est jamais écrit."""
+    ouvrir = ouvrir or (lambda req: urllib.request.urlopen(req, timeout=120))
+    u = f"{GRAPH}/debug_token?input_token={urllib.parse.quote(jeton)}&access_token={urllib.parse.quote(jeton)}"
+    net = lambda s: str(s).replace(jeton, "***")[:200]
+    raison = ""
+    for essai in range(len(pauses) + 1):
+        if essai:
+            print(f"jeton : examen impossible ({raison}), nouvel essai dans {pauses[essai - 1]} s", flush=True)
+            dormir(pauses[essai - 1])
+        try:
+            with ouvrir(urllib.request.Request(u)) as r:
+                corps = json.loads(r.read())
+            err = corps.get("error") or (corps.get("data") or {}).get("error")
+            if not err:
+                return corps.get("data") or {}, "", False
+            if int(err.get("code") or 0) == 190:
+                return None, net(f"#190 {err.get('message', '')}"), True
+            raison = net(f"#{err.get('code')} {err.get('message', '')}")
+        except urllib.error.HTTPError as e:
+            try:
+                err = json.loads(e.read()).get("error", {})
+            except Exception:
+                err = {}
+            if int(err.get("code") or 0) == 190:
+                return None, net(f"#190 {err.get('message', '')}"), True
+            raison = net(f"HTTP {e.code} #{err.get('code', '?')} {err.get('message', '')}")
+        except Exception as e:
+            raison = net(e)
+    return None, f"après {len(pauses) + 1} essais : {raison}", False
+
+
 def verifier_jeton():
     """29/10/2026 : le jeton collé le 28/10 n'était valable qu'UNE HEURE (étape « Étendre » manquée) : les robots Facebook et
     Instagram sont tombés en panne le soir même. Ce contrôle (VERIFIER=1, et avant chaque vidéo) lit la durée du jeton sans rien
@@ -708,7 +745,11 @@ def verifier_jeton():
     page, jeton = os.environ.get("FB_PAGE_ID"), os.environ.get("FB_PAGE_TOKEN")
     if not page or not jeton:
         sys.exit("ÉCHEC : secrets FB_PAGE_ID / FB_PAGE_TOKEN absents du dépôt.")
-    d = api("GET", "debug_token?input_token=" + urllib.parse.quote(jeton), jeton).get("data") or {}
+    d, raison, refuse = examiner_debug(jeton)
+    if d is None:
+        sys.exit(("ÉCHEC : jeton refusé par Facebook (" + raison + ") : à refaire (GERER SANS CLAUDE/portail et facebook.md : jeton DURABLE)")
+                 if refuse else ("ÉCHEC : examen du jeton impossible (" + raison + ") : Facebook ou réseau en panne, PAS un jeton à refaire ; "
+                                 "nouvel essai au prochain passage"))
     fin, valide, droits = d.get("expires_at"), d.get("is_valid"), d.get("scopes") or []
     ig = (api("GET", f"{page}?fields=name,instagram_business_account{{username}}", jeton) if valide else {})
     print(f"jeton : {'valide' if valide else 'NON VALIDE'} ; type {d.get('type')} ; "
