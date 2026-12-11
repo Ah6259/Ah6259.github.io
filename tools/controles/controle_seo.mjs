@@ -7,7 +7,8 @@
 //   hors menus) · plan du site avec des dates (lastmod) · liens internes sans redirection ni 404 (§ 72, 27/11/2026) · textes cachés
 //   (titres SVG, alt, aria-label, title, meta) dans la langue de la page (§ 73, 28/11/2026). Sortie : un bloc par site, « DÉFAUTS n » ; code 1 s'il y a un défaut.
 import "./ua_clicvia.mjs";   // nos contrôles se présentent « clicvia » (bouclier anti-robots, 02/12/2026)
-import { LIMITE } from "./regulateur.mjs";   // 10/12/2026 : limite de vitesse § 81 respectée ; un 429 qui reste = « limite de vitesse », jamais un défaut SEO
+import { LIMITE } from "./regulateur.mjs";
+import { pathToFileURL } from "url";   // 10/12/2026 : limite de vitesse § 81 respectée ; un 429 qui reste = « limite de vitesse », jamais un défaut SEO
 const SITES_PAR_DEFAUT = ["", "prix-eau", "eau", "mosquees", "concours", "tendances", "documents", "code", "voiture", "outils", "appels-offres",
   "pros", "auto-ecoles", "avocats", "comptables", "mariage", "comptes", "conferences", "immobilier", "message", "monagent"];
 const MAX_PAGES = +(process.env.MAX_PAGES || 40);
@@ -52,6 +53,11 @@ function langueCachee(h, lang) {
   }
   return "";
 }
+// Adresse de départ des liens relatifs : <base href> de la page s'il existe (exporté pour test_controle_seo.mjs)
+export function baseDe(h, u) {
+  const m = /<base\b[^>]*\shref="([^"]+)"/i.exec(h.replace(/<script[\s\S]*?<\/script>/g, ""));
+  try { return m ? new URL(m[1].replace(/&amp;/g, "&"), u).href : u; } catch (e) { return u; }
+}
 function echantillon(locs) {
   // toutes les pages si peu nombreuses ; sinon les 12 premières (pages principales) + un tirage régulier dans le reste
   if (locs.length <= MAX_PAGES) return locs;
@@ -60,7 +66,9 @@ function echantillon(locs) {
 }
 async function controler(site) {
   const base = "https://" + (site ? site + "." : "") + "clicvia.com";
-  const sm = await lire(base + "/sitemap.xml");
+  let sm = await lire(base + "/sitemap.xml");
+  // 10/12/2026 : plan du site illisible une fois (réseau coupé, publication en cours) = « plan absent » à tort sur prix-eau -> 2 nouveaux essais
+  for (let i = 0; i < 2 && (sm.s === 0 || sm.s >= 500); i++) { await new Promise(r => setTimeout(r, 15000)); sm = await lire(base + "/sitemap.xml"); }
   const locs = [...sm.t.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1]);
   const pb = [], titres = new Map(), descs = new Map(), limites = [];
   if (sm.s === 429) return { site, base, pages: 0, total: 0, pb, limites: ["/sitemap.xml"] };
@@ -107,8 +115,11 @@ async function controler(site) {
       if (!locs.includes(m[1]) && m[1] !== base + "/" && !locs.includes(m[1].replace(/\/$/, ""))) { pb.push(`${court} : hreflang vers une page hors du plan (${m[1].replace(base, "")})`); break; }
     }
     // § 72 (27/11/2026) : liens internes de la page (hors scripts) — relus plus bas, une fois par adresse
+    // 10/12/2026 : <base href="/"> (Hygiène, pages /ar/) — les liens relatifs partent de lui, comme dans un navigateur et chez Google
+    // (sinon faux défauts « /ar/ar/ », « /ar/video/ » ; même correction que liens_langues.py, commit d35fe1c)
+    const depart = baseDe(h, u);
     for (const m of h.replace(/<script[\s\S]*?<\/script>/g, "").matchAll(/<a\b[^>]*\shref="([^"#?]+)[^"]*"/g)) {
-      let l; try { l = new URL(m[1].replace(/&amp;/g, "&"), u).href; } catch (e) { continue; }   // liens relatifs (« examen/ », « ../ ») lus comme Google
+      let l; try { l = new URL(m[1].replace(/&amp;/g, "&"), depart).href; } catch (e) { continue; }   // liens relatifs (« examen/ », « ../ ») lus comme Google
       if (!l.startsWith(base + "/") || /\.[a-z0-9]{2,5}$/i.test(l)) continue;   // autre site, ou fichier (pdf, xml, json…)
       if (!liens.has(l)) liens.set(l, court);
     }
@@ -126,29 +137,32 @@ async function controler(site) {
   if (n > 1 && !liens.size) pb.push("aucun lien interne lu (contrôle des liens à revoir)");
   return { site, base, pages: n, total: locs.length, liens: Math.min(liens.size, MAX_LIENS), pb, limites };
 }
-const sites = process.argv.slice(2).length ? process.argv.slice(2).map(s => s === "portail" ? "" : s) : SITES_PAR_DEFAUT;
-// Deux sortes de défauts : ceux qu'on RÉPARE (titres, descriptions, H1, canonical, ALT, lastmod…) vont au carnet commun des défauts
-// (« ok seo/<site> » / « DÉFAUT seo/<site> », lus par a_reparer.py : rouge après 3 jours sans réparation) ; les CHANTIERS du plan
-// (« français et arabe mêlés » = une adresse par langue, phase 2 point 7 ; « page pauvre » = contenu) sont seulement comptés
-// (« chantier seo/<site> ») : ils se font site par site, avec l'accord d'Ahmed, jamais en 3 jours.
-const CHANTIER = /français et arabe mêlés|page pauvre/;
-let total = 0, chantiers = 0;
-const carnet = [];
-for (const s of sites) {
-  const r = await controler(s);
-  const aReparer = r.pb.filter(x => !CHANTIER.test(x)), chantier = r.pb.filter(x => CHANTIER.test(x));
-  console.log(`\n== ${r.base} : ${r.pages} pages relues sur ${r.total}, ${r.liens || 0} liens internes — DÉFAUTS ${aReparer.length} · chantiers du plan ${chantier.length}`);
-  for (const x of r.pb.slice(0, 25)) console.log("  - " + x);
-  const lim = r.limites || [];
-  if (lim.length) console.log(`  ! ${LIMITE} : ${lim.length} adresse(s) non relue(s) (${lim.slice(0, 4).join(" ")})`);
-  if (r.pb.length > 25) console.log(`  … et ${r.pb.length - 25} autres`);
-  total += aReparer.length; chantiers += chantier.length;
-  const nom = "seo/" + (s || "portail");
-  if (aReparer.length) { carnet.push(`DÉFAUT ${nom} ${aReparer.length} défaut(s) sur ${r.pages} pages relues`); for (const x of aReparer.slice(0, 8)) carnet.push("   " + x); }
-  else if (lim.length) carnet.push(`DÉFAUT ${nom} ${LIMITE} : ${lim.length} adresse(s) non relue(s) (régulateur à revoir, pas un défaut du site)`);
-  else carnet.push(`ok ${nom}`);
-  if (chantier.length) carnet.push(`chantier ${nom} ${chantier.length} page(s) : ${CHANTIER.test(chantier[0]) ? chantier[0].replace(/^[^:]*: /, "") : ""}`);
+// lancé directement (pas importé par un test) : contrôle des sites
+if (import.meta.url === pathToFileURL(process.argv[1] || "").href) {
+  const sites = process.argv.slice(2).length ? process.argv.slice(2).map(s => s === "portail" ? "" : s) : SITES_PAR_DEFAUT;
+  // Deux sortes de défauts : ceux qu'on RÉPARE (titres, descriptions, H1, canonical, ALT, lastmod…) vont au carnet commun des défauts
+  // (« ok seo/<site> » / « DÉFAUT seo/<site> », lus par a_reparer.py : rouge après 3 jours sans réparation) ; les CHANTIERS du plan
+  // (« français et arabe mêlés » = une adresse par langue, phase 2 point 7 ; « page pauvre » = contenu) sont seulement comptés
+  // (« chantier seo/<site> ») : ils se font site par site, avec l'accord d'Ahmed, jamais en 3 jours.
+  const CHANTIER = /français et arabe mêlés|page pauvre/;
+  let total = 0, chantiers = 0;
+  const carnet = [];
+  for (const s of sites) {
+    const r = await controler(s);
+    const aReparer = r.pb.filter(x => !CHANTIER.test(x)), chantier = r.pb.filter(x => CHANTIER.test(x));
+    console.log(`\n== ${r.base} : ${r.pages} pages relues sur ${r.total}, ${r.liens || 0} liens internes — DÉFAUTS ${aReparer.length} · chantiers du plan ${chantier.length}`);
+    for (const x of r.pb.slice(0, 25)) console.log("  - " + x);
+    const lim = r.limites || [];
+    if (lim.length) console.log(`  ! ${LIMITE} : ${lim.length} adresse(s) non relue(s) (${lim.slice(0, 4).join(" ")})`);
+    if (r.pb.length > 25) console.log(`  … et ${r.pb.length - 25} autres`);
+    total += aReparer.length; chantiers += chantier.length;
+    const nom = "seo/" + (s || "portail");
+    if (aReparer.length) { carnet.push(`DÉFAUT ${nom} ${aReparer.length} défaut(s) sur ${r.pages} pages relues`); for (const x of aReparer.slice(0, 8)) carnet.push("   " + x); }
+    else if (lim.length) carnet.push(`DÉFAUT ${nom} ${LIMITE} : ${lim.length} adresse(s) non relue(s) (régulateur à revoir, pas un défaut du site)`);
+    else carnet.push(`ok ${nom}`);
+    if (chantier.length) carnet.push(`chantier ${nom} ${chantier.length} page(s) : ${CHANTIER.test(chantier[0]) ? chantier[0].replace(/^[^:]*: /, "") : ""}`);
+  }
+  console.log(`\nTOTAL DÉFAUTS : ${total} (à réparer) · chantiers du plan : ${chantiers}\n`);
+  for (const l of carnet) console.log(l);
+  process.exit(total ? 1 : 0);
 }
-console.log(`\nTOTAL DÉFAUTS : ${total} (à réparer) · chantiers du plan : ${chantiers}\n`);
-for (const l of carnet) console.log(l);
-process.exit(total ? 1 : 0);

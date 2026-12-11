@@ -43,32 +43,11 @@ if (cible === "tous") {             // même liste que le contrôle du lundi (un
 }
 const MAXI = +(maxi || (cible === "tous" ? 8 : 20));
 
-// une page de chaque SORTE : <body data-page="…"> s'il existe, sinon la suite des blocs (classes des section/main)
+// une page de chaque SORTE : module commun sortes_pages.mjs (10/12/2026, même choix pour cliquer_tout.mjs)
+import { sortesDuSite } from "./sortes_pages.mjs";
 async function sortes(base) {
   if (pagesSeules) return pagesSeules;
-  let urls = [base];
-  try { urls = [...(await (await fetch(base + "sitemap.xml")).text()).matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1].trim()); } catch { /* l'accueil seul */ }
-  if (!urls.length) urls = [base];
-  // 10/12/2026 (limite de vitesse § 81, régulateur à 2 pages par seconde) : on ne relit plus 400 pages par site. Les adresses sont
-  // prises à tour de rôle dans chaque « famille » (profondeur + 1er dossier : /gouvernorat/…, /fiche/…, /ar/…) pour trouver vite
-  // chaque sorte, et on s'arrête dès MAXI sortes trouvées ou après SANS_NOUVELLE pages d'affilée sans sorte nouvelle.
-  const familles = new Map();
-  for (const u of urls.slice(0, 2000)) { let k = "?"; try { const p = new URL(u).pathname.split("/").filter(Boolean); k = p.length + ":" + (p[0] || ""); } catch {}
-    if (!familles.has(k)) familles.set(k, []); familles.get(k).push(u); }
-  const liste = [], files = [...familles.values()];
-  for (let i = 0; liste.length < 400 && files.some(f => i < f.length); i++) for (const f of files) if (i < f.length && liste.length < 400) liste.push(f[i]);
-  const SANS_NOUVELLE = +(process.env.SANS_NOUVELLE || 40);
-  const vu = new Map(); let sansNouvelle = 0;
-  for (let i = 0; i < liste.length && vu.size < MAXI && sansNouvelle < SANS_NOUVELLE; i += 4) {
-    await Promise.all(liste.slice(i, i + 4).map(async u => {
-      let h = "";
-      try { const r = await fetch(u); if (r.status === 429) return; h = await r.text(); } catch { return; }   // 429 restant : page de blocage, pas une sorte
-      const dp = h.match(/<body[^>]*\sdata-page="([^"]+)"/);
-      const forme = dp ? "page:" + dp[1] : "blocs:" + [...h.matchAll(/<(section|main)[^>]*class="([^"]*)"/g)].map(m => m[2]).join("|").slice(0, 300);
-      if (!vu.has(forme)) { vu.set(forme, u); sansNouvelle = 0; } else sansNouvelle++;
-    }));
-  }
-  return [...vu.values()].slice(0, MAXI);
+  return sortesDuSite(base, MAXI);
 }
 
 // last one: Chromium of the Claude cloud sessions (téléphone), 22/10/2026
@@ -97,26 +76,7 @@ await cmd("Network.enable"); await cmd("Network.setBlockedURLs", { urls: ["*goat
 await cmd("Page.enable");
 await cmd("Runtime.enable");
 
-// ce qui dépasse sur le côté, calculé DANS la page (texte envoyé tel quel au navigateur)
-const MESURE = String.raw`(() => {
-  const vw = document.documentElement.clientWidth, sw = document.documentElement.scrollWidth, trop = [];
-  for (const el of document.querySelectorAll("body *")) {
-    const b = el.getBoundingClientRect();
-    if (!b.width || b.right <= vw + 1 || getComputedStyle(el).position === "fixed") continue;
-    let p = el.parentElement, cache = false;        // dans une boîte qui coupe ce qui dépasse (carte, carrousel) : pas visible
-    while (p && p !== document.body) { if (/(hidden|clip|auto|scroll)/.test(getComputedStyle(p).overflowX)) { cache = true; break; } p = p.parentElement; }
-    if (!cache) trop.push(el.tagName.toLowerCase() + (typeof el.className === "string" && el.className.trim() ? "." + el.className.trim().split(/\s+/).slice(0, 2).join(".") : ""));
-  }
-  // 21/10/2026 (Immobilier, « Partager la vidéo » écrasé dans un rond de 38 px, texte débordant dessous) : un BOUTON dont le texte
-  // sort de sa boîte (plus haut ou plus large qu'elle) est un défaut visible
-  const deborde = [];
-  for (const el of document.querySelectorAll("button, a[class*='btn'], .btn")) {
-    if (!el.offsetParent || !(el.innerText || "").trim()) continue;
-    if (el.scrollHeight > el.clientHeight + 4 || el.scrollWidth > el.clientWidth + 4)
-      deborde.push(el.tagName.toLowerCase() + "." + String(el.className).trim().split(/\s+/).slice(0, 2).join(".") + " « " + el.innerText.trim().slice(0, 25) + " »");
-  }
-  return { vw, sw, trop: [...new Set(trop)].slice(0, 5), deborde: deborde.slice(0, 5), texte: ((document.body && document.body.innerText) || "").trim().length };
-})()`;
+import { MESURE } from "./mesure_telephone.mjs";   // ce qui dépasse, calculé DANS la page (module à part : testé par test_mesure_telephone.mjs)
 
 async function controler(u) {
   erreurs = [];

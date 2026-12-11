@@ -174,7 +174,7 @@ async function controlerSite(site) {
     const imgPoids = [];
     for (const i of imgs) if (i.abs && (i.abs.startsWith(base + "/") || /\.clicvia\.com\//.test(i.abs))) {
       let x = await lireUneFois(i.abs, { methode: "HEAD" }); if (!x.n) x = await lireUneFois(i.abs, { texte: false });
-      imgPoids.push({ u: i.abs, s: x.s, n: x.n, type: (x.h.get("content-type") || "").split(";")[0] });
+      imgPoids.push({ u: i.abs, s: x.s, n: x.n, type: (x.h.get("content-type") || "").split(";")[0], lazy: String(i.loading || "").toLowerCase() === "lazy" });
     }
     infos.push({ u, s: 200, h, hs, ms: r.ms, n: r.n, scripts, css, imgs, js, feuilles, imgPoids });
   }
@@ -278,8 +278,11 @@ async function controlerSite(site) {
   // 12 : vitesse
   const d12 = [], mesures = [];
   for (const i of ok) {
-    const poids = i.n + i.js.reduce((s, x) => s + x.r.n, 0) + i.feuilles.reduce((s, x) => s + x.r.n, 0) + i.imgPoids.reduce((s, x) => s + x.n, 0);
-    mesures.push(`${court(i.u)} ${i.ms} ms / ${ko(poids)} Ko`);
+    // 10/12/2026 : une image en loading="lazy" n'est chargée qu'en arrivant à l'écran (ou à l'ouverture d'une partie repliée) : comptée à part,
+    // pas dans le poids de la page (Professionnels : 120 photos de métiers dans l'arbre replié = 4 Mo comptés, 220 Ko vraiment chargés)
+    const poids = i.n + i.js.reduce((s, x) => s + x.r.n, 0) + i.feuilles.reduce((s, x) => s + x.r.n, 0) + i.imgPoids.filter(x => !x.lazy).reduce((s, x) => s + x.n, 0);
+    const plusTard = i.imgPoids.filter(x => x.lazy).reduce((s, x) => s + x.n, 0);
+    mesures.push(`${court(i.u)} ${i.ms} ms / ${ko(poids)} Ko${plusTard ? ` (+ ${ko(plusTard)} Ko d'images chargées plus tard)` : ""}`);
     if (i.ms > 1500) d12.push(`${court(i.u)} : HTML en ${i.ms} ms`); if (poids > 2 * 1024 * 1024) d12.push(`${court(i.u)} : ${ko(poids)} Ko`);
   }
   P("12", d12.length ? "défaut" : "ok", (d12.length ? d12.join(" ; ") + " | " : "") + mesures.join(", "));
