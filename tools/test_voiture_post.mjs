@@ -11,6 +11,12 @@ const ICI = dirname(fileURLToPath(import.meta.url)), RACINE = join(ICI, "..");
 let ok = 0, ko = 0;
 const check = (nom, c) => { if (c) ok++; else { ko++; console.log("ÉCHEC " + nom); } };
 const lire = f => readFileSync(join(RACINE, f), "utf8");
+// Un test ne doit jamais écrire d'annotation ::warning:: dans le journal du robot (11/12/2026 : l'essai « données du 30/11 » ci-dessous
+// laissait « données du site voiture du 2026-11-30 (plus de 2 jours) » dans chaque journal de voiture-post, pris pour une vraie panne).
+// muet(f) garde les messages pour les vérifier ; un ::warning:: sorti hors de muet() fait échouer le test.
+const logVrai = console.log; let avertissementsPerdus = 0;
+console.log = (...m) => { if (m.join(" ").includes("::warning::")) avertissementsPerdus++; logVrai(...m); };
+const muet = f => { const sortie = []; const avant = console.log; console.log = (...m) => sortie.push(m.join(" ")); try { return [f(), sortie]; } finally { console.log = avant; } };
 
 // ---- données inventées
 const A = (id, o) => ({ id, src: "tayara", url: "https://www.tayara.tn/item/" + id, titre: "Peugeot à vendre tel 98 000 000", cat: "voiture", tr: "vente", etat: "occasion",
@@ -71,7 +77,9 @@ for (const ouv of V.OUVERTURES) {
 const cM = { ...V.contenuDuJour({ ...D, annonces: [] }, "2026-12-03", []), D: { ...D, annonces: [] } };
 check("sans bonne affaire : Reel du marché (modèle le plus proposé, total, neuf le moins cher hors micro-voiture électrique)", cM.mode === "marche"
   && cM.faits.join() === "top,total,neuf-moins-cher" && V.neufMoinsCher(D).modele === "Celerio" && /Tunisie/.test(V.titre(cM)) && PORTE.mots(V.titre(cM)).length <= 8);
-check("données de plus de 2 jours : rien n'est publié (jamais de chiffres périmés)", V.ageJours("2026-11-30", "2026-12-03") > 2 && V.fabriquer("2026-12-03", { ...D, maj: "2026-11-30" }, "/inexistant") === null);
+const [perime, msgPerime] = muet(() => V.fabriquer("2026-12-03", { ...D, maj: "2026-11-30" }, "/inexistant"));
+check("données de plus de 2 jours : rien n'est publié (jamais de chiffres périmés), avertissement gardé hors du journal", V.ageJours("2026-11-30", "2026-12-03") > 2
+  && perime === null && msgPerime.some(m => /::warning::.*2026-11-30.*plus de 2 jours/.test(m)));
 // 7. branchements : règles communes, musique, heure, réveil, workflow
 const R = PORTE.REGLES.robots["voiture-post"];
 check("porte : robot voiture-post déclaré (1 par jour, 19:20 UTC = 20h20 à Tunis), mises en page propres au site", R && R.par_jour === 1 && R.creneaux.jour.cible === "19:20"
@@ -84,5 +92,6 @@ const wf = lire(".github/workflows/voiture-post.yml");
 check("workflow : attend le créneau (porte.mjs attendre voiture-post jour), sorties oui/non, essai sans publier, mémoire commune enregistrée",
   /porte\.mjs attendre voiture-post jour/.test(wf) && !/!= '0'|== '1' && steps/.test(wf) && /git add [^\n]*donnees\/reseaux/.test(wf) && /essai != '1'/.test(wf));
 
+check("aucune annotation ::warning:: écrite par le test dans le journal du robot (essais d'erreur passés par muet())", avertissementsPerdus === 0);
 console.log(`${ok}/${ok + ko} vérifications du robot voiture réussies.`);
 process.exit(ko ? 1 : 0);
