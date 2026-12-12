@@ -1,5 +1,13 @@
 [
 {
+"g": "le-kef",
+"date": "2026-12-12",
+"ig": "https://www.instagram.com/reel/Dg21AjxNAI1/",
+"fb": "https://www.facebook.com/reel/1018651587457166",
+"style": 89,
+"format": "photo"
+},
+{
 "g": "jendouba",
 "date": "2026-12-12",
 "ig": "https://www.instagram.com/reel/Dg1wZKASZWZ/",
@@ -470,13 +478,5 @@
 "fb": "https://www.facebook.com/reel/2208242450128807",
 "style": 24,
 "format": "classement"
-},
-{
-"g": "sousse",
-"date": "2026-11-09",
-"ig": "https://www.instagram.com/reel/DfipcPZEjdD/",
-"fb": "https://www.facebook.com/reel/1887012442711802",
-"style": 25,
-"format": "carte"
 }
 ]
