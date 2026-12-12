@@ -6,7 +6,7 @@
 // Usage : node tools/indexnow.mjs          (ESSAI=1 : n'envoie rien, affiche seulement)
 const CLE = "377f054ba9c5ed40d6796adc8d87d1e8";
 const LISTE = ["clicvia.com", "prix-eau", "eau", "mosquees", "concours", "tendances", "documents", "code", "voiture", "outils", "appels-offres",
-  "pros", "auto-ecoles", "avocats", "comptables", "mariage", "comptes", "conferences", "immobilier", "monagent", "hygiene"].map(s => s.includes(".") ? s : s + ".clicvia.com");
+  "pros", "auto-ecoles", "avocats", "comptables", "mariage", "entreprises", "comptes", "conferences", "immobilier", "monagent", "hygiene"].map(s => s.includes(".") ? s : s + ".clicvia.com");
 // 21/11/2026 (règle commune § 55) : hygiene.clicvia.com n'était pas dans la liste écrite à la main -> la liste est COMPLÉTÉE SEULE par les
 // sous-domaines cités sur l'accueil du portail (tout nouveau site y est ajouté) : un nouveau site n'est plus jamais oublié par IndexNow.
 const PAS_UN_SITE = /^(www|api-[a-z-]+|data)\.clicvia\.com$/;
