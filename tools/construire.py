@@ -129,6 +129,7 @@ MOTS = {
     "outils": "salaire net brut impôt irpp crédit calcul cnss retenue auto-entrepreneur calculatrice أجر ضريبة قرض حساب salary tax loan",
     "comptes": "budget dépenses loyer compte argent rappel أموال مصاريف ميزانية حسابات money",
     "comptables": "comptable expert-comptable fiscal impôt déclaration محاسب خبير محاسب جباية accountant",
+    "entreprises": "entreprise société grossiste gros fournisseur distributeur import export usine industrie btp شركة شركات تاجر جملة مزود توريد تصدير مصنع company wholesaler supplier",
     "prix-eau": "eau minérale bouteille pack prix magasin comparer stika sabrine safia ماء معدني قارورة أسعار water price",
     "hygiene": "lessive javel vaisselle nettoyage entretien ménage hygiène papier toilette couches shampoing savon dentifrice déodorant prix livraison غسيل جافال تنظيف نظافة حفاظات شامبو صابون detergent cleaning",
     "code": "code route permis examen panneau amende conduite سياقة رخصة مجلة الطرقات امتحان علامات driving licence",
@@ -178,6 +179,10 @@ SITES = [
      {"fr": "Appels d'offres Tunisie", "ar": "طلبات العروض تونس", "en": "Public tenders Tunisia"},
      {"fr": "Les appels d'offres publics du jour, par métier et par gouvernorat, et les ventes aux enchères.", "ar": "طلبات العروض العمومية لليوم، حسب المهنة والولاية، والبيوعات بالمزاد.",
       "en": "Today's public tenders, by trade and by governorate, and auction sales."}),
+    ("travail", "entreprises", "entreprises-tunisie", FR_AR,
+     {"fr": "Entreprises Tunisie", "ar": "الشركات في تونس", "en": "Companies Tunisia"},
+     {"fr": "Grossistes, fournisseurs, import-export et sociétés, par gouvernorat.", "ar": "تجار الجملة، المزودون، التوريد والتصدير والشركات، حسب الولاية.",
+      "en": "Wholesalers, suppliers, import-export and companies, by governorate."}),
     ("travail", "tendances", "tendances-tunisie", {"ar": "dossier", "en": "dossier"},     # anglais depuis le 03/11/2026
      {"fr": "Tendances de recherche en Tunisie", "ar": "اتجاهات البحث في تونس", "en": "Search trends in Tunisia"},
      {"fr": "Ce que les Tunisiens cherchent sur Google chaque jour : recherches en hausse, nouveautés, catégories, opportunités pour les entrepreneurs.",

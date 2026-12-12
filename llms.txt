@@ -2,7 +2,7 @@
 
 > Clicvia : services gratuits pour la Tunisie en français et en arabe : immobilier, prix de l'eau, calculateurs, appels d'offres, concours, documents.
 
-Portail de 21 sites gratuits et indépendants (non officiels), en français et en arabe pour la plupart ; adresse : https://clicvia.com/ (aussi https://clicvia.com/ar/ et https://clicvia.com/en/).
+Portail de 22 sites gratuits et indépendants (non officiels), en français et en arabe pour la plupart ; adresse : https://clicvia.com/ (aussi https://clicvia.com/ar/ et https://clicvia.com/en/).
 Chaque site a son propre fichier llms.txt à sa racine (exemple : https://concours.clicvia.com/llms.txt).
 Données fraîches au format JSON (concours ouverts, appels d'offres, prix de l'eau, conférences, mosquées, points d'eau) : index dans https://clicvia.com/donnees.json
 
@@ -14,6 +14,7 @@ Données fraîches au format JSON (concours ouverts, appels d'offres, prix de l'
 ## Emploi et marchés publics
 
 - [Appels d'offres Tunisie](https://appels-offres.clicvia.com/) : Les appels d'offres publics du jour, par métier et par gouvernorat, et les ventes aux enchères.
+- [Entreprises Tunisie](https://entreprises.clicvia.com/) : Grossistes, fournisseurs, import-export et sociétés, par gouvernorat.
 - [Tendances de recherche en Tunisie](https://tendances.clicvia.com/) : Ce que les Tunisiens cherchent sur Google chaque jour : recherches en hausse, nouveautés, catégories, opportunités pour les entrepreneurs.
 - [Alerte Concours Tunisie](https://concours.clicvia.com/) : Tous les concours publics ouverts, par gouvernorat et par métier : date limite, postes et lien officiel.
 
