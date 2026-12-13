@@ -2,6 +2,7 @@
 // Sorte = <body data-page="…"> s'il existe, sinon la suite des blocs (classes des section/main). Adresses lues dans le plan du site
 // (sitemap.xml), prises à tour de rôle dans chaque « famille » (profondeur + 1er dossier : /gouvernorat/…, /fiche/…, /ar/…) ; arrêt dès
 // MAXI sortes trouvées ou après SANS_NOUVELLE pages d'affilée sans sorte nouvelle. Lectures par le régulateur commun (§ 81).
+import "./ua_clicvia.mjs";   // nos contrôles se présentent « clicvia » (bouclier anti-robots, 02/12/2026)
 import "./regulateur.mjs";
 
 export async function sortesDuSite(base, maxi = 20, sansNouvelleMax = +(process.env.SANS_NOUVELLE || 40)) {
