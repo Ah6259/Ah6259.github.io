@@ -1,4 +1,4 @@
-date 2026-12-10
+date 2026-12-14
 ok 20points/portail
 ok 20points/prix-eau
 ok 20points/hygiene
@@ -6,8 +6,7 @@ ok 20points/eau
 ok 20points/mosquees
 ok 20points/concours
 ok 20points/tendances
-DÉFAUT 20points/documents points 15
-   15 : cassés : http://www.attt.com.tn/ -> EAI_AGAIN | 72 liens internes, 1 vers d'autres sites clicvia, 9 externes testés ; externes qui refusent les robots (à vérifier à la main, pas un défaut) : http://ww
+ok 20points/documents
 ok 20points/code
 ok 20points/voiture
 ok 20points/outils
@@ -15,10 +14,9 @@ ok 20points/appels-offres
 ok 20points/pros
 ok 20points/auto-ecoles
 ok 20points/avocats
-DÉFAUT 20points/comptables points 4
-   4 : http://comptables.clicvia.com/ -> 200 
-DÉFAUT 20points/mariage points 4
-   4 : http://mariage.clicvia.com/ -> 200 
+ok 20points/comptables
+ok 20points/mariage
+ok 20points/entreprises
 ok 20points/comptes
 ok 20points/conferences
 ok 20points/immobilier

@@ -1,4 +1,4 @@
-date 2026-12-10
+date 2026-12-14
 ok     https://clicvia.com/
 ok     https://clicvia.com/a-propos/
 ok     https://clicvia.com/conditions/
@@ -21,8 +21,8 @@ ok     https://mosquees.clicvia.com/role-de-la-mosquee/
 ok     https://mosquees.clicvia.com/histoires-des-mosquees/
 ok     https://mosquees.clicvia.com/construire-une-mosquee/
 ok     https://concours.clicvia.com/
-ok     https://concours.clicvia.com/gouvernorat/ariana/
-ok     https://concours.clicvia.com/concours/3379/
+ok     https://concours.clicvia.com/gouvernorat/ben-arous/
+ok     https://concours.clicvia.com/concours/3357/
 ok     https://concours.clicvia.com/actualites/
 ok     https://concours.clicvia.com/ministeres/
 ok     https://concours.clicvia.com/alertes/
@@ -64,30 +64,38 @@ ok     https://appels-offres.clicvia.com/abonnement/conditions/
 ok     https://pros.clicvia.com/
 ok     https://pros.clicvia.com/gouvernorat/ariana/
 ok     https://pros.clicvia.com/metier/auto-ecole/
-ok     https://pros.clicvia.com/fiche/osm-n11140095099/
-ok     https://pros.clicvia.com/metier/conseiller-fiscal/
+ok     https://pros.clicvia.com/metier/salle-des-fetes/
+ok     https://pros.clicvia.com/metier/photographe/
+ok     https://pros.clicvia.com/metier/plombier/
 ok     https://auto-ecoles.clicvia.com/
 ok     https://auto-ecoles.clicvia.com/gouvernorat/ariana/
+ok     https://auto-ecoles.clicvia.com/chiffres/
 ok     https://auto-ecoles.clicvia.com/fiche/osm-n9832252313/
 ok     https://auto-ecoles.clicvia.com/inscription/
 ok     https://auto-ecoles.clicvia.com/a-propos/
-ok     https://auto-ecoles.clicvia.com/video/
 ok     https://avocats.clicvia.com/
 ok     https://avocats.clicvia.com/gouvernorat/ariana/
 ok     https://avocats.clicvia.com/metier/avocat/
+ok     https://avocats.clicvia.com/chiffres/
 ok     https://avocats.clicvia.com/fiche/web-sousse-amor-law-firm/
 ok     https://comptables.clicvia.com/
 ok     https://comptables.clicvia.com/gouvernorat/ariana/
 ok     https://comptables.clicvia.com/metier/comptable/
-ok     https://comptables.clicvia.com/fiche/web-gafsa-oect-aac/
-ok     https://comptables.clicvia.com/inscription/
-ok     https://comptables.clicvia.com/a-propos/
+ok     https://comptables.clicvia.com/chiffres/
+ok     https://comptables.clicvia.com/fiche/off-oect-2538/
+ok     https://comptables.clicvia.com/metier/conseiller-fiscal/
 ok     https://mariage.clicvia.com/
 ok     https://mariage.clicvia.com/gouvernorat/ariana/
 ok     https://mariage.clicvia.com/metier/salle-des-fetes/
+ok     https://mariage.clicvia.com/chiffres/
 ok     https://mariage.clicvia.com/fiche/osm-n11143196913/
 ok     https://mariage.clicvia.com/inscription/
-ok     https://mariage.clicvia.com/a-propos/
+ok     https://entreprises.clicvia.com/
+ok     https://entreprises.clicvia.com/gouvernorat/ariana/
+ok     https://entreprises.clicvia.com/metier/grossiste/
+ok     https://entreprises.clicvia.com/chiffres/
+ok     https://entreprises.clicvia.com/fiche/off-apii-77de68da/
+ok     https://entreprises.clicvia.com/metier/alimentation-generale/
 ok     https://comptes.clicvia.com/
 ok     https://comptes.clicvia.com/a-propos/
 ok     https://conferences.clicvia.com/
@@ -108,4 +116,4 @@ ok     https://message.clicvia.com/pourquoi-avons-nous-ete-crees/
 ok     https://monagent.clicvia.com/
 
 Tout est bon. Captures à regarder : captures-telephone
-régulateur : 676 pages clicvia, attente 630 s, 0 429 réessayé(s), 0 limite(s) de vitesse
+régulateur : 704 pages clicvia, attente 638 s, 0 429 réessayé(s), 0 limite(s) de vitesse

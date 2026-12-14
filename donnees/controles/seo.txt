@@ -1,4 +1,4 @@
-date 2026-12-10
+date 2026-12-14
 
 == https://clicvia.com : 13 pages relues sur 13, 14 liens internes — DÉFAUTS 0 · chantiers du plan 0
 
@@ -14,168 +14,110 @@ date 2026-12-10
   - / : français et arabe mêlés dans la même page (lang="fr")
   - /histoires-des-mosquees/ : français et arabe mêlés dans la même page (lang="fr")
 
-== https://concours.clicvia.com : 29 pages relues sur 128, 60 liens internes — DÉFAUTS 0 · chantiers du plan 0
+== https://concours.clicvia.com : 29 pages relues sur 126, 60 liens internes — DÉFAUTS 0 · chantiers du plan 0
 
 == https://tendances.clicvia.com : 29 pages relues sur 147, 60 liens internes — DÉFAUTS 0 · chantiers du plan 0
 
 == https://documents.clicvia.com : 28 pages relues sur 73, 60 liens internes — DÉFAUTS 0 · chantiers du plan 1
-  - /video/ : page pauvre (96 caractères de texte)
+  - /video/ : page pauvre (117 caractères de texte)
 
-== https://code.clicvia.com : 21 pages relues sur 21, 20 liens internes — DÉFAUTS 0 · chantiers du plan 2
-  - /ar/examen/ : page pauvre (281 caractères de texte)
+== https://code.clicvia.com : 21 pages relues sur 21, 20 liens internes — DÉFAUTS 0 · chantiers du plan 1
   - /video/ : page pauvre (146 caractères de texte)
 
-== https://voiture.clicvia.com : 29 pages relues sur 29, 20 liens internes — DÉFAUTS 0 · chantiers du plan 1
+== https://voiture.clicvia.com : 29 pages relues sur 29, 28 liens internes — DÉFAUTS 0 · chantiers du plan 1
   - /video/ : page pauvre (132 caractères de texte)
 
 == https://outils.clicvia.com : 19 pages relues sur 19, 18 liens internes — DÉFAUTS 0 · chantiers du plan 1
   - /video/ : page pauvre (146 caractères de texte)
 
-== https://appels-offres.clicvia.com : 29 pages relues sur 197, 60 liens internes — DÉFAUTS 0 · chantiers du plan 0
+== https://appels-offres.clicvia.com : 30 pages relues sur 207, 60 liens internes — DÉFAUTS 0 · chantiers du plan 0
 
-== https://pros.clicvia.com : 30 pages relues sur 2248, 60 liens internes — DÉFAUTS 0 · chantiers du plan 30
-  - / : français et arabe mêlés dans la même page (lang="fr")
-  - /gouvernorat/ariana/ : français et arabe mêlés dans la même page (lang="fr")
-  - /gouvernorat/beja/ : français et arabe mêlés dans la même page (lang="fr")
-  - /gouvernorat/ben-arous/ : français et arabe mêlés dans la même page (lang="fr")
-  - /gouvernorat/bizerte/ : français et arabe mêlés dans la même page (lang="fr")
-  - /gouvernorat/gabes/ : français et arabe mêlés dans la même page (lang="fr")
-  - /gouvernorat/gafsa/ : français et arabe mêlés dans la même page (lang="fr")
-  - /gouvernorat/jendouba/ : français et arabe mêlés dans la même page (lang="fr")
-  - /gouvernorat/kairouan/ : français et arabe mêlés dans la même page (lang="fr")
-  - /gouvernorat/kasserine/ : français et arabe mêlés dans la même page (lang="fr")
-  - /gouvernorat/kebili/ : français et arabe mêlés dans la même page (lang="fr")
-  - /gouvernorat/le-kef/ : français et arabe mêlés dans la même page (lang="fr")
-  - /gouvernorat/mahdia/ : français et arabe mêlés dans la même page (lang="fr")
-  - /metier/comptable/ : français et arabe mêlés dans la même page (lang="fr")
-  - /metier/coiffure-beaute/sidi-bouzid/ : français et arabe mêlés dans la même page (lang="fr")
-  - /metier/agence-immobiliere/ : français et arabe mêlés dans la même page (lang="fr")
-  - /metier/electronique/ben-arous/ : français et arabe mêlés dans la même page (lang="fr")
-  - /fiche/ae-web-monastir-auto-ecole-plus/ : français et arabe mêlés dans la même page (lang="fr")
-  - /fiche/osm-n12455835901/ : français et arabe mêlés dans la même page (lang="fr")
-  - /fiche/osm-n4400848144/ : français et arabe mêlés dans la même page (lang="fr")
-  - /fiche/osm-n11148197770/ : français et arabe mêlés dans la même page (lang="fr")
-  - /fiche/co-web-gabes-oct-intissar-thabet/ : français et arabe mêlés dans la même page (lang="fr")
-  - /fiche/osm-n11234554537/ : français et arabe mêlés dans la même page (lang="fr")
-  - /fiche/ma-web-gabes-masmoudi-gabes/ : français et arabe mêlés dans la même page (lang="fr")
-  - /fiche/osm-n6959692371/ : français et arabe mêlés dans la même page (lang="fr")
-  … et 5 autres
+== https://pros.clicvia.com : 30 pages relues sur 50342, 60 liens internes — DÉFAUTS 0 · chantiers du plan 17
+  - /fiche/off-innorpi-aa559a6e/ : français et arabe mêlés dans la même page (lang="fr")
+  - /fiche/off-innorpi-ccee09f3/ : français et arabe mêlés dans la même page (lang="fr")
+  - /fiche/off-cnam-medecin-ariana-6e538576/ : français et arabe mêlés dans la même page (lang="fr")
+  - /fiche/off-cnam-medecin-medenine-401bd106/ : français et arabe mêlés dans la même page (lang="fr")
+  - /fiche/off-cnam-medecin-ben-arous-7946a72a/ : français et arabe mêlés dans la même page (lang="fr")
+  - /fiche/off-cnam-medecin-bizerte-15462c2b/ : français et arabe mêlés dans la même page (lang="fr")
+  - /fiche/osm-n3715374112/ : français et arabe mêlés dans la même page (lang="fr")
+  - /fiche/off-cnam-kinesitherapeute-tunis-beef7ed5/ : français et arabe mêlés dans la même page (lang="fr")
+  - /fiche/off-cnam-laboratoire-medenine-5beaeef7/ : français et arabe mêlés dans la même page (lang="fr")
+  - /fiche/off-cnam-pharmacie-tataouine-7e4bad95/ : français et arabe mêlés dans la même page (lang="fr")
+  - /fiche/off-innorpi-b4efe142/ : français et arabe mêlés dans la même page (lang="fr")
+  - /fiche/off-innorpi-674f09bf/ : français et arabe mêlés dans la même page (lang="fr")
+  - /fiche/off-innorpi-a3198db7/ : français et arabe mêlés dans la même page (lang="fr")
+  - /fiche/off-innorpi-2ea179ab/ : français et arabe mêlés dans la même page (lang="fr")
+  - /fiche/off-innorpi-47c249c3/ : français et arabe mêlés dans la même page (lang="fr")
+  - /fiche/off-ona-102/ : français et arabe mêlés dans la même page (lang="fr")
+  - /fiche/off-innorpi-58695e93/ : français et arabe mêlés dans la même page (lang="fr")
 
-== https://auto-ecoles.clicvia.com : 30 pages relues sur 152, 60 liens internes — DÉFAUTS 0 · chantiers du plan 30
-  - / : français et arabe mêlés dans la même page (lang="fr")
-  - /gouvernorat/ariana/ : français et arabe mêlés dans la même page (lang="fr")
-  - /gouvernorat/beja/ : français et arabe mêlés dans la même page (lang="fr")
-  - /gouvernorat/ben-arous/ : français et arabe mêlés dans la même page (lang="fr")
-  - /gouvernorat/bizerte/ : français et arabe mêlés dans la même page (lang="fr")
-  - /gouvernorat/gabes/ : français et arabe mêlés dans la même page (lang="fr")
-  - /gouvernorat/gafsa/ : français et arabe mêlés dans la même page (lang="fr")
-  - /gouvernorat/jendouba/ : français et arabe mêlés dans la même page (lang="fr")
-  - /gouvernorat/kairouan/ : français et arabe mêlés dans la même page (lang="fr")
-  - /gouvernorat/kasserine/ : français et arabe mêlés dans la même page (lang="fr")
-  - /gouvernorat/kebili/ : français et arabe mêlés dans la même page (lang="fr")
-  - /gouvernorat/le-kef/ : français et arabe mêlés dans la même page (lang="fr")
-  - /gouvernorat/mahdia/ : français et arabe mêlés dans la même page (lang="fr")
-  - /gouvernorat/sousse/ : français et arabe mêlés dans la même page (lang="fr")
-  - /fiche/web-gabes-abderrazak-habassi/ : français et arabe mêlés dans la même page (lang="fr")
-  - /fiche/web-bizerte-bechir/ : français et arabe mêlés dans la même page (lang="fr")
-  - /fiche/web-ben-arous-el-houda/ : français et arabe mêlés dans la même page (lang="fr")
-  - /fiche/web-mahdia-haj-khelil-hamza/ : français et arabe mêlés dans la même page (lang="fr")
-  - /fiche/web-bizerte-mohamed-hanini/ : français et arabe mêlés dans la même page (lang="fr")
-  - /fiche/web-kebili-salem/ : français et arabe mêlés dans la même page (lang="fr")
-  - /fiche/web-nabeul-jeribi-amine/ : français et arabe mêlés dans la même page (lang="fr")
-  - /fiche/web-la-manouba-araar/ : français et arabe mêlés dans la même page (lang="fr")
-  - /fiche/web-kasserine-elyes-samaali/ : français et arabe mêlés dans la même page (lang="fr")
-  - /fiche/web-tunis-harrabi-fathi/ : français et arabe mêlés dans la même page (lang="fr")
-  - /fiche/web-tunis-khchini/ : français et arabe mêlés dans la même page (lang="fr")
-  … et 5 autres
+== https://auto-ecoles.clicvia.com : 29 pages relues sur 179, 60 liens internes — DÉFAUTS 0 · chantiers du plan 13
+  - /fiche/osm-n9832252313/ : français et arabe mêlés dans la même page (lang="fr")
+  - /fiche/web-jendouba-bechir-zouaghi/ : français et arabe mêlés dans la même page (lang="fr")
+  - /fiche/web-tunis-essia/ : français et arabe mêlés dans la même page (lang="fr")
+  - /fiche/web-sfax-imen/ : français et arabe mêlés dans la même page (lang="fr")
+  - /fiche/web-tunis-ramzi-tgm/ : français et arabe mêlés dans la même page (lang="fr")
+  - /fiche/web-kairouan-des-champions/ : français et arabe mêlés dans la même page (lang="fr")
+  - /fiche/web-zaghouan-ayat-allah-el-amri/ : français et arabe mêlés dans la même page (lang="fr")
+  - /fiche/web-nabeul-farhat-lansari/ : français et arabe mêlés dans la même page (lang="fr")
+  - /fiche/web-ariana-kamel-gasmi/ : français et arabe mêlés dans la même page (lang="fr")
+  - /fiche/web-ben-arous-mehdi/ : français et arabe mêlés dans la même page (lang="fr")
+  - /fiche/web-medenine-wajdi-zagrouba/ : français et arabe mêlés dans la même page (lang="fr")
+  - /fiche/osm-n9831044524/ : français et arabe mêlés dans la même page (lang="fr")
+  - /fiche/web-sidi-bouzid-ennour/ : français et arabe mêlés dans la même page (lang="fr")
 
-== https://avocats.clicvia.com : 30 pages relues sur 2710, 60 liens internes — DÉFAUTS 0 · chantiers du plan 30
-  - / : français et arabe mêlés dans la même page (lang="fr")
-  - /gouvernorat/ariana/ : français et arabe mêlés dans la même page (lang="fr")
-  - /gouvernorat/beja/ : français et arabe mêlés dans la même page (lang="fr")
-  - /gouvernorat/ben-arous/ : français et arabe mêlés dans la même page (lang="fr")
-  - /gouvernorat/bizerte/ : français et arabe mêlés dans la même page (lang="fr")
-  - /gouvernorat/gabes/ : français et arabe mêlés dans la même page (lang="fr")
-  - /gouvernorat/gafsa/ : français et arabe mêlés dans la même page (lang="fr")
-  - /gouvernorat/jendouba/ : français et arabe mêlés dans la même page (lang="fr")
-  - /gouvernorat/kairouan/ : français et arabe mêlés dans la même page (lang="fr")
-  - /gouvernorat/kasserine/ : français et arabe mêlés dans la même page (lang="fr")
-  - /gouvernorat/kebili/ : français et arabe mêlés dans la même page (lang="fr")
-  - /gouvernorat/le-kef/ : français et arabe mêlés dans la même page (lang="fr")
-  - /gouvernorat/mahdia/ : français et arabe mêlés dans la même page (lang="fr")
-  - /fiche/off-mj-traducteur-tunis-7da6f1f2/ : français et arabe mêlés dans la même page (lang="fr")
-  - /fiche/off-mj-traducteur-monastir-cfeef9b6/ : français et arabe mêlés dans la même page (lang="fr")
-  - /fiche/off-mj-notaire-sousse-5a69b039/ : français et arabe mêlés dans la même page (lang="fr")
-  - /fiche/off-mj-traducteur-tunis-fcbc5dcd/ : français et arabe mêlés dans la même page (lang="fr")
-  - /fiche/off-mj-notaire-sfax-55930e81/ : français et arabe mêlés dans la même page (lang="fr")
-  - /fiche/off-mj-traducteur-medenine-afb90469/ : français et arabe mêlés dans la même page (lang="fr")
-  - /fiche/off-mj-huissier-ben-arous-50639bb9/ : français et arabe mêlés dans la même page (lang="fr")
-  - /fiche/off-mj-notaire-le-kef-36f5fb76/ : français et arabe mêlés dans la même page (lang="fr")
-  - /fiche/off-mj-notaire-sfax-eaa5d863/ : français et arabe mêlés dans la même page (lang="fr")
-  - /fiche/off-mj-traducteur-tunis-1b6ba1dd/ : français et arabe mêlés dans la même page (lang="fr")
-  - /fiche/off-mj-notaire-jendouba-01d107c0/ : français et arabe mêlés dans la même page (lang="fr")
-  - /fiche/off-mj-notaire-kasserine-8a2cc0a3/ : français et arabe mêlés dans la même page (lang="fr")
-  … et 5 autres
+== https://avocats.clicvia.com : 30 pages relues sur 12101, 60 liens internes — DÉFAUTS 0 · chantiers du plan 17
+  - /fiche/off-onat-9000011364/ : français et arabe mêlés dans la même page (lang="fr")
+  - /fiche/off-onat-9000008136/ : français et arabe mêlés dans la même page (lang="fr")
+  - /fiche/off-onat-0000004111/ : français et arabe mêlés dans la même page (lang="fr")
+  - /fiche/off-onat-0098889933/ : français et arabe mêlés dans la même page (lang="fr")
+  - /fiche/off-mj-notaire-mahdia-34e35088/ : français et arabe mêlés dans la même page (lang="fr")
+  - /fiche/off-onat-0000001116/ : français et arabe mêlés dans la même page (lang="fr")
+  - /fiche/off-onat-0000005905/ : français et arabe mêlés dans la même page (lang="fr")
+  - /fiche/off-onat-9000006277/ : français et arabe mêlés dans la même page (lang="fr")
+  - /fiche/off-onat-9000007121/ : français et arabe mêlés dans la même page (lang="fr")
+  - /fiche/off-onat-0098890207/ : français et arabe mêlés dans la même page (lang="fr")
+  - /fiche/off-onat-9000006056/ : français et arabe mêlés dans la même page (lang="fr")
+  - /fiche/off-mj-traducteur-tunis-5f3a67f9/ : français et arabe mêlés dans la même page (lang="fr")
+  - /fiche/off-mj-notaire-siliana-40ffd561/ : français et arabe mêlés dans la même page (lang="fr")
+  - /fiche/off-onat-9000006503/ : français et arabe mêlés dans la même page (lang="fr")
+  - /fiche/off-onat-9000009517/ : français et arabe mêlés dans la même page (lang="fr")
+  - /fiche/off-onat-0000003564/ : français et arabe mêlés dans la même page (lang="fr")
+  - /fiche/off-onat-9000008128/ : français et arabe mêlés dans la même page (lang="fr")
 
-== https://comptables.clicvia.com : 29 pages relues sur 180, 60 liens internes — DÉFAUTS 0 · chantiers du plan 29
-  - / : français et arabe mêlés dans la même page (lang="fr")
-  - /gouvernorat/ariana/ : français et arabe mêlés dans la même page (lang="fr")
-  - /gouvernorat/beja/ : français et arabe mêlés dans la même page (lang="fr")
-  - /gouvernorat/ben-arous/ : français et arabe mêlés dans la même page (lang="fr")
-  - /gouvernorat/bizerte/ : français et arabe mêlés dans la même page (lang="fr")
-  - /gouvernorat/gabes/ : français et arabe mêlés dans la même page (lang="fr")
-  - /gouvernorat/gafsa/ : français et arabe mêlés dans la même page (lang="fr")
-  - /gouvernorat/jendouba/ : français et arabe mêlés dans la même page (lang="fr")
-  - /gouvernorat/kairouan/ : français et arabe mêlés dans la même page (lang="fr")
-  - /gouvernorat/kasserine/ : français et arabe mêlés dans la même page (lang="fr")
-  - /gouvernorat/kebili/ : français et arabe mêlés dans la même page (lang="fr")
-  - /gouvernorat/le-kef/ : français et arabe mêlés dans la même page (lang="fr")
-  - /gouvernorat/mahdia/ : français et arabe mêlés dans la même page (lang="fr")
-  - /gouvernorat/tozeur/ : français et arabe mêlés dans la même page (lang="fr")
-  - /metier/comptable/jendouba/ : français et arabe mêlés dans la même page (lang="fr")
-  - /metier/comptable/sfax/ : français et arabe mêlés dans la même page (lang="fr")
-  - /metier/conseiller-fiscal/tunis/ : français et arabe mêlés dans la même page (lang="fr")
-  - /fiche/web-zaghouan-oct-ahmed-rahali/ : français et arabe mêlés dans la même page (lang="fr")
-  - /fiche/web-kebili-oct-belgacem-ben-said/ : français et arabe mêlés dans la même page (lang="fr")
-  - /fiche/web-ariana-cha-expertise-et-conseil/ : français et arabe mêlés dans la même page (lang="fr")
-  - /fiche/web-kairouan-oect-excelco-financial-and-advisory-services/ : français et arabe mêlés dans la même page (lang="fr")
-  - /fiche/web-bizerte-oct-hichem-ben-gara/ : français et arabe mêlés dans la même page (lang="fr")
-  - /fiche/web-medenine-oect-kamel-cherif/ : français et arabe mêlés dans la même page (lang="fr")
-  - /fiche/web-le-kef-oct-lotfi-salhi/ : français et arabe mêlés dans la même page (lang="fr")
-  - /fiche/web-medenine-oect-moez-ellafi/ : français et arabe mêlés dans la même page (lang="fr")
-  … et 4 autres
+== https://comptables.clicvia.com : 30 pages relues sur 2036, 60 liens internes — DÉFAUTS 0 · chantiers du plan 17
+  - /fiche/off-oect-2554/ : français et arabe mêlés dans la même page (lang="fr")
+  - /fiche/off-oect-1065/ : français et arabe mêlés dans la même page (lang="fr")
+  - /fiche/off-oect-11017/ : français et arabe mêlés dans la même page (lang="fr")
+  - /fiche/web-gabes-oct-basma-merimi/ : français et arabe mêlés dans la même page (lang="fr")
+  - /fiche/off-oect-1408/ : français et arabe mêlés dans la même page (lang="fr")
+  - /fiche/off-oect-1396/ : français et arabe mêlés dans la même page (lang="fr")
+  - /fiche/off-oect-2231/ : français et arabe mêlés dans la même page (lang="fr")
+  - /fiche/web-gafsa-oect-hedi-zaghouani/ : français et arabe mêlés dans la même page (lang="fr")
+  - /fiche/off-oect-1688/ : français et arabe mêlés dans la même page (lang="fr")
+  - /fiche/off-oect-11306/ : français et arabe mêlés dans la même page (lang="fr")
+  - /fiche/off-oect-1280/ : français et arabe mêlés dans la même page (lang="fr")
+  - /fiche/off-oect-1944/ : français et arabe mêlés dans la même page (lang="fr")
+  - /fiche/off-oect-1800/ : français et arabe mêlés dans la même page (lang="fr")
+  - /fiche/off-oect-2201/ : français et arabe mêlés dans la même page (lang="fr")
+  - /fiche/off-oect-11343/ : français et arabe mêlés dans la même page (lang="fr")
+  - /fiche/off-oect-2180/ : français et arabe mêlés dans la même page (lang="fr")
+  - /fiche/off-oect-1303/ : français et arabe mêlés dans la même page (lang="fr")
 
-== https://mariage.clicvia.com : 30 pages relues sur 402, 60 liens internes — DÉFAUTS 0 · chantiers du plan 30
-  - / : français et arabe mêlés dans la même page (lang="fr")
-  - /gouvernorat/ariana/ : français et arabe mêlés dans la même page (lang="fr")
-  - /gouvernorat/beja/ : français et arabe mêlés dans la même page (lang="fr")
-  - /gouvernorat/ben-arous/ : français et arabe mêlés dans la même page (lang="fr")
-  - /gouvernorat/bizerte/ : français et arabe mêlés dans la même page (lang="fr")
-  - /gouvernorat/gabes/ : français et arabe mêlés dans la même page (lang="fr")
-  - /gouvernorat/gafsa/ : français et arabe mêlés dans la même page (lang="fr")
-  - /gouvernorat/jendouba/ : français et arabe mêlés dans la même page (lang="fr")
-  - /gouvernorat/kairouan/ : français et arabe mêlés dans la même page (lang="fr")
-  - /gouvernorat/kasserine/ : français et arabe mêlés dans la même page (lang="fr")
-  - /gouvernorat/kebili/ : français et arabe mêlés dans la même page (lang="fr")
-  - /gouvernorat/le-kef/ : français et arabe mêlés dans la même page (lang="fr")
-  - /gouvernorat/mahdia/ : français et arabe mêlés dans la même page (lang="fr")
-  - /metier/salle-des-fetes/le-kef/ : français et arabe mêlés dans la même page (lang="fr")
-  - /metier/photographe/le-kef/ : français et arabe mêlés dans la même page (lang="fr")
-  - /metier/traiteur/sfax/ : français et arabe mêlés dans la même page (lang="fr")
-  - /metier/patisserie/tataouine/ : français et arabe mêlés dans la même page (lang="fr")
-  - /metier/coiffure-beaute/siliana/ : français et arabe mêlés dans la même page (lang="fr")
-  - /fiche/web-sfax-centre-faten-amouri/ : français et arabe mêlés dans la même page (lang="fr")
-  - /fiche/web-gabes-complexe-antar-palace/ : français et arabe mêlés dans la même page (lang="fr")
-  - /fiche/web-mahdia-espace-mariee-hamida/ : français et arabe mêlés dans la même page (lang="fr")
-  - /fiche/osm-n7474213719/ : français et arabe mêlés dans la même page (lang="fr")
-  - /fiche/web-monastir-la-vallee/ : français et arabe mêlés dans la même page (lang="fr")
-  - /fiche/osm-n5292665537/ : français et arabe mêlés dans la même page (lang="fr")
-  - /fiche/web-medenine-masmoudi-djerba/ : français et arabe mêlés dans la même page (lang="fr")
-  … et 5 autres
+== https://mariage.clicvia.com : 30 pages relues sur 532, 60 liens internes — DÉFAUTS 0 · chantiers du plan 9
+  - /fiche/web-ariana-cakes-with-love-by-sabrina/ : français et arabe mêlés dans la même page (lang="fr")
+  - /fiche/web-mahdia-espace-dar-zouila/ : français et arabe mêlés dans la même page (lang="fr")
+  - /fiche/osm-n11144353966/ : français et arabe mêlés dans la même page (lang="fr")
+  - /fiche/osm-n6262794956/ : français et arabe mêlés dans la même page (lang="fr")
+  - /fiche/osm-n11149308007/ : français et arabe mêlés dans la même page (lang="fr")
+  - /fiche/osm-n11114448525/ : français et arabe mêlés dans la même page (lang="fr")
+  - /fiche/web-tunis-salle-la-reine-ain-zaghouan/ : français et arabe mêlés dans la même page (lang="fr")
+  - /fiche/osm-n5427853521/ : français et arabe mêlés dans la même page (lang="fr")
+  - /fiche/osm-n11127374803/ : français et arabe mêlés dans la même page (lang="fr")
 
 == https://comptes.clicvia.com : 4 pages relues sur 4, 6 liens internes — DÉFAUTS 0 · chantiers du plan 0
 
-== https://conferences.clicvia.com : 29 pages relues sur 114, 60 liens internes — DÉFAUTS 0 · chantiers du plan 29
+== https://conferences.clicvia.com : 29 pages relues sur 113, 60 liens internes — DÉFAUTS 0 · chantiers du plan 29
   - / : français et arabe mêlés dans la même page (lang="en")
   - /domaine/comptabilite/ : français et arabe mêlés dans la même page (lang="en")
   - /domaine/finance/ : français et arabe mêlés dans la même page (lang="en")
@@ -190,26 +132,26 @@ date 2026-12-10
   - /specialite/audit/ : français et arabe mêlés dans la même page (lang="en")
   - /specialite/gouvernance/ : français et arabe mêlés dans la même page (lang="en")
   - /specialite/economie-islamique/ : français et arabe mêlés dans la même page (lang="en")
-  - /specialite/vision/ : français et arabe mêlés dans la même page (lang="en")
-  - /specialite/systemes/ : français et arabe mêlés dans la même page (lang="en")
-  - /specialite/genie-mecanique/ : français et arabe mêlés dans la même page (lang="en")
-  - /specialite/quantique/ : français et arabe mêlés dans la même page (lang="en")
-  - /specialite/neurosciences/ : français et arabe mêlés dans la même page (lang="en")
-  - /continent/amerique-nord/ : français et arabe mêlés dans la même page (lang="en")
-  - /pays/it/ : français et arabe mêlés dans la même page (lang="en")
-  - /pays/nl/ : français et arabe mêlés dans la même page (lang="en")
+  - /specialite/langage/ : français et arabe mêlés dans la même page (lang="en")
+  - /specialite/theorie/ : français et arabe mêlés dans la même page (lang="en")
+  - /specialite/fabrication/ : français et arabe mêlés dans la même page (lang="en")
+  - /specialite/instrumentation/ : français et arabe mêlés dans la même page (lang="en")
+  - /specialite/bioinformatique/ : français et arabe mêlés dans la même page (lang="en")
+  - /continent/amerique-sud/ : français et arabe mêlés dans la même page (lang="en")
+  - /pays/cn/ : français et arabe mêlés dans la même page (lang="en")
+  - /pays/es/ : français et arabe mêlés dans la même page (lang="en")
   - /pays/in/ : français et arabe mêlés dans la même page (lang="en")
-  - /pays/vn/ : français et arabe mêlés dans la même page (lang="en")
-  - /pays/cl/ : français et arabe mêlés dans la même page (lang="en")
+  - /pays/mx/ : français et arabe mêlés dans la même page (lang="en")
+  - /pays/my/ : français et arabe mêlés dans la même page (lang="en")
   … et 4 autres
 
-== https://immobilier.clicvia.com : 29 pages relues sur 111, 60 liens internes — DÉFAUTS 0 · chantiers du plan 0
+== https://immobilier.clicvia.com : 29 pages relues sur 109, 60 liens internes — DÉFAUTS 0 · chantiers du plan 0
 
 == https://message.clicvia.com : 28 pages relues sur 140, 60 liens internes — DÉFAUTS 0 · chantiers du plan 0
 
 == https://monagent.clicvia.com : 1 pages relues sur 1, 1 liens internes — DÉFAUTS 0 · chantiers du plan 0
 
-TOTAL DÉFAUTS : 0 (à réparer) · chantiers du plan : 189
+TOTAL DÉFAUTS : 0 (à réparer) · chantiers du plan : 112
 
 ok seo/portail
 ok seo/prix-eau
@@ -221,28 +163,28 @@ chantier seo/mosquees 2 page(s) : français et arabe mêlés dans la même page 
 ok seo/concours
 ok seo/tendances
 ok seo/documents
-chantier seo/documents 1 page(s) : page pauvre (96 caractères de texte)
+chantier seo/documents 1 page(s) : page pauvre (117 caractères de texte)
 ok seo/code
-chantier seo/code 2 page(s) : page pauvre (281 caractères de texte)
+chantier seo/code 1 page(s) : page pauvre (146 caractères de texte)
 ok seo/voiture
 chantier seo/voiture 1 page(s) : page pauvre (132 caractères de texte)
 ok seo/outils
 chantier seo/outils 1 page(s) : page pauvre (146 caractères de texte)
 ok seo/appels-offres
 ok seo/pros
-chantier seo/pros 30 page(s) : français et arabe mêlés dans la même page (lang="fr")
+chantier seo/pros 17 page(s) : français et arabe mêlés dans la même page (lang="fr")
 ok seo/auto-ecoles
-chantier seo/auto-ecoles 30 page(s) : français et arabe mêlés dans la même page (lang="fr")
+chantier seo/auto-ecoles 13 page(s) : français et arabe mêlés dans la même page (lang="fr")
 ok seo/avocats
-chantier seo/avocats 30 page(s) : français et arabe mêlés dans la même page (lang="fr")
+chantier seo/avocats 17 page(s) : français et arabe mêlés dans la même page (lang="fr")
 ok seo/comptables
-chantier seo/comptables 29 page(s) : français et arabe mêlés dans la même page (lang="fr")
+chantier seo/comptables 17 page(s) : français et arabe mêlés dans la même page (lang="fr")
 ok seo/mariage
-chantier seo/mariage 30 page(s) : français et arabe mêlés dans la même page (lang="fr")
+chantier seo/mariage 9 page(s) : français et arabe mêlés dans la même page (lang="fr")
 ok seo/comptes
 ok seo/conferences
 chantier seo/conferences 29 page(s) : français et arabe mêlés dans la même page (lang="en")
 ok seo/immobilier
 ok seo/message
 ok seo/monagent
-régulateur : 1502 pages clicvia, attente 588 s, 0 429 réessayé(s), 0 limite(s) de vitesse
+régulateur : 1511 pages clicvia, attente 534 s, 0 429 réessayé(s), 0 limite(s) de vitesse
