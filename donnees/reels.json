@@ -1,5 +1,13 @@
 [
 {
+"g": "sidi-bouzid",
+"date": "2026-12-13",
+"ig": "https://www.instagram.com/reel/Dg657scO1Iw/",
+"fb": "https://www.facebook.com/reel/1004691582296036",
+"style": 92,
+"format": "photo"
+},
+{
 "g": "kasserine",
 "date": "2026-12-13",
 "ig": "https://www.instagram.com/reel/Dg5Z12ahrCr/",
@@ -470,13 +478,5 @@
 "fb": "https://www.facebook.com/reel/1393286632879753",
 "style": 28,
 "format": "fiches"
-},
-{
-"g": "sfax",
-"date": "2026-11-11",
-"ig": "https://www.instagram.com/reel/DfnqkFrkX_o/",
-"fb": "https://www.facebook.com/reel/1648218739797055",
-"style": 27,
-"format": "duel"
 }
 ]
