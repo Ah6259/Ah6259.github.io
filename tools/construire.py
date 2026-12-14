@@ -140,6 +140,7 @@ MOTS = {
     "mosquees": "mosquée prière salle jumua carte proche مسجد جامع مصلى صلاة mosque prayer",
     "eau": "point eau source fontaine robinet majel puits عين سبالة حنفية ماجل ماء water spring fountain",
     "message": "islam coran message religion découvrir musulman إسلام قرآن رسالة quran",
+    "visa": "visa schengen rendez-vous rdv tls tlscontact vfs bls ambassade consulat france italie allemagne espagne canada usa londres تأشيرة فيزا موعد سفارة",
     "conferences": "conférence colloque congrès scientifique recherche comptabilité finance islamique date limite call for papers مؤتمر ندوة بحث علمي",
 }
 # « ar » / « en » : adresse du site dans cette langue. "?" = même adresse + ?lang=xx ; "dossier" = sous-dossier xx/ ; absent = le site
@@ -163,6 +164,11 @@ SITES = [
      {"fr": "Documents Tunisie", "ar": "وثائق تونس", "en": "Documents Tunisia"},
      {"fr": "Modèles prêts à remplir en PDF (français et arabe) et les étapes expliquées.", "ar": "نماذج جاهزة للتعمير بصيغة PDF (بالعربية والفرنسية) مع شرح المراحل.",
       "en": "Ready-to-fill PDF templates (French and Arabic) with the steps explained."}),
+    ("papiers", "visa", "visa-tunisie", {},     # 14/12/2026 : français seulement (décision d'Ahmed)
+     {"fr": "Visa Tunisie", "ar": "التأشيرة من تونس", "en": "Visa from Tunisia"},
+     {"fr": "Rendez-vous TLS, VFS, BLS, documents et frais pour 7 pays, depuis la Tunisie (site non officiel).",
+      "ar": "مواعيد TLS وVFS وBLS، الوثائق والمعاليم لـ7 بلدان، انطلاقًا من تونس (موقع غير رسمي).",
+      "en": "TLS, VFS, BLS appointments, documents and fees for 7 countries, from Tunisia (unofficial site)."}),
     ("papiers", "avocats", "avocats-notaires-tunisie", FR_AR,
      {"fr": "Avocats et notaires Tunisie", "ar": "محامون وعدول إشهاد تونس", "en": "Lawyers and notaries Tunisia"},
      {"fr": "Avocats, notaires, huissiers et traducteurs, par gouvernorat.", "ar": "محامون، عدول إشهاد، عدول منفذون ومترجمون، حسب الولاية.",
@@ -682,7 +688,7 @@ VIDEOS = {
     "avocats": ["video/", "video-pro/"], "outils": ["video/"], "comptables": ["video/", "video-pro/"], "appels-offres": ["video/"],
     "pros": ["video/", "video-pro/"], "immobilier": ["video/", "instagram"], "mariage": ["video/", "video-pro/"],
     "prix-eau": ["video/"], "hygiene": ["video/"], "eau": ["video/"], "mosquees": ["video/"], "conferences": ["video/"],
-    "concours": ["video/"], "tendances": ["video/"], "comptes": ["video/"],   # 02/12/2026 : vidéos de présentation faites
+    "concours": ["video/"], "tendances": ["video/"], "comptes": ["video/"], "visa": ["video/"],   # 02/12/2026 : vidéos de présentation faites (visa : 14/12)
 }
 VIDEO_LIBELLES = {
     "video/": "Présentation · فيديو تقديمي",
