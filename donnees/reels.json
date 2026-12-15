@@ -1,5 +1,13 @@
 [
 {
+"g": "kebili",
+"date": "2026-12-15",
+"ig": "https://www.instagram.com/reel/Dg9e0okpygp/",
+"fb": "https://www.facebook.com/reel/4790937507896029",
+"style": 94,
+"format": "duel"
+},
+{
 "g": "tozeur",
 "date": "2026-12-14",
 "ig": "https://www.instagram.com/reel/Dg7-sT3KMTZ/",
@@ -470,13 +478,5 @@
 "fb": "https://www.facebook.com/reel/1506658527984786",
 "style": 30,
 "format": "carte"
-},
-{
-"g": "monastir",
-"date": "2026-11-12",
-"ig": "https://www.instagram.com/reel/DfqKT2Ij5gU/",
-"fb": "https://www.facebook.com/reel/1370980408282082",
-"style": 29,
-"format": "photo"
 }
 ]
