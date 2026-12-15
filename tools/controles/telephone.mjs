@@ -55,7 +55,7 @@ const CHROME = ["C:/Program Files/Google/Chrome/Application/chrome.exe", "/usr/b
   "/opt/pw-browsers/chromium"];
 const PORT = 9400 + Math.floor(Math.random() * 400);
 const chrome = spawn(CHROME.find(c => existsSync(c)) || CHROME[0],
-  ["--headless=new", "--disable-gpu", "--no-sandbox", `--remote-debugging-port=${PORT}`, `--user-data-dir=${mkdtempSync(join(tmpdir(), "tel-"))}`, "about:blank"], { stdio: "ignore" });
+  ["--headless=new", "--mute-audio", "--disable-gpu", "--no-sandbox", `--remote-debugging-port=${PORT}`, `--user-data-dir=${mkdtempSync(join(tmpdir(), "tel-"))}`, "about:blank"], { stdio: "ignore" });
 let cibles;
 for (let i = 0; i < 80 && !cibles; i++) { try { cibles = await (await fetch(`http://127.0.0.1:${PORT}/json`)).json(); } catch { await pause(250); } }
 const ws = new WebSocket(cibles.find(c => c.type === "page").webSocketDebuggerUrl);
