@@ -73,8 +73,15 @@ for (const s of [...SITES, ...NOUVEAUX]) {
   const texteOffres = p.t + js + offres.filter(o => o.s === 200).map(o => o.t).join("");
   const robots = [...new Set([...texteOffres.matchAll(/(?:t\.me\/|data-robot=")([A-Za-z][A-Za-z0-9_]{3,30}[Bb]ot)\b/g)].map(m => m[1]))];
   for (const r of robots) {
-    const tg = await lire(`https://t.me/${r}`);
-    if (!tg.t.includes('class="tgme_page_title"')) pb.push(`robot Telegram @${r} introuvable chez Telegram (à créer avec @BotFather)`);
+    // 15/12/2026 : Concours et Conférences dits « introuvables » le 14/12 alors que les deux robots existent (t.me lent ou PC chargé) :
+    // 3 essais espacés avant de conclure ; une page t.me jamais reçue = « injoignable », pas « introuvable ».
+    let tg = { s: 0, t: "" };
+    for (let i = 0; i < 3 && !tg.t.includes('class="tgme_page_title"'); i++) {
+      if (i) await new Promise(ok => setTimeout(ok, 4000 * i));
+      tg = await lire(`https://t.me/${r}`, { headers: { "User-Agent": "Mozilla/5.0 (clicvia controle)" } });
+    }
+    if (tg.s !== 200) pb.push(`robot Telegram @${r} : t.me injoignable (${tg.s}) après 3 essais — à revoir au prochain contrôle`);
+    else if (!tg.t.includes('class="tgme_page_title"')) pb.push(`robot Telegram @${r} introuvable chez Telegram (à créer avec @BotFather)`);
   }
   if (/vous est envoyé à l'activation|is sent to you at activation/.test(texteOffres)) pb.push("page d'abonnement sans robot Telegram réglé (texte « envoyé à l'activation »)");
   // « Votre avis » / contact (règle d'Ahmed du 15/10/2026) : l'e-mail du formulaire de l'accueil est obligatoire
