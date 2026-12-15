@@ -1,5 +1,13 @@
 [
 {
+"g": "tataouine",
+"date": "2026-12-15",
+"ig": "https://www.instagram.com/reel/Dg-jaTMgx7f/",
+"fb": "https://www.facebook.com/reel/1205560848809561",
+"style": 95,
+"format": "photo"
+},
+{
 "g": "kebili",
 "date": "2026-12-15",
 "ig": "https://www.instagram.com/reel/Dg9e0okpygp/",
@@ -470,13 +478,5 @@
 "fb": "https://www.facebook.com/reel/1134876422733778",
 "style": 31,
 "format": "duel"
-},
-{
-"g": "ben-arous",
-"date": "2026-11-13",
-"ig": "https://www.instagram.com/reel/Dfr9avqjsnh/",
-"fb": "https://www.facebook.com/reel/1506658527984786",
-"style": 30,
-"format": "carte"
 }
 ]
