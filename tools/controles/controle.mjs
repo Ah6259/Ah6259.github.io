@@ -19,6 +19,11 @@ const SANS_LIEN_PORTAIL = ["monagent", "hygiene"];   // hygiene : « supprime To
 // et dans le registre public des certificats https (crt.sh, si il répond). Ne jamais contrôler : www (renvoi vers le portail),
 // data (FATMA : contrôlé à part par controle_data.mjs ; SANS GoatCounter, décision d'Ahmed du 06/11/2026).
 const PAS_UN_SITE = ["www", "data"];
+// § 89 (15/12/2026, Lighthouse) : Google Fonts INTERDIT (polices hébergées sur le site). Sites pas encore convertis = liste ci-dessous
+// (à VIDER site par site avec outils communs/polices-locales/) : pour eux, simple rappel « à faire » ; tout AUTRE site (nouveau compris) = DÉFAUT.
+const POLICES_A_CONVERTIR = ["prix-eau", "hygiene", "eau", "mosquees", "concours", "tendances", "documents", "code", "voiture", "outils", "appels-offres",
+  "pros", "auto-ecoles", "avocats", "comptables", "mariage", "entreprises", "conferences", "immobilier", "message", "monagent"];
+const aConvertir = [];
 async function sousDomaines() {
   const trouves = new Set();
   for (const u of ["https://clicvia.com/", "https://clicvia.com/sitemap.xml", "https://clicvia.com/en/", "https://clicvia.com/ar/"]) {
@@ -55,6 +60,13 @@ for (const s of [...SITES, ...NOUVEAUX]) {
   // monagent : AUCUN lien visible vers Clicvia, décision d'Ahmed du 02/11/2026 (le portail, lui, mène bien au site)
   if (s && !SANS_LIEN_PORTAIL.includes(s) && !(p.t + js).includes('href="https://clicvia.com/"')) pb.push("pas de lien vers le portail");
   if (!/application\/ld\+json/.test(p.t)) pb.push("pas de données structurées (JSON-LD)");
+  // § 89 : polices Google interdites ; aucune image / feuille de style / script / police LOCAL de l'accueil en 404 (icône Visa du portail, 15/12/2026)
+  if (/fonts\.(googleapis|gstatic)\.com/.test(p.t)) { if (POLICES_A_CONVERTIR.includes(s)) aConvertir.push(hote); else pb.push("Google Fonts chargé (§ 89 : polices à héberger sur le site)"); }
+  const locaux = [...new Set([...p.t.matchAll(/(?:src|href|poster)="([^"#]+\.(?:svg|png|jpe?g|webp|avif|gif|ico|css|js|woff2?)(?:\?[^"]*)?)"/gi)].map(m => m[1])
+    .map(u => { try { return new URL(u, base + "/"); } catch (e) { return null; } }).filter(u => u && u.host === hote).map(u => u.href))].slice(0, 80);
+  const absents = [];
+  for (const u of locaux) { const r = await lire(u, { method: "HEAD" }); if (r.s === 404) absents.push(u.replace(base, "")); }
+  if (absents.length) pb.push(`fichier(s) de l'accueil introuvable(s) (404) : ${absents.slice(0, 4).join(" ")}`);
   // Statistiques (06/11/2026, Ahmed : monagent absent de GoatCounter) : compteur commun présent ET permis par la sécurité de la page
   if (!p.t.includes('data-goatcounter="https://prix-eaux-tunisie.goatcounter.com/count"') || !p.t.includes('src="https://gc.zgo.at/count.js"')) pb.push("compteur GoatCounter absent (visites non comptées)");
   else { const csp = (p.t.match(/Content-Security-Policy" content="([^"]*)"/) || [])[1];
@@ -96,5 +108,6 @@ for (const s of [...SITES, ...NOUVEAUX]) {
   defauts += pb.length;
   console.log((pb.length ? "DÉFAUT " : "ok     ") + hote.padEnd(26) + String(locs.length).padStart(5) + " pages" + (pb.length ? "  → " + pb.join(" ; ") : ""));
 }
+if (aConvertir.length) console.log(`\nÀ faire (§ 89, pas compté comme défaut) : Google Fonts encore chargé par ${aConvertir.length} site(s) : ${aConvertir.join(", ")}`);
 console.log(defauts ? `\n${defauts} défaut(s) à corriger.` : "\nTout est bon.");
 process.exit(defauts ? 1 : 0);
