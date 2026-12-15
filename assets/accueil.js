@@ -99,3 +99,30 @@
   window.addEventListener("load", maj);
   maj(); setTimeout(maj, 800);
 })();
+// § 89 (15/12/2026, Speed Index) : le motif 3D du bandeau reste immobile au chargement ; il bouge au 1er geste du visiteur ou après 6 s
+(function () {
+  var r = document.documentElement, fait = false;
+  function go() { if (fait) return; fait = true; r.classList.add("anime"); ["pointerdown", "keydown", "scroll", "touchstart"].forEach(function (t) { removeEventListener(t, go, true); }); }
+  ["pointerdown", "keydown", "scroll", "touchstart"].forEach(function (t) { addEventListener(t, go, { capture: true, passive: true }); });
+  addEventListener("load", function () { setTimeout(go, 6000); });
+})();
+/* § 90 (15/12/2026) : convention commune des clics GoatCounter (anonymes, sans cookie ; la navigation n'attend pas le comptage) :
+   lien-site/portail-carte-<site>  carte d'un service (les parcours « Vos projets » gardent lien-site/portail-<site>)
+   langue/portail-<langue>         sélecteur de langue          sortie/portail-<domaine>   lien vers un site qui n'est pas Clicvia
+   bouton/portail-categorie-<id>   menu des catégories          (partage/… : bouton « Partager », dans portail.js) */
+(function () {
+  "use strict";
+  function compter(chemin, titre) {
+    try { if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path: chemin, title: titre, event: true }); } catch (x) {}
+  }
+  document.addEventListener("click", function (e) {
+    var a = e.target && e.target.closest && e.target.closest("a[href]");
+    if (!a || a.closest(".parcours")) return;
+    var u; try { u = new URL(a.getAttribute("href"), location.href); } catch (x) { return; }
+    var nom = function (s) { return String(s || "").toLowerCase().replace(/[^a-z0-9.-]/g, "").slice(0, 60); };
+    if (a.classList.contains("site") && /\.clicvia\.com$/.test(u.hostname)) compter("lien-site/portail-carte-" + nom(u.hostname.split(".")[0]), "Carte " + u.hostname);
+    else if (a.hasAttribute("hreflang") && u.hostname === location.hostname) compter("langue/portail-" + nom(a.getAttribute("hreflang")), "Langue " + a.getAttribute("hreflang"));
+    else if (a.closest(".cats") && u.hash) compter("bouton/portail-categorie-" + nom(u.hash.slice(1)), "Catégorie " + u.hash.slice(1));
+    else if (/^https?:$/.test(u.protocol) && !/(^|\.)clicvia\.com$/.test(u.hostname) && u.hostname !== location.hostname) compter("sortie/portail-" + nom(u.hostname.replace(/^www\./, "")), "Lien sortant " + u.hostname);
+  }, true);
+})();

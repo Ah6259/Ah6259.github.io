@@ -1,0 +1,7 @@
+Polices hébergées sur le site (15/12/2026, règle commune § 89 : pas de Google Fonts, chargement plus rapide, aucune adresse tierce).
+Fichiers woff2 « variables » (toutes les graisses dans un seul fichier), découpés par alphabet comme chez Google Fonts :
+  figtree-latin.woff2, figtree-latin-ext.woff2         Figtree (graisses utilisées 400 à 800)       licence : OFL-figtree.txt
+  noto-kufi-arabic-arabic.woff2, noto-kufi-arabic-latin.woff2   Noto Kufi Arabic (graisses 500 et 700)   licence : OFL-noto-kufi-arabic.txt
+Licence SIL Open Font License 1.1 : usage, copie et hébergement libres, y compris sur un site ; le texte de la licence doit
+accompagner les fichiers (c'est le rôle des fichiers OFL-*.txt) ; les polices ne peuvent pas être vendues seules.
+Source : Google Fonts (fonts.google.com), téléchargées par outils communs/polices-locales/ (dépôt projets-ahmed).

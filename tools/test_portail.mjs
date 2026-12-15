@@ -196,5 +196,33 @@ for (const [fr, ar, en] of [["confidentialite/index.html", "ar/confidentialite/i
   check(`LANGUES.LIENS video/ : titre ${tv.length} <= 60 et description ${dv.length} entre 40 et 155, sans « … »`, tv.length <= 60 && dv.length >= 40 && dv.length <= 155 && !/…/.test(tv + dv));
   check("LANGUES.LIENS : plan du site avec xmlns:xhtml", plan.includes('xmlns:xhtml="http://www.w3.org/1999/xhtml"'));
 }
+// § 89 (15/12/2026, Lighthouse) : polices hébergées sur le site, fichiers locaux tous présents et versionnés, rien d'animé au chargement
+{
+  const PAGES89 = ["index.html", "ar/index.html", "en/index.html", "a-propos/index.html", "ar/a-propos/index.html", "en/a-propos/index.html",
+    "confidentialite/index.html", "conditions/index.html", "video/index.html", "404.html"].filter(f => existsSync(join(root, f)));
+  const manquants = [], sansV = [], google = [];
+  for (const f of PAGES89) {
+    const h = lire(f);
+    if (/fonts\.(googleapis|gstatic)\.com/.test(h)) google.push(f);
+    for (const m of h.matchAll(/(?:src|href|poster)="(\/(?:assets|og-image)[^"#]*)"|url\((\/assets\/[^)]+)\)/g)) {
+      const u = (m[1] || m[2]), chemin = u.split("?")[0];
+      if (!existsSync(join(root, chemin))) manquants.push(f + " -> " + chemin);
+      else if (f !== "404.html" && chemin.startsWith("/assets/") && !/\?v=[0-9a-f]{10}$/.test(u)) sansV.push(f + " -> " + u);
+    }
+  }
+  check("§ 89 : aucune page ne charge Google Fonts (polices dans assets/polices/)" + (google.length ? " : " + google.join(", ") : ""), !google.length);
+  check("§ 89 : aucune image / police / script local manquant (404)" + (manquants.length ? " : " + manquants.slice(0, 5).join(" | ") : ""), !manquants.length);
+  check("§ 89 : chaque fichier local de /assets/ a ?v=<empreinte> (cache long possible)" + (sansV.length ? " : " + sansV.slice(0, 5).join(" | ") : ""), !sansV.length);
+  const fr = lire("index.html"), csp = (fr.match(/Content-Security-Policy" content="([^"]*)"/) || [])[1] || "";
+  check("§ 89 : CSP sans Google Fonts, polices du site permises (font-src 'self')", /font-src 'self'/.test(csp) && !/googleapis|gstatic/.test(csp));
+  check("§ 89 : licence OFL des polices présente", ["OFL-figtree.txt", "OFL-noto-kufi-arabic.txt"].every(x => existsSync(join(root, "assets/polices", x))));
+  const css = (fr.match(/<style>([\s\S]*?)<\/style>/) || [])[1] || "";
+  const animes = [...css.matchAll(/([^{}]+)\{[^{}]*animation:[^;}]*infinite/g)].map(m => m[1].trim()).filter(s => !/html\.anime/.test(s));
+  check("§ 89 : rien d'animé en boucle au chargement (le motif attend « html.anime », posée par accueil.js)" + (animes.length ? " : " + animes.join(", ") : ""),
+    !animes.length && lire("assets/accueil.js").includes('classList.add("anime")'));
+  const js = lire("assets/accueil.js");
+  check("§ 90 : clics comptés (cartes lien-site/portail-carte-, langue/, sortie/, bouton/portail-categorie-)",
+    ["lien-site/portail-carte-", "langue/portail-", "sortie/portail-", "bouton/portail-categorie-"].every(x => js.includes(x)));
+}
 console.log(pb ? `\n${pb} PROBLÈME(S)` : "\nTOUT PASSE");
 process.exit(pb ? 1 : 0);

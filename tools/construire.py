@@ -6,7 +6,7 @@ Usage :  python tools/construire.py        puis  node tools/test_video.mjs  et  
 Ajouter un site : une ligne dans SITES (nom et description dans les 3 langues), son icône dans assets/sites/, relancer.
 NE PAS modifier index.html, ar/ ni en/ à la main : ils sont réécrits ici."""
 from pages_legales import CONFIDENTIALITE, CONDITIONS, MAJ
-import datetime, html, io, json, os, re
+import datetime, hashlib, html, io, json, os, re
 
 ICI = os.path.dirname(os.path.abspath(__file__))
 RACINE = os.path.dirname(ICI)
@@ -357,7 +357,24 @@ def lire(p):
     return io.open(os.path.join(RACINE, p), encoding="utf-8", newline="").read()
 
 
+VERSIONS = {}
+
+
+def versionner(html):
+    """§ 89 (15/12/2026) : chaque fichier local de /assets/ reçoit ?v=<empreinte de son contenu> (comme visa : v_css / v_js). Un fichier
+    changé = une nouvelle adresse, donc le navigateur peut le garder longtemps (cache long de Cloudflare sur les adresses avec ?v=)."""
+    def v(m):
+        chemin = m.group(2)
+        if chemin not in VERSIONS:
+            f = os.path.join(RACINE, chemin.lstrip("/"))
+            VERSIONS[chemin] = hashlib.sha1(open(f, "rb").read()).hexdigest()[:10] if os.path.isfile(f) else None
+        return m.group(1) + chemin + (f"?v={VERSIONS[chemin]}" if VERSIONS[chemin] else "")
+    return re.sub(r'((?:src|href|poster)="|url\()(/assets/[^"?)#\s]+)(?:\?v=[0-9a-f]+)?', v, html)
+
+
 def ecrire(p, t):
+    if p.endswith(".html"):
+        t = versionner(t)
     os.makedirs(os.path.dirname(os.path.join(RACINE, p)) or RACINE, exist_ok=True)
     io.open(os.path.join(RACINE, p), "w", encoding="utf-8", newline="\n").write(t)
 
@@ -419,6 +436,8 @@ def tete_page(l, gabarit, titre, description, og_titre, og_description, url_de, 
         tete, n = re.subn(motif, lambda m, par=par: par, tete, count=1, flags=re.S)
         if n != 1:
             raise SystemExit(f"gabarit : motif introuvable : {motif[:60]}")
+    if l == "ar":   # § 89 : la page arabe précharge la police arabe (celle du 1er écran), pas Figtree
+        tete = tete.replace('href="/assets/polices/figtree-latin.woff2" as="font"', 'href="/assets/polices/noto-kufi-arabic-arabic.woff2" as="font"')
     return tete
 
 
