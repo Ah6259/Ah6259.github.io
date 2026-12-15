@@ -224,5 +224,15 @@ for (const [fr, ar, en] of [["confidentialite/index.html", "ar/confidentialite/i
   check("§ 90 : clics comptés (cartes lien-site/portail-carte-, langue/, sortie/, bouton/portail-categorie-)",
     ["lien-site/portail-carte-", "langue/portail-", "sortie/portail-", "bouton/portail-categorie-"].every(x => js.includes(x)));
 }
+{ // § 91 (15/12/2026) : design system commun clicvia-ds. Le portail en est la SOURCE (ses variables = les jetons du système) : elles restent alignées.
+  const css = (lire("index.html").match(/<style>([\s\S]*?)<\/style>/) || [])[1] || "", ds = existsSync(join(root, "assets/clicvia-ds/clicvia-ds.css")) ? lire("assets/clicvia-ds/clicvia-ds.css") : "";
+  const v = (t, n) => ((t.match(new RegExp(n.replace(/-/g, "\\-") + ":([^;}]+)")) || [])[1] || "").trim().toUpperCase();
+  const paires = [["--fond", "--ds-fond"], ["--surface", "--ds-surface"], ["--encre", "--ds-encre"], ["--ligne", "--ds-ligne"], ["--ligne-forte", "--ds-ligne-forte"], ["--rayon", "--ds-r-lg"], ["--large", "--ds-large"], ["--or", "--ds-or"]];
+  const ecarts = paires.filter(([a, b]) => !v(css, a) || v(css, a) !== v(ds, b)).map(([a, b]) => `${a} ${v(css, a)} ≠ ${b} ${v(ds, b)}`);
+  check("§ 91 : variables du portail = jetons de clicvia-ds (assets/clicvia-ds/, copie de projets-ahmed)" + (ecarts.length ? " : " + ecarts.join(" | ") : ""), ds && !ecarts.length);
+  const pages = ["design/index.html", "ar/design/index.html"].map(p => existsSync(join(root, p)) ? lire(p) : "");
+  check("§ 91 : page de référence clicvia.com/design/ (FR + AR), noindex, sans script, hors du plan du site", pages.every(p => /noindex/.test(p) && /clicvia-ds\.css/.test(p) && !/<script/.test(p))
+    && /dir="rtl"/.test(pages[1]) && !lire("sitemap.xml").includes("/design/"));
+}
 console.log(pb ? `\n${pb} PROBLÈME(S)` : "\nTOUT PASSE");
 process.exit(pb ? 1 : 0);

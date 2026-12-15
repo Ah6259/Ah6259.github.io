@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="fr" dir="ltr" class="ds">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clicvia — design system commun (clicvia-ds)</title>
+<meta name="robots" content="noindex, nofollow, noai, noimageai">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; script-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<link rel="preload" href="../assets/clicvia-ds/fonts/figtree-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/clicvia-ds/clicvia-ds.css">
+<link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
+<style>
+body{margin:0;background:var(--ds-fond);color:var(--ds-encre);line-height:var(--ds-interligne)}
+main{max-width:var(--ds-moyen);margin-inline:auto;padding:var(--ds-6) var(--ds-4);display:grid;gap:var(--ds-6)}
+h1{font-size:var(--ds-t-2xl);line-height:var(--ds-interligne-titre);margin:0;letter-spacing:-.02em}
+h2{font-size:var(--ds-t-lg);margin:0 0 var(--ds-3)}
+section{display:grid;gap:var(--ds-3)}
+.grille{display:grid;gap:var(--ds-3);grid-template-columns:repeat(auto-fill,minmax(170px,1fr))}
+.ech{height:64px;border-radius:var(--ds-r);border:1px solid var(--ds-ligne);display:flex;align-items:flex-end;padding:6px 8px}
+.ech span{background:var(--ds-surface);color:var(--ds-encre);font-size:var(--ds-t-xs);padding:1px 6px;border-radius:6px}
+.rang{display:flex;flex-wrap:wrap;gap:var(--ds-3);align-items:center}
+code{font-size:.85em;color:var(--ds-doux)}
+</style>
+</head>
+<body>
+<header class="ds-entete"><div class="ds-entete-in">
+  <a class="ds-logo" href="../"><img src="../assets/logo.svg" alt="" width="36" height="36"><strong>Clicvia</strong></a>
+  <nav class="ds-langues" aria-label="Langue"><a href="../design/" lang="fr" aria-current="page">Français</a><a href="../ar/design/" lang="ar">العربية</a></nav>
+</div></header>
+<main>
+<section><h1>Design system commun de Clicvia</h1><p style="margin:0;max-width:var(--ds-lecture);color:var(--ds-doux)">Tous les sites Clicvia partagent la même forme : police, tailles, espaces, arrondis, ombres, boutons, cartes, champs, en-tête, pied de page et sélecteur de langue. Chaque site garde sa couleur d'identité (--p).</p><p style="margin:0"><span class="ds-badge ds-badge--neutre">clicvia-ds 2026-12-15a</span></p></section>
+<section><h2>Couleurs</h2><p style="margin:0"><strong>Couleur d'identité : une par site</strong></p><div class="grille"><div class="ds-carte ds-teinte" style="--p:#1F5FA8;padding:12px"><span class="ds-badge">Immobilier</span> <span class="ds-btn" style="min-height:36px;padding:6px 12px;margin-block-start:8px">Action principale</span></div><div class="ds-carte ds-teinte" style="--p:#0E6B5C;padding:12px"><span class="ds-badge">Mes comptes</span> <span class="ds-btn" style="min-height:36px;padding:6px 12px;margin-block-start:8px">Action principale</span></div><div class="ds-carte ds-teinte" style="--p:#8C2B3A;padding:12px"><span class="ds-badge">Documents</span> <span class="ds-btn" style="min-height:36px;padding:6px 12px;margin-block-start:8px">Action principale</span></div><div class="ds-carte ds-teinte" style="--p:#A84E0A;padding:12px"><span class="ds-badge">Code de la route</span> <span class="ds-btn" style="min-height:36px;padding:6px 12px;margin-block-start:8px">Action principale</span></div><div class="ds-carte ds-teinte" style="--p:#5B21B6;padding:12px"><span class="ds-badge">Tendances</span> <span class="ds-btn" style="min-height:36px;padding:6px 12px;margin-block-start:8px">Action principale</span></div></div>
+<p style="margin:0"><strong>Neutres et états communs</strong></p><div class="grille"><div class="ech" style="background:var(--ds-fond)"><span>fond</span></div><div class="ech" style="background:var(--ds-surface)"><span>surface</span></div><div class="ech" style="background:var(--ds-surface-2)"><span>surface-2</span></div><div class="ech" style="background:var(--ds-ligne)"><span>ligne</span></div><div class="ech" style="background:var(--ds-doux)"><span>doux</span></div><div class="ech" style="background:var(--ds-encre)"><span>encre</span></div><div class="ech" style="background:var(--ds-or)"><span>or</span></div><div class="ech" style="background:var(--ds-ok)"><span>ok</span></div><div class="ech" style="background:var(--ds-erreur)"><span>erreur</span></div><div class="ech" style="background:var(--ds-attention)"><span>attention</span></div><div class="ech" style="background:var(--ds-info)"><span>info</span></div></div></section>
+<section><h2>Typographie</h2><div class="ds-carte"><p style="font-size:var(--ds-t-xs);margin:4px 0"><code>xs</code> Clicvia — كليكفيا</p><p style="font-size:var(--ds-t-sm);margin:4px 0"><code>sm</code> Clicvia — كليكفيا</p><p style="font-size:var(--ds-t-base);margin:4px 0"><code>base</code> Clicvia — كليكفيا</p><p style="font-size:var(--ds-t-md);margin:4px 0"><code>md</code> Clicvia — كليكفيا</p><p style="font-size:var(--ds-t-lg);margin:4px 0"><code>lg</code> Clicvia — كليكفيا</p><p style="font-size:var(--ds-t-xl);margin:4px 0"><code>xl</code> Clicvia — كليكفيا</p><p style="font-size:var(--ds-t-2xl);margin:4px 0"><code>2xl</code> Clicvia — كليكفيا</p></div></section>
+<section><h2>Espaces (base 4 / 8) et arrondis</h2><div class="ds-carte" style="display:grid;gap:6px"><div style="display:flex;align-items:center;gap:8px"><code>1</code><span style="display:inline-block;height:12px;width:var(--ds-1);background:var(--ds-p)"></span></div><div style="display:flex;align-items:center;gap:8px"><code>2</code><span style="display:inline-block;height:12px;width:var(--ds-2);background:var(--ds-p)"></span></div><div style="display:flex;align-items:center;gap:8px"><code>3</code><span style="display:inline-block;height:12px;width:var(--ds-3);background:var(--ds-p)"></span></div><div style="display:flex;align-items:center;gap:8px"><code>4</code><span style="display:inline-block;height:12px;width:var(--ds-4);background:var(--ds-p)"></span></div><div style="display:flex;align-items:center;gap:8px"><code>6</code><span style="display:inline-block;height:12px;width:var(--ds-6);background:var(--ds-p)"></span></div><div style="display:flex;align-items:center;gap:8px"><code>8</code><span style="display:inline-block;height:12px;width:var(--ds-8);background:var(--ds-p)"></span></div><div style="display:flex;align-items:center;gap:8px"><code>12</code><span style="display:inline-block;height:12px;width:var(--ds-12);background:var(--ds-p)"></span></div></div><div class="grille"><div class="ds-carte" style="border-radius:var(--ds-r-sm);padding:12px;text-align:center"><code>r-sm</code></div><div class="ds-carte" style="border-radius:var(--ds-r);padding:12px;text-align:center"><code>r</code></div><div class="ds-carte" style="border-radius:var(--ds-r-lg);padding:12px;text-align:center"><code>r-lg</code></div><div class="ds-carte" style="border-radius:var(--ds-r-rond);padding:12px;text-align:center"><code>r-rond</code></div></div></section>
+<section><h2>Boutons</h2><div class="rang"><a class="ds-btn" href="#">Action principale <svg class="ds-ic ds-ic--sens" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a><a class="ds-btn ds-btn--2" href="#"><svg class="ds-ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg> Secondaire</a><a class="ds-btn ds-btn--lien" href="#">Lien</a></div></section>
+<section><h2>Carte</h2><div class="grille"><a class="ds-carte" href="#"><strong>Prix des eaux minérales</strong><p style="margin:4px 0 0;color:var(--ds-doux)">Comparez les prix de 40 marques dans 6 magasins.</p></a><a class="ds-carte" href="#" style="--p:#0E6B5C"><strong>Prix des eaux minérales</strong><p style="margin:4px 0 0;color:var(--ds-doux)">Comparez les prix de 40 marques dans 6 magasins.</p></a></div></section>
+<section><h2>Champs</h2><div class="grille" style="grid-template-columns:repeat(auto-fill,minmax(260px,1fr))">
+<div class="ds-champ"><label for="c1">Votre ville</label><input class="ds-entree" id="c1" placeholder="Ex. Sousse"><span class="ds-aide">Nous n'envoyons jamais votre adresse.</span></div>
+<div class="ds-champ"><label for="c2">E-mail</label><input class="ds-entree" id="c2" type="email" value="ahmed@" aria-invalid="true" aria-describedby="e2"><span class="ds-aide ds-aide--erreur" id="e2">Adresse e-mail incomplète.</span></div></div></section>
+<section><h2>Badges</h2><div class="rang"><span class="ds-badge">12 fiches</span><span class="ds-badge ds-badge--ok">Ouvert</span><span class="ds-badge ds-badge--erreur">Fermé</span><span class="ds-badge ds-badge--attention">Dernier jour</span><span class="ds-badge ds-badge--neutre">12 fiches</span></div></section>
+<section><h2>Fil d'Ariane</h2><nav class="ds-ariane" aria-label="Fil d'Ariane"><ol><li><a href="#">Accueil</a></li><li><a href="#">Région</a></li><li aria-current="page">Sousse</li></ol></nav></section>
+<section><h2>Messages</h2><div class="grille" style="grid-template-columns:repeat(auto-fill,minmax(260px,1fr))">
+<div class="ds-message"><svg class="ds-ic" viewBox="0 0 24 24" aria-hidden="true"><polyline points="22 12 16 12 14 15 10 15 8 12 2 12"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/></svg><strong>Aucun résultat</strong><span>Essayez un autre mot ou retirez un filtre.</span></div>
+<div class="ds-message ds-message--erreur" role="alert"><svg class="ds-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg><strong>Page introuvable</strong><span>Le lien est peut-être ancien. Revenez à l'accueil.</span></div></div></section>
+<section><h2>En-tête et langues</h2><div class="ds-carte ds-teinte" style="padding:0;overflow:hidden;--p:#0E6B5C"><div class="ds-entete" style="position:static"><div class="ds-entete-in"><span class="ds-logo"><img src="../assets/logo.svg" alt="" width="36" height="36"><strong>Mon site</strong></span><nav class="ds-langues" aria-label="Langue"><a href="#" aria-current="page">Fr</a><a href="#" lang="ar">ع</a></nav></div></div></div></section>
+<p style="margin:0;color:var(--ds-doux)">Règle § 91 : un seul design system commun (clicvia-ds), copié dans chaque site ; couleur d'identité propre à chaque site.</p>
+</main>
+<footer class="ds-pied"><div class="ds-pied-in">
+  <a class="ds-signature" href="../">Clicvia</a>
+  <nav aria-label="Pied de page commun"><a href="../">Tous nos services</a><a href="../confidentialite/">Confidentialité</a><a href="../conditions/">Conditions d'utilisation</a></nav>
+</div></footer>
+</body>
+</html>
