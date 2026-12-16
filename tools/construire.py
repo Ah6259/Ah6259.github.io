@@ -160,7 +160,7 @@ SITES = [
      {"fr": "Annonces de véhicules avec avis de prix, prix du marché et du neuf, pièces et garages ; vos échéances et rappels.",
       "ar": "إعلانات المركبات مع رأي في السعر، أسعار السوق والجديد، قطع الغيار والورشات؛ مواعيدك وتذكيراتك.",
       "en": "Vehicle listings with a price opinion, market and new-car prices, parts and garages; your deadlines and reminders."}),
-    ("papiers", "documents", "documents-tunisie", FR_AR,
+    ("papiers", "documents", "documents-tunisie", {"ar": "racine"},   # 16/12/2026 (§ 73) : arabe à la racine, français sous fr/
      {"fr": "Documents Tunisie", "ar": "وثائق تونس", "en": "Documents Tunisia"},
      {"fr": "Modèles prêts à remplir en PDF (français et arabe) et les étapes expliquées.", "ar": "نماذج جاهزة للتعمير بصيغة PDF (بالعربية والفرنسية) مع شرح المراحل.",
       "en": "Ready-to-fill PDF templates (French and Arabic) with the steps explained."}),
@@ -343,6 +343,8 @@ def raccourcis(sous, l):
 def adresse(sous, regle, l):
     u = f"https://{sous}.clicvia.com/"
     r = regle.get(l)
+    if regle.get("ar") == "racine":     # Documents : l'arabe est à la racine, le français (et l'anglais) sous fr/ (§ 73, même langue que la page)
+        return u if l == "ar" else u + "fr/"
     return u if l == "fr" or not r else (u + l + "/" if r == "dossier" else u + "?lang=" + l)
 
 

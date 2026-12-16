@@ -17,8 +17,11 @@ for (const [l, f] of Object.entries(PAGES)) {
   check(`${f} : les 3 langues proposées à Google (hreflang) et x-default = français`,
     Object.keys(PAGES).every(x => h.includes(`hreflang="${x}" href="${adresse(x)}"`)) && h.includes(`hreflang="x-default" href="${BASE}"`));
   check(`${f} : mêmes ${nFr} sites, tous en https://<site>.clicvia.com/, bouton de langue et bouton Partager`,
-    liens(h).length === nFr && liens(h).every(u => /^https:\/\/[a-z-]+\.clicvia\.com\/(\?lang=(ar|en)|(ar|en)\/)?$/.test(u))
+    liens(h).length === nFr && liens(h).every(u => /^https:\/\/[a-z-]+\.clicvia\.com\/(\?lang=(ar|en)|(ar|en|fr)\/)?$/.test(u))
     && h.includes('class="langues"') && h.includes("data-partager-video") && h.includes("/assets/langue.js") && h.includes("/assets/portail.js"));
+  // § 73 (16/12/2026, robot liens-sites) : un lien vers un autre de nos sites = même langue que la page ; Documents : arabe à la racine, français sous fr/
+  check(`${f} : liens vers Documents dans la langue de la page (${l === "ar" ? "racine" : "fr/"})`,
+    [...h.matchAll(/href="(https:\/\/documents\.clicvia\.com\/[^"]*)"/g)].every(m => l === "ar" ? !m[1].includes("/fr/") : m[1].startsWith("https://documents.clicvia.com/fr/")));
   check(`${f} : image d'aperçu de partage (JPEG, type et dimensions), données structurées lisibles`,
     h.includes('og:image" content="https://clicvia.com/og-image-v2.jpg"') && h.includes('og:image:type" content="image/jpeg"')
     && JSON.parse(h.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1])["@graph"][2].numberOfItems === nFr);
