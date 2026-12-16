@@ -58,7 +58,7 @@ for (const s of [...SITES, ...NOUVEAUX]) {
   if (sm.s !== 200 || !locs.length || locs.some(l => !l.startsWith(base + "/"))) pb.push("plan du site absent ou avec des adresses étrangères");
   if (/https:\/\/ah6259\.github\.io\/[a-z]/i.test(p.t + js)) pb.push("lien vers l'ancienne adresse github.io");
   // monagent : AUCUN lien visible vers Clicvia, décision d'Ahmed du 02/11/2026 (le portail, lui, mène bien au site)
-  if (s && !SANS_LIEN_PORTAIL.includes(s) && !(p.t + js).includes('href="https://clicvia.com/"')) pb.push("pas de lien vers le portail");
+  if (s && !SANS_LIEN_PORTAIL.includes(s) && !/href="(?:https:\/\/clicvia\.com\/(?:ar\/)?"|https:\/\/clicvia\.com\/\$\{html\.lang|\$\{T\("https:\/\/clicvia\.com\/",)/.test(p.t + js)) pb.push("pas de lien vers le portail");  // § 73.7 (16/12/2026) : T("…clicvia.com/", "…/ar/") du pied de page = lien vers le portail
   if (!/application\/ld\+json/.test(p.t)) pb.push("pas de données structurées (JSON-LD)");
   // § 89 : polices Google interdites ; aucune image / feuille de style / script / police LOCAL de l'accueil en 404 (icône Visa du portail, 15/12/2026)
   if (/fonts\.(googleapis|gstatic)\.com/.test(p.t)) { if (POLICES_A_CONVERTIR.includes(s)) aConvertir.push(hote); else pb.push("Google Fonts chargé (§ 89 : polices à héberger sur le site)"); }
