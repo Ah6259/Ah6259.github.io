@@ -1,5 +1,13 @@
 [
 {
+"g": "sousse",
+"date": "2026-12-16",
+"ig": "https://www.instagram.com/reel/DhBIPsXgkBq/",
+"fb": "https://www.facebook.com/reel/1410548807630950",
+"style": 97,
+"format": "classement"
+},
+{
 "g": "tunis",
 "date": "2026-12-16",
 "ig": "https://www.instagram.com/reel/DhADmuusCWG/",
@@ -470,13 +478,5 @@
 "fb": "https://www.facebook.com/reel/2677596939377714",
 "style": 33,
 "format": "fiches"
-},
-{
-"g": "mahdia",
-"date": "2026-11-14",
-"ig": "https://www.instagram.com/reel/DfuZ-02ibpP/",
-"fb": "https://www.facebook.com/reel/976441955545370",
-"style": 32,
-"format": "photo"
 }
 ]
