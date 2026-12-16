@@ -30,9 +30,10 @@ TEXTES = {
         "ar": "إعلانات عقارية (مساكن، مكاتب، مصانع، أراضٍ) في الولايات الـ24، أسعار المياه المعدنية، حاسبات (الأجر، الضريبة، القرض)، طلبات العروض والمناظرات العمومية، مجلة الطرقات، وثائق جاهزة للتعمير — بالعربية والفرنسية.",
         "en": "Property listings (homes, offices, factories, land) in all 24 governorates, mineral water prices, calculators (salary, tax, loan), public tenders and competitions, the highway code, ready-to-fill documents — most sites in French and Arabic."},
     "h1": {"fr": "Des services gratuits pour la Tunisie", "ar": "خدمات مجانية لتونس", "en": "Free services for Tunisia"},
-    "intro": {"fr": "Comparer, calculer, trouver, remplir : des outils simples, en français et en arabe, mis à jour automatiquement.",
-              "ar": "قارن، احسب، ابحث، عمِّر: أدوات بسيطة، بالعربية والفرنسية، تُحيَّن آليًا.",
-              "en": "Compare, calculate, find, fill in: simple tools, updated automatically. Most sites are in French and Arabic; the language of each one is shown on its card."},
+    # 16/12/2026 (TITRES.COURTS, § 93) : phrase sous le titre raccourcie (la langue est déjà dite par le badge du haut)
+    "intro": {"fr": "Comparer, calculer, trouver, remplir : des outils simples, mis à jour automatiquement.",
+              "ar": "قارن، احسب، ابحث، عمِّر: أدوات بسيطة تُحيَّن آليًا.",
+              "en": "Compare, calculate, find, fill in: simple tools, updated automatically."},
     "partager": {"fr": "Partager", "ar": "شارك", "en": "Share"},
     "partager_aria": {"fr": "Partager ces sites", "ar": "شارك هذه المواقع", "en": "Share these websites"},
     "facebook": {"fr": "Suivez Clicvia sur Facebook", "ar": "تابعوا Clicvia على فيسبوك", "en": "Follow Clicvia on Facebook"},
