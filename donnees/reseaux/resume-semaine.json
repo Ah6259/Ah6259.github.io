@@ -1,53 +1,14 @@
 {
-"maj": "2026-12-14",
+"maj": "2026-12-17",
 "semaine": [
-"2026-12-07",
-"2026-12-13"
+"2026-12-10",
+"2026-12-16"
 ],
 "sites": {
-"voiture": {
-"facebook": {
-"publications": 5,
-"vues": 6,
-"mediane": 1,
-"par_format": {
-"photo-ville": {
-"publications": 2,
-"mediane": 1
-},
-"plaque": {
-"publications": 3,
-"mediane": 1
-}
-},
-"par_musique": {
-"inc-digital-lemonade": {
-"publications": 1,
-"mediane": 2
-},
-"inc-glitter-blast": {
-"publications": 1,
-"mediane": 1
-},
-"inc-island-meet-and-greet": {
-"publications": 1,
-"mediane": 0
-},
-"inc-motivator": {
-"publications": 1,
-"mediane": 2
-},
-"inc-neon-laser-horizon": {
-"publications": 1,
-"mediane": 1
-}
-}
-}
-},
 "clicvia": {
 "facebook": {
 "publications": 22,
-"vues": 13,
+"vues": 11,
 "mediane": 0,
 "par_format": {
 "lien": {
@@ -60,20 +21,24 @@
 "immobilier": {
 "instagram": {
 "publications": 14,
-"vues": 115,
-"mediane": 7,
+"vues": 1458,
+"mediane": 10,
 "par_format": {
+"carte": {
+"publications": 1,
+"mediane": 1209
+},
 "classement": {
 "publications": 1,
-"mediane": 3
+"mediane": 128
 },
 "duel": {
-"publications": 5,
-"mediane": 8
+"publications": 4,
+"mediane": 13
 },
 "fiches": {
 "publications": 4,
-"mediane": 5
+"mediane": 8
 },
 "photo": {
 "publications": 4,
@@ -84,10 +49,6 @@
 "inc-at-launch": {
 "publications": 1,
 "mediane": 7
-},
-"inc-chill-wave": {
-"publications": 1,
-"mediane": 11
 },
 "inc-delightful-d": {
 "publications": 1,
@@ -103,54 +64,54 @@
 },
 "inc-glitter-blast": {
 "publications": 1,
-"mediane": 2
+"mediane": 11
 },
 "inc-island-meet-and-greet": {
-"publications": 1,
-"mediane": 17
+"publications": 4,
+"mediane": 13
 },
-"inc-morning": {
+"inc-late-night-radio": {
 "publications": 1,
-"mediane": 5
+"mediane": 128
 },
 "inc-motivator": {
 "publications": 1,
-"mediane": 13
+"mediane": 14
 },
 "inc-old-road": {
 "publications": 1,
 "mediane": 5
 },
 "inc-return-of-the-mummy": {
-"publications": 2,
-"mediane": 11
+"publications": 1,
+"mediane": 19
 },
 "inc-somewhere-sunny-ver-2": {
 "publications": 1,
-"mediane": 8
-},
-"inc-werq": {
-"publications": 1,
-"mediane": 3
+"mediane": 13
 }
 }
 },
 "facebook": {
 "publications": 14,
-"vues": 8,
+"vues": 5,
 "mediane": 0,
 "par_format": {
+"carte": {
+"publications": 1,
+"mediane": 0
+},
 "classement": {
 "publications": 1,
 "mediane": 0
 },
 "duel": {
-"publications": 5,
+"publications": 4,
 "mediane": 0
 },
 "fiches": {
 "publications": 4,
-"mediane": 1
+"mediane": 0
 },
 "photo": {
 "publications": 4,
@@ -161,10 +122,6 @@
 "inc-at-launch": {
 "publications": 1,
 "mediane": 0
-},
-"inc-chill-wave": {
-"publications": 1,
-"mediane": 1
 },
 "inc-delightful-d": {
 "publications": 1,
@@ -180,13 +137,13 @@
 },
 "inc-glitter-blast": {
 "publications": 1,
-"mediane": 1
-},
-"inc-island-meet-and-greet": {
-"publications": 1,
 "mediane": 0
 },
-"inc-morning": {
+"inc-island-meet-and-greet": {
+"publications": 4,
+"mediane": 0
+},
+"inc-late-night-radio": {
 "publications": 1,
 "mediane": 0
 },
@@ -199,14 +156,10 @@
 "mediane": 0
 },
 "inc-return-of-the-mummy": {
-"publications": 2,
+"publications": 1,
 "mediane": 0
 },
 "inc-somewhere-sunny-ver-2": {
-"publications": 1,
-"mediane": 2
-},
-"inc-werq": {
 "publications": 1,
 "mediane": 0
 }
@@ -214,79 +167,118 @@
 }
 },
 "monagent": {
-"instagram": {
-"publications": 7,
-"vues": 22,
-"mediane": 1,
+"facebook": {
+"publications": 5,
+"vues": 0,
+"mediane": 0,
 "par_format": {
 "bulle-photo": {
+"publications": 2,
+"mediane": 0
+},
+"carte-epingle": {
 "publications": 1,
-"mediane": 10
+"mediane": 0
+},
+"ecran-partage": {
+"publications": 2,
+"mediane": 0
+}
+},
+"par_musique": {
+"inc-bossabossa": {
+"publications": 1,
+"mediane": 0
+},
+"inc-life-of-riley": {
+"publications": 1,
+"mediane": 0
+},
+"inc-neon-laser-horizon": {
+"publications": 3,
+"mediane": 0
+}
+}
+},
+"instagram": {
+"publications": 7,
+"vues": 29,
+"mediane": 3,
+"par_format": {
+"bulle-photo": {
+"publications": 2,
+"mediane": 3
 },
 "carte-epingle": {
 "publications": 1,
 "mediane": 1
 },
 "conversation": {
-"publications": 3,
+"publications": 2,
 "mediane": 0
 },
 "ecran-partage": {
 "publications": 2,
-"mediane": 5
+"mediane": 10
 }
 },
 "par_musique": {
-"inc-almost-bliss": {
-"publications": 1,
-"mediane": 10
-},
 "inc-bossabossa": {
 "publications": 1,
 "mediane": 1
 },
-"inc-desert-city": {
+"inc-life-of-riley": {
 "publications": 1,
-"mediane": 8
+"mediane": 4
 },
 "inc-neon-laser-horizon": {
-"publications": 1,
+"publications": 3,
 "mediane": 3
 }
 }
+}
 },
+"voiture": {
 "facebook": {
-"publications": 4,
-"vues": 0,
+"publications": 6,
+"vues": 5,
 "mediane": 0,
 "par_format": {
-"bulle-photo": {
+"carte-repere": {
 "publications": 1,
 "mediane": 0
 },
-"carte-epingle": {
-"publications": 1,
+"photo-ville": {
+"publications": 3,
 "mediane": 0
 },
-"ecran-partage": {
+"plaque": {
 "publications": 2,
-"mediane": 0
+"mediane": 1
 }
 },
 "par_musique": {
-"inc-almost-bliss": {
+"inc-digital-lemonade": {
+"publications": 1,
+"mediane": 2
+},
+"inc-happy-bee": {
 "publications": 1,
 "mediane": 0
 },
-"inc-bossabossa": {
+"inc-island-meet-and-greet": {
 "publications": 1,
 "mediane": 0
 },
-"inc-desert-city": {
+"inc-motivator": {
 "publications": 1,
-"mediane": 0
+"mediane": 2
 },
 "inc-neon-laser-horizon": {
+"publications": 1,
+"mediane": 1
+},
+"inc-voxel-revolution": {
 "publications": 1,
 "mediane": 0
 }
