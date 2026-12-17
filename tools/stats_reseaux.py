@@ -2,7 +2,7 @@
 une publication chaque jour ? »). Ne publie RIEN. Lit, pour la page Facebook Clicvia + @immobilier.clicvia et pour la page / le compte de
 Mon agent : vues et interactions des publications des 30 derniers jours (Reels Instagram, Reels et publications Facebook) et les clics sur
 le lien de la bio Instagram. N'affiche QUE des totaux et des moyennes (journal d'un dépôt public : ni texte de publication, ni jeton).
-Robot : .github/workflows/stats-reseaux.yml (chaque lundi depuis le 29/11/2026, et à la main) ; avec --enregistrer : vues par publication
+Robot : .github/workflows/stats-reseaux.yml (chaque jour depuis le 17/12/2026 — avant : chaque lundi —, et à la main) ; avec --enregistrer : vues par publication
 (donnees/reseaux/vues.json + resume-semaine.json, voir plus bas). Secrets : FB_PAGE_ID, FB_PAGE_TOKEN, MONAGENT_FB_PAGE_ID,
 MONAGENT_FB_PAGE_TOKEN, MONAGENT_IG_USER_ID, VOITURE_FB_PAGE_ID, VOITURE_FB_PAGE_TOKEN, VOITURE_IG_USER_ID."""
 import datetime as dt

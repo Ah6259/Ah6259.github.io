@@ -64,7 +64,7 @@ try {
   for (let i = 0; i < 6; i++) posts.push({ site: "immobilier", reseau: "instagram", format: "fiches", vues: 10 + i, date: "2026-11-2" + i });
   writeFileSync(join(tmp, "vues.json"), JSON.stringify({ posts }));
   const opts = ["carte", "classement", "photo", "duel", "fiches"], w = P.poids(P.lireVues(tmp), "immobilier", "format", opts, { aujourdhui: "2026-11-30" });
-  check("poids : le format le plus vu pèse plus (au plus 2), le moins vu moins (borné à 0,5), un format sans chiffres = 1", w.carte > 1.5 && w.carte <= 2 && w.fiches === 0.5 && w.duel === 1);
+  check("poids : le format le plus vu pèse plus (au plus 5), le moins vu moins (borné à 0,5), un format sans chiffres = 1", w.carte > 1.5 && w.carte <= 5 && w.fiches === 0.5 && w.duel === 1);
   const tir = Array.from({ length: 400 }, (_, n) => P.choisir(opts, w, n, []));
   const compte = o => tir.filter(x => x === o).length;
   check("choix : le format le plus vu sort plus souvent, mais TOUS les formats sortent encore (variété § 49, jamais un seul)",

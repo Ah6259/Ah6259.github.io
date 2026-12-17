@@ -47,6 +47,11 @@ W, H, FPS, FONDU = 1080, 1920, 30, 0.5
 # grands et petits gouvernorats mélangés : les deux vidéos d'un même jour parlent de régions différentes
 ORDRE = ["tunis", "sousse", "ariana", "sfax", "nabeul", "monastir", "ben-arous", "bizerte", "mahdia", "manouba", "medenine", "kairouan",
          "gabes", "zaghouan", "beja", "gafsa", "jendouba", "le-kef", "siliana", "kasserine", "sidi-bouzid", "tozeur", "kebili", "tataouine"]
+# 17/12/2026 (Ahmed : le Reel « Tunis : le prix du m², quartier par quartier » du 16/12 a fait plus de 1 000 vues et des abonnés) :
+# les GRANDES villes reviennent deux fois plus souvent (deux passages par tour de 31 vidéos, au moins 5 vidéos d'écart), les autres
+# une fois par tour (jamais dans les 11 dernières vidéos) ; leurs nombreux quartiers permettent la carte et le classement, les formes les plus vues.
+GRANDES = ["tunis", "sousse", "ariana", "sfax", "nabeul", "monastir", "ben-arous"]
+TOUR = ORDRE[:12] + GRANDES + ORDRE[12:]
 DEPART = dt.date(2026, 10, 29)
 
 # couleurs : fond 1, fond 2, accent, texte, fond des cartes (11 palettes : 24 % 11 = 2, un gouvernorat change de couleurs à chaque tour)
@@ -775,10 +780,24 @@ def style_libre(n, histo):
     return n
 
 
+def ville_du_jour(n, histo, freres_du_jour=()):
+    """gouvernorat de la vidéo : tour TOUR ; une grande ville jamais dans les 5 dernières vidéos, une autre jamais dans les 11 dernières ;
+    29/11/2026 (§ 59.5) : jamais celui qu'un site de la même famille (Mon agent) a publié aujourd'hui"""
+    vus = [x["g"] for x in histo]
+    for k in range(len(TOUR)):
+        g = TOUR[(n + k) % len(TOUR)]
+        if g not in freres_du_jour and g not in vus[:5 if g in GRANDES else 11]:
+            return g
+    return TOUR[n % len(TOUR)]
+
+
+# 17/12/2026 : la carte et le classement font 5 à 7 fois plus de vues que les autres formes (médianes Instagram 91 et 74 contre 10 à 17) :
+# le poids d'une forme suit ses vues jusqu'à 5 fois la médiane (au lieu de 2), et une forme n'est plus interdite que dans la vidéo qui suit
+# (variété § 49 gardée : jamais deux fois de suite la même forme)
 def ordre_formats(n, g, c, histo):
     """formats à essayer dans l'ordre : d'abord le choix du jour (pondéré par les VUES de la semaine, jamais un des 2 derniers formats :
     variété § 49), puis les autres possibles ; un format refusé par la porte (§ 59.7) laisse la place au suivant"""
-    ok, recents = formats_possibles(g, c), [x.get("format") for x in histo[:2]]
+    ok, recents = formats_possibles(g, c), [x.get("format") for x in histo[:1]]
     if os.environ.get("FORMAT"):
         return [os.environ["FORMAT"]]
     try:
@@ -842,14 +861,8 @@ def main():
         print(f"vidéo du créneau {cren} déjà publiée aujourd'hui (mémoire commune) : rien à faire"); return
     n = creneau()
     histo = lire_histo()
-    g = os.environ.get("GOUV") or ORDRE[n % len(ORDRE)]
-    if not os.environ.get("GOUV"):                 # jamais un gouvernorat vu dans les 11 dernières vidéos (tour de 12 jours)
-        # 29/11/2026 (§ 59.5) : ni celui qu'un site de la même famille (Mon agent) a publié aujourd'hui
-        vus = [x["g"] for x in histo[:11]] + [e["lieu"] for e in porte.freres("immobilier", memoire) if e.get("date") == aujourdhui and e.get("lieu")]
-        k = 0
-        while ORDRE[(n + k) % len(ORDRE)] in vus and k < len(ORDRE):
-            k += 1
-        g = ORDRE[(n + k) % len(ORDRE)]
+    g = os.environ.get("GOUV") or ville_du_jour(n, histo, [e["lieu"] for e in porte.freres("immobilier", memoire)
+                                                         if e.get("date") == aujourdhui and e.get("lieu")])
     n = style_libre(n, histo)
     lieux = objet_js(lire(f"{SITE}/donnees/lieux.js"))
     if g not in lieux["g"]:

@@ -158,7 +158,7 @@ export const recents = (memoire, site, n = 10) => memoire.filter(e => e.site ===
 // vues.json (écrit chaque semaine par stats_reseaux.py) : { maj, posts: [{ robot, site, date, creneau, format, mise, lieu, reseau, vues }] }
 export function lireVues(dossier) { try { return JSON.parse(readFileSync(join(dossier, "vues.json"), "utf8")); } catch (e) { return { posts: [] }; } }
 const mediane = l => { const s = [...l].sort((a, b) => a - b); return s.length ? (s.length % 2 ? s[(s.length - 1) / 2] : (s[s.length / 2 - 1] + s[s.length / 2]) / 2) : null; };
-export function poids(vues, site, champ, options, { jours: recul = 60, aujourdhui = new Date().toISOString().slice(0, 10), min = 0.5, max = 2, minPosts = 2 } = {}) {
+export function poids(vues, site, champ, options, { jours: recul = 60, aujourdhui = new Date().toISOString().slice(0, 10), min = 0.5, max = 5, minPosts = 2 } = {}) {
   const P = (vues.posts || []).filter(p => p.site === site && typeof p.vues === "number" && p[champ] != null && Math.abs(jours(aujourdhui, p.date)) <= recul);
   const reseau = P.some(p => p.reseau === "instagram") ? "instagram" : "facebook";        // Instagram d'abord (les Reels y sont proposés aux inconnus)
   const Q = P.filter(p => p.reseau === reseau), tous = mediane(Q.map(p => p.vues));
@@ -169,6 +169,8 @@ export function poids(vues, site, champ, options, { jours: recul = 60, aujourdhu
   }
   return w;
 }
+// 17/12/2026 : plafond 2 -> 5 (le Reel Immobilier « carte » du 16/12 : plus de 1 000 vues ; carte et classement 5 à 7 fois plus vus que le reste) :
+// ce qui marche passe nettement plus souvent ; plancher 0,5 gardé (une forme peu vue sort encore de temps en temps, variété § 49)
 // choix pondéré, reproductible (numéro du jour n) ; `exclus` = ce que la variété § 49 interdit (veille, 2 derniers…) ; jamais un seul
 // format possible tant qu'il en reste deux : un poids est borné entre 0,5 et 2
 export function choisir(options, w, n, exclus = []) {

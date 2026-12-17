@@ -4,7 +4,7 @@
 name: stats-reseaux
 on:
   schedule:
-    - cron: "37 3 * * 1"    # chaque lundi
+    - cron: "37 3 * * *"    # chaque jour (17/12/2026 : voir vite un Reel qui marche ; dépôt public = minutes gratuites)
   workflow_dispatch:
 permissions:
   contents: write     # donnees/reseaux/vues.json + resume-semaine.json (nombres seulement)

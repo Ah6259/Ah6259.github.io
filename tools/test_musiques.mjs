@@ -54,7 +54,7 @@ const meilleure = "inc-tabuk";
 check("test : inc-tabuk est une musique de l'Immobilier", IM.includes(meilleure) && IM.slice(0, 5).includes(meilleure));
 const w = PORTE.poids(vuesBest, "immobilier", "musique", IM, { aujourdhui: "2026-12-01" });
 check("poids : la musique la plus vue a le plus fort poids (porte.poids sur le champ « musique »), une musique jamais essayée garde 1",
-  w[meilleure] === 2 && w[IM[1]] <= 1 && w[IM[20]] === 1);
+  w[meilleure] === 5 && w[IM[1]] <= 1 && w[IM[20]] === 1);
 memoire = [pub("reels", "immobilier", "2026-11-30", meilleure)];
 const suite = [];
 for (let j = 0; j < 8; j++) {

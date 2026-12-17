@@ -76,7 +76,9 @@ export function chargerDonnees(dossier = process.env.VO_DONNEES) {
   try { neuf = lire("neuf.json"); } catch (e) { console.log("prix du neuf non lus (" + e.message + ") : sans eux"); }
   if (!Array.isArray(acc.a) || !Array.isArray(acc.cols) || !acc.cols.includes("ec")) throw new Error("annonces-accueil.json illisible");
   const annonces = acc.a.map(r => Object.fromEntries(acc.cols.map((c, i) => [c, r[i]])));
-  return { maj: acc.maj, genre: acc.genre, annonces, marche, neuf };
+  let histo = null;
+  try { histo = lire("historique-modeles.json"); } catch (e) { console.log("historique des modèles non lu (" + e.message + ") : sans lui"); }
+  return { maj: acc.maj, genre: acc.genre, annonces, marche, neuf, histo };
 }
 export const ageJours = (maj, date) => Math.round((Date.parse(date + "T00:00:00Z") - Date.parse(maj + "T00:00:00Z")) / 864e5);
 
@@ -104,6 +106,49 @@ export function prixNeuf(D, marque, modele) {
 export function neufMoinsCher(D) {
   const v = (D.neuf.versions || []).filter(x => x.prix > 15000 && ["essence", "diesel"].includes(x.energie)).sort((a, b) => a.prix - b.prix);
   return v[0] || null;
+}
+// ---------------------------------------------------------------- Reels PAR MODÈLE (Ahmed, 17/12/2026 : « pour voiture, ce n'est pas très
+// intéressant par gouvernorat mais par modèle : le classement des modèles, les moins chères, les plus chères du marché tunisien… »).
+// Né du Reel Immobilier « Tunis : le prix du m², quartier par quartier » (16/12/2026, plus de 1 000 vues, nouveaux abonnés) : une LISTE
+// de vrais chiffres utiles se garde et se partage. Un thème par jour, à tour de rôle, jamais celui de la veille ; un thème sans données est sauté.
+export const THEMES = ["affaire", "classement", "prix-annees", "moins-cheres", "plus-cheres"];
+const UTILITAIRE = /\b(van|pick-?up|cargo|fourgon|utilitaire|ch[aâ]ssis|plateau|camion|bus)\b/i;
+// un prix par modèle neuf (le plus bas = prix d'entrée), voitures de tourisme seulement
+export function neufParModele(D, { thermique = false } = {}) {
+  const m = new Map();
+  for (const x of D.neuf.versions || []) {
+    if (!(x.prix > 15000) || !x.marque || !x.modele || UTILITAIRE.test(x.modele + " " + (x.version || ""))) continue;
+    if (thermique && !["essence", "diesel", "hybride"].includes(x.energie)) continue;     // pas de micro-voiture électrique en « moins chère »
+    const k = x.marque + " " + x.modele;
+    if (!m.has(k) || x.prix < m.get(k).valeur) m.set(k, { nom: k, valeur: x.prix });
+  }
+  return [...m.values()];
+}
+export const listeNeuf = (D, sens) => neufParModele(D, { thermique: sens > 0 }).sort((a, b) => sens * (a.valeur - b.valeur)).slice(0, 5);
+export const listeClassement = D => (D.marche.top || []).slice(0, 5).map(([nom, k]) => ({ nom, valeur: k }));
+// prix moyen demandé d'un modèle d'occasion, par année (historique-modeles.json du site : médiane et nombre d'annonces par semaine) ;
+// seulement les années d'au moins 3 annonces ; 5 années au plus, bien réparties de la plus ancienne à la plus récente
+export function prixParAnnee(D, modele) {
+  const par = {};
+  for (const sem of Object.values((D.histo && D.histo.semaines) || {}))
+    for (const [an, v] of Object.entries(sem[modele] || {})) if (Array.isArray(v) && v[0] > 0 && v[1] > 0) { (par[an] ||= { s: 0, k: 0 }); par[an].s += v[0] * v[1]; par[an].k += v[1]; }
+  const ans = Object.keys(par).filter(a => par[a].k >= 3 && /^(19|20)\d\d$/.test(a)).sort();
+  const pris = ans.length <= 5 ? ans : [...new Set([0, 1, 2, 3, 4].map(i => ans[Math.round(i * (ans.length - 1) / 4)]))];
+  return pris.map(a => ({ nom: a, valeur: Math.round(par[a].s / par[a].k / 100) * 100 }));
+}
+// le modèle du jour : le plus proposé qui n'a pas eu son Reel « prix par année » dans les 6 derniers
+export function choisirModelePrix(D, histo) {
+  const deja = histo.filter(x => x.theme === "prix-annees").slice(0, 6).map(x => x.modele), top = (D.marche.top || []).map(x => x[0]);
+  return top.find(m => !deja.includes(m) && prixParAnnee(D, m).length >= 4) || top.find(m => prixParAnnee(D, m).length >= 4) || null;
+}
+export function contenuTheme(t, D, histo, base) {
+  if (t === "affaire") { const a = choisirAnnonce(affaires(D), histo); return a ? { ...base, mode: "affaire", theme: t, a, D, fait: faitsDuJour(D, a, base.n)[0] || null } : null; }
+  let liste = null, modele = null;
+  if (t === "classement") liste = listeClassement(D);
+  else if (t === "moins-cheres") liste = listeNeuf(D, 1);
+  else if (t === "plus-cheres") liste = listeNeuf(D, -1);
+  else if (t === "prix-annees") { modele = choisirModelePrix(D, histo); liste = modele ? prixParAnnee(D, modele) : null; }
+  return liste && liste.length >= 4 ? { ...base, mode: "liste", theme: t, liste, modele, D } : null;
 }
 // jamais le nom d'un site d'annonces ni d'un concurrent dans ce qu'on publie (même liste que le test du site voiture + sources lues)
 export const CONCURRENTS = ["tayara", "affare", "sayarti", "sayyara", "automobile.tn", "vehicle.tn", "khadamet", "autoplus", "mediagateway", "سيارتي تونس"];
@@ -134,7 +179,17 @@ export function faitsDuJour(D, a, n) {
 
 // ---------------------------------------------------------------- textes
 const motsDe = s => PORTE.mots(s).length;
+const ANNONCES = c => L(c, "annonces", "إعلان");
 export function titre(c) {
+  if (c.mode === "liste") {
+    if (c.theme === "classement") return L(c, "Tunisie : les voitures les plus proposées", "تونس: السيارات الأكثر عرضًا للبيع");
+    if (c.theme === "moins-cheres") return L(c, "Tunisie : les voitures neuves les moins chères", "تونس: أرخص السيارات الجديدة");
+    if (c.theme === "plus-cheres") return L(c, "Tunisie : les voitures neuves les plus chères", "تونس: أغلى السيارات الجديدة");
+    const court = c.modele.split(" ").slice(1).join(" ") || c.modele;
+    const essais = c.lg === "ar" ? [`${c.modele} مستعملة في تونس: السعر حسب العام`, `${court} مستعملة في تونس: السعر حسب العام`]
+      : [`${c.modele} d'occasion en Tunisie : prix par année`, `${court} d'occasion en Tunisie : prix par année`, `Tunisie : ${court}, prix par année`];
+    return essais.find(t => motsDe(t) <= 8 && motsDe(t) >= 3) || essais[essais.length - 1];
+  }
   if (c.mode === "marche") {
     const top = (c.D.marche.top || [])[0];
     return c.lg === "ar" ? `في تونس، الأكثر عرضًا: ${top[0]}` : `En Tunisie, la plus proposée : ${top[0]}`;
@@ -160,6 +215,18 @@ export function sceneFait(c, f) {
   const v = neufMoinsCher(D);
   return [L(c, "La voiture neuve la moins chère", "أرخص سيارة جديدة"), nb(v.prix), L(c, "DT", "دينار"), `${v.marque} ${v.modele}`];
 }
+// le grand chiffre qui suit la liste (une seule information) : le n° 1, ou le prix du neuf du modèle
+export function sceneFaitListe(c) {
+  const x = c.liste[0], l = c.liste;
+  if (c.theme === "classement") return [L(c, "N° 1 cette semaine", "رقم 1 هذا الأسبوع"), nb(x.valeur), ANNONCES(c), x.nom];
+  if (c.theme === "moins-cheres") return [L(c, "La moins chère", "الأرخص"), nb(x.valeur), L(c, "DT neuve", "دينار جديدة"), x.nom];
+  if (c.theme === "plus-cheres") return [L(c, "La plus chère", "الأغلى"), nb(x.valeur), L(c, "DT neuve", "دينار جديدة"), x.nom];
+  const [marque, ...m] = c.modele.split(" "), p = prixNeuf(c.D, marque, m.join(" ")) || prixNeuf(c.D, marque + "-Benz", m.join(" "));
+  if (p) return [L(c, "Et neuve ?", "وجديدة؟"), nb(p), L(c, "DT au minimum", "دينار على الأقل"), L(c, `${c.modele} neuve, prix d'entrée`, `${c.modele} جديدة، أقل سعر`)];
+  const z = l[l.length - 1];
+  return [L(c, `La plus récente (${z.nom})`, `الأحدث (${z.nom})`), nb(z.valeur), L(c, "DT en moyenne", "دينار في المعدل"), c.modele];
+}
+const uniteListe = c => c.theme === "classement" ? ANNONCES(c) : L(c, "DT", "دينار");
 export function texteFait(c, f) {
   const [lab, big, mot, det] = sceneFait(c, f);
   if (f === "prix") return null;
@@ -172,7 +239,7 @@ export function texteFait(c, f) {
 }
 export function lien(c, source, date) {
   const base = SITE + (c.lg === "ar" ? "ar/" : "");
-  const q = c.mode === "affaire" ? "modele=" + encodeURIComponent(`${c.a.marque} ${c.a.modele}`) + "&" : "";
+  const m = c.mode === "affaire" ? `${c.a.marque} ${c.a.modele}` : c.modele, q = m ? "modele=" + encodeURIComponent(m) + "&" : "";
   return `${base}?${q}utm_source=${source}&utm_medium=reel&utm_campaign=voiture-${date}`;
 }
 export const ACCROCHES = [
@@ -198,6 +265,20 @@ export function legende(c, date, reseau) {
     autre = ar ? `${a.marque} ${a.modele} ${a.annee} à ${fr} : ${nb(a.prix)} DT, ${Math.abs(a.ec)} % sous le prix estimé par le site.`
       : `${a.marque} ${a.modele} ${a.annee} في ${arn}: ${nb(a.prix)} دينار، ${Math.abs(a.ec)} % تحت السعر المقدّر.`;
     tags = ["#Voiture", "#Occasion", "#Tunisie", "#سيارات", "#تونس", "#" + a.marque.replace(/[^\p{L}\p{N}]/gu, ""), "#" + fr.replace(/[^\p{L}]/gu, "")];
+  } else if (c.mode === "liste") {
+    const t = c.theme, u = uniteListe(c);
+    acc = t === "classement" ? L(c, "Les voitures les plus proposées à la vente en Tunisie cette semaine :", "أكثر السيارات المعروضة للبيع في تونس هذا الأسبوع:")
+      : t === "moins-cheres" ? L(c, "Les voitures neuves les moins chères en Tunisie (prix d'entrée) :", "أرخص السيارات الجديدة في تونس (أقل سعر):")
+      : t === "plus-cheres" ? L(c, "Les voitures neuves les plus chères en Tunisie (prix d'entrée) :", "أغلى السيارات الجديدة في تونس (أقل سعر):")
+      : L(c, `${c.modele} d'occasion : combien selon l'année ? Prix moyen demandé :`, `${c.modele} مستعملة: قداش حسب العام؟ معدل السوم المطلوب:`);
+    c.liste.forEach((x, i) => lignes.push(`${t === "prix-annees" ? x.nom : (i + 1) + ". " + x.nom} : ${nb(x.valeur)} ${u}`));
+    if (t === "prix-annees") { const f = sceneFaitListe(c); if (/neuve|جديدة/.test(f[0])) lignes.push(L(c, `Neuve : ${f[1]} DT au minimum`, `جديدة: ${f[1]} دينار على الأقل`)); }
+    autre = ar ? { classement: "Les voitures les plus proposées en Tunisie cette semaine.", "moins-cheres": "Les voitures neuves les moins chères en Tunisie.",
+      "plus-cheres": "Les voitures neuves les plus chères en Tunisie.", "prix-annees": `${c.modele} d'occasion : le prix année par année.` }[t]
+      : { classement: "أكثر السيارات المعروضة في تونس هذا الأسبوع.", "moins-cheres": "أرخص السيارات الجديدة في تونس.",
+      "plus-cheres": "أغلى السيارات الجديدة في تونس.", "prix-annees": `${c.modele} مستعملة: السعر عام بعام.` }[t];
+    tags = ["#Voiture", t === "prix-annees" || t === "classement" ? "#Occasion" : "#VoitureNeuve", "#Tunisie", "#سيارات", "#تونس",
+      ...(c.modele ? ["#" + c.modele.split(" ")[0].replace(/[^\p{L}\p{N}]/gu, "")] : [])];
   } else {
     acc = L(c, "Le marché de la voiture d'occasion cette semaine, en chiffres.", "سوق السيارات المستعملة هذا الأسبوع، بالأرقام.");
     for (const f of c.faits) lignes.push(texteFait(c, f));
@@ -206,7 +287,8 @@ export function legende(c, date, reseau) {
   }
   const ou = reseau === "instagram"
     ? L(c, "Toutes les annonces, avec l'avis sur le prix : voiture.clicvia.com (lien dans la bio)", "كل الإعلانات مع رأي في السوم: voiture.clicvia.com (الرابط في البيو)")
-    : (c.mode === "affaire" ? L(c, `👉 Toutes les ${c.a.marque} ${c.a.modele} à vendre, avec l'avis sur le prix : `, `👉 كل ${c.a.marque} ${c.a.modele} للبيع، مع رأي في السوم: `)
+    : (c.mode === "liste" && c.modele ? L(c, `👉 Toutes les ${c.modele} à vendre, avec l'avis sur le prix : `, `👉 كل ${c.modele} للبيع، مع رأي في السوم: `)
+      : c.mode === "affaire" ? L(c, `👉 Toutes les ${c.a.marque} ${c.a.modele} à vendre, avec l'avis sur le prix : `, `👉 كل ${c.a.marque} ${c.a.modele} للبيع، مع رأي في السوم: `)
       : L(c, "👉 Les annonces du jour, avec l'avis sur le prix : ", "👉 إعلانات اليوم مع رأي في السوم: ")) + lien(c, reseau, date);
   const prudence = c.mode === "affaire" ? L(c, "Avis indicatif, calculé sur les annonces : vérifiez toujours l'état du véhicule avant d'acheter.",
     "رأي تقريبي محسوب من الإعلانات: ثبّت ديما في حالة السيارة قبل ما تشري.") : null;
@@ -279,7 +361,7 @@ body{background:${fondC};color:${texte};font-family:"${ar ? pAr : pLat}","${ar ?
   const marque = `<div class="marque"><span class="ic">${VOITURE(accent)}</span><span>voiture.clicvia.com</span></div>`;
   const tuiles = f => f.type === "carte" ? f.tuiles.map(t => `<img class="tu" src="${t.src}" style="left:${t.x}px;top:${t.y}px" alt="">`).join("") + `<div class="pin" style="left:${f.largeur / 2}px;top:${f.hauteur / 2 + 60}px"><i></i></div>`
     : f.type === "photo" ? `<img class="ph" src="${esc(f.fichier)}" alt="">` : "";
-  const lab = esc(c.mode === "affaire" ? L(c, "Avis de prix du jour", "رأي السوم لليوم") : L(c, "Le marché de la semaine", "سوق الأسبوع"));
+  const lab = esc(etiquette(c));
   let ouv;
   if (ouverture === "plaque") ouv = `<style>.cadre{left:56px;right:56px;top:220px;height:1080px;border-radius:40px}
 .plaque{position:absolute;left:70px;right:70px;top:1180px;background:#111;color:#fff;border:10px solid #fff;outline:6px solid #111;border-radius:26px;padding:40px 44px}
@@ -292,6 +374,25 @@ body{background:${fondC};color:${texte};font-family:"${ar ? pAr : pLat}","${ar ?
 .bande{position:absolute;left:0;right:0;top:1180px;bottom:0;background:${fondC};border-top:16px solid ${accent};padding:60px 80px}</style>
 <div class="cadre">${tuiles(fond)}</div><div class="credit" style="top:60px"><span>${esc(credit)}</span></div>
 <div class="bande"><div class="lab">${lab}</div><div class="grand">${T}</div></div>`;
+  const fin = () => page(`${marque}<div class="centre" style="top:620px"><div class="grand" style="font-size:112px">${esc(L(c, "Comparez avant d'acheter", "قارن قبل ما تشري"))}</div>
+<div style="margin-top:60px"><span class="tag" style="font-size:52px;direction:ltr">voiture.clicvia.com</span></div>
+<div class="det">${esc(L(c, "annonces · avis sur le prix · prix du neuf", "إعلانات · رأي في السوم · أسعار الجديد"))}</div></div>
+<div class="credit" style="bottom:80px"><span>${esc(credit)}</span></div><div class="route"></div>`);
+  if (c.mode === "liste") {               // la LISTE (une seule information : un classement en barres, § 59.5), puis le grand chiffre phare
+    const max = Math.max(...c.liste.map(x => x.valeur)), u = uniteListe(c);
+    const lignes = c.liste.map((x, i) => `<div class="rg"><div class="rg-n">${c.theme === "prix-annees" ? "" : `<b>${i + 1}</b>`}${esc(x.nom)}</div>
+<div class="rg-b"><i style="width:${Math.max(16, Math.round(100 * x.valeur / max))}%"></i><span>${esc(nb(x.valeur))} ${esc(u)}</span></div></div>`).join("");
+    const liste = page(`<style>.rg{margin-bottom:46px}.rg-n{font-size:54px;font-weight:800;margin-bottom:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rg-n b{display:inline-block;min-width:76px;color:${accent}}.rg-b{position:relative;height:88px;background:${fond2};border-radius:18px;overflow:hidden}
+.rg-b i{position:absolute;top:0;bottom:0;${ar ? "right" : "left"}:0;background:${accent};border-radius:18px}
+.rg-b span{position:absolute;top:0;bottom:0;${ar ? "right" : "left"}:28px;display:flex;align-items:center;font-size:46px;font-weight:800;color:${surAccent};direction:ltr;
+text-shadow:0 0 12px ${accent}}</style>${marque}<div class="centre" style="top:300px"><span class="tag">${lab}</span>
+<div class="grand" style="font-size:76px;margin:40px 0 60px">${T}</div>${lignes}</div><div class="route"></div>`);
+    const [l, big, mot, det] = sceneFaitListe(c), taille = big.length > 8 ? 190 : 250;
+    const phare = page(`${marque}<div class="centre"><span class="tag">${esc(l)}</span><div class="chiffre" style="font-size:${taille}px">${esc(big)}</div>
+<div class="mot">${esc(mot)}</div><div class="det">${esc(det)}</div></div><div class="fond-auto">${VOITURE(accent)}</div><div class="route"></div>`);
+    return [[2.8, page(ouv), "ouverture"], [5.2, liste, "liste"], [2.6, phare, "phare"], [2.8, fin(), "fin"]];
+  }
   const faits = c.mode === "affaire" ? ["prix", "avis", c.fait].filter(Boolean) : c.faits;
   const ordres = [[0, 1, 2], [1, 0, 2], [0, 2, 1], [2, 0, 1], [1, 2, 0], [2, 1, 0]];
   const ordre = ordres[n % ordres.length].filter(i => i < faits.length);
@@ -300,18 +401,22 @@ body{background:${fondC};color:${texte};font-family:"${ar ? pAr : pLat}","${ar ?
     return [2.6, page(`${marque}<div class="centre"><span class="tag">${esc(l)}</span><div class="chiffre" style="font-size:${taille}px">${esc(big)}</div>
 <div class="mot">${esc(mot)}</div><div class="det">${esc(det)}</div></div><div class="fond-auto">${VOITURE(accent)}</div><div class="route"></div>`), faits[i]];
   });
-  const fin = page(`${marque}<div class="centre" style="top:620px"><div class="grand" style="font-size:112px">${esc(L(c, "Comparez avant d'acheter", "قارن قبل ما تشري"))}</div>
-<div style="margin-top:60px"><span class="tag" style="font-size:52px;direction:ltr">voiture.clicvia.com</span></div>
-<div class="det">${esc(L(c, "annonces · avis sur le prix · prix du neuf", "إعلانات · رأي في السوم · أسعار الجديد"))}</div></div>
-<div class="credit" style="bottom:80px"><span>${esc(credit)}</span></div><div class="route"></div>`);
-  return [[2.8, page(ouv), "ouverture"], ...milieu, [2.8, fin, "fin"]];
+  return [[2.8, page(ouv), "ouverture"], ...milieu, [2.8, fin(), "fin"]];
+}
+
+export function etiquette(c) {
+  if (c.mode === "affaire") return L(c, "Avis de prix du jour", "رأي السوم لليوم");
+  if (c.mode !== "liste") return L(c, "Le marché de la semaine", "سوق الأسبوع");
+  return c.theme === "classement" ? L(c, "Le classement de la semaine", "ترتيب الأسبوع") : c.theme === "prix-annees" ? L(c, "Prix d'occasion", "أسعار المستعمل")
+    : L(c, "Prix du neuf", "أسعار الجديد");
 }
 
 // ---------------------------------------------------------------- photo de secours (1080 × 1350, notre propre mise en page, aucune image extérieure)
 export function htmlPhoto(c) {
   const [fondC, fond2, accent, texte, surAccent] = PALETTES[c.style % PALETTES.length], [pLat, pAr] = POLICES[c.style % POLICES.length];
   const ar = c.lg === "ar", fonts = `https://fonts.googleapis.com/css2?family=${pLat.replace(/ /g, "+")}:wght@500;800&family=${pAr.replace(/ /g, "+")}:wght@500;800&display=swap`;
-  const lignes = c.mode === "affaire" ? ["prix", "avis", c.fait].filter(Boolean).map(f => sceneFait(c, f)) : c.faits.map(f => sceneFait(c, f));
+  const lignes = c.mode === "affaire" ? ["prix", "avis", c.fait].filter(Boolean).map(f => sceneFait(c, f))
+    : c.mode === "liste" ? c.liste.slice(0, 4).map((x, i) => [c.theme === "prix-annees" ? x.nom : `${i + 1}. ${x.nom}`, nb(x.valeur), uniteListe(c)]) : c.faits.map(f => sceneFait(c, f));
   return `<!doctype html><html lang="${ar ? "ar" : "fr"}" dir="${ar ? "rtl" : "ltr"}"><head><meta charset="utf-8"><link rel="stylesheet" href="${fonts}"><style>
 *{box-sizing:border-box;margin:0;padding:0}html,body{width:${PW}px;height:${PH}px;overflow:hidden}
 body{background:${fondC};color:${texte};font-family:"${ar ? pAr : pLat}","${ar ? pLat : pAr}",sans-serif;padding:90px 80px;position:relative}
@@ -319,7 +424,7 @@ h1{font-size:76px;line-height:1.1;font-weight:800;margin:30px 0 50px}.tag{displa
 .l{background:${fond2};border-radius:28px;padding:30px 40px;margin-bottom:24px}.l .a{font-size:32px;opacity:.85}.l .b{font-size:72px;font-weight:800}.l .b small{font-size:36px;color:${accent};margin:0 12px}
 .pied{position:absolute;left:80px;right:80px;bottom:70px;font-size:40px;font-weight:800;color:${accent};direction:ltr;text-align:center}
 .route{position:absolute;left:0;right:0;bottom:0;height:18px;background:repeating-linear-gradient(90deg,${accent} 0 90px,transparent 90px 150px)}
-</style></head><body><span class="tag">${esc(c.mode === "affaire" ? L(c, "Bonne affaire du jour", "فرصة اليوم") : L(c, "Le marché de la semaine", "سوق الأسبوع"))}</span>
+</style></head><body><span class="tag">${esc(c.mode === "affaire" ? L(c, "Bonne affaire du jour", "فرصة اليوم") : etiquette(c))}</span>
 <h1>${esc(titre(c))}</h1>${lignes.map(([l, b, m]) => `<div class="l"><div class="a">${esc(l)}</div><div class="b">${esc(b)}<small>${esc(m)}</small></div></div>`).join("")}
 <div class="pied">voiture.clicvia.com</div><div class="route"></div></body></html>`;
 }
@@ -383,8 +488,11 @@ export function fabriquerReel(c, n, date, histo, base, travail, musique) {
 // ---------------------------------------------------------------- fabrication
 export function contenuDuJour(D, date, histo) {
   const n = numeroDuJour(date), style = choisirStyle(n, histo), lg = n % 2 === 0 ? "fr" : "ar";
-  const a = choisirAnnonce(affaires(D), histo);
-  if (a) return { mode: "affaire", a, lg, style, n, D, fait: faitsDuJour(D, a, n)[0] || null };
+  const veille = histo[0] && (histo[0].theme || histo[0].mode), k = n % THEMES.length, tour = THEMES.slice(k).concat(THEMES.slice(0, k));
+  for (const t of [...tour.filter(t => t !== veille), ...tour.filter(t => t === veille)]) {
+    const c = contenuTheme(t, D, histo, { lg, style, n });
+    if (c) return c;
+  }
   const faits = ["top", "total", "neuf-moins-cher"].filter(f => faitsDuJour(D, null, 0).includes(f));
   if (!faits.includes("top")) return null;
   return { mode: "marche", lg, style, n, D, faits };
@@ -434,7 +542,8 @@ export function fabriquer(date, D, dossier = DOSSIER) {
   if (!vp.ok) throw new Error("publication refusée par la porte (§ 59.7) : " + vp.refus.map(x => x.message).join(" ; "));
   writeFileSync(base + ".txt", textes.facebook + "\n\n=== Instagram ===\n" + textes.instagram, "utf8");
   const post = { date, style, langue: c.lg, mode: c.mode, palette: style % PALETTES.length, police: POLICES[style % POLICES.length][0], image: date + ".jpg", g,
-    ...(c.mode === "affaire" ? { id: c.a.id, modele: `${c.a.marque} ${c.a.modele}`, prix: c.a.prix, ec: c.a.ec, fait: c.fait } : { faits: c.faits }),
+    ...(c.mode === "affaire" ? { theme: "affaire", id: c.a.id, modele: `${c.a.marque} ${c.a.modele}`, prix: c.a.prix, ec: c.a.ec, fait: c.fait }
+      : c.mode === "liste" ? { theme: c.theme, ...(c.modele ? { modele: c.modele } : {}), liste: c.liste.map(x => x.nom) } : { faits: c.faits }),
     accroche: textes.facebook.split("\n")[0],
     ...(reel ? { ouverture: reel.ouverture, fond: reel.fond.type, scenes: reel.scenes, couverture: date + "-couverture.jpg", musique: musique.id, ...(reel.fond.url ? { photo: reel.fond.url } : {}) } : {}),
     porte: porteReel || portePhoto };
