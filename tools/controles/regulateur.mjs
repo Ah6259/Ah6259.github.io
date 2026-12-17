@@ -74,7 +74,11 @@ export const limitesDepuis = n => stats.limites.slice(n);
 // bilan à la fin (mesure de l'effet sur la durée des robots), sur la sortie d'erreur : jamais lu comme « ok » / « DÉFAUT »
 if (typeof process !== "undefined" && !globalThis.__bilanRegulateur) {
   globalThis.__bilanRegulateur = true;
-  process.on("exit", () => {
+  process.on("exit", code => {
+    // 17/12/2026 (§ 77) : Node 24 sous Windows plante APRÈS process.exit() quand fetch() a servi (« Assertion failed:
+    // !(handle->flags & UV_HANDLE_CLOSING) », code 127) : le vrai code est perdu (titres courts « 0 défaut » lu en défaut).
+    // On l'écrit ici, avant le plantage ; sortie_node.py (controle_complet.py) le relit. Ligne sur la sortie d'erreur seulement.
+    process.stderr.write(`code de sortie node : ${code}\n`);
     if (stats.pages) process.stderr.write(`régulateur : ${stats.pages} pages clicvia, attente ${Math.round(stats.attente_ms / 1000)} s, `
       + `${stats.reessais} 429 réessayé(s), ${stats.limites.length} limite(s) de vitesse\n`);
   });
