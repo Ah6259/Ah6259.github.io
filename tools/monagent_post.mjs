@@ -185,7 +185,21 @@ export function reponse(D, liste, q, ar = false) {
   const lieux = {};
   liste.forEach(a => { const l = D.l[a[4]]; if (l) { const nom = (ar && l[3]) || l[2]; lieux[nom] = (lieux[nom] || 0) + 1; } });
   const top = Object.entries(lieux).sort((x, y) => y[1] - x[1]).slice(0, 3);
-  return { n: liste.length, min: prix.length ? prix[0] : null, q1: quart(0.25), q3: quart(0.75), unite, top, photos: liste.filter(a => a[12]).length };
+  return { n: liste.length, min: prix.length ? prix[0] : null, q1: quart(0.25), q3: quart(0.75), unite, top, photos: liste.filter(a => a[12]).length,
+    pq: prixQuartiers(D, liste, ar) };
+}
+// 17/12/2026 (Ahmed : « fais pareil pour Mon agent : prix par quartier », après le Reel Immobilier « Tunis : le prix du m², quartier par
+// quartier », 1 209 vues) : le prix HABITUEL (médiane) par quartier pour la question du jour ; quartiers d'au moins 3 annonces avec prix,
+// les 5 qui en ont le plus, rangés du plus cher au moins cher. Présenté comme la RÉPONSE de l'agent (liste dans une bulle), jamais comme
+// la carte ou les barres de l'Immobilier (§ 59.5 : personne ne doit faire le lien).
+export const PQ_MIN = 3;
+export function prixQuartiers(D, liste, ar = false) {
+  const par = {};
+  for (const a of liste) { const l = D.l[a[4]]; if (!l || !(a[5] > 0)) continue; const nom = (ar && l[3]) || l[2]; (par[nom] ||= []).push(a[5]); }
+  const med = v => { const s = v.slice().sort((x, y) => x - y), m = s.length >> 1; return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2; };
+  const arrondi = v => v >= 100000 ? Math.round(v / 1000) * 1000 : v >= 2000 ? Math.round(v / 50) * 50 : Math.round(v / 10) * 10;
+  return Object.entries(par).filter(([, v]) => v.length >= PQ_MIN).sort((x, y) => y[1].length - x[1].length).slice(0, 5)
+    .map(([nom, v]) => ({ nom, prix: arrondi(med(v)), n: v.length })).sort((x, y) => y.prix - x.prix);
 }
 
 // ---------------------------------------------------------------- choix du jour (différent des précédents)
@@ -571,7 +585,23 @@ ${rep.q1 !== null ? `<div class="sous">${esc(L(`la moitié entre ${nb(rep.q1)} e
 ${rep.top.slice(0, 2).map(x => `<div class="mot" style="color:${accent};font-size:96px;margin-top:26px">${esc(x[0])}</div><div class="sous" style="margin-top:6px">${nb(x[1])} ${esc(L("annonces", "إعلان"))}</div>`).join("")}</div>`]);
   // ordre des scènes du milieu : il tourne d'un jour à l'autre (règle § 49)
   const ordres = [[0, 1, 2], [1, 0, 2], [0, 2, 1], [2, 0, 1], [1, 2, 0], [2, 1, 0]];
-  const ordre = ordres[n % ordres.length].filter(i => i < milieu.length);
+  let ordre = ordres[n % ordres.length].filter(i => i < milieu.length);
+  // 17/12/2026 : le prix par quartier (ce qui fait regarder, garder et partager) vient JUSTE APRÈS la question ; il remplace la scène
+  // « Surtout à … » (mêmes quartiers, sans les prix)
+  if ((rep.pq || []).length >= 3) {
+    const iq = milieu.findIndex(x => x[0] === "quartiers");
+    const lignes = rep.pq.map(x => `<div class="pq-l"><span class="pq-n">${esc(x.nom)}</span><span class="pq-p">${nb(x.prix)}</span></div>`).join("");
+    milieu.push(["prix-quartiers", 4.6, `<style>.pq{position:absolute;left:70px;right:70px;top:330px;background:${bulleA};color:${texteA};border-radius:56px;padding:56px 56px 40px}
+.pq{border-top-left-radius:14px}[dir=rtl] .pq{border-top-left-radius:56px;border-top-right-radius:14px}
+.pq .t{font-size:58px;font-weight:800;line-height:1.15}.pq .u{font-size:34px;opacity:.85;margin:12px 0 30px}
+.pq-l{display:flex;justify-content:space-between;align-items:baseline;gap:30px;padding:26px 0;border-top:3px dashed ${texteA}55}
+.pq-n{font-size:52px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.pq-p{font-size:64px;font-weight:800;direction:ltr;white-space:nowrap}
+.pq-pied{position:absolute;left:90px;right:90px;top:1640px;font-size:34px;opacity:.85}</style>
+<div class="haut">${qui}</div><div class="pq"><div class="t">${esc(L("Le prix habituel, quartier par quartier", "السوم العادي، حي بحي"))}</div>
+<div class="u">${esc(unite)} · ${lieu}</div>${lignes}</div><div class="pq-pied">${esc(L("Prix médian des annonces de chaque quartier", "السوم الأوسط لإعلانات كل حي"))}</div>`]);
+    const ipq = milieu.length - 1;
+    ordre = [ipq, ...ordre.filter(i => i !== iq)];
+  }
   const fin = `<div class="haut">${qui}</div><div class="milieu" style="top:600px"><div class="mot" style="font-size:110px">${esc(L("Posez votre question", "اطرح سؤالك"))}</div>
 <div class="sous" style="margin-top:50px"><span class="pastille" style="background:${accent};color:${fondC};border-color:${accent};font-size:44px">monagent.clicvia.com</span></div>
 <div class="sous">français · عربي · tounsi</div></div><div class="credit" style="bottom:80px">${credit}</div>`;
@@ -623,7 +653,7 @@ export function fabriquerReel(choix, rep, style, n, D, date, histo, base, dossie
   const r = spawnSync(ff, args, { timeout: 300000 });
   if (r.status !== 0 || !existsSync(base + ".mp4") || statSync(base + ".mp4").size < 50000) throw new Error("vidéo non fabriquée — " + String(r.stderr || r.error || "").slice(-300));
   // grandes informations par image (porte § 59.5 : une seule) : les grands chiffres ; la liste des quartiers compte pour une
-  const images = S.map(([, h, nom]) => ({ infos: (h.match(/class="chiffre"/g) || []).length || (nom === "quartiers" ? 1 : 0) }));
+  const images = S.map(([, h, nom]) => ({ infos: (h.match(/class="chiffre"/g) || []).length || (nom === "quartiers" || nom === "prix-quartiers" ? 1 : 0) }));
   return { ouverture, fond, scenes: S.map(x => x[2]), pngs, couverture: cov, images };
 }
 
@@ -662,6 +692,10 @@ export function legende(choix, rep, style, date, reseau) {
   const chiffres = [L(`${nb(rep.n)} annonces trouvées pour « ${choix.texte} »`, `${nb(rep.n)} إعلان على «${choix.texte}»`)];
   if (rep.min !== null) chiffres.push(L(`à partir de ${nb(rep.min)}${rep.unite}`, `ابتداءً من ${nb(rep.min)}${rep.unite.replace("DT", "د").replace("mois", "الشهر")}`));
   if (rep.q1 !== null) chiffres.push(L(`la moitié entre ${nb(rep.q1)} et ${nb(rep.q3)}`, `النصف بين ${nb(rep.q1)} و ${nb(rep.q3)}`));
+  if ((rep.pq || []).length >= 3) {          // 17/12/2026 : le prix habituel par quartier, aussi dans le texte
+    const u = rep.unite.trim(), ua = u.replace("DT", "د").replace("mois", "الشهر");
+    chiffres.push(L("prix habituel par quartier :", "السوم العادي حسب الحي:"), ...rep.pq.map(x => `${x.nom} : ${nb(x.prix)} ${ar ? ua : u}`));
+  }
   const ou = reseau === "instagram" ? L("Écrivez votre phrase sur monagent.clicvia.com (gratuit, sans inscription).", "اكتب جملتك على monagent.clicvia.com (مجاني، بلا تسجيل).")
     : L("👉 Voyez la réponse complète (gratuit, sans inscription) : ", "👉 شوف الجواب الكامل (مجاني، بلا تسجيل): ") + lien(choix, reseau, date);
   const autre = ar ? `${nb(rep.n)} annonces pour « ${choix.texte} ». Écrivez comme vous parlez : français, arabe ou tunisien.` : `${nb(rep.n)} إعلان على «${choix.texte}». اكتب كيما تتكلم: فرنسية، عربية ولا تونسي.`;
