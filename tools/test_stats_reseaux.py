@@ -55,5 +55,11 @@ check("vues : la MUSIQUE de chaque publication est gardée (PUB.3 : la plus vue 
 R2 = S.resume_semaine([{"site": "immobilier", "reseau": "instagram", "format": "carte", "musique": "inc-tabuk", "vues": 50, "date": "2026-11-29"},
                        {"site": "immobilier", "reseau": "instagram", "format": "carte", "musique": "inc-tabuk", "vues": 70, "date": "2026-11-28"}], aujourdhui="2026-11-30")
 check("résumé de la semaine : médiane par musique", R2["sites"]["immobilier"]["instagram"]["par_musique"]["inc-tabuk"] == {"publications": 2, "mediane": 60})
+X = [{"site": "immobilier", "reseau": "instagram", "format": f, "lieu": "tunis", "vues": v, "date": d} for f, v, d in
+     [("photo", 12, "2026-12-10"), ("duel", 10, "2026-12-12"), ("fiches", 15, "2026-12-14"), ("carte", 1209, "2026-12-16"), ("classement", 40, "2026-12-16"),
+      ("carte", 900, "2026-10-01")]]
+A = S.a_analyser(X, "2026-12-17")
+check("§ 59.8 : publication à analyser = au moins 3 fois la médiane du site sur 30 jours et 50 vues, des 7 derniers jours seulement",
+      len(A) == 1 and A[0]["format"] == "carte" and A[0]["vues"] == 1209 and A[0]["mediane"] == 15)
 print(f"{ko} ÉCHEC(S), {ok} réussite(s)" if ko else f"{ok}/{ok} vérifications des vues réussies.")
 sys.exit(1 if ko else 0)

@@ -205,7 +205,30 @@ def resume_semaine(posts, aujourdhui=None):
             r["par_format"] = {f: {"publications": len(l), "mediane": int(statistics.median(l))} for f, l in sorted(r.pop("_f").items())}
             if "_m" in r:
                 r["par_musique"] = {m: {"publications": len(l), "mediane": int(statistics.median(l))} for m, l in sorted(r.pop("_m").items())}
-    return {"maj": auj.isoformat(), "semaine": [debut, (auj - dt.timedelta(days=1)).isoformat()], "sites": sites}
+    return {"maj": auj.isoformat(), "semaine": [debut, (auj - dt.timedelta(days=1)).isoformat()], "sites": sites,
+            "a_analyser": a_analyser(posts, auj.isoformat())}
+
+
+# 17/12/2026 (règle § 59.8, amélioration continue par les vues) : une publication des 7 derniers jours qui fait au moins 3 FOIS la médiane
+# de son site et de son réseau sur 30 jours (et au moins 50 vues) est « à analyser » TOUT DE SUITE (pourquoi a-t-elle marché ?) ;
+# lu par « debut de session.py ». Né du Reel « Tunis : le prix du m², quartier par quartier » (16/12 : 1 209 vues, médiane ~12).
+FOIS, VUES_MIN = 3, 50
+def a_analyser(posts, aujourdhui):
+    auj = dt.date.fromisoformat(aujourdhui)
+    d30, d7 = (auj - dt.timedelta(days=30)).isoformat(), (auj - dt.timedelta(days=7)).isoformat()
+    med = {}
+    for p in posts:
+        if d30 <= (p.get("date") or "") <= aujourdhui and isinstance(p.get("vues"), (int, float)):
+            med.setdefault((p["site"], p["reseau"]), []).append(p["vues"])
+    out = []
+    for p in posts:
+        l = med.get((p["site"], p["reseau"]))
+        if not l or not (d7 <= (p.get("date") or "") <= aujourdhui) or not isinstance(p.get("vues"), (int, float)):
+            continue
+        m = statistics.median(l)
+        if p["vues"] >= VUES_MIN and p["vues"] >= FOIS * max(m, 1):
+            out.append({k: p.get(k) for k in ("site", "reseau", "date", "creneau", "format", "lieu", "vues")} | {"mediane": int(m), "fois": round(p["vues"] / max(m, 1), 1)})
+    return sorted(out, key=lambda x: -x["fois"])
 
 
 def enregistrer():
