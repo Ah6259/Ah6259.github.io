@@ -21,8 +21,7 @@ const SANS_LIEN_PORTAIL = ["monagent", "hygiene"];   // hygiene : « supprime To
 const PAS_UN_SITE = ["www", "data"];
 // § 89 (15/12/2026, Lighthouse) : Google Fonts INTERDIT (polices hébergées sur le site). Sites pas encore convertis = liste ci-dessous
 // (à VIDER site par site avec outils communs/polices-locales/) : pour eux, simple rappel « à faire » ; tout AUTRE site (nouveau compris) = DÉFAUT.
-const POLICES_A_CONVERTIR = ["prix-eau", "hygiene", "eau", "mosquees", "concours", "tendances", "documents", "code", "voiture", "outils", "appels-offres",
-  "pros", "auto-ecoles", "avocats", "comptables", "mariage", "entreprises", "conferences", "immobilier", "message", "monagent"];
+const POLICES_A_CONVERTIR = ["prix-eau", "hygiene", "eau", "mosquees", "pros", "auto-ecoles", "avocats", "comptables", "mariage", "entreprises", "immobilier", "message", "monagent"];
 const aConvertir = [];
 async function sousDomaines() {
   const trouves = new Set();
