@@ -16,6 +16,7 @@ import "./ua_clicvia.mjs";   // nos contrôles se présentent « clicvia » (bou
 import { ouvrirPage, STATUT_PAGE, LIMITE } from "./regulateur.mjs";   // 10/12/2026 : limite de vitesse § 81 (20 pages / 10 s au plus, 429 réessayé)
 import { spawn } from "child_process";
 import { writeFileSync, mkdirSync, mkdtempSync, existsSync, readFileSync } from "fs";
+import { fermerEtEffacer } from "./profil_temp.mjs";
 import { tmpdir } from "os";
 import { join, dirname } from "path";
 import { fileURLToPath } from "url";
@@ -54,8 +55,9 @@ async function sortes(base) {
 const CHROME = ["C:/Program Files/Google/Chrome/Application/chrome.exe", "/usr/bin/google-chrome", "/usr/bin/chromium-browser", "/usr/bin/chromium",
   "/opt/pw-browsers/chromium"];
 const PORT = 9400 + Math.floor(Math.random() * 400);
+const PROFIL = mkdtempSync(join(tmpdir(), "tel-"));
 const chrome = spawn(CHROME.find(c => existsSync(c)) || CHROME[0],
-  ["--headless=new", "--mute-audio", "--disable-gpu", "--no-sandbox", `--remote-debugging-port=${PORT}`, `--user-data-dir=${mkdtempSync(join(tmpdir(), "tel-"))}`, "about:blank"], { stdio: "ignore" });
+  ["--headless=new", "--mute-audio", "--disable-gpu", "--no-sandbox", `--remote-debugging-port=${PORT}`, `--user-data-dir=${PROFIL}`, "about:blank"], { stdio: "ignore" });
 let cibles;
 for (let i = 0; i < 80 && !cibles; i++) { try { cibles = await (await fetch(`http://127.0.0.1:${PORT}/json`)).json(); } catch { await pause(250); } }
 const ws = new WebSocket(cibles.find(c => c.type === "page").webSocketDebuggerUrl);
@@ -116,7 +118,7 @@ if (douteux.length) {                // revoir avant de signaler : un défaut pa
     if (pb.length) defauts.push(u);
   }
 }
-ws.close(); chrome.kill();
+ws.close(); await fermerEtEffacer(chrome, PROFIL);
 // 21/10/2026 : zéro page contrôlée = ÉCHEC, jamais « Tout est bon » (règle commune § 17)
 if (!nbVues) { console.log("ÉCHEC : aucune page contrôlée (adresse ou plan du site illisible ?)"); process.exit(1); }
 console.log(defauts.length ? `\n${defauts.length} page(s) en défaut. Captures : ${dossier}` : `\nTout est bon. Captures à regarder : ${dossier}`);

@@ -23,8 +23,8 @@ const PAR_WHATSAPP = { "prix-eau.clicvia.com": ["order-form"] };   // id ou clas
 
 const ICI = dirname(fileURLToPath(import.meta.url));
 const SITES = JSON.parse(readFileSync(join(ICI, "controle.mjs"), "utf8").match(/const SITES = (\[[\s\S]*?\]);/)[1]);   // même liste que controle.mjs
-const PAS_UN_SITE = ["www"];          // www = renvoi vers le portail ; data (FATMA) est contrôlé ici (sans GoatCounter : décision d'Ahmed du 06/11)
-const SANS_GOATCOUNTER = ["data"];
+const PAS_UN_SITE = ["www"];          // www = renvoi vers le portail ; data (FATMA) est contrôlé ici (avec GoatCounter depuis son ouverture, oui d'Ahmed du 18/12/2026)
+const SANS_GOATCOUNTER = [];        // vide : le « non » du 06/11 pour data (FATMA) a été levé le 18/12/2026 (ouverture du site, D-021)
 const NB_PAGES = +(process.env.PAGES || 4), PAUSE = 150, EN_PARALLELE = 4, MAX_EXTERNES = 10, MAX_LIENS = 80;
 const UA = "clicvia-controle-20-points/1.0 (robot de controle, lecture seule)";
 const INTERDIT = /goatcounter\.com|gc\.zgo\.at|\/tableau-bord(\/|$)/i;    // § 45 + tableau de bord privé
@@ -369,7 +369,7 @@ async function sousDomaines() {
   return [...trouves].filter(x => !SITES.includes(x) && !PAS_UN_SITE.includes(x)).sort();
 }
 const demandes = process.argv.slice(2).map(s => s === "portail" ? "" : s);
-const liste = demandes.length ? demandes : [...new Set([...SITES, ...await sousDomaines(), ...SANS_GOATCOUNTER])];   // data (FATMA) toujours contrôlé
+const liste = demandes.length ? demandes : [...new Set([...SITES, ...await sousDomaines(), "data"])];   // data (FATMA) toujours contrôlé
 const resultats = []; let i = 0;
 await Promise.all(Array.from({ length: EN_PARALLELE }, async () => { while (i < liste.length) { const s = liste[i++]; try { resultats.push(await controler(s)); } catch (e) { resultats.push({ site: (s ? s + "." : "") + "clicvia.com", erreur: String(e.stack || e) }); } process.stderr.write("."); } }));
 resultats.sort((p, q) => liste.indexOf(p.site.replace(/\.?clicvia\.com$/, "")) - liste.indexOf(q.site.replace(/\.?clicvia\.com$/, "")));
@@ -377,7 +377,7 @@ resultats.sort((p, q) => liste.indexOf(p.site.replace(/\.?clicvia\.com$/, "")) -
 const ORDRE = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12", "13a", "13b", "14", "15", "16", "17", "18", "19"];
 // Mode carnet (CARNET=1, robot controle-visibilite du lundi, règle commune § 58) : une ligne « ok 20points/<site> » ou
 // « DÉFAUT 20points/<site> … » par site, lue par a_reparer.py. Seuls les points qui doivent TOUJOURS être bons comptent ;
-// 11 et 12 (poids) et 19 (appel à l'action) restent des informations ; data.clicvia.com (noindex, controle_data.mjs) est à part.
+// 11 et 12 (poids) et 19 (appel à l'action) restent des informations ; data.clicvia.com (ouvert le 18/12/2026) est contrôlé comme les autres, plus controle_data.mjs pour ses textes.
 const BLOQUANTS = ["1", "2", "3", "4", "6", "7", "8", "9", "10", "13b", "14", "15", "16", "17", "18"];
 let defauts = 0;
 console.log("\n");
