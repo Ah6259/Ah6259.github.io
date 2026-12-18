@@ -9,7 +9,8 @@ const LISTE = ["clicvia.com", "prix-eau", "eau", "mosquees", "concours", "tendan
   "pros", "auto-ecoles", "avocats", "comptables", "mariage", "entreprises", "comptes", "conferences", "immobilier", "monagent", "hygiene"].map(s => s.includes(".") ? s : s + ".clicvia.com");
 // 21/11/2026 (règle commune § 55) : hygiene.clicvia.com n'était pas dans la liste écrite à la main -> la liste est COMPLÉTÉE SEULE par les
 // sous-domaines cités sur l'accueil du portail (tout nouveau site y est ajouté) : un nouveau site n'est plus jamais oublié par IndexNow.
-const PAS_UN_SITE = /^(www|api-[a-z-]+|data)\.clicvia\.com$/;
+// data.clicvia.com (FATMA) : clé IndexNow sur le site depuis le 18/12/2026 (ouverture, D-021) -> prévenu comme les autres
+const PAS_UN_SITE = /^(www|api-[a-z-]+)\.clicvia\.com$/;
 let duPortail = [];
 try {
   const h = await fetch("https://clicvia.com/").then(r => r.ok ? r.text() : "");
