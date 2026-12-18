@@ -61,5 +61,10 @@ X = [{"site": "immobilier", "reseau": "instagram", "format": f, "lieu": "tunis",
 A = S.a_analyser(X, "2026-12-17")
 check("§ 59.8 : publication à analyser = au moins 3 fois la médiane du site sur 30 jours et 50 vues, des 7 derniers jours seulement",
       len(A) == 1 and A[0]["format"] == "carte" and A[0]["vues"] == 1209 and A[0]["mediane"] == 15)
+check("§ 59.8 : une publication notée dans analyses.json n'est plus redemandée",
+      S.a_analyser(X, "2026-12-17", {S.cle_analyse(A[0])}) == [] and S.cle_analyse(A[0]) == "immobilier|instagram|2026-12-16||carte|tunis")
+D = S.deja_analysees(S.ANALYSES)
+check("§ 59.8 : analyses.json se lit (les 3 Reels Immobilier du 16-17/12 sont analysés)",
+      "immobilier|instagram|2026-12-16|matin|carte|tunis" in D and "immobilier|instagram|2026-12-17|soir|classement|ben-arous" in D)
 print(f"{ko} ÉCHEC(S), {ok} réussite(s)" if ko else f"{ok}/{ok} vérifications des vues réussies.")
 sys.exit(1 if ko else 0)

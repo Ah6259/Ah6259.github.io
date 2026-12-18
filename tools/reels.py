@@ -229,7 +229,10 @@ def page(corps, style):
 FORMATS = ["carte", "classement", "photo", "duel", "fiches"]
 ACCROCHES_FORMAT = {
     "carte": [("{g} : le prix du m², quartier par quartier", "{g}: سعر المتر، حي بحي"), ("Où acheter à {g} ? La carte des prix", "وين تشري في {g}؟ خريطة الأسعار")],
-    "classement": [("Les quartiers les plus chers de {g}", "أغلى أحياء {g}"), ("{g} : du plus cher au plus abordable", "{g}: من الأغلى إلى الأرخص")],
+    # 18/12/2026 (§ 59.8, analyse) : « {g} : du plus cher au plus abordable » = 170 et 144 vues (Sousse 16/12, Ben Arous 17/12, médiane 11),
+    # « Les quartiers les plus chers de {g} » = 4 vues (Ben Arous 07/12) : le titre qui promet TOUTE la liste, dans l'ordre, passe 2 fois sur 3
+    "classement": [("{g} : du plus cher au plus abordable", "{g}: من الأغلى إلى الأرخص"), ("Les quartiers les plus chers de {g}", "أغلى أحياء {g}"),
+                   ("{g} : du plus cher au plus abordable", "{g}: من الأغلى إلى الأرخص")],
     "duel": [("{g} : acheter ou louer ?", "{g}: تشري ولا تكري؟"), ("Achat contre location à {g}", "الشراء أو الكراء في {g}")],
 }
 PHOTOS = ICI / "reels" / "photos.json"
