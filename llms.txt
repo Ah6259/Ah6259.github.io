@@ -55,7 +55,7 @@ Données fraîches au format JSON (concours ouverts, appels d'offres, prix de l'
 ## Enseignants et chercheurs
 
 - [Conference Radar · Radar des conférences](https://conferences.clicvia.com/) : Conférences scientifiques à venir et dates limites, dont comptabilité, finance et finance islamique (EN, FR, AR).
-- [FATMA Research Data](https://data.clicvia.com/) : Base de données gratuite des banques islamiques : états financiers, audit, gouvernance charia et ESG, avec la page source de chaque valeur (site en anglais).
+- [Islamic Finance Research Data](https://data.clicvia.com/) : Base de données gratuite des banques islamiques : états financiers, audit, gouvernance charia et ESG, avec la page source de chaque valeur (site en anglais).
 
 ## À savoir
 

@@ -252,7 +252,7 @@ SITES = [
     # 18/12/2026 (D-021 d'Ahmed, accord de Fatma : site ouvert) : base de données de recherche, en ANGLAIS seulement. § 73.7 : site sans
     # autre langue = son adresse unique depuis les 3 pages ; la description française et arabe dit que le site est en anglais.
     ("recherche", "data", "fatma-data-platform", {"seul": "EN"},
-     {"fr": "FATMA Research Data", "ar": "FATMA Research Data · بيانات للباحثين", "en": "FATMA Research Data"},
+     {"fr": "Islamic Finance Research Data", "ar": "Islamic Finance Research Data · بيانات للباحثين", "en": "Islamic Finance Research Data"},
      {"fr": "Base de données gratuite des banques islamiques : états financiers, audit, gouvernance charia et ESG, avec la page source de chaque valeur (site en anglais).",
       "ar": "قاعدة بيانات مجانية للبنوك الإسلامية: القوائم المالية والتدقيق والحوكمة الشرعية والمؤشرات البيئية والاجتماعية، مع صفحة المصدر لكل قيمة (الموقع بالإنجليزية).",
       "en": "Free database of Islamic banks: financial statements, audit, Sharia governance and ESG, with the source page of every value. Excel and Stata."}),
