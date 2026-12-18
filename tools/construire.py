@@ -115,7 +115,7 @@ THEMES_SOUS = {
     "voiture": {"fr": "Du code de la route aux annonces de véhicules.", "ar": "من مجلة الطرقات إلى إعلانات المركبات.", "en": "From the highway code to vehicle listings."},
     "pros": {"fr": "Trouver le bon professionnel près de chez vous.", "ar": "اعثر على المهني المناسب قربك.", "en": "Find the right professional near you."},
     "religion": {"fr": "Mosquées, points d'eau et le message de l'Islam.", "ar": "المساجد ونقاط الماء ورسالة الإسلام.", "en": "Mosques, water points and the message of Islam."},
-    "recherche": {"fr": "Les conférences scientifiques et leurs dates limites.", "ar": "المؤتمرات العلمية وآجالها.", "en": "Scientific conferences and their deadlines."},
+    "recherche": {"fr": "Les conférences scientifiques, leurs dates limites et des données pour la recherche.", "ar": "المؤتمرات العلمية وآجالها وبيانات للبحث العلمي.", "en": "Scientific conferences, their deadlines and research data."},
 }
 # Mots de la recherche de l'accueil (en plus du nom et de la description de la carte) : ce que les gens tapent, en français, en arabe,
 # en anglais et en tunisien. Les accents et les majuscules ne comptent pas (assets/accueil.js).
@@ -143,6 +143,7 @@ MOTS = {
     "message": "islam coran message religion découvrir musulman إسلام قرآن رسالة quran",
     "visa": "visa schengen rendez-vous rdv tls tlscontact vfs bls ambassade consulat france italie allemagne espagne canada usa londres تأشيرة فيزا موعد سفارة",
     "conferences": "conférence colloque congrès scientifique recherche comptabilité finance islamique date limite call for papers مؤتمر ندوة بحث علمي",
+    "data": "données base de données recherche chercheur banque islamique banques islamiques finance islamique états financiers audit gouvernance charia esg panel excel stata thèse doctorat dataset research data islamic bank sharia بنوك إسلامية مالية إسلامية قوائم مالية حوكمة شرعية بيانات بحث",
 }
 # « ar » / « en » : adresse du site dans cette langue. "?" = même adresse + ?lang=xx ; "dossier" = sous-dossier xx/ ; absent = le site
 # n'a pas cette langue (on ouvre alors son accueil, et la carte indique ses langues).
@@ -248,6 +249,13 @@ SITES = [
      {"fr": "Conférences scientifiques à venir et dates limites, dont comptabilité, finance et finance islamique (EN, FR, AR).",
       "ar": "المؤتمرات العلمية القادمة وآخر الآجال، منها المحاسبة والمالية والمالية الإسلامية (EN، FR، AR).",
       "en": "Upcoming scientific conferences and deadlines, including accounting, finance and Islamic finance (EN, FR, AR)."}),
+    # 18/12/2026 (D-021 d'Ahmed, accord de Fatma : site ouvert) : base de données de recherche, en ANGLAIS seulement. § 73.7 : site sans
+    # autre langue = son adresse unique depuis les 3 pages ; la description française et arabe dit que le site est en anglais.
+    ("recherche", "data", "fatma-data-platform", {"seul": "EN"},
+     {"fr": "FATMA Research Data", "ar": "FATMA Research Data · بيانات للباحثين", "en": "FATMA Research Data"},
+     {"fr": "Base de données gratuite des banques islamiques : états financiers, audit, gouvernance charia et ESG, avec la page source de chaque valeur (site en anglais).",
+      "ar": "قاعدة بيانات مجانية للبنوك الإسلامية: القوائم المالية والتدقيق والحوكمة الشرعية والمؤشرات البيئية والاجتماعية، مع صفحة المصدر لكل قيمة (الموقع بالإنجليزية).",
+      "en": "Free database of Islamic banks: financial statements, audit, Sharia governance and ESG, with the source page of every value. Excel and Stata."}),
 ]
 # ordre d'affichage = ordre des catégories (tri stable : l'ordre des sites dans une catégorie est celui de la liste)
 SITES.sort(key=lambda x: list(THEMES).index(x[0]))
@@ -353,6 +361,8 @@ def langues_du_site(regle):
     """Petite étiquette de la carte, sur la page anglaise seulement : dans quelles langues est le site."""
     if regle.get("plus"):
         return f"{regle['plus']} languages"
+    if regle.get("seul"):     # site dans une seule langue (FATMA Research Data : anglais)
+        return regle["seul"]
     return " · ".join(x for x, ok in (("EN", regle.get("en")), ("FR", True), ("AR", regle.get("ar"))) if ok)
 
 
