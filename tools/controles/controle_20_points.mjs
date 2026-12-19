@@ -11,6 +11,7 @@
 // RÈGLE COMMUNE § 45 : nos contrôles ne sont JAMAIS comptés comme des visites. Ici aucun JavaScript n'est exécuté (simple fetch),
 //   et toute adresse GoatCounter (*.goatcounter.com, gc.zgo.at) est refusée par la fonction lire() : rien n'est jamais envoyé au compteur.
 // Le tableau de bord privé (clicvia.com/tableau-bord/) n'est jamais ouvert. Sortie : code 1 s'il y a au moins un défaut.
+import { nomConnuAilleurs } from "./cliquer_tout.mjs";   // 18/12/2026 : nom inconnu du DNS local mais connu du DNS public = lien vivant
 import { readFileSync, writeFileSync } from "fs";
 import { AsyncLocalStorage } from "node:async_hooks";
 // 10/12/2026 : RÉGULATEUR commun (limite de vitesse § 81 : 20 pages par 10 s au plus pour TOUTE la zone, 429 réessayé 3 fois) ;
@@ -316,7 +317,7 @@ async function controlerSite(site) {
   const casses = [], aVerifier = [], limites15 = [];
   const listeInt = [...internesL].slice(0, MAX_LIENS), listeAutres = [...autresSites].slice(0, 25), listeExt = [...externes].slice(0, MAX_EXTERNES);
   for (const u of [...listeInt, ...listeAutres]) { let r = await lireUneFois(u, { methode: "HEAD" }); if (r.s === 405 || r.s === 0) r = await lire(u); if (r.s === 0) { await dormir(3000); r = await lire(u); } if (r.s === 429) limites15.push(u.replace(base, "")); else if (r.s !== 200) casses.push(`${u.replace(base, "")} -> ${r.s}`); }
-  for (const u of listeExt) { let r = await lireUneFois(u, { methode: "HEAD" }); if (r.s >= 400 || r.s === 0) r = await lireUneFois(u); if (r.s === 404 || r.s === 410 || (r.s === 0 && /ENOTFOUND|EAI_AGAIN/.test(r.err || ""))) casses.push(`${u} -> ${r.s || r.err}`); else if (r.s !== 200) aVerifier.push(`${u} -> ${r.s || r.err}`); }
+  for (const u of listeExt) { let r = await lireUneFois(u, { methode: "HEAD" }); if (r.s >= 400 || r.s === 0) r = await lireUneFois(u); if (r.s === 404 || r.s === 410 || (r.s === 0 && /ENOTFOUND|EAI_AGAIN/.test(r.err || "") && !(await nomConnuAilleurs(u)))) casses.push(`${u} -> ${r.s || r.err}`); else if (r.s !== 200) aVerifier.push(`${u} -> ${r.s || r.err}`); }
   P("15", casses.length ? "défaut" : "ok", (casses.length ? "cassés : " + casses.slice(0, 8).join(" ; ") + " | " : "") + `${listeInt.length} liens internes${internesL.size > MAX_LIENS ? ` (sur ${internesL.size})` : ""}, ${listeAutres.length} vers d'autres sites clicvia, ${listeExt.length} externes testés` + (limites15.length ? ` ; ${limites15.length} non relu(s), ${LIMITE}` : "") + (aVerifier.length ? " ; externes qui refusent les robots (à vérifier à la main, pas un défaut) : " + aVerifier.slice(0, 4).join(", ") : ""));
 
   // 16 et 17 : formulaires
