@@ -1,14 +1,14 @@
 {
-"maj": "2026-12-18",
+"maj": "2026-12-19",
 "semaine": [
-"2026-12-11",
-"2026-12-17"
+"2026-12-12",
+"2026-12-18"
 ],
 "sites": {
 "voiture": {
 "facebook": {
 "publications": 6,
-"vues": 4,
+"vues": 2,
 "mediane": 0,
 "par_format": {
 "carte-repere": {
@@ -41,9 +41,9 @@
 "publications": 1,
 "mediane": 0
 },
-"inc-motivator": {
+"inc-verano-sensual": {
 "publications": 1,
-"mediane": 2
+"mediane": 0
 },
 "inc-voxel-revolution": {
 "publications": 1,
@@ -54,12 +54,12 @@
 },
 "clicvia": {
 "facebook": {
-"publications": 23,
+"publications": 24,
 "vues": 16,
 "mediane": 1,
 "par_format": {
 "lien": {
-"publications": 23,
+"publications": 24,
 "mediane": 1
 }
 }
@@ -68,16 +68,16 @@
 "immobilier": {
 "instagram": {
 "publications": 14,
-"vues": 1701,
-"mediane": 13,
+"vues": 1927,
+"mediane": 19,
 "par_format": {
 "carte": {
 "publications": 1,
-"mediane": 1227
+"mediane": 1228
 },
 "classement": {
 "publications": 2,
-"mediane": 157
+"mediane": 218
 },
 "duel": {
 "publications": 3,
@@ -85,25 +85,17 @@
 },
 "fiches": {
 "publications": 4,
-"mediane": 12
+"mediane": 29
 },
 "photo": {
 "publications": 4,
-"mediane": 11
+"mediane": 12
 }
 },
 "par_musique": {
-"inc-delightful-d": {
-"publications": 1,
-"mediane": 11
-},
 "inc-digital-lemonade": {
 "publications": 1,
 "mediane": 11
-},
-"inc-funky-chunk": {
-"publications": 1,
-"mediane": 3
 },
 "inc-glitter-blast": {
 "publications": 1,
@@ -114,8 +106,8 @@
 "mediane": 19
 },
 "inc-late-night-radio": {
-"publications": 2,
-"mediane": 157
+"publications": 4,
+"mediane": 119
 },
 "inc-motivator": {
 "publications": 1,
@@ -133,7 +125,7 @@
 },
 "facebook": {
 "publications": 14,
-"vues": 5,
+"vues": 4,
 "mediane": 0,
 "par_format": {
 "carte": {
@@ -154,19 +146,11 @@
 },
 "photo": {
 "publications": 4,
-"mediane": 1
+"mediane": 0
 }
 },
 "par_musique": {
-"inc-delightful-d": {
-"publications": 1,
-"mediane": 1
-},
 "inc-digital-lemonade": {
-"publications": 1,
-"mediane": 1
-},
-"inc-funky-chunk": {
 "publications": 1,
 "mediane": 1
 },
@@ -179,7 +163,7 @@
 "mediane": 0
 },
 "inc-late-night-radio": {
-"publications": 2,
+"publications": 4,
 "mediane": 0
 },
 "inc-motivator": {
@@ -204,11 +188,11 @@
 "mediane": 0,
 "par_format": {
 "bulle-photo": {
-"publications": 2,
+"publications": 3,
 "mediane": 0
 },
 "ecran-partage": {
-"publications": 3,
+"publications": 2,
 "mediane": 0
 }
 },
@@ -218,18 +202,22 @@
 "mediane": 0
 },
 "inc-neon-laser-horizon": {
-"publications": 4,
+"publications": 3,
+"mediane": 0
+},
+"inc-pleasant-porridge": {
+"publications": 1,
 "mediane": 0
 }
 }
 },
 "instagram": {
 "publications": 7,
-"vues": 38,
+"vues": 43,
 "mediane": 4,
 "par_format": {
 "bulle-photo": {
-"publications": 2,
+"publications": 3,
 "mediane": 4
 },
 "conversation": {
@@ -237,8 +225,8 @@
 "mediane": 0
 },
 "ecran-partage": {
-"publications": 3,
-"mediane": 9
+"publications": 2,
+"mediane": 14
 }
 },
 "par_musique": {
@@ -247,8 +235,12 @@
 "mediane": 4
 },
 "inc-neon-laser-horizon": {
-"publications": 4,
-"mediane": 6
+"publications": 3,
+"mediane": 10
+},
+"inc-pleasant-porridge": {
+"publications": 1,
+"mediane": 7
 }
 }
 }
@@ -258,35 +250,24 @@
 {
 "site": "immobilier",
 "reseau": "instagram",
-"date": "2026-12-16",
+"date": "2026-12-18",
 "creneau": "matin",
-"format": "carte",
-"lieu": "tunis",
-"vues": 1227,
+"format": "fiches",
+"lieu": "bizerte",
+"vues": 65,
 "mediane": 11,
-"fois": 111.5
+"fois": 5.9
 },
 {
 "site": "immobilier",
 "reseau": "instagram",
-"date": "2026-12-16",
+"date": "2026-12-18",
 "creneau": "soir",
-"format": "classement",
-"lieu": "sousse",
-"vues": 170,
+"format": "photo",
+"lieu": "mahdia",
+"vues": 51,
 "mediane": 11,
-"fois": 15.5
-},
-{
-"site": "immobilier",
-"reseau": "instagram",
-"date": "2026-12-17",
-"creneau": "soir",
-"format": "classement",
-"lieu": "ben-arous",
-"vues": 144,
-"mediane": 11,
-"fois": 13.1
+"fois": 4.6
 }
 ]
 }
