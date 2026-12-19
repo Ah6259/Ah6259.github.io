@@ -1,5 +1,13 @@
 [
 {
+"g": "manouba",
+"date": "2026-12-18",
+"ig": "https://www.instagram.com/reel/DhHyBgpBi1Z/",
+"fb": "https://www.facebook.com/reel/3191317437705489",
+"style": 102,
+"format": "duel"
+},
+{
 "g": "mahdia",
 "date": "2026-12-18",
 "ig": "https://www.instagram.com/reel/DhGRweMlg2E/",
@@ -470,13 +478,5 @@
 "fb": "https://www.facebook.com/reel/2509405326135572",
 "style": 38,
 "format": "photo"
-},
-{
-"g": "gafsa",
-"date": "2026-11-16",
-"ig": "https://www.instagram.com/reel/Df0rzu1DrJI/",
-"fb": "https://www.facebook.com/reel/1448053670847724",
-"style": 39,
-"format": "duel"
 }
 ]
