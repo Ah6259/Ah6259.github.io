@@ -1,8 +1,35 @@
 {
-"_": "§ 59.8 : publications déjà analysées (clé site|réseau|date|créneau|format|lieu) ; stats_reseaux.py et « debut de session.py » ne les redemandent plus. Une ligne par publication, avec la leçon.",
-"analysees": [
-{"cle": "immobilier|instagram|2026-12-16|matin|carte|tunis", "vues": 1227, "le": "2026-12-18", "lecon": "liste de vrais chiffres (prix du m² quartier par quartier) d'une GRANDE ville ; pic isolé possible (partage), à ne pas prendre comme norme"},
-{"cle": "immobilier|instagram|2026-12-16|soir|classement|sousse", "vues": 170, "le": "2026-12-18", "lecon": "classement « du plus cher au plus abordable » d'une grande ville"},
-{"cle": "immobilier|instagram|2026-12-17|soir|classement|ben-arous", "vues": 144, "le": "2026-12-18", "lecon": "même titre « du plus cher au plus abordable » (confirmé 2 fois) ; « Les quartiers les plus chers de Ben Arous » le 07/12 : 4 vues"}
-]
+ "_": "§ 59.8 : publications déjà analysées (clé site|réseau|date|créneau|format|lieu) ; stats_reseaux.py et « debut de session.py » ne les redemandent plus. Une ligne par publication, avec la leçon.",
+ "analysees": [
+  {
+   "cle": "immobilier|instagram|2026-12-16|matin|carte|tunis",
+   "vues": 1227,
+   "le": "2026-12-18",
+   "lecon": "liste de vrais chiffres (prix du m² quartier par quartier) d'une GRANDE ville ; pic isolé possible (partage), à ne pas prendre comme norme"
+  },
+  {
+   "cle": "immobilier|instagram|2026-12-16|soir|classement|sousse",
+   "vues": 170,
+   "le": "2026-12-18",
+   "lecon": "classement « du plus cher au plus abordable » d'une grande ville"
+  },
+  {
+   "cle": "immobilier|instagram|2026-12-17|soir|classement|ben-arous",
+   "vues": 144,
+   "le": "2026-12-18",
+   "lecon": "même titre « du plus cher au plus abordable » (confirmé 2 fois) ; « Les quartiers les plus chers de Ben Arous » le 07/12 : 4 vues"
+  },
+  {
+   "cle": "immobilier|instagram|2026-12-18|matin|fiches|bizerte",
+   "vues": 65,
+   "le": "2026-12-20",
+   "lecon": "accroche en QUESTION directe « Bizerte : cher ou pas cher ? » + musique inc-late-night-radio (médiane 119 vues sur 4 Reels contre 11-20 pour les autres) ; la banque de musiques garde déjà la plus vue (musiques.mjs) : rien à changer"
+  },
+  {
+   "cle": "immobilier|instagram|2026-12-18|soir|photo|mahdia",
+   "vues": 51,
+   "le": "2026-12-20",
+   "lecon": "même musique inc-late-night-radio (cause commune avec Bizerte) ; le format photo reste faible (médiane 12) : ce n'est pas le format qui a porté le Reel"
+  }
+ ]
 }
