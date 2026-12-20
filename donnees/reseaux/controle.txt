@@ -1,4 +1,4 @@
-# contrôle du 2026-12-18 (lu par controle-visibilite de projets-ahmed -> defauts a reparer.json)
+# contrôle du 2026-12-19 (lu par controle-visibilite de projets-ahmed -> defauts a reparer.json)
 ok reseaux/monagent-post-publiees
 ok reseaux/reels-publiees
 ok reseaux/facebook-publiees
