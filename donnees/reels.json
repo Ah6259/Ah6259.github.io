@@ -1,5 +1,13 @@
 [
 {
+"g": "tunis",
+"date": "2026-12-20",
+"ig": "https://www.instagram.com/reel/DhLbZPOvTju/",
+"fb": "https://www.facebook.com/reel/1712306720526153",
+"style": 105,
+"format": "classement"
+},
+{
 "g": "kairouan",
 "date": "2026-12-19",
 "ig": "https://www.instagram.com/reel/DhKWwWqtlbq/",
@@ -470,13 +478,5 @@
 "fb": "https://www.facebook.com/reel/1512797750666970",
 "style": 42,
 "format": "photo"
-},
-{
-"g": "le-kef",
-"date": "2026-11-18",
-"ig": "https://www.instagram.com/reel/Df5rm10HcGF/",
-"fb": "https://www.facebook.com/reel/1098062809859871",
-"style": 41,
-"format": "duel"
 }
 ]
