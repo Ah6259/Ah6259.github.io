@@ -1,6 +1,114 @@
 {
-"maj": "2026-12-19",
+"maj": "2026-12-20",
 "posts": [
+{
+"robot": "reels",
+"site": "immobilier",
+"date": "2026-12-20",
+"creneau": "matin",
+"format": "fiches",
+"mise": "fiches",
+"lieu": "kairouan",
+"musique": "inc-late-night-radio",
+"reseau": "instagram",
+"vues": 18
+},
+{
+"robot": "reels",
+"site": "immobilier",
+"date": "2026-12-20",
+"creneau": "matin",
+"format": "fiches",
+"mise": "fiches",
+"lieu": "kairouan",
+"musique": "inc-late-night-radio",
+"reseau": "facebook",
+"vues": 0
+},
+{
+"robot": "facebook",
+"site": "clicvia",
+"date": "2026-12-20",
+"creneau": "matin",
+"format": "lien",
+"mise": "lien",
+"lieu": null,
+"musique": null,
+"reseau": "facebook",
+"vues": 0
+},
+{
+"robot": "voiture-post",
+"site": "voiture",
+"date": "2026-12-19",
+"creneau": "jour",
+"format": "plaque",
+"mise": "plaque",
+"lieu": "tunisie",
+"musique": "inc-loopster",
+"reseau": "facebook",
+"vues": 1
+},
+{
+"robot": "reels",
+"site": "immobilier",
+"date": "2026-12-19",
+"creneau": "soir",
+"format": "photo",
+"mise": "photo",
+"lieu": "medenine",
+"musique": "inc-late-night-radio",
+"reseau": "instagram",
+"vues": 49
+},
+{
+"robot": "reels",
+"site": "immobilier",
+"date": "2026-12-19",
+"creneau": "soir",
+"format": "photo",
+"mise": "photo",
+"lieu": "medenine",
+"musique": "inc-late-night-radio",
+"reseau": "facebook",
+"vues": 0
+},
+{
+"robot": "facebook",
+"site": "clicvia",
+"date": "2026-12-19",
+"creneau": "apres-midi",
+"format": "lien",
+"mise": "lien",
+"lieu": null,
+"musique": null,
+"reseau": "facebook",
+"vues": 0
+},
+{
+"robot": "monagent-post",
+"site": "monagent",
+"date": "2026-12-19",
+"creneau": "jour",
+"format": "ecran-partage",
+"mise": "ecran-partage",
+"lieu": "sousse",
+"musique": "inc-neon-laser-horizon",
+"reseau": "facebook",
+"vues": 0
+},
+{
+"robot": "monagent-post",
+"site": "monagent",
+"date": "2026-12-19",
+"creneau": "jour",
+"format": "ecran-partage",
+"mise": "ecran-partage",
+"lieu": "sousse",
+"musique": "inc-neon-laser-horizon",
+"reseau": "instagram",
+"vues": 45
+},
 {
 "robot": "reels",
 "site": "immobilier",
@@ -11,7 +119,7 @@
 "lieu": "manouba",
 "musique": "inc-ibn-al-noor",
 "reseau": "instagram",
-"vues": 8
+"vues": 37
 },
 {
 "robot": "reels",
@@ -35,7 +143,7 @@
 "lieu": null,
 "musique": null,
 "reseau": "facebook",
-"vues": 0
+"vues": 2
 },
 {
 "robot": "voiture-post",
@@ -71,7 +179,7 @@
 "lieu": "mahdia",
 "musique": "inc-late-night-radio",
 "reseau": "instagram",
-"vues": 51
+"vues": 65
 },
 {
 "robot": "reels",
@@ -119,7 +227,7 @@
 "lieu": "ariana",
 "musique": "inc-pleasant-porridge",
 "reseau": "instagram",
-"vues": 7
+"vues": 8
 },
 {
 "robot": "facebook",
@@ -143,7 +251,7 @@
 "lieu": "bizerte",
 "musique": "inc-late-night-radio",
 "reseau": "instagram",
-"vues": 65
+"vues": 68
 },
 {
 "robot": "reels",
@@ -395,7 +503,7 @@
 "lieu": "tunis",
 "musique": "inc-island-meet-and-greet",
 "reseau": "instagram",
-"vues": 1228
+"vues": 1235
 },
 {
 "robot": "reels",
@@ -3610,32 +3718,8 @@
 "mise": "photo",
 "lieu": "manouba",
 "musique": null,
-"reseau": "instagram",
-"vues": 120
-},
-{
-"robot": "reels",
-"site": "immobilier",
-"date": "2026-11-02",
-"creneau": "matin",
-"format": "photo",
-"mise": "photo",
-"lieu": "manouba",
-"musique": null,
 "reseau": "facebook",
 "vues": 1
-},
-{
-"robot": "reels",
-"site": "immobilier",
-"date": "2026-11-01",
-"creneau": "soir",
-"format": "fiches",
-"mise": "fiches",
-"lieu": "mahdia",
-"musique": null,
-"reseau": "instagram",
-"vues": 49
 },
 {
 "robot": "reels",

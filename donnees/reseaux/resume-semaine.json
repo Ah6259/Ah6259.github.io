@@ -1,14 +1,14 @@
 {
-"maj": "2026-12-19",
+"maj": "2026-12-20",
 "semaine": [
-"2026-12-12",
-"2026-12-18"
+"2026-12-13",
+"2026-12-19"
 ],
 "sites": {
 "voiture": {
 "facebook": {
 "publications": 6,
-"vues": 2,
+"vues": 1,
 "mediane": 0,
 "par_format": {
 "carte-repere": {
@@ -21,17 +21,13 @@
 },
 "plaque": {
 "publications": 2,
-"mediane": 1
+"mediane": 0
 }
 },
 "par_musique": {
 "inc-chill-wave": {
 "publications": 1,
 "mediane": 0
-},
-"inc-digital-lemonade": {
-"publications": 1,
-"mediane": 2
 },
 "inc-happy-bee": {
 "publications": 1,
@@ -40,6 +36,10 @@
 "inc-island-meet-and-greet": {
 "publications": 1,
 "mediane": 0
+},
+"inc-loopster": {
+"publications": 1,
+"mediane": 1
 },
 "inc-verano-sensual": {
 "publications": 1,
@@ -52,28 +52,15 @@
 }
 }
 },
-"clicvia": {
-"facebook": {
-"publications": 24,
-"vues": 16,
-"mediane": 1,
-"par_format": {
-"lien": {
-"publications": 24,
-"mediane": 1
-}
-}
-}
-},
 "immobilier": {
 "instagram": {
 "publications": 14,
-"vues": 1927,
-"mediane": 19,
+"vues": 2004,
+"mediane": 41,
 "par_format": {
 "carte": {
 "publications": 1,
-"mediane": 1228
+"mediane": 1235
 },
 "classement": {
 "publications": 2,
@@ -81,7 +68,7 @@
 },
 "duel": {
 "publications": 3,
-"mediane": 19
+"mediane": 20
 },
 "fiches": {
 "publications": 4,
@@ -89,7 +76,7 @@
 },
 "photo": {
 "publications": 4,
-"mediane": 12
+"mediane": 30
 }
 },
 "par_musique": {
@@ -101,17 +88,17 @@
 "publications": 1,
 "mediane": 11
 },
+"inc-ibn-al-noor": {
+"publications": 1,
+"mediane": 37
+},
 "inc-island-meet-and-greet": {
-"publications": 5,
-"mediane": 19
+"publications": 4,
+"mediane": 27
 },
 "inc-late-night-radio": {
-"publications": 4,
-"mediane": 119
-},
-"inc-motivator": {
-"publications": 1,
-"mediane": 14
+"publications": 5,
+"mediane": 68
 },
 "inc-return-of-the-mummy": {
 "publications": 1,
@@ -125,7 +112,7 @@
 },
 "facebook": {
 "publications": 14,
-"vues": 4,
+"vues": 3,
 "mediane": 0,
 "par_format": {
 "carte": {
@@ -158,17 +145,17 @@
 "publications": 1,
 "mediane": 0
 },
-"inc-island-meet-and-greet": {
-"publications": 5,
+"inc-ibn-al-noor": {
+"publications": 1,
 "mediane": 0
 },
-"inc-late-night-radio": {
+"inc-island-meet-and-greet": {
 "publications": 4,
 "mediane": 0
 },
-"inc-motivator": {
-"publications": 1,
-"mediane": 1
+"inc-late-night-radio": {
+"publications": 5,
+"mediane": 0
 },
 "inc-return-of-the-mummy": {
 "publications": 1,
@@ -181,9 +168,22 @@
 }
 }
 },
+"clicvia": {
+"facebook": {
+"publications": 22,
+"vues": 13,
+"mediane": 1,
+"par_format": {
+"lien": {
+"publications": 22,
+"mediane": 1
+}
+}
+}
+},
 "monagent": {
 "facebook": {
-"publications": 5,
+"publications": 6,
 "vues": 0,
 "mediane": 0,
 "par_format": {
@@ -192,7 +192,7 @@
 "mediane": 0
 },
 "ecran-partage": {
-"publications": 2,
+"publications": 3,
 "mediane": 0
 }
 },
@@ -202,7 +202,7 @@
 "mediane": 0
 },
 "inc-neon-laser-horizon": {
-"publications": 3,
+"publications": 4,
 "mediane": 0
 },
 "inc-pleasant-porridge": {
@@ -213,20 +213,20 @@
 },
 "instagram": {
 "publications": 7,
-"vues": 43,
-"mediane": 4,
+"vues": 89,
+"mediane": 8,
 "par_format": {
 "bulle-photo": {
 "publications": 3,
 "mediane": 4
 },
 "conversation": {
-"publications": 2,
+"publications": 1,
 "mediane": 0
 },
 "ecran-partage": {
-"publications": 2,
-"mediane": 14
+"publications": 3,
+"mediane": 18
 }
 },
 "par_musique": {
@@ -235,39 +235,16 @@
 "mediane": 4
 },
 "inc-neon-laser-horizon": {
-"publications": 3,
-"mediane": 10
+"publications": 4,
+"mediane": 14
 },
 "inc-pleasant-porridge": {
 "publications": 1,
-"mediane": 7
+"mediane": 8
 }
 }
 }
 }
 },
-"a_analyser": [
-{
-"site": "immobilier",
-"reseau": "instagram",
-"date": "2026-12-18",
-"creneau": "matin",
-"format": "fiches",
-"lieu": "bizerte",
-"vues": 65,
-"mediane": 11,
-"fois": 5.9
-},
-{
-"site": "immobilier",
-"reseau": "instagram",
-"date": "2026-12-18",
-"creneau": "soir",
-"format": "photo",
-"lieu": "mahdia",
-"vues": 51,
-"mediane": 11,
-"fois": 4.6
-}
-]
+"a_analyser": []
 }
