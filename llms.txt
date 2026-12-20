@@ -13,21 +13,21 @@ Données fraîches au format JSON (concours ouverts, appels d'offres, prix de l'
 
 ## Emploi et marchés publics
 
-- [Appels d'offres Tunisie](https://appels-offres.clicvia.com/) : Les appels d'offres publics du jour, par métier et par gouvernorat, et les ventes aux enchères.
+- [Appels d'offres Tunisie](https://appels-offres.clicvia.com/) : Chaque jour, par métier et par gouvernorat, et les ventes aux enchères.
 - [Entreprises Tunisie](https://entreprises.clicvia.com/) : Grossistes, fournisseurs, import-export et sociétés, par gouvernorat.
 - [Tendances de recherche en Tunisie](https://tendances.clicvia.com/) : Ce que les Tunisiens cherchent sur Google chaque jour : recherches en hausse, nouveautés, catégories, opportunités pour les entrepreneurs.
-- [Alerte Concours Tunisie](https://concours.clicvia.com/) : Tous les concours publics ouverts, par gouvernorat et par métier : date limite, postes et lien officiel.
+- [Alerte Concours Tunisie](https://concours.clicvia.com/) : Ouverts aujourd'hui, par gouvernorat et par métier : date limite, postes et lien officiel.
 
 ## Papiers, démarches et justice
 
 - [Documents Tunisie](https://documents.clicvia.com/) : Modèles prêts à remplir en PDF (français et arabe) et les étapes expliquées.
 - [Visa Tunisie](https://visa.clicvia.com/) : Rendez-vous TLS, VFS, BLS, documents et frais pour 7 pays, depuis la Tunisie (site non officiel).
-- [Avocats et notaires Tunisie](https://avocats.clicvia.com/) : Avocats, notaires, huissiers et traducteurs, par gouvernorat.
+- [Avocats et notaires Tunisie](https://avocats.clicvia.com/) : Avec huissiers et traducteurs, par gouvernorat.
 
 ## Argent et budget
 
 - [Outils pratiques Tunisie](https://outils.clicvia.com/) : Salaire net, impôt sur le revenu, crédit, auto-entrepreneur, retenue à la source.
-- [Comptables Tunisie](https://comptables.clicvia.com/) : Comptables, experts-comptables et conseillers fiscaux, par gouvernorat.
+- [Comptables Tunisie](https://comptables.clicvia.com/) : Experts et conseillers fiscaux, par gouvernorat.
 - [Mes comptes](https://comptes.clicvia.com/) : Loyers, salaire, dépenses, impôt et rappels sur votre téléphone. Gratuit 3 mois.
 
 ## Prix et achats
@@ -43,18 +43,18 @@ Données fraîches au format JSON (concours ouverts, appels d'offres, prix de l'
 
 ## Artisans, fêtes et services
 
-- [Professionnels Tunisie](https://pros.clicvia.com/) : Annuaire gratuit des artisans et professionnels, gouvernorat par gouvernorat.
+- [Professionnels Tunisie](https://pros.clicvia.com/) : Artisans, garages et tous les métiers, gouvernorat par gouvernorat.
 - [Mariage Tunisie](https://mariage.clicvia.com/) : Salles des fêtes, photographes, traiteurs, pâtisseries, coiffure et beauté.
 
 ## Religion et patrimoine
 
-- [Mosquées en Tunisie](https://mosquees.clicvia.com/) : Toutes les mosquées et salles de prière sur une carte, la plus proche de vous, et l'histoire des grandes mosquées (21 langues).
+- [Mosquées en Tunisie](https://mosquees.clicvia.com/) : Sur une carte avec les salles de prière, la plus proche de vous, et l'histoire des plus grandes (21 langues).
 - [Points d'eau Tunisie](https://eau.clicvia.com/) : Carte des sources, fontaines, robinets publics et majels ; trouvez le plus proche, signalez-en un.
 - [The Message — الرسالة](https://message.clicvia.com/) : Découvrir l'Islam, le Coran et son message, en 19 langues (français, anglais, espagnol…).
 
 ## Enseignants et chercheurs
 
-- [Conference Radar · Radar des conférences](https://conferences.clicvia.com/) : Conférences scientifiques à venir et dates limites, dont comptabilité, finance et finance islamique (EN, FR, AR).
+- [Conference Radar · Radar des conférences](https://conferences.clicvia.com/) : Dates limites à venir : comptabilité, finance, finance islamique et sciences (EN, FR, AR).
 - [Islamic Finance Research Data](https://data.clicvia.com/) : Base de données gratuite des banques islamiques : états financiers, audit, gouvernance charia et ESG, avec la page source de chaque valeur (site en anglais).
 
 ## À savoir
