@@ -15,7 +15,7 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"الخصوصية","url":"https://clicvia.com/ar/confidentialite/","inLanguage":"ar","isPartOf":{"@type":"WebSite","name":"Clicvia","url":"https://clicvia.com/"}}</script>
 <meta name="robots" content="noai, noimageai">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https://prix-eaux-tunisie.goatcounter.com; connect-src https://prix-eaux-tunisie.goatcounter.com; script-src 'self' https://gc.zgo.at; media-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https://prix-eaux-tunisie.goatcounter.com; connect-src https://prix-eaux-tunisie.goatcounter.com https://api-email.clicvia.com https://formspree.io; script-src 'self' https://gc.zgo.at; media-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
 <meta name="theme-color" content="#0B1726">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Clicvia">
@@ -34,7 +34,7 @@
 <!-- Bouton « Partager » et page vidéo (lien vers /video/ + adresse du portail) -->
 <script defer src="/assets/portail.js?v=8aebd209e8"></script>
 <script defer src="/assets/langue.js?v=512d1d3eec"></script>
-<script defer src="/assets/accueil.js?v=92209fb71c"></script>
+<script defer src="/assets/accueil.js?v=9ba2c59b85"></script>
 <!-- § 89 (15/12/2026) : polices hébergées sur le site (plus de Google Fonts : -0,9 s de blocage) ; seule la police du 1er écran est préchargée -->
 <link rel="preload" href="/assets/polices/noto-kufi-arabic-arabic.woff2?v=a51630f117" as="font" type="font/woff2" crossorigin>
 <style>
@@ -250,6 +250,16 @@ footer.pied{margin-top:40px;background:var(--surface);border-top:1px solid var(-
 .video-lecteur{display:block;height:min(58vh,640px);width:auto;max-width:100%;aspect-ratio:9/16;object-fit:contain;margin:0 auto 18px;border-radius:18px;background:#111;box-shadow:var(--ombre)}
 .btn-video-site{display:block;max-width:360px;margin:0 auto 12px;padding:16px;border-radius:14px;background:var(--marine);color:#fff;font-weight:800;font-size:18px;text-decoration:none}
 .btn-video-partager{display:block;width:100%;max-width:360px;margin:0 auto;padding:13px;border-radius:14px;border:2px solid var(--marine);background:var(--surface);color:var(--encre);font:700 16px Figtree,system-ui,sans-serif;cursor:pointer}
+/* § 86.5 « Votre avis » (20/12/2026) */
+.avis{max-width:820px;margin:8px auto 0;padding:0 16px}
+.avis details{background:var(--surface);border:1px solid var(--ligne);border-radius:var(--rayon);padding:0 18px}
+.avis summary{cursor:pointer;font-weight:800;padding:14px 0;min-height:44px;box-sizing:border-box}
+.avis-form{display:grid;gap:10px;padding-bottom:16px}.avis-form p{margin:0}
+.avis-form label{display:grid;gap:4px;font-weight:700;font-size:14px}
+.avis-form input,.avis-form textarea{font:inherit;font-size:16px;padding:10px 12px;border:1px solid var(--ligne);border-radius:10px;background:var(--surface);color:var(--encre)}
+.avis-form .piege{position:absolute;left:-9999px;width:1px;height:1px}
+.avis-form button{justify-self:start;min-height:44px;padding:10px 22px;border:0;border-radius:12px;background:var(--marine);color:#fff;font:800 16px Figtree,system-ui,sans-serif;cursor:pointer}
+.avis-form button:disabled{opacity:.6}.avis-etat{font-weight:700}
 </style>
 <link rel="icon" href="/assets/logo.svg?v=31a7e7880b" type="image/svg+xml">
 <link rel="icon" href="/favicon.ico" sizes="48x48">

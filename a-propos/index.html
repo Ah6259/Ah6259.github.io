@@ -15,7 +15,7 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"AboutPage","name":"Comment fonctionne le site ?","url":"https://clicvia.com/a-propos/","inLanguage":"fr","isPartOf":{"@type":"WebSite","name":"Clicvia","url":"https://clicvia.com/"}}</script>
 <meta name="robots" content="noai, noimageai">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https://prix-eaux-tunisie.goatcounter.com; connect-src https://prix-eaux-tunisie.goatcounter.com; script-src 'self' https://gc.zgo.at; media-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https://prix-eaux-tunisie.goatcounter.com; connect-src https://prix-eaux-tunisie.goatcounter.com https://api-email.clicvia.com https://formspree.io; script-src 'self' https://gc.zgo.at; media-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
 <meta name="theme-color" content="#0B1726">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Clicvia">
@@ -34,7 +34,7 @@
 <!-- Bouton « Partager » et page vidéo (lien vers /video/ + adresse du portail) -->
 <script defer src="/assets/portail.js?v=8aebd209e8"></script>
 <script defer src="/assets/langue.js?v=512d1d3eec"></script>
-<script defer src="/assets/accueil.js?v=92209fb71c"></script>
+<script defer src="/assets/accueil.js?v=9ba2c59b85"></script>
 <!-- § 89 (15/12/2026) : polices hébergées sur le site (plus de Google Fonts : -0,9 s de blocage) ; seule la police du 1er écran est préchargée -->
 <link rel="preload" href="/assets/polices/figtree-latin.woff2?v=57fd1acf8d" as="font" type="font/woff2" crossorigin>
 <style>
@@ -250,6 +250,16 @@ footer.pied{margin-top:40px;background:var(--surface);border-top:1px solid var(-
 .video-lecteur{display:block;height:min(58vh,640px);width:auto;max-width:100%;aspect-ratio:9/16;object-fit:contain;margin:0 auto 18px;border-radius:18px;background:#111;box-shadow:var(--ombre)}
 .btn-video-site{display:block;max-width:360px;margin:0 auto 12px;padding:16px;border-radius:14px;background:var(--marine);color:#fff;font-weight:800;font-size:18px;text-decoration:none}
 .btn-video-partager{display:block;width:100%;max-width:360px;margin:0 auto;padding:13px;border-radius:14px;border:2px solid var(--marine);background:var(--surface);color:var(--encre);font:700 16px Figtree,system-ui,sans-serif;cursor:pointer}
+/* § 86.5 « Votre avis » (20/12/2026) */
+.avis{max-width:820px;margin:8px auto 0;padding:0 16px}
+.avis details{background:var(--surface);border:1px solid var(--ligne);border-radius:var(--rayon);padding:0 18px}
+.avis summary{cursor:pointer;font-weight:800;padding:14px 0;min-height:44px;box-sizing:border-box}
+.avis-form{display:grid;gap:10px;padding-bottom:16px}.avis-form p{margin:0}
+.avis-form label{display:grid;gap:4px;font-weight:700;font-size:14px}
+.avis-form input,.avis-form textarea{font:inherit;font-size:16px;padding:10px 12px;border:1px solid var(--ligne);border-radius:10px;background:var(--surface);color:var(--encre)}
+.avis-form .piege{position:absolute;left:-9999px;width:1px;height:1px}
+.avis-form button{justify-self:start;min-height:44px;padding:10px 22px;border:0;border-radius:12px;background:var(--marine);color:#fff;font:800 16px Figtree,system-ui,sans-serif;cursor:pointer}
+.avis-form button:disabled{opacity:.6}.avis-etat{font-weight:700}
 </style>
 <link rel="icon" href="/assets/logo.svg?v=31a7e7880b" type="image/svg+xml">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
@@ -270,7 +280,7 @@ footer.pied{margin-top:40px;background:var(--surface);border-top:1px solid var(-
 <p>Touchez une carte pour ouvrir le site. Chaque carte donne le nom du site et ce qu&#x27;il fait.</p>
 </section>
 <section class="ap-carte"><h2>Comment s&#x27;en servir</h2>
-<ul><li>Les cartes des sites : une carte par site, rangées par catégorie. Elle ouvre le site dans votre langue quand il l&#x27;a.</li><li>La recherche : tapez ce que vous cherchez en haut de la page (par exemple « concours », « loyer », « notaire », en français, en arabe ou en tunisien) ; seules les cartes qui correspondent restent affichées.</li><li>Le menu des catégories : sous le bandeau, les boutons Logement, Emploi, Papiers, Argent, Prix… mènent directement à la catégorie. Il reste en haut de l&#x27;écran pendant que vous descendez.</li><li>Trois langues : les boutons Français, العربية et English en haut de la page. Chaque langue a sa propre adresse (clicvia.com/ar/ et clicvia.com/en/).</li><li>Sur la page en anglais, une petite étiquette sur chaque carte dit dans quelles langues est le site.</li><li>« Vos projets » : avant les catégories, des parcours de vie (j&#x27;achète ou je loue un logement, je me marie, je passe le permis, je cherche un emploi, la maison au quotidien). Touchez un parcours pour voir nos sites dans l&#x27;ordre où vous en aurez besoin.</li><li>Sous certaines cartes, des raccourcis ouvrent directement les pages les plus utiles : les annonces immobilières d&#x27;un gouvernorat et les prix du mois, le prix d&#x27;une marque d&#x27;eau, les concours d&#x27;un gouvernorat, l&#x27;examen blanc ou les panneaux du code de la route.</li><li>Le bouton « Partager » envoie à vos proches le lien de notre vidéo de présentation et l&#x27;adresse du portail (menu de partage du téléphone, sinon WhatsApp).</li><li>La vidéo de présentation : un lien en bas de la page ouvre une courte vidéo qui montre nos services ; en dessous, les vidéos de chaque site (présentation, vidéo pour les professionnels, vidéos Instagram de l&#x27;Immobilier).</li><li>La page Facebook Clicvia : le bouton « Suivez Clicvia sur Facebook » en bas de page. Nos pages y sont publiées automatiquement chaque jour.</li><li>Le compte Instagram de Clicvia Immobilier : le bouton « Clicvia Immobilier sur Instagram » à côté. Chaque jour, deux courtes vidéos y présentent automatiquement les annonces d&#x27;un gouvernorat ; le lien du profil mène aux annonces du gouvernorat de la vidéo.</li></ul>
+<ul><li>Les cartes des sites : une carte par site, rangées par catégorie. Elle ouvre le site dans votre langue quand il l&#x27;a.</li><li>La recherche : tapez ce que vous cherchez en haut de la page (par exemple « concours », « loyer », « notaire », en français, en arabe ou en tunisien) ; seules les cartes qui correspondent restent affichées.</li><li>Le menu des catégories : sous le bandeau, les boutons Logement, Emploi, Papiers, Argent, Prix… mènent directement à la catégorie. Il reste en haut de l&#x27;écran pendant que vous descendez.</li><li>Trois langues : les boutons Français, العربية et English en haut de la page. Chaque langue a sa propre adresse (clicvia.com/ar/ et clicvia.com/en/).</li><li>Sur la page en anglais, une petite étiquette sur chaque carte dit dans quelles langues est le site.</li><li>« Vos projets » : avant les catégories, des parcours de vie (j&#x27;achète ou je loue un logement, je me marie, je passe le permis, je cherche un emploi, la maison au quotidien). Touchez un parcours pour voir nos sites dans l&#x27;ordre où vous en aurez besoin.</li><li>Sous certaines cartes, des raccourcis ouvrent directement les pages les plus utiles : les annonces immobilières d&#x27;un gouvernorat et les prix du mois, le prix d&#x27;une marque d&#x27;eau, les concours d&#x27;un gouvernorat, l&#x27;examen blanc ou les panneaux du code de la route.</li><li>« Votre avis » : en bas de l&#x27;accueil, un petit formulaire envoie votre message par e-mail à l&#x27;équipe Clicvia (contact@clicvia.com) ; nous répondons à l&#x27;adresse que vous donnez.</li><li>Le bouton « Partager » envoie à vos proches le lien de notre vidéo de présentation et l&#x27;adresse du portail (menu de partage du téléphone, sinon WhatsApp).</li><li>La vidéo de présentation : un lien en bas de la page ouvre une courte vidéo qui montre nos services ; en dessous, les vidéos de chaque site (présentation, vidéo pour les professionnels, vidéos Instagram de l&#x27;Immobilier).</li><li>La page Facebook Clicvia : le bouton « Suivez Clicvia sur Facebook » en bas de page. Nos pages y sont publiées automatiquement chaque jour.</li><li>Le compte Instagram de Clicvia Immobilier : le bouton « Clicvia Immobilier sur Instagram » à côté. Chaque jour, deux courtes vidéos y présentent automatiquement les annonces d&#x27;un gouvernorat ; le lien du profil mène aux annonces du gouvernorat de la vidéo.</li></ul>
 </section>
 <section class="ap-carte"><h2>D&#x27;où viennent les informations ?</h2>
 <p>Chaque site relève lui-même ses informations (sources officielles, sites des magasins, données libres) et écrit sa source et sa date sur ses pages.</p>
@@ -281,7 +291,7 @@ footer.pied{margin-top:40px;background:var(--surface);border-top:1px solid var(-
 <p>La plupart de nos services sont gratuits. Certains sites proposent en plus une partie payante (un « Pass »). Elle est toujours indiquée clairement sur le site concerné.</p>
 </section>
 <section class="ap-carte"><h2>Vos données</h2>
-<p>Le portail ne vous demande rien : ni nom, ni téléphone, ni e-mail.</p>
+<p>Le portail ne vous demande rien : ni nom, ni téléphone, ni e-mail ; seul « Votre avis », si vous l&#x27;utilisez, demande votre e-mail pour vous répondre.</p>
 <p>Les statistiques de visite sont anonymes, sans cookies (GoatCounter). Elles comptent seulement les pages vues et les clics sur les boutons.</p>
 <p>Dans la section « Prix et achats », sous la carte Prix des Eaux, le lien « Espace privé des prix » ouvre une page privée de suivi des prix, protégée par un code.</p>
 </section>

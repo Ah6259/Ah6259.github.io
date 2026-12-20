@@ -34,6 +34,14 @@ TEXTES = {
     "intro": {"fr": "Comparer, calculer, trouver, remplir : des outils simples, mis à jour automatiquement.",
               "ar": "قارن، احسب، ابحث، عمِّر: أدوات بسيطة تُحيَّن آليًا.",
               "en": "Compare, calculate, find, fill in: simple tools, updated automatically."},
+    "avis_titre": {"fr": "Votre avis", "ar": "رأيك", "en": "Your opinion"},
+    "avis_intro": {"fr": "Une idée, une erreur, un service qui manque ? Écrivez-nous.", "ar": "فكرة، خطأ، خدمة ناقصة؟ اكتب لنا.", "en": "An idea, a mistake, a missing service? Write to us."},
+    "avis_mail": {"fr": "Votre e-mail (pour vous répondre)", "ar": "بريدك الإلكتروني (لنرد عليك)", "en": "Your e-mail (so we can reply)"},
+    "avis_msg": {"fr": "Votre message", "ar": "رسالتك", "en": "Your message"},
+    "avis_envoyer": {"fr": "Envoyer", "ar": "أرسل", "en": "Send"},
+    "avis_ok": {"fr": "Merci ! Votre message est bien envoyé.", "ar": "شكرًا! وصلتنا رسالتك.", "en": "Thank you! Your message has been sent."},
+    "avis_err": {"fr": "Écrivez un e-mail valide et un message.", "ar": "اكتب بريدًا إلكترونيًا صحيحًا ورسالة.", "en": "Please write a valid e-mail and a message."},
+    "avis_panne": {"fr": "Envoi impossible pour le moment, réessayez plus tard.", "ar": "تعذّر الإرسال الآن، أعد المحاولة لاحقًا.", "en": "Sending is not possible right now, please try again later."},
     "partager": {"fr": "Partager", "ar": "شارك", "en": "Share"},
     "partager_aria": {"fr": "Partager ces sites", "ar": "شارك هذه المواقع", "en": "Share these websites"},
     "facebook": {"fr": "Suivez Clicvia sur Facebook", "ar": "تابعوا Clicvia على فيسبوك", "en": "Follow Clicvia on Facebook"},
@@ -548,6 +556,16 @@ def page(l, gabarit, jour):
             if sous == "prix-eau":
                 prive += f'<a class="lien-prive" href="/tableau-bord/prix-snacks/" rel="nofollow">{E(T("prive_snacks"))}</a>'
         corps.append("</div>" + prive + "</section>")
+    # § 86.5 (20/12/2026, règle générale d'Ahmed) : « Votre avis » -> service d'e-mails Clicvia -> contact@clicvia.com (Formspree en secours) ; assets/accueil.js
+    corps.append(f'''<section class="avis" id="avis"><details><summary>{E(T("avis_titre"))}</summary>
+<form class="avis-form" id="form-avis" data-ok="{E(T("avis_ok"))}" data-err="{E(T("avis_err"))}" data-panne="{E(T("avis_panne"))}" novalidate>
+<p>{E(T("avis_intro"))}</p>
+<label>{E(T("avis_mail"))}<input name="email" type="email" autocomplete="email" required maxlength="120"></label>
+<label>{E(T("avis_msg"))}<textarea name="message" rows="4" required maxlength="4000"></textarea></label>
+<input type="text" name="_gotcha" class="piege" tabindex="-1" autocomplete="off" aria-hidden="true">
+<p class="avis-etat" role="status" hidden></p>
+<button type="submit">{E(T("avis_envoyer"))}</button>
+</form></details></section>''')
     corps.append("</main>\n\n" + pied(l))
     return tete + "<body>\n" + "\n".join(corps)
 
@@ -572,6 +590,7 @@ A_PROPOS = {
                 "- Sur la page en anglais, une petite étiquette sur chaque carte dit dans quelles langues est le site.",
                 "- « Vos projets » : avant les catégories, des parcours de vie (j'achète ou je loue un logement, je me marie, je passe le permis, je cherche un emploi, la maison au quotidien). Touchez un parcours pour voir nos sites dans l'ordre où vous en aurez besoin.",
                 "- Sous certaines cartes, des raccourcis ouvrent directement les pages les plus utiles : les annonces immobilières d'un gouvernorat et les prix du mois, le prix d'une marque d'eau, les concours d'un gouvernorat, l'examen blanc ou les panneaux du code de la route.",
+                "- « Votre avis » : en bas de l'accueil, un petit formulaire envoie votre message par e-mail à l'équipe Clicvia (contact@clicvia.com) ; nous répondons à l'adresse que vous donnez.",
                 "- Le bouton « Partager » envoie à vos proches le lien de notre vidéo de présentation et l'adresse du portail (menu de partage du téléphone, sinon WhatsApp).",
                 "- La vidéo de présentation : un lien en bas de la page ouvre une courte vidéo qui montre nos services ; en dessous, les vidéos de chaque site (présentation, vidéo pour les professionnels, vidéos Instagram de l'Immobilier).",
                 "- La page Facebook Clicvia : le bouton « Suivez Clicvia sur Facebook » en bas de page. Nos pages y sont publiées automatiquement chaque jour.",
@@ -583,7 +602,7 @@ A_PROPOS = {
                 "Le portail est gratuit, sans compte et sans inscription.",
                 "La plupart de nos services sont gratuits. Certains sites proposent en plus une partie payante (un « Pass »). Elle est toujours indiquée clairement sur le site concerné."]),
             ("Vos données", [
-                "Le portail ne vous demande rien : ni nom, ni téléphone, ni e-mail.",
+                "Le portail ne vous demande rien : ni nom, ni téléphone, ni e-mail ; seul « Votre avis », si vous l'utilisez, demande votre e-mail pour vous répondre.",
                 "Les statistiques de visite sont anonymes, sans cookies (GoatCounter). Elles comptent seulement les pages vues et les clics sur les boutons.",
                 "Dans la section « Prix et achats », sous la carte Prix des Eaux, le lien « Espace privé des prix » ouvre une page privée de suivi des prix, protégée par un code."]),
             ("Mises à jour automatiques", [
@@ -608,6 +627,7 @@ A_PROPOS = {
                 "- في الصفحة الإنجليزية، تُبيّن علامة صغيرة على كل بطاقة لغات الموقع.",
                 "- «مشاريعكم»: قبل الأقسام، مسارات حسب مراحل الحياة (أشتري أو أكتري مسكنًا، أستعدّ للزواج، أجتاز الرخصة، أبحث عن شغل، البيت كل يوم). اضغط على مسار لترى مواقعنا بالترتيب الذي ستحتاجها به.",
                 "- تحت بعض البطاقات، روابط مختصرة تفتح مباشرة أهم الصفحات: الإعلانات العقارية لولاية وأسعار الشهر، سعر علامة ماء، مناظرات ولاية، الامتحان التجريبي أو إشارات قانون الطرقات.",
+                "- «رأيك»: في أسفل الصفحة الرئيسية استمارة صغيرة ترسل رسالتك بالبريد الإلكتروني إلى فريق Clicvia (contact@clicvia.com)؛ نرد على العنوان الذي تكتبه.",
                 "- زر «شارك» يرسل إلى أقاربك رابط الفيديو التقديمي وعنوان البوابة (قائمة المشاركة في الهاتف، وإلا واتساب).",
                 "- الفيديو التقديمي: رابط أسفل الصفحة يفتح فيديو قصيرًا يعرض خدماتنا؛ وتحته فيديوهات كل موقع.",
                 "- صفحة Clicvia على فيسبوك: زر «تابعوا Clicvia على فيسبوك» أسفل الصفحة. تُنشر فيها صفحاتنا آليًا كل يوم.",
@@ -619,7 +639,7 @@ A_PROPOS = {
                 "البوابة مجانية، دون حساب ودون تسجيل.",
                 "أغلب خدماتنا مجانية. بعض المواقع تقترح جزءًا بمقابل (Pass)، ويكون مذكورًا بوضوح في الموقع المعني."]),
             ("معطياتك", [
-                "البوابة لا تطلب منك شيئًا: لا اسم ولا هاتف ولا بريد إلكتروني.",
+                "البوابة لا تطلب منك شيئًا: لا اسم ولا هاتف ولا بريد إلكتروني؛ فقط «رأيك»، إن استعملته، يطلب بريدك الإلكتروني لنرد عليك.",
                 "إحصائيات الزيارة مجهولة الهوية ودون ملفات تعريف الارتباط (GoatCounter). تحسب فقط الصفحات المزارة والنقرات على الأزرار.",
                 "في قسم «الأسعار والمشتريات»، تحت بطاقة أسعار المياه، يفتح رابط «الفضاء الخاص بالأسعار» صفحة خاصة لمتابعة الأسعار، محمية برمز."]),
             ("تحيين آلي", [
@@ -644,6 +664,7 @@ A_PROPOS = {
                 "- On the English page, a small label on each card says which languages the website is in.",
                 "- “Your plans”: before the categories, life journeys (buying or renting a home, getting married, getting a licence and a car, looking for a job, everyday home). Tap a journey to see our sites in the order you will need them.",
                 "- Below some cards, shortcuts open the most useful pages directly: the property listings of a governorate and this month's prices, the price of a water brand, the competitions of a governorate, the mock exam or the road signs.",
+                "- “Your opinion”: at the bottom of the home page, a small form sends your message by e-mail to the Clicvia team (contact@clicvia.com); we reply to the address you give.",
                 "- The “Share” button sends your friends the link to our presentation video and the portal's address (your phone's share menu, otherwise WhatsApp).",
                 "- The presentation video: a link at the bottom of the page opens a short video showing our services; below it, the videos of each site.",
                 "- The Clicvia Facebook page: the “Follow Clicvia on Facebook” button at the bottom. Our pages are posted there automatically every day.",
@@ -655,7 +676,7 @@ A_PROPOS = {
                 "The portal is free, with no account and no sign-up.",
                 "Most of our services are free. Some websites also offer a paid part (a “Pass”), always clearly shown on the website concerned."]),
             ("Your data", [
-                "The portal asks you for nothing: no name, no phone number, no e-mail.",
+                "The portal asks you for nothing: no name, no phone number, no e-mail; only “Your opinion”, if you use it, asks for your e-mail so we can reply.",
                 "Visit statistics are anonymous, with no cookies (GoatCounter). They only count pages viewed and button clicks.",
                 "In the “Prices and shopping” section, under the Water prices card, the “Private price area” link opens a private price-tracking page, protected by a code."]),
             ("Automatic updates", [

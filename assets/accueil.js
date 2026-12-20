@@ -126,3 +126,29 @@
     else if (/^https?:$/.test(u.protocol) && !/(^|\.)clicvia\.com$/.test(u.hostname) && u.hostname !== location.hostname) compter("sortie/portail-" + nom(u.hostname.replace(/^www\./, "")), "Lien sortant " + u.hostname);
   }, true);
 })();
+
+/* § 86.5 (20/12/2026, règle générale d'Ahmed) : « Votre avis » -> service d'e-mails Clicvia (site « portail » -> contact@clicvia.com) ; Formspree en secours */
+(function () {
+  var f = document.getElementById("form-avis");
+  if (!f) return;
+  var etat = f.querySelector(".avis-etat"), btn = f.querySelector("button");
+  function dire(t) { etat.textContent = t; etat.hidden = false; }
+  f.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var mail = String(f.email.value || "").trim(), texte = String(f.message.value || "").trim();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(mail) || !texte) { dire(f.getAttribute("data-err")); return; }
+    if (f._gotcha.value) { f.reset(); dire(f.getAttribute("data-ok")); return; }
+    btn.disabled = true;
+    var corps = { site: "portail", email: mail, message: texte, page: location.href.split("#")[0], _gotcha: "" };
+    fetch("https://api-email.clicvia.com/message", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(corps) })
+      .catch(function () { return null; })
+      .then(function (r) {
+        if (r && r.ok) return r;
+        return fetch("https://formspree.io/f/mwlpakqj", { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" },
+          body: JSON.stringify({ site: "Portail Clicvia", email: mail, message: texte, page: corps.page }) });
+      })
+      .then(function (r) { if (!r || !r.ok) throw new Error("envoi"); f.reset(); dire(f.getAttribute("data-ok")); })
+      .catch(function () { dire(f.getAttribute("data-panne")); })
+      .then(function () { btn.disabled = false; });
+  });
+})();
