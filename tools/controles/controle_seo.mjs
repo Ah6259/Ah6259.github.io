@@ -10,7 +10,7 @@ import "./ua_clicvia.mjs";   // nos contrôles se présentent « clicvia » (bou
 import { LIMITE } from "./regulateur.mjs";
 import { pathToFileURL } from "url";   // 10/12/2026 : limite de vitesse § 81 respectée ; un 429 qui reste = « limite de vitesse », jamais un défaut SEO
 const SITES_PAR_DEFAUT = ["", "prix-eau", "eau", "mosquees", "concours", "tendances", "documents", "code", "voiture", "outils", "appels-offres",
-  "pros", "auto-ecoles", "avocats", "comptables", "mariage", "comptes", "conferences", "immobilier", "message", "monagent"];
+  "pros", "auto-ecoles", "avocats", "comptables", "mariage", "comptes", "conferences", "immobilier", "message", "monagent", "data"];
 const MAX_PAGES = +(process.env.MAX_PAGES || 40);
 const lire = async (u) => { try { const r = await fetch(u, { redirect: "manual", signal: AbortSignal.timeout(30000) }); return { s: r.status, t: await r.text() }; } catch (e) { return { s: 0, t: "" }; } };
 const txt = h => h.replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/g, " ").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
@@ -52,6 +52,20 @@ function langueCachee(h, lang) {
     }
   }
   return "";
+}
+// Données structurées (20/12/2026, alerte Search Console « Champ "license" manquant » sur data.clicvia.com) : JSON-LD illisible,
+// ou « Dataset » sans license (JSON-LD, même dans @graph ou une liste, et microdonnées itemtype=schema.org/Dataset). Exporté pour le test.
+export function defautsDonneesStructurees(h) {
+  const out = [];
+  const estDataset = n => n && [].concat(n["@type"] || []).includes("Dataset");
+  const parcourir = n => { if (Array.isArray(n)) return n.forEach(parcourir); if (!n || typeof n !== "object") return;
+    if (estDataset(n) && !n.license) out.push("Dataset sans « license » (§ 72.9)"); for (const k of Object.keys(n)) if (typeof n[k] === "object") parcourir(n[k]); };
+  for (const m of h.matchAll(/<script[^>]*type="?application\/ld\+json"?[^>]*>([\s\S]*?)<\/script>/g)) {
+    try { parcourir(JSON.parse(m[1])); } catch { out.push("JSON-LD illisible (données structurées ignorées par Google)"); } }
+  for (const m of h.matchAll(/<(\w+)\b[^>]*itemtype="https?:\/\/schema\.org\/Dataset"[^>]*>/g)) {
+    const fin = h.indexOf("</" + m[1] + ">", m.index), bloc = h.slice(m.index, fin < 0 ? undefined : fin);
+    if (!/itemprop="license"/.test(bloc)) out.push("Dataset (microdonnées) sans « license » (§ 72.9)"); }
+  return out;
 }
 // Adresse de départ des liens relatifs : <base href> de la page s'il existe (exporté pour test_controle_seo.mjs)
 export function baseDe(h, u) {
@@ -109,6 +123,7 @@ async function controler(site) {
     if (/<meta name="robots" content="[^"]*noindex/.test(h)) pb.push(`${court} : noindex alors que la page est dans le plan du site`);
     const alts = [...h.matchAll(/<img\b[^>]*>/g)].filter(m => !/\balt="[^"]*\p{L}/u.test(m[0]) && !/\balt=""/.test(m[0]) && !/aria-hidden="true"|role="presentation"/.test(m[0]));
     if (alts.length) pb.push(`${court} : ${alts.length} image(s) sans ALT`);
+    for (const d of defautsDonneesStructurees(h)) pb.push(`${court} : ${d}`);
     const corps = txt(h.replace(/<header[\s\S]*?<\/header>|<nav[\s\S]*?<\/nav>|<footer[\s\S]*?<\/footer>/g, " "));
     if (corps.length < 300) pb.push(`${court} : page pauvre (${corps.length} caractères de texte)`);
     for (const m of h.matchAll(/<link rel="alternate" hreflang="[^"]+" href="([^"]+)"/g)) {
