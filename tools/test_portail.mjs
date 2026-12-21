@@ -198,5 +198,16 @@ for (const [l, f] of Object.entries(PAGES)) {
   check("§ 91 : page de référence clicvia.com/design/ (FR + AR), noindex, sans script, hors du plan du site", pages.every(p => /noindex/.test(p) && /clicvia-ds\.css/.test(p) && !/<script/.test(p))
     && /dir="rtl"/.test(pages[1]) && !lire("sitemap.xml").includes("/design/"));
 }
+// 21/12/2026 (Ahmed : « pourquoi tahlil n'est pas sur clicvia ») : chaque site suivi par le contrôle du matin (liste SITES de
+// tools/controles/controle.mjs) a sa carte sur l'accueil du portail, dans les 3 langues. Nouveau site = les deux, ou ÉCHEC.
+{
+  const c = lire("tools/controles/controle.mjs"), m = c.match(/const SITES = (\[[^\]]*\])/);
+  const suivis = m ? JSON.parse(m[1].replace(/\n/g, "")).filter(Boolean) : [];
+  for (const l of Object.keys(PAGES)) {
+    const cartes = liens(lire(PAGES[l])).join(" ");
+    const absents = suivis.filter(s => !cartes.includes("https://" + s + ".clicvia.com/"));
+    check(`chaque site publié a sa carte sur l'accueil ${l} (${suivis.length} sites)` + (absents.length ? " — manquent : " + absents.join(", ") : ""), suivis.length > 20 && !absents.length);
+  }
+}
 console.log(pb ? `\n${pb} PROBLÈME(S)` : "\nTOUT PASSE");
 process.exit(pb ? 1 : 0);
