@@ -1,4 +1,4 @@
-date 2026-12-14
+date 2026-12-21
 ok     https://clicvia.com/
 ok     https://clicvia.com/a-propos/
 ok     https://clicvia.com/conditions/
@@ -22,7 +22,7 @@ ok     https://mosquees.clicvia.com/histoires-des-mosquees/
 ok     https://mosquees.clicvia.com/construire-une-mosquee/
 ok     https://concours.clicvia.com/
 ok     https://concours.clicvia.com/gouvernorat/ben-arous/
-ok     https://concours.clicvia.com/concours/3357/
+ok     https://concours.clicvia.com/concours/3370/
 ok     https://concours.clicvia.com/actualites/
 ok     https://concours.clicvia.com/ministeres/
 ok     https://concours.clicvia.com/alertes/
@@ -59,43 +59,44 @@ ok     https://appels-offres.clicvia.com/
 ok     https://appels-offres.clicvia.com/metier/btp-genie-civil/
 ok     https://appels-offres.clicvia.com/a-propos/
 ok     https://appels-offres.clicvia.com/publier/
+ok     https://appels-offres.clicvia.com/encheres/
 ok     https://appels-offres.clicvia.com/abonnement/
-ok     https://appels-offres.clicvia.com/abonnement/conditions/
 ok     https://pros.clicvia.com/
 ok     https://pros.clicvia.com/gouvernorat/ariana/
 ok     https://pros.clicvia.com/metier/auto-ecole/
-ok     https://pros.clicvia.com/metier/salle-des-fetes/
-ok     https://pros.clicvia.com/metier/photographe/
-ok     https://pros.clicvia.com/metier/plombier/
+ok     https://pros.clicvia.com/chiffres/
+ok     https://pros.clicvia.com/carte/
+ok     https://pros.clicvia.com/inscription/
 ok     https://auto-ecoles.clicvia.com/
 ok     https://auto-ecoles.clicvia.com/gouvernorat/ariana/
 ok     https://auto-ecoles.clicvia.com/chiffres/
-ok     https://auto-ecoles.clicvia.com/fiche/osm-n9832252313/
+ok     https://auto-ecoles.clicvia.com/carte/
 ok     https://auto-ecoles.clicvia.com/inscription/
 ok     https://auto-ecoles.clicvia.com/a-propos/
 ok     https://avocats.clicvia.com/
 ok     https://avocats.clicvia.com/gouvernorat/ariana/
 ok     https://avocats.clicvia.com/metier/avocat/
 ok     https://avocats.clicvia.com/chiffres/
-ok     https://avocats.clicvia.com/fiche/web-sousse-amor-law-firm/
+ok     https://avocats.clicvia.com/carte/
+ok     https://avocats.clicvia.com/inscription/
 ok     https://comptables.clicvia.com/
 ok     https://comptables.clicvia.com/gouvernorat/ariana/
 ok     https://comptables.clicvia.com/metier/comptable/
 ok     https://comptables.clicvia.com/chiffres/
-ok     https://comptables.clicvia.com/fiche/off-oect-2538/
-ok     https://comptables.clicvia.com/metier/conseiller-fiscal/
+ok     https://comptables.clicvia.com/carte/
+ok     https://comptables.clicvia.com/inscription/
 ok     https://mariage.clicvia.com/
 ok     https://mariage.clicvia.com/gouvernorat/ariana/
 ok     https://mariage.clicvia.com/metier/salle-des-fetes/
 ok     https://mariage.clicvia.com/chiffres/
-ok     https://mariage.clicvia.com/fiche/osm-n11143196913/
+ok     https://mariage.clicvia.com/carte/
 ok     https://mariage.clicvia.com/inscription/
 ok     https://entreprises.clicvia.com/
 ok     https://entreprises.clicvia.com/gouvernorat/ariana/
 ok     https://entreprises.clicvia.com/metier/grossiste/
 ok     https://entreprises.clicvia.com/chiffres/
-ok     https://entreprises.clicvia.com/fiche/off-apii-77de68da/
-ok     https://entreprises.clicvia.com/metier/alimentation-generale/
+ok     https://entreprises.clicvia.com/carte/
+ok     https://entreprises.clicvia.com/inscription/
 ok     https://comptes.clicvia.com/
 ok     https://comptes.clicvia.com/a-propos/
 ok     https://conferences.clicvia.com/
@@ -114,6 +115,22 @@ ok     https://message.clicvia.com/
 ok     https://message.clicvia.com/paroles-du-prophete/
 ok     https://message.clicvia.com/pourquoi-avons-nous-ete-crees/
 ok     https://monagent.clicvia.com/
+ok     https://monagent.clicvia.com/ar/
+ok     https://monagent.clicvia.com/video/
+ok     https://visa.clicvia.com/
+ok     https://visa.clicvia.com/a-propos/
+ok     https://visa.clicvia.com/arnaques/
+ok     https://visa.clicvia.com/carte/
+ok     https://visa.clicvia.com/pass/
+ok     https://visa.clicvia.com/questions/
+ok     https://data.clicvia.com/
+ok     https://data.clicvia.com/video/
+ok     https://prophete.clicvia.com/
+ok     https://prophete.clicvia.com/mashhad/ghar-hira/
+ok     https://tahlil.clicvia.com/
+ok     https://tahlil.clicvia.com/conditions/
+ok     https://tahlil.clicvia.com/video/
 
 Tout est bon. Captures à regarder : captures-telephone
-régulateur : 704 pages clicvia, attente 638 s, 0 429 réessayé(s), 0 limite(s) de vitesse
+code de sortie node : 0
+régulateur : 697 pages clicvia, attente 602 s, 0 429 réessayé(s), 0 limite(s) de vitesse

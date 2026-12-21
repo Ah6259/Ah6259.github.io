@@ -1,5 +1,6 @@
-date 2026-12-14
-ok 20points/portail
+date 2026-12-21
+DÉFAUT 20points/portail points 15
+   15 : cassés : /cdn-cgi/l/email-protection -> 404 | 12 liens internes, 25 vers d'autres sites clicvia, 2 externes testés
 ok 20points/prix-eau
 ok 20points/hygiene
 ok 20points/eau
@@ -22,3 +23,10 @@ ok 20points/conferences
 ok 20points/immobilier
 ok 20points/message
 ok 20points/monagent
+ok 20points/visa
+ok 20points/prophete
+ok 20points/tahlil
+DÉFAUT 20points/api-email points 1, 2, 6, 7, 8, 9, 13b, 18
+   1 : aucun lien « confidentialité » sur l'accueil (ni dans le HTML ni dans le JS)
+   2 : aucun lien « conditions / mentions légales » sur l'accueil (ni dans le HTML ni dans le JS)
+   6 : / : pas de titre ; / : pas de description
