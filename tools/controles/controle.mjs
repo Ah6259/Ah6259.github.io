@@ -7,12 +7,13 @@ import "./ua_clicvia.mjs";   // nos contrôles se présentent « clicvia » (bou
 import { stats, limitesDepuis, LIMITE } from "./regulateur.mjs";   // limite de vitesse § 81 respectée (10/12/2026)
 const CLE = "377f054ba9c5ed40d6796adc8d87d1e8";   // clé IndexNow (publique), voir portail tools/indexnow.mjs
 const SITES = ["", "prix-eau", "hygiene", "eau", "mosquees", "concours", "tendances", "documents", "code", "voiture", "outils", "appels-offres", "pros",
-  "auto-ecoles", "avocats", "comptables", "mariage", "entreprises", "comptes", "conferences", "immobilier", "message", "monagent", "visa", "data", "prophete", "tahlil"];   // nouveau site : l'ajouter ICI
+  "auto-ecoles", "avocats", "comptables", "mariage", "entreprises", "comptes", "conferences", "immobilier", "message", "monagent", "visa", "data", "prophete", "tahlil", "tbib"];   // nouveau site : l'ajouter ICI
 const lire = async (u, o = {}) => { try { const r = await fetch(u, { redirect: "manual", ...o }); return { s: r.status, h: r.headers, t: await r.text() }; } catch (e) { return { s: 0, h: new Headers(), t: "" }; } };
 // Sites qui ont UNE ADRESSE PAR LANGUE (règle § 8, point 9) : à compléter à chaque site converti.
 const LANGUES = { "": ["ar", "en"],     // le portail clicvia.com (13/10/2026)
   tendances: ["ar", "en"],              // 03/11/2026 : anglais ajouté à la demande d'Ahmed
-  tahlil: ["ar"],                       // 21/12/2026 : français à la racine, arabe sous /ar/
+  tahlil: ["ar"],
+  tbib: ["ar"],                         // 21/12/2026 : Tbib (médecin à domicile), français à la racine, arabe sous /ar/                       // 21/12/2026 : français à la racine, arabe sous /ar/
   mosquees: ["ar", "en", "tr", "id", "ur", "de", "es", "it", "pt", "nl", "zh", "ja", "ko", "hi", "ru", "vi", "th", "tl", "sv", "ro"], eau: ["ar", "en", "tr", "id", "ur", "de", "es", "it", "pt", "nl", "zh", "ja", "ko", "hi", "ru", "vi", "th", "tl", "sv", "ro"] };
 const SANS_LIEN_PORTAIL = ["monagent", "hygiene"];   // hygiene : « supprime Tous nos services du site » (Ahmed, 21/11/2026)
 // RÈGLE GÉNÉRALE d'Ahmed (06/11/2026) : chaque site en sous-domaine de clicvia.com est AUTOMATIQUEMENT contrôlé (GoatCounter compris),
