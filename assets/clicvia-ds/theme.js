@@ -1,5 +1,5 @@
 /* clicvia-ds : bouton mode sombre / clair + bouton « ↑ » (retour en haut), COMMUNS à tous les sites (Ahmed 21/12/2026, THEME.BOUTON).
-   À charger dans <head> JUSTE APRÈS les feuilles de style :  <script src="/assets/clicvia-ds/theme.js?v=…"></script>
+   À charger dans <head> JUSTE APRÈS les feuilles de style (après style.css du site s'il suit le module) :  <script defer src="/assets/clicvia-ds/theme.js?v=…"></script>
    - Sans cookie : le choix est gardé dans localStorage ; sans choix, le site suit le réglage de l'appareil.
    - Rien à dupliquer : il réécrit les règles @media (prefers-color-scheme: …) de TOUTES les feuilles du site.
    - Le bouton : si la page a déjà un <button class="theme-btn">, il est utilisé ; sinon il est créé dans l'en-tête
@@ -27,7 +27,8 @@
     ORIG.forEach(function (x) { x[0].media.mediaText = m ? x[1].replace(RE, function (_, s) { return s === m ? OUI : NON; }) : x[1]; });
     var h = document.documentElement; h.style.colorScheme = m || ""; h.setAttribute("data-theme", m || "auto");
   }
-  function actuel() { return lire() || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"); }
+  function mm(q) { try { return !!(window.matchMedia && window.matchMedia(q).matches); } catch (e) { return false; } }   // vieux navigateurs, tests jsdom
+  function actuel() { return lire() || (mm("(prefers-color-scheme: dark)") ? "dark" : "light"); }
   function mots() { var l = (document.documentElement.lang || "fr").slice(0, 2).toLowerCase(); return MOTS[l] || MOTS.fr; }
   // Style posé par le script lui-même (élément.style : permis par toutes nos CSP) : marche aussi sur un site sans clicvia-ds.css.
   function habiller(el, rond) {
@@ -66,9 +67,9 @@
         if (pt) pt.insertAdjacentElement("afterend", b); else en.appendChild(b);
         b.style.marginInline = "8px"; b.style.verticalAlign = "middle";
       }
-      // jamais plus large que l'écran : si le bouton fait déborder la barre, il passe en bas de l'écran
-      var r = en && b.getBoundingClientRect();
-      if (!en || r.right > innerWidth + 1 || r.left < -1 || document.documentElement.scrollWidth > innerWidth + 1) {
+      // jamais plus large que l'écran, jamais caché (menu replié du téléphone) : sinon il passe en bas de l'écran
+      var r = en && b.getBoundingClientRect(), cache = en && (!r.width || !r.height || getComputedStyle(b).visibility === "hidden");
+      if (!en || cache || r.right > innerWidth + 1 || r.left < -1 || document.documentElement.scrollWidth > innerWidth + 1) {
         b.className += " flottant"; b.style.marginInline = "0"; document.body.appendChild(b); crees.push([b, "68px"]);
       } else crees.push([b, ""]);
     }
@@ -85,11 +86,17 @@
     h.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>';
     h.setAttribute("aria-label", mots()[2]); h.title = mots()[2]; h.setAttribute("data-goatcounter-click", "bouton/haut");
     document.body.appendChild(h); crees.push([h, "16px"]); habiller(h, "16px");
-    var calme = matchMedia("(prefers-reduced-motion: reduce)").matches, vu = false;
+    var calme = mm("(prefers-reduced-motion: reduce)"), vu = false;
     h.addEventListener("click", function () { window.scrollTo({ top: 0, behavior: calme ? "auto" : "smooth" }); });
     window.addEventListener("scroll", function () { var v = window.scrollY > 700; if (v !== vu) { vu = v; h.hidden = !v; h.style.display = v ? "grid" : "none"; } }, { passive: true });
   }
   var boutonTheme = null;
-  function tout() { brancher(); haut(); if (boutonTheme) etiquette(boutonTheme); }
+  function tout() {
+    brancher(); haut(); if (boutonTheme) etiquette(boutonTheme);
+    // un site qui réécrit son menu par script (Hygiène, Mosquées : nav.innerHTML) efface le bouton : il est remis aussitôt
+    if (window.MutationObserver) new MutationObserver(function () {
+      if (boutonTheme && !boutonTheme.isConnected) { boutonTheme = null; brancher(); }
+    }).observe(document.body, { childList: true, subtree: true });
+  }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", tout); else tout();
 })();
