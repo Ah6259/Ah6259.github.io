@@ -548,7 +548,9 @@ def page(l, gabarit, jour):
 <nav class="cats" aria-label="{E(T("cats_aria"))}"><div class="cats-in">{menu}</div></nav>
 
 <main class="grille">
-<p class="cherche-vide" hidden>{E(T("cherche_vide"))}</p>''', parcours(l)]
+<p class="cherche-vide" hidden>{E(T("cherche_vide"))}</p>''']
+    # 21/12/2026 (Ahmed) : partie « Vos projets » RETIRÉE de l'accueil (« les visiteurs ne veulent pas lire, ils vont à l'essentiel ») ;
+    # parcours(l) reste écrite pour mémoire, plus appelée.
     for k, th in enumerate(themes):
         corps.append(f'<section class="cat" id="{th}" aria-labelledby="t-{th}"><div class="cat-tete"><h2 class="theme" id="t-{th}">{E(THEMES[th][l])}</h2>'
                      f'<p class="cat-sous">{E(THEMES_SOUS[th][l])}</p></div>\n<div class="cartes">')
@@ -596,7 +598,6 @@ A_PROPOS = {
                 "- Le menu des catégories : sous le bandeau, les boutons Logement, Emploi, Papiers, Argent, Prix… mènent directement à la catégorie. Il reste en haut de l'écran pendant que vous descendez.",
                 "- Trois langues : les boutons Français, العربية et English en haut de la page. Chaque langue a sa propre adresse (clicvia.com/ar/ et clicvia.com/en/).",
                 "- Sur la page en anglais, une petite étiquette sur chaque carte dit dans quelles langues est le site.",
-                "- « Vos projets » : avant les catégories, des parcours de vie (j'achète ou je loue un logement, je me marie, je passe le permis, je cherche un emploi, la maison au quotidien). Touchez un parcours pour voir nos sites dans l'ordre où vous en aurez besoin.",
                 "- Sous certaines cartes, des raccourcis ouvrent directement les pages les plus utiles : les annonces immobilières d'un gouvernorat et les prix du mois, le prix d'une marque d'eau, les concours d'un gouvernorat, l'examen blanc ou les panneaux du code de la route.",
                 "- « Votre avis » : en bas de l'accueil, un petit formulaire envoie votre message par e-mail à l'équipe Clicvia (contact@clicvia.com) ; nous répondons à l'adresse que vous donnez.",
                 "- Le bouton « Partager » envoie à vos proches le lien de notre vidéo de présentation et l'adresse du portail (menu de partage du téléphone, sinon WhatsApp).",
@@ -633,7 +634,6 @@ A_PROPOS = {
                 "- قائمة الأقسام: تحت الشريط، أزرار السكن، الشغل، الوثائق، المال، الأسعار… توصلك مباشرة إلى القسم. وتبقى في أعلى الشاشة وأنت تنزل.",
                 "- ثلاث لغات: أزرار Français و العربية و English في أعلى الصفحة. لكل لغة عنوانها (clicvia.com/ar/ و clicvia.com/en/).",
                 "- في الصفحة الإنجليزية، تُبيّن علامة صغيرة على كل بطاقة لغات الموقع.",
-                "- «مشاريعكم»: قبل الأقسام، مسارات حسب مراحل الحياة (أشتري أو أكتري مسكنًا، أستعدّ للزواج، أجتاز الرخصة، أبحث عن شغل، البيت كل يوم). اضغط على مسار لترى مواقعنا بالترتيب الذي ستحتاجها به.",
                 "- تحت بعض البطاقات، روابط مختصرة تفتح مباشرة أهم الصفحات: الإعلانات العقارية لولاية وأسعار الشهر، سعر علامة ماء، مناظرات ولاية، الامتحان التجريبي أو إشارات قانون الطرقات.",
                 "- «رأيك»: في أسفل الصفحة الرئيسية استمارة صغيرة ترسل رسالتك بالبريد الإلكتروني إلى فريق Clicvia (contact@clicvia.com)؛ نرد على العنوان الذي تكتبه.",
                 "- زر «شارك» يرسل إلى أقاربك رابط الفيديو التقديمي وعنوان البوابة (قائمة المشاركة في الهاتف، وإلا واتساب).",
@@ -670,7 +670,6 @@ A_PROPOS = {
                 "- The category menu: below the banner, the Housing, Jobs, Paperwork, Money, Prices… buttons take you straight to the category. It stays at the top of the screen as you scroll.",
                 "- Three languages: the Français, العربية and English buttons at the top of the page. Each language has its own address (clicvia.com/ar/ and clicvia.com/en/).",
                 "- On the English page, a small label on each card says which languages the website is in.",
-                "- “Your plans”: before the categories, life journeys (buying or renting a home, getting married, getting a licence and a car, looking for a job, everyday home). Tap a journey to see our sites in the order you will need them.",
                 "- Below some cards, shortcuts open the most useful pages directly: the property listings of a governorate and this month's prices, the price of a water brand, the competitions of a governorate, the mock exam or the road signs.",
                 "- “Your opinion”: at the bottom of the home page, a small form sends your message by e-mail to the Clicvia team (contact@clicvia.com); we reply to the address you give.",
                 "- The “Share” button sends your friends the link to our presentation video and the portal's address (your phone's share menu, otherwise WhatsApp).",
