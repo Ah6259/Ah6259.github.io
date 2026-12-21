@@ -1,8 +1,8 @@
 {
-"maj": "2026-12-20",
+"maj": "2026-12-21",
 "semaine": [
-"2026-12-13",
-"2026-12-19"
+"2026-12-14",
+"2026-12-20"
 ],
 "sites": {
 "voiture": {
@@ -12,11 +12,11 @@
 "mediane": 0,
 "par_format": {
 "carte-repere": {
-"publications": 1,
+"publications": 2,
 "mediane": 0
 },
 "photo-ville": {
-"publications": 3,
+"publications": 2,
 "mediane": 0
 },
 "plaque": {
@@ -25,15 +25,15 @@
 }
 },
 "par_musique": {
+"inc-at-launch": {
+"publications": 1,
+"mediane": 0
+},
 "inc-chill-wave": {
 "publications": 1,
 "mediane": 0
 },
 "inc-happy-bee": {
-"publications": 1,
-"mediane": 0
-},
-"inc-island-meet-and-greet": {
 "publications": 1,
 "mediane": 0
 },
@@ -55,54 +55,46 @@
 "immobilier": {
 "instagram": {
 "publications": 14,
-"vues": 2004,
-"mediane": 41,
+"vues": 2269,
+"mediane": 62,
 "par_format": {
 "carte": {
 "publications": 1,
-"mediane": 1235
+"mediane": 1246
 },
 "classement": {
-"publications": 2,
-"mediane": 218
+"publications": 3,
+"mediane": 178
 },
 "duel": {
-"publications": 3,
-"mediane": 20
+"publications": 2,
+"mediane": 23
 },
 "fiches": {
 "publications": 4,
-"mediane": 29
+"mediane": 59
 },
 "photo": {
 "publications": 4,
-"mediane": 30
+"mediane": 34
 }
 },
 "par_musique": {
-"inc-digital-lemonade": {
-"publications": 1,
-"mediane": 11
-},
 "inc-glitter-blast": {
 "publications": 1,
 "mediane": 11
 },
 "inc-ibn-al-noor": {
 "publications": 1,
-"mediane": 37
+"mediane": 38
 },
 "inc-island-meet-and-greet": {
 "publications": 4,
-"mediane": 27
+"mediane": 28
 },
 "inc-late-night-radio": {
-"publications": 5,
-"mediane": 68
-},
-"inc-return-of-the-mummy": {
-"publications": 1,
-"mediane": 20
+"publications": 7,
+"mediane": 113
 },
 "inc-somewhere-sunny-ver-2": {
 "publications": 1,
@@ -112,7 +104,7 @@
 },
 "facebook": {
 "publications": 14,
-"vues": 3,
+"vues": 2,
 "mediane": 0,
 "par_format": {
 "carte": {
@@ -120,11 +112,11 @@
 "mediane": 0
 },
 "classement": {
-"publications": 2,
+"publications": 3,
 "mediane": 0
 },
 "duel": {
-"publications": 3,
+"publications": 2,
 "mediane": 0
 },
 "fiches": {
@@ -137,10 +129,6 @@
 }
 },
 "par_musique": {
-"inc-digital-lemonade": {
-"publications": 1,
-"mediane": 1
-},
 "inc-glitter-blast": {
 "publications": 1,
 "mediane": 0
@@ -154,11 +142,7 @@
 "mediane": 0
 },
 "inc-late-night-radio": {
-"publications": 5,
-"mediane": 0
-},
-"inc-return-of-the-mummy": {
-"publications": 1,
+"publications": 7,
 "mediane": 0
 },
 "inc-somewhere-sunny-ver-2": {
@@ -170,25 +154,25 @@
 },
 "clicvia": {
 "facebook": {
-"publications": 22,
-"vues": 13,
-"mediane": 1,
+"publications": 20,
+"vues": 10,
+"mediane": 0,
 "par_format": {
 "lien": {
-"publications": 22,
-"mediane": 1
+"publications": 20,
+"mediane": 0
 }
 }
 }
 },
 "monagent": {
 "facebook": {
-"publications": 6,
+"publications": 7,
 "vues": 0,
 "mediane": 0,
 "par_format": {
 "bulle-photo": {
-"publications": 3,
+"publications": 4,
 "mediane": 0
 },
 "ecran-partage": {
@@ -202,7 +186,7 @@
 "mediane": 0
 },
 "inc-neon-laser-horizon": {
-"publications": 4,
+"publications": 5,
 "mediane": 0
 },
 "inc-pleasant-porridge": {
@@ -213,16 +197,12 @@
 },
 "instagram": {
 "publications": 7,
-"vues": 89,
-"mediane": 8,
+"vues": 101,
+"mediane": 10,
 "par_format": {
 "bulle-photo": {
-"publications": 3,
-"mediane": 4
-},
-"conversation": {
-"publications": 1,
-"mediane": 0
+"publications": 4,
+"mediane": 6
 },
 "ecran-partage": {
 "publications": 3,
@@ -235,8 +215,8 @@
 "mediane": 4
 },
 "inc-neon-laser-horizon": {
-"publications": 4,
-"mediane": 14
+"publications": 5,
+"mediane": 10
 },
 "inc-pleasant-porridge": {
 "publications": 1,
@@ -246,5 +226,50 @@
 }
 }
 },
-"a_analyser": []
+"a_analyser": [
+{
+"site": "immobilier",
+"reseau": "instagram",
+"date": "2026-12-20",
+"creneau": "soir",
+"format": "classement",
+"lieu": "tunis",
+"vues": 152,
+"mediane": 12,
+"fois": 12.7
+},
+{
+"site": "immobilier",
+"reseau": "instagram",
+"date": "2026-12-20",
+"creneau": "matin",
+"format": "fiches",
+"lieu": "kairouan",
+"vues": 113,
+"mediane": 12,
+"fois": 9.4
+},
+{
+"site": "immobilier",
+"reseau": "instagram",
+"date": "2026-12-21",
+"creneau": "matin",
+"format": "fiches",
+"lieu": "sousse",
+"vues": 79,
+"mediane": 12,
+"fois": 6.6
+},
+{
+"site": "immobilier",
+"reseau": "instagram",
+"date": "2026-12-19",
+"creneau": "soir",
+"format": "photo",
+"lieu": "medenine",
+"vues": 57,
+"mediane": 12,
+"fois": 4.8
+}
+]
 }
