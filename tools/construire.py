@@ -148,6 +148,7 @@ MOTS = {
     "mariage": "mariage fête salle photographe traiteur pâtisserie coiffure beauté robe عرس زواج قاعة أفراح مصور حلويات wedding",
     "mosquees": "mosquée prière salle jumua carte proche مسجد جامع مصلى صلاة mosque prayer",
     "eau": "point eau source fontaine robinet majel puits عين سبالة حنفية ماجل ماء water spring fountain",
+    "prophete": "prophète vie sira sunnah hadith bukhari mohammed prophet سيرة النبي محمد حديث البخاري سنة",
     "message": "islam coran message religion découvrir musulman إسلام قرآن رسالة quran",
     "visa": "visa schengen rendez-vous rdv tls tlscontact vfs bls ambassade consulat france italie allemagne espagne canada usa londres تأشيرة فيزا موعد سفارة",
     "conferences": "conférence colloque congrès scientifique recherche comptabilité finance islamique date limite call for papers مؤتمر ندوة بحث علمي",
@@ -252,6 +253,11 @@ SITES = [
      {"fr": "The Message — الرسالة", "ar": "The Message — الرسالة", "en": "The Message — الرسالة"},
      {"fr": "Découvrir l'Islam, le Coran et son message, en 19 langues (français, anglais, espagnol…).", "ar": "اكتشف الإسلام والقرآن ورسالته، بـ19 لغة (الفرنسية، الإنجليزية، الإسبانية…).",
       "en": "Discover Islam, the Quran and its message, in 19 languages (English, French, Spanish…)."}),
+    ("religion", "prophete", "prophete-clicvia", {"seul_ar": True, "seul": "AR"},   # 21/12/2026 : en arabe seulement (décision d'Ahmed)
+     {"fr": "كأنك معه — Vie du Prophète ﷺ", "ar": "كأنك معه — سيرة النبي ﷺ", "en": "كأنك معه — Life of the Prophet ﷺ"},
+     {"fr": "Sa vie en scènes, ses paroles mot pour mot tirées de Sahih al-Bukhari (en arabe).",
+      "ar": "حياته ﷺ مشهدًا مشهدًا، وكل كلمة قالها منقولة حرفيًا من صحيح البخاري.",
+      "en": "His life in scenes, his words quoted verbatim from Sahih al-Bukhari (in Arabic)."}),
     ("recherche", "conferences", "conferences-alertes", {"ar": "?", "en": "?"},
      {"fr": "Conference Radar · Radar des conférences", "ar": "رادار المؤتمرات · Conference Radar", "en": "Conference Radar"},
      {"fr": "Dates limites à venir : comptabilité, finance, finance islamique et sciences (EN, FR, AR).",
@@ -323,7 +329,7 @@ PARCOURS = [
         ("prix-eau", {"fr": "Le prix de l'eau minérale, magasin par magasin", "ar": "سعر الماء المعدني، مغازة بمغازة", "en": "Mineral water prices, shop by shop"}),
         ("comptes", {"fr": "Suivre les dépenses du mois", "ar": "تابع مصاريف الشهر", "en": "Keep track of the month's spending"})]),
 ]
-HORS_CERCLE = {"message", "mosquees", "eau"}
+HORS_CERCLE = {"message", "mosquees", "eau", "prophete"}
 
 
 def parcours(l):
@@ -360,6 +366,8 @@ def raccourcis(sous, l):
 def adresse(sous, regle, l):
     u = f"https://{sous}.clicvia.com/"
     r = regle.get(l)
+    if regle.get("seul_ar"):            # site en arabe seulement (prophete.clicvia.com, 21/12/2026) : même adresse dans les 3 langues
+        return u
     if regle.get("ar") == "racine":     # Documents : l'arabe est à la racine, le français (et l'anglais) sous fr/ (§ 73, même langue que la page)
         return u if l == "ar" else u + "fr/"
     return u if l == "fr" or not r else (u + l + "/" if r == "dossier" else u + "?lang=" + l)

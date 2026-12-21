@@ -58,4 +58,5 @@ Sitemap: https://eau.clicvia.com/sitemap.xml
 Sitemap: https://mosquees.clicvia.com/sitemap.xml
 Sitemap: https://immobilier.clicvia.com/sitemap.xml
 Sitemap: https://message.clicvia.com/sitemap.xml
+Sitemap: https://prophete.clicvia.com/sitemap.xml
 Sitemap: https://data.clicvia.com/sitemap.xml

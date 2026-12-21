@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><defs><linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0F6B5A"/><stop offset="1" stop-color="#0B3A31"/></linearGradient><radialGradient id="lum"><stop offset="0" stop-color="#FFFDF5"/><stop offset=".55" stop-color="#FFE9A8"/><stop offset="1" stop-color="#F2B33D"/></radialGradient><radialGradient id="halo"><stop offset="0" stop-color="#FFE9A8" stop-opacity=".5"/><stop offset="1" stop-color="#FFE9A8" stop-opacity="0"/></radialGradient></defs><rect width="512" height="512" rx="112" fill="url(#bg)"/>
+<!-- prophete.clicvia.com : le cercle de lumière (jamais de représentation), sans texte -->
+<circle cx="256" cy="256" r="190" fill="url(#halo)"/><circle cx="256" cy="256" r="92" fill="url(#lum)"/>
+</svg>
