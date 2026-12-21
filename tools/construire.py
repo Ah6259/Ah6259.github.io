@@ -272,11 +272,11 @@ SITES = [
      {"fr": "The Message — الرسالة", "ar": "The Message — الرسالة", "en": "The Message — الرسالة"},
      {"fr": "Découvrir l'Islam, le Coran et son message, en 19 langues (français, anglais, espagnol…).", "ar": "اكتشف الإسلام والقرآن ورسالته، بـ19 لغة (الفرنسية، الإنجليزية، الإسبانية…).",
       "en": "Discover Islam, the Quran and its message, in 19 languages (English, French, Spanish…)."}),
-    ("religion", "prophete", "prophete-clicvia", {"seul_ar": True, "seul": "AR"},   # 21/12/2026 : en arabe seulement (décision d'Ahmed)
+    ("religion", "prophete", "prophete-clicvia", {"ar": "racine", "en": "dossier"},   # 21/12/2026 : arabe à la racine, anglais sous en/, français sous fr/ (§ 73.7)
      {"fr": "كأنك معه — Vie du Prophète ﷺ", "ar": "كأنك معه — سيرة النبي ﷺ", "en": "كأنك معه — Life of the Prophet ﷺ"},
-     {"fr": "Sa vie en scènes, ses paroles mot pour mot tirées de Sahih al-Bukhari (en arabe).",
+     {"fr": "Sa vie en scènes, ses paroles mot pour mot tirées de Sahih al-Bukhari.",
       "ar": "حياته ﷺ مشهدًا مشهدًا، وكل كلمة قالها منقولة حرفيًا من صحيح البخاري.",
-      "en": "His life in scenes, his words quoted verbatim from Sahih al-Bukhari (in Arabic)."}),
+      "en": "His life in scenes, his words quoted verbatim from Sahih al-Bukhari."}),
     ("recherche", "conferences", "conferences-alertes", {"ar": "?", "en": "?"},
      {"fr": "Conference Radar · Radar des conférences", "ar": "رادار المؤتمرات · Conference Radar", "en": "Conference Radar"},
      {"fr": "Dates limites à venir : comptabilité, finance, finance islamique et sciences (EN, FR, AR).",
@@ -388,7 +388,7 @@ def adresse(sous, regle, l):
     if regle.get("seul_ar"):            # site en arabe seulement (prophete.clicvia.com, 21/12/2026) : même adresse dans les 3 langues
         return u
     if regle.get("ar") == "racine":     # Documents : l'arabe est à la racine, le français (et l'anglais) sous fr/ (§ 73, même langue que la page)
-        return u if l == "ar" else u + "fr/"
+        return u if l == "ar" else u + ("en/" if l == "en" and regle.get("en") == "dossier" else "fr/")
     return u if l == "fr" or not r else (u + l + "/" if r == "dossier" else u + "?lang=" + l)
 
 

@@ -56,7 +56,7 @@ Données fraîches au format JSON (concours ouverts, appels d'offres, prix de l'
 - [Mosquées en Tunisie](https://mosquees.clicvia.com/) : Sur une carte avec les salles de prière, la plus proche de vous, et l'histoire des plus grandes (21 langues).
 - [Points d'eau Tunisie](https://eau.clicvia.com/) : Carte des sources, fontaines, robinets publics et majels ; trouvez le plus proche, signalez-en un.
 - [The Message — الرسالة](https://message.clicvia.com/) : Découvrir l'Islam, le Coran et son message, en 19 langues (français, anglais, espagnol…).
-- [كأنك معه — Vie du Prophète ﷺ](https://prophete.clicvia.com/) : Sa vie en scènes, ses paroles mot pour mot tirées de Sahih al-Bukhari (en arabe).
+- [كأنك معه — Vie du Prophète ﷺ](https://prophete.clicvia.com/) : Sa vie en scènes, ses paroles mot pour mot tirées de Sahih al-Bukhari.
 
 ## Enseignants et chercheurs
 
