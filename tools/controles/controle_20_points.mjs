@@ -20,7 +20,7 @@ import { LIMITE, estNotreSite } from "./regulateur.mjs";
 const limitesDuSite = new AsyncLocalStorage();   // adresses en 429 pendant le contrôle d'UN site (4 sites en parallèle)
 import { dirname, join } from "path";
 import { fileURLToPath } from "url";
-const PAR_WHATSAPP = { "prix-eau.clicvia.com": ["order-form"] };   // id ou classe des formulaires qui ouvrent WhatsApp (pas de piège anti-robots à exiger)
+const PAR_WHATSAPP = { "prix-eau.clicvia.com": ["order-form"], "tahlil.clicvia.com": ["demande"] };   // id ou classe des formulaires qui ouvrent WhatsApp (pas de piège anti-robots à exiger)
 
 const ICI = dirname(fileURLToPath(import.meta.url));
 const SITES = JSON.parse(readFileSync(join(ICI, "controle.mjs"), "utf8").match(/const SITES = (\[[\s\S]*?\]);/)[1]);   // même liste que controle.mjs

@@ -12,6 +12,7 @@ const lire = async (u, o = {}) => { try { const r = await fetch(u, { redirect: "
 // Sites qui ont UNE ADRESSE PAR LANGUE (règle § 8, point 9) : à compléter à chaque site converti.
 const LANGUES = { "": ["ar", "en"],     // le portail clicvia.com (13/10/2026)
   tendances: ["ar", "en"],              // 03/11/2026 : anglais ajouté à la demande d'Ahmed
+  tahlil: ["ar"],                       // 21/12/2026 : français à la racine, arabe sous /ar/
   mosquees: ["ar", "en", "tr", "id", "ur", "de", "es", "it", "pt", "nl", "zh", "ja", "ko", "hi", "ru", "vi", "th", "tl", "sv", "ro"], eau: ["ar", "en", "tr", "id", "ur", "de", "es", "it", "pt", "nl", "zh", "ja", "ko", "hi", "ru", "vi", "th", "tl", "sv", "ro"] };
 const SANS_LIEN_PORTAIL = ["monagent", "hygiene"];   // hygiene : « supprime Tous nos services du site » (Ahmed, 21/11/2026)
 // RÈGLE GÉNÉRALE d'Ahmed (06/11/2026) : chaque site en sous-domaine de clicvia.com est AUTOMATIQUEMENT contrôlé (GoatCounter compris),

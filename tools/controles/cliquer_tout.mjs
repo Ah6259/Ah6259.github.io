@@ -43,6 +43,12 @@ const ESPION = `(() => { const a = EventTarget.prototype.addEventListener;
   try { navigator.share = async () => { eff(); }; navigator.canShare = () => true; } catch {}
   try { const c = navigator.clipboard; if (c) { c.writeText = async () => { eff(); }; c.write = async () => { eff(); }; } } catch {}
   const ex = document.execCommand.bind(document); document.execCommand = (...x) => { if (x[0] === "copy") eff(); return ex(...x); };
+  // 21/12/2026 (Ahmed : « sans rien faire j'entends la lecture… je suis en réunion ») : la voix de lecture (speechSynthesis) passe par
+  // Windows, PAS par le son du navigateur : --mute-audio ne la coupe pas. Voix MUETTE : elle « commence » (onstart) et ne parle jamais.
+  try { const voixMuette = { speaking: false, pending: false, paused: false, onvoiceschanged: null, getVoices: () => [],
+      speak(u) { eff(); this.speaking = true; setTimeout(() => { try { u.onstart && u.onstart({}); } catch {} }, 5); },
+      cancel() { this.speaking = false; }, pause() {}, resume() {}, addEventListener() {}, removeEventListener() {} };
+    Object.defineProperty(window, "speechSynthesis", { configurable: true, get: () => voixMuette }); } catch {}
   window.open = () => { eff(); return null; }; window.print = eff;
   // 15/12/2026 (Ma voiture, liste « carburant » de /echeances/) : un choix ENREGISTRÉ sur le téléphone (localStorage) est un effet,
   // même si rien ne change encore à l'écran (les échéances n'apparaissent qu'une fois les dates remplies)
