@@ -132,8 +132,10 @@ THEMES_SOUS = {
 # Mots de la recherche de l'accueil (en plus du nom et de la description de la carte) : ce que les gens tapent, en français, en arabe,
 # en anglais et en tunisien. Les accents et les majuscules ne comptent pas (assets/accueil.js).
 MOTS = {
+    # PLATEFORMES § 99 : début (mots) (fabriqué par « plateforme mise en relation/moteur/inscrire.py » d'après services.json : ne pas modifier à la main)
     "tahlil": "tahlil analyse analyses labo laboratoire prise de sang domicile infirmier infirmière bilan sanguin nfs glycémie prélèvement à domicile تحليل تحاليل مخبر سحب الدم في المنزل ممرض tahalil blood test home nurse",
     "tbib": "tbib médecin medecin docteur généraliste à domicile visite médicale consultation à domicile urgence nuit week-end ordonnance certificat طبيب طبيب في المنزل زيارة طبيب doctor home visit",
+    # PLATEFORMES § 99 : fin (mots)
     "immobilier": "appartement maison villa terrain louer location vendre vente achat loyer s+1 s+2 s+3 bureau local commerce usine annonce prix m2 quartier estimer شقة منزل أرض كراء بيع عقار dar kra flat house rent",
     "monagent": "agent immobilier chercher logement phrase tunisien dar kra appartement وكيل عقار بحث سكن",
     "concours": "concours emploi travail fonction publique recrutement poste مناظرة مناظرات انتداب شغل وظيفة job exam",
@@ -164,19 +166,11 @@ MOTS = {
 # n'a pas cette langue (on ouvre alors son accueil, et la carte indique ses langues).
 FR_AR = {"ar": "?"}
 SITES = [
-    # 21/12/2026 : Tahlil, prise de sang à domicile (français à la racine, arabe sous ar/). Carte = site des patients seulement (§ 99.7 :
-    # jamais de lien vers les pages partenaires ni vers l'annuaire).
-    ("sante", "tahlil", "tahlil", {"ar": "dossier"},
-     {"fr": "Tahlil · Analyses à domicile", "ar": "تحليل · التحاليل في المنزل", "en": "Tahlil · Lab tests at home"},
-     {"fr": "Un infirmier vient faire votre prise de sang chez vous et dépose les tubes à votre laboratoire.",
-      "ar": "ممرض يأتي إلى منزلك لسحب الدم ويوصل الأنابيب إلى مخبرك.",
-      "en": "A nurse takes your blood sample at home and drops the tubes at your lab."}),
-    # 21/12/2026 : Tbib, médecin à domicile (même moteur § 99 ; carte = site des patients seulement, § 99.7).
-    ("sante", "tbib", "tbib", {"ar": "dossier"},
-     {"fr": "Tbib · Médecin à domicile", "ar": "طبيب · طبيب في المنزل", "en": "Tbib · Doctor at home"},
-     {"fr": "Un médecin généraliste vient chez vous, sans attendre au cabinet.",
-      "ar": "طبيب عام يأتي إلى منزلك، دون انتظار في العيادة.",
-      "en": "A general practitioner visits you at home, no waiting room."}),
+    # Plateformes de mise en relation (§ 99) : carte = site des patients seulement (§ 99.7 : jamais de lien vers les pages partenaires ni l'annuaire).
+    # PLATEFORMES § 99 : début (fabriqué par « plateforme mise en relation/moteur/inscrire.py » d'après services.json : ne pas modifier à la main)
+    ("sante", "tahlil", "tahlil", {"ar": "dossier"}, {"fr": "Tahlil · Analyses à domicile", "ar": "تحليل · التحاليل في المنزل", "en": "Tahlil · Lab tests at home"}, {"fr": "Un infirmier vient faire votre prise de sang chez vous et dépose les tubes à votre laboratoire.", "ar": "ممرض يأتي إلى منزلك لسحب الدم ويوصل الأنابيب إلى مخبرك.", "en": "A nurse takes your blood sample at home and drops the tubes at your lab."}),
+    ("sante", "tbib", "tbib", {"ar": "dossier"}, {"fr": "Tbib · Médecin à domicile", "ar": "طبيب · طبيب في المنزل", "en": "Tbib · Doctor at home"}, {"fr": "Un médecin généraliste vient chez vous, sans attendre au cabinet.", "ar": "طبيب عام يأتي إلى منزلك، دون انتظار في العيادة.", "en": "A general practitioner visits you at home, no waiting room."}),
+    # PLATEFORMES § 99 : fin
     ("voiture", "code", "code-route-tunisie", FR_AR,
      {"fr": "Code de la route Tunisie", "ar": "مجلة الطرقات تونس", "en": "Tunisia Highway Code"},
      {"fr": "Leçons, panneaux, entraînement, examen blanc et amendes.", "ar": "دروس، علامات، تمارين، امتحان تجريبي وخطايا.",
@@ -783,7 +777,8 @@ def videos_des_sites():
         return 0
     h = lire(f)
     if DEBUT_VIDEOS in h:
-        h = h[:h.index(DEBUT_VIDEOS)] + h[h.index(FIN_VIDEOS) + len(FIN_VIDEOS):]
+        # 21/12/2026 : retirer aussi le saut de ligne ajouté avec le bloc (sinon une ligne vide de plus à chaque construction)
+        h = h[:h.index(DEBUT_VIDEOS)] + h[h.index(FIN_VIDEOS) + len(FIN_VIDEOS):].removeprefix("\n")
     cartes, n = [], 0
     for th, sous, icone, regle, nom, desc in SITES:
         if sous not in VIDEOS:
