@@ -20,8 +20,11 @@ import { LIMITE, estNotreSite } from "./regulateur.mjs";
 const limitesDuSite = new AsyncLocalStorage();   // adresses en 429 pendant le contrôle d'UN site (4 sites en parallèle)
 import { dirname, join } from "path";
 import { fileURLToPath } from "url";
-const PAR_WHATSAPP = { "prix-eau.clicvia.com": ["order-form"], "tahlil.clicvia.com": ["demande"], "tbib.clicvia.com": ["demande"] };   // id ou classe des formulaires qui ouvrent WhatsApp (pas de piège anti-robots à exiger)
+const PAR_WHATSAPP = { "prix-eau.clicvia.com": ["order-form"] };   // id ou classe des formulaires qui ouvrent WhatsApp (pas de piège anti-robots à exiger)
 
+// PLATEFORMES § 99 : début (fabriqué par « plateforme mise en relation/moteur/inscrire.py » d'après services.json : ne pas modifier à la main)
+Object.assign(PAR_WHATSAPP, { "tahlil.clicvia.com": ["demande"], "tbib.clicvia.com": ["demande"] });
+// PLATEFORMES § 99 : fin
 const ICI = dirname(fileURLToPath(import.meta.url));
 const SITES = JSON.parse(readFileSync(join(ICI, "controle.mjs"), "utf8").match(/const SITES = (\[[\s\S]*?\]);/)[1]);   // même liste que controle.mjs
 const PAS_UN_SITE = ["www"];          // www = renvoi vers le portail ; data (FATMA) est contrôlé ici (avec GoatCounter depuis son ouverture, oui d'Ahmed du 18/12/2026)
