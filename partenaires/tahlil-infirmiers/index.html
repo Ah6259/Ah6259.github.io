@@ -12,6 +12,7 @@
 <meta name="theme-color" content="#0B72B5">
 <script data-goatcounter="https://prix-eaux-tunisie.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script defer src="/partenaires/partenaires.js?v=1"></script>
+<script defer src="/assets/clicvia-ds/theme.js?v=f01d012f0b"></script><!-- § 99.10 / § 100 : bouton sombre/clair sur TOUTES les pages de la plateforme -->
 <link rel="preload" href="/assets/polices/figtree-latin.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 @font-face{font-family:Figtree;src:url(/assets/polices/figtree-latin.woff2) format("woff2");font-weight:300 900;font-display:swap}
@@ -19,7 +20,7 @@
 @media (prefers-color-scheme:dark){:root{--pc:#12324A;--fond:#0B1A28;--carte:#11263A;--encre:#EAF2FA;--doux:#A9BCCF;--ligne:#2A4560;--pf:#7CC4F2}}
 *{box-sizing:border-box}body{margin:0;font:17px/1.5 Figtree,system-ui,sans-serif;background:var(--fond);color:var(--encre)}
 main{max-width:560px;margin:0 auto;padding:20px 16px 40px}
-.marque{font-weight:800;color:var(--pf);letter-spacing:.02em}
+.tete{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:52px}.tete [data-theme-place]{display:flex;align-items:center}.marque{font-weight:800;color:var(--pf);letter-spacing:.02em}
 h1{font-size:1.7rem;line-height:1.2;margin:10px 0 6px}p.phrase{margin:0 0 14px;color:var(--doux)}
 ul{margin:0 0 16px;padding:12px 14px 12px 32px;background:var(--pc);border-radius:14px}li{margin:4px 0}
 form{background:var(--carte);border:1px solid var(--ligne);border-radius:14px;padding:14px;display:grid;gap:10px}
@@ -34,7 +35,7 @@ button:hover{background:var(--pf)}#etat{min-height:1.5em;margin:0;font-weight:60
 </head>
 <body>
 <main>
-  <div class="marque">Tahlil</div>
+  <header class="tete"><div class="marque">Tahlil</div><span data-theme-place></span></header>
   <h1>Infirmier ?<br>Des patients près de chez vous</h1>
   <p class="phrase">Tahlil vous envoie des demandes de prise de sang à domicile dans vos quartiers.</p>
   <ul><li>Inscription et fiche <strong>gratuites</strong>, sans engagement.</li><li>Vous choisissez vos quartiers et vos horaires.</li><li>Le patient vous paie directement à la visite.</li><li>Vous déposez le tube au laboratoire choisi par le patient.</li></ul>
