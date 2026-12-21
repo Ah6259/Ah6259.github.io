@@ -539,7 +539,7 @@ def page(l, gabarit, jour):
   <p class="intro">{E(T("intro"))}</p>
   <form class="cherche" role="search" hidden data-un="{E(T("cherche_un"))}" data-n="{E(T("cherche_n"))}"><label class="cache" for="cherche">{E(T("cherche_label"))}</label>{SVG_LOUPE}<input id="cherche" type="search" autocomplete="off" enterkeyhint="search" placeholder="{E(T("cherche_ph"))}"><button class="effacer" type="button" hidden>{E(T("effacer"))}</button></form>
   <p class="cherche-etat" role="status" aria-live="polite"></p>
-  <div class="actions"><button class="partager" type="button" data-partager-video aria-label="{E(T("partager_aria"))}">{SVG_PARTAGER}{E(T("partager"))}</button>
+  <div class="actions" data-theme-place><button class="partager" type="button" data-partager-video aria-label="{E(T("partager_aria"))}">{SVG_PARTAGER}{E(T("partager"))}</button>
   <ul class="promesses">{promesses}</ul></div>
   </div>
   <div class="motif" aria-hidden="true"><i class="case"><s></s><s></s></i><i class="case"><s></s><s></s></i><i class="case"><s></s><s></s></i><i class="case"><s></s><s></s></i><i class="case or"><s></s><s></s></i><i class="case"><s></s><s></s></i><i class="case"><s></s><s></s></i><i class="case"><s></s><s></s></i><i class="case"><s></s><s></s></i></div>
