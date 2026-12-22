@@ -63,6 +63,13 @@ check("§ 59.8 : publication à analyser = au moins 3 fois la médiane du site s
       len(A) == 1 and A[0]["format"] == "carte" and A[0]["vues"] == 1209 and A[0]["mediane"] == 15)
 check("§ 59.8 : une publication notée dans analyses.json n'est plus redemandée",
       S.a_analyser(X, "2026-12-17", {S.cle_analyse(A[0])}) == [] and S.cle_analyse(A[0]) == "immobilier|instagram|2026-12-16||carte|tunis")
+N = [{"site": "immobilier", "reseau": "instagram", "vues": v, "date": d} for v, d in
+     [(10, "2026-12-05"), (12, "2026-12-08"), (9, "2026-12-10"), (11, "2026-12-12"), (1246, "2026-12-16"), (80, "2026-12-17"), (70, "2026-12-18"),
+      (113, "2026-12-20"), (152, "2026-12-20"), (79, "2026-12-21")]]
+check("§ 59.8 (22/12) : après un saut du compte, les publications sont comparées au niveau du moment (± 7 jours), pas aux 30 jours",
+      [x["vues"] for x in S.a_analyser(N, "2026-12-22")] == [1246])
+check("§ 59.8 (22/12) : le changement de niveau du compte est signalé une fois",
+      S.niveaux(N, "2026-12-22") == [{"site": "immobilier", "reseau": "instagram", "avant": 10, "maintenant": 96, "fois": 9.2}])
 D = S.deja_analysees(S.ANALYSES)
 check("§ 59.8 : analyses.json se lit (les 3 Reels Immobilier du 16-17/12 sont analysés)",
       "immobilier|instagram|2026-12-16|matin|carte|tunis" in D and "immobilier|instagram|2026-12-17|soir|classement|ben-arous" in D)

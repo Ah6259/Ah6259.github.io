@@ -164,10 +164,20 @@ export function poids(vues, site, champ, options, { jours: recul = 60, aujourdhu
   const Q = P.filter(p => p.reseau === reseau), tous = mediane(Q.map(p => p.vues));
   const w = {};
   for (const o of options) {
-    const l = Q.filter(p => p[champ] === o).map(p => p.vues), m = mediane(l);
-    w[o] = (l.length >= minPosts && tous > 0) ? Math.min(max, Math.max(min, m / tous)) : 1;
+    const l = Q.filter(p => p[champ] === o).map(p => rapportLocal(Q, p)).filter(r => r != null), m = mediane(l);
+    w[o] = (l.length >= minPosts && tous > 0) ? Math.min(max, Math.max(min, m)) : 1;
   }
   return w;
+}
+// 22/12/2026 (§ 59.8, Reels Immobilier du 16 au 21/12) : une publication est comparée au NIVEAU DE SON MOMENT (médiane des publications
+// du même site et réseau à ± 7 jours), plus à la médiane des 60 jours. Après le Reel viral de Tunis (16/12) tout le compte est passé de
+// ~10 à ~80 vues : avec l'ancien calcul, tout ce qui était publié après (musique late-night-radio : 92 vues brutes, poids 5) paraissait
+// exceptionnel ; comparé au niveau du moment, late-night-radio vaut 1,9 et classement 4,1, carte 3,3 (vrais effets, confirmés).
+export const FENETRE_NIVEAU = 7;
+export function rapportLocal(Q, p, fenetre = FENETRE_NIVEAU) {
+  const l = Q.filter(q => Math.abs(jours(p.date, q.date)) <= fenetre).map(q => q.vues);
+  const n = mediane(l.length >= 4 ? l : Q.map(q => q.vues));          // moins de 4 publications autour : niveau de toute la période
+  return n > 0 ? p.vues / n : null;
 }
 // 17/12/2026 : plafond 2 -> 5 (le Reel Immobilier « carte » du 16/12 : plus de 1 000 vues ; carte et classement 5 à 7 fois plus vus que le reste) :
 // ce qui marche passe nettement plus souvent ; plancher 0,5 gardé (une forme peu vue sort encore de temps en temps, variété § 49)

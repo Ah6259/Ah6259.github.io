@@ -216,7 +216,7 @@ def resume_semaine(posts, aujourdhui=None, deja=None):
             if "_m" in r:
                 r["par_musique"] = {m: {"publications": len(l), "mediane": int(statistics.median(l))} for m, l in sorted(r.pop("_m").items())}
     return {"maj": auj.isoformat(), "semaine": [debut, (auj - dt.timedelta(days=1)).isoformat()], "sites": sites,
-            "a_analyser": a_analyser(posts, auj.isoformat(), deja)}
+            "a_analyser": a_analyser(posts, auj.isoformat(), deja), "niveaux": niveaux(posts, auj.isoformat())}
 
 
 # 17/12/2026 (règle § 59.8, amélioration continue par les vues) : une publication des 7 derniers jours qui fait au moins 3 FOIS la médiane
@@ -244,10 +244,34 @@ def a_analyser(posts, aujourdhui, deja=None):
         l = med.get((p["site"], p["reseau"]))
         if not l or not (d7 <= (p.get("date") or "") <= aujourdhui) or not isinstance(p.get("vues"), (int, float)):
             continue
-        m = statistics.median(l)
+        # 22/12/2026 : comparée au NIVEAU DE SON MOMENT (publications du même site et réseau à ± 7 jours), comme porte.poids : après le
+        # Reel viral de Tunis (16/12) tout le compte Immobilier est passé de ~10 à ~80 vues et la médiane des 30 jours (12) signalait
+        # chaque Reel comme exceptionnel (4 « à analyser » le 22/12 qui n'étaient que le nouveau niveau). Le saut lui-même : niveaux().
+        jp = dt.date.fromisoformat(p["date"])
+        m = statistics.median([q["vues"] for q in posts if (q["site"], q["reseau"]) == (p["site"], p["reseau"]) and isinstance(q.get("vues"), (int, float))
+                               and q.get("date") and abs((dt.date.fromisoformat(q["date"]) - jp).days) <= 7])
         if p["vues"] >= VUES_MIN and p["vues"] >= FOIS * max(m, 1) and cle_analyse(p) not in (deja or ()):
             out.append({k: p.get(k) for k in ("site", "reseau", "date", "creneau", "format", "lieu", "vues")} | {"mediane": int(m), "fois": round(p["vues"] / max(m, 1), 1)})
     return sorted(out, key=lambda x: -x["fois"])
+
+
+# 22/12/2026 : CHANGEMENT DE NIVEAU d'un compte (médiane des 7 derniers jours au moins 3 fois celle des jours 8 à 30, et au moins 30 vues) :
+# signalé UNE fois par site et réseau (« debut de session.py ») ; c'est le compte entier qui monte (souvent après un Reel viral), pas une
+# publication : garder ce qui l'a déclenché (§ 59.8) et lire les publications contre ce nouveau niveau.
+def niveaux(posts, aujourdhui):
+    auj = dt.date.fromisoformat(aujourdhui)
+    d30, d7 = (auj - dt.timedelta(days=30)).isoformat(), (auj - dt.timedelta(days=7)).isoformat()
+    g = {}
+    for p in posts:
+        if d30 <= (p.get("date") or "") <= aujourdhui and isinstance(p.get("vues"), (int, float)):
+            g.setdefault((p["site"], p["reseau"]), ([], []))[0 if p["date"] >= d7 else 1].append(p["vues"])
+    out = []
+    for (site, reseau), (rec, anc) in sorted(g.items()):
+        if len(rec) >= 3 and len(anc) >= 3:
+            a, r = statistics.median(anc), statistics.median(rec)
+            if r >= 30 and r >= FOIS * max(a, 1):
+                out.append({"site": site, "reseau": reseau, "avant": int(a), "maintenant": int(r), "fois": round(r / max(a, 1), 1)})
+    return out
 
 
 def enregistrer():

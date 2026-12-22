@@ -39,8 +39,9 @@ export function usees(vues, site, aujourdhui, recul = 60) {
   const P = (vues.posts || []).filter(p => p.site === site && typeof p.vues === "number" && Math.abs(jours(aujourdhui, p.date)) <= recul);
   const reseau = P.some(p => p.reseau === "instagram") ? "instagram" : "facebook", Q = P.filter(p => p.reseau === reseau), tous = mediane(Q.map(p => p.vues));
   const parM = {};
-  for (const p of Q.filter(p => p.musique).sort((a, b) => b.date.localeCompare(a.date))) (parM[p.musique] ||= []).push(p.vues);
-  return new Set(Object.entries(parM).filter(([, l]) => l.length >= 2 && l.slice(0, 2).every(v => v < tous)).map(([m]) => m));
+  // 22/12/2026 : « sous la médiane » = sous le niveau DU MOMENT de la publication (porte.rapportLocal, ± 7 jours), pas des 60 jours
+  for (const p of Q.filter(p => p.musique).sort((a, b) => b.date.localeCompare(a.date))) (parM[p.musique] ||= []).push(tous > 0 ? (PORTE.rapportLocal(Q, p) ?? 1) : 1);
+  return new Set(Object.entries(parM).filter(([, l]) => l.length >= 2 && l.slice(0, 2).every(r => r < 1)).map(([m]) => m));
 }
 
 // musiques déjà prises aujourd'hui par les AUTRES sites de la famille (mémoire commune + fabrication du jour de Mon agent)
