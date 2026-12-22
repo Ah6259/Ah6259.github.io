@@ -1,6 +1,102 @@
 {
-"maj": "2026-12-21",
+"maj": "2026-12-22",
 "posts": [
+{
+"robot": "reels",
+"site": "immobilier",
+"date": "2026-12-22",
+"creneau": "matin",
+"format": "photo",
+"mise": "photo",
+"lieu": "sfax",
+"musique": "inc-late-night-radio",
+"reseau": "instagram",
+"vues": 17
+},
+{
+"robot": "reels",
+"site": "immobilier",
+"date": "2026-12-22",
+"creneau": "matin",
+"format": "photo",
+"mise": "photo",
+"lieu": "sfax",
+"musique": "inc-late-night-radio",
+"reseau": "facebook",
+"vues": 0
+},
+{
+"robot": "facebook",
+"site": "clicvia",
+"date": "2026-12-22",
+"creneau": "matin",
+"format": "lien",
+"mise": "lien",
+"lieu": null,
+"musique": null,
+"reseau": "facebook",
+"vues": 0
+},
+{
+"robot": "voiture-post",
+"site": "voiture",
+"date": "2026-12-21",
+"creneau": "jour",
+"format": "plaque",
+"mise": "plaque",
+"lieu": "tunisie",
+"musique": "inc-funky-chunk",
+"reseau": "facebook",
+"vues": 0
+},
+{
+"robot": "facebook",
+"site": "clicvia",
+"date": "2026-12-21",
+"creneau": "articles-soir",
+"format": "lien",
+"mise": "lien",
+"lieu": null,
+"musique": null,
+"reseau": "facebook",
+"vues": 0
+},
+{
+"robot": "reels",
+"site": "immobilier",
+"date": "2026-12-21",
+"creneau": "soir",
+"format": "duel",
+"mise": "duel",
+"lieu": "ariana",
+"musique": "inc-late-night-radio",
+"reseau": "instagram",
+"vues": 20
+},
+{
+"robot": "reels",
+"site": "immobilier",
+"date": "2026-12-21",
+"creneau": "soir",
+"format": "duel",
+"mise": "duel",
+"lieu": "ariana",
+"musique": "inc-late-night-radio",
+"reseau": "facebook",
+"vues": 0
+},
+{
+"robot": "monagent-post",
+"site": "monagent",
+"date": "2026-12-21",
+"creneau": "jour",
+"format": "ecran-partage",
+"mise": "ecran-partage",
+"lieu": "sfax",
+"musique": "inc-neon-laser-horizon",
+"reseau": "facebook",
+"vues": 0
+},
 {
 "robot": "reels",
 "site": "immobilier",
@@ -11,7 +107,7 @@
 "lieu": "sousse",
 "musique": "inc-tabuk",
 "reseau": "instagram",
-"vues": 79
+"vues": 118
 },
 {
 "robot": "reels",
@@ -59,7 +155,7 @@
 "lieu": "tunis",
 "musique": "inc-late-night-radio",
 "reseau": "instagram",
-"vues": 152
+"vues": 157
 },
 {
 "robot": "reels",
@@ -107,7 +203,7 @@
 "lieu": "nabeul",
 "musique": "inc-neon-laser-horizon",
 "reseau": "instagram",
-"vues": 10
+"vues": 12
 },
 {
 "robot": "reels",
@@ -611,7 +707,7 @@
 "lieu": "tunis",
 "musique": "inc-island-meet-and-greet",
 "reseau": "instagram",
-"vues": 1246
+"vues": 1247
 },
 {
 "robot": "reels",
@@ -3706,32 +3802,8 @@
 "mise": "photo",
 "lieu": "gafsa",
 "musique": null,
-"reseau": "instagram",
-"vues": 18
-},
-{
-"robot": "reels",
-"site": "immobilier",
-"date": "2026-11-04",
-"creneau": "soir",
-"format": "photo",
-"mise": "photo",
-"lieu": "gafsa",
-"musique": null,
 "reseau": "facebook",
 "vues": 1
-},
-{
-"robot": "reels",
-"site": "immobilier",
-"date": "2026-11-04",
-"creneau": "matin",
-"format": "duel",
-"mise": "duel",
-"lieu": "zaghouan",
-"musique": null,
-"reseau": "instagram",
-"vues": 17
 },
 {
 "robot": "reels",
