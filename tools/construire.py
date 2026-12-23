@@ -284,6 +284,11 @@ SITES = [
       "ar": "قاعدة بيانات مجانية للبنوك الإسلامية: القوائم المالية والتدقيق والحوكمة الشرعية والمؤشرات البيئية والاجتماعية، مع صفحة المصدر لكل قيمة (الموقع بالإنجليزية).",
       "en": "Free database of Islamic banks: financial statements, audit, Sharia governance and ESG, with the source page of every value. Excel and Stata."}),
 ]
+# 23/12/2026 (Ahmed : « des connaisseurs du hadith m'ont dit de ne pas publier avant d'avoir vérifié tous les hadiths ; une faute de
+# frappe, une virgule ou une voyelle peut changer le sens ; c'est dangereux de publier ce que le Prophète ﷺ n'a pas dit ») : site SUSPENDU,
+# retiré de l'accueil, de la recherche, du plan et des contrôles jusqu'à la vérification par des connaisseurs (PROPHETE.VERIF).
+SUSPENDUS = {"prophete"}
+SITES = [s for s in SITES if s[1] not in SUSPENDUS]
 # ordre d'affichage = ordre des catégories (tri stable : l'ordre des sites dans une catégorie est celui de la liste)
 SITES.sort(key=lambda x: list(THEMES).index(x[0]))
 
