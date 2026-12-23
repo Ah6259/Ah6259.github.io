@@ -1,6 +1,102 @@
 {
-"maj": "2026-12-22",
+"maj": "2026-12-23",
 "posts": [
+{
+"robot": "reels",
+"site": "immobilier",
+"date": "2026-12-23",
+"creneau": "matin",
+"format": "fiches",
+"mise": "fiches",
+"lieu": "monastir",
+"musique": "inc-island-meet-and-greet",
+"reseau": "instagram",
+"vues": 22
+},
+{
+"robot": "reels",
+"site": "immobilier",
+"date": "2026-12-23",
+"creneau": "matin",
+"format": "fiches",
+"mise": "fiches",
+"lieu": "monastir",
+"musique": "inc-island-meet-and-greet",
+"reseau": "facebook",
+"vues": 0
+},
+{
+"robot": "facebook",
+"site": "clicvia",
+"date": "2026-12-23",
+"creneau": "matin",
+"format": "lien",
+"mise": "lien",
+"lieu": null,
+"musique": null,
+"reseau": "facebook",
+"vues": 0
+},
+{
+"robot": "voiture-post",
+"site": "voiture",
+"date": "2026-12-22",
+"creneau": "jour",
+"format": "carte-repere",
+"mise": "carte-repere",
+"lieu": "tunisie",
+"musique": "inc-island-meet-and-greet",
+"reseau": "facebook",
+"vues": 0
+},
+{
+"robot": "reels",
+"site": "immobilier",
+"date": "2026-12-22",
+"creneau": "soir",
+"format": "duel",
+"mise": "duel",
+"lieu": "nabeul",
+"musique": "inc-island-meet-and-greet",
+"reseau": "instagram",
+"vues": 40
+},
+{
+"robot": "reels",
+"site": "immobilier",
+"date": "2026-12-22",
+"creneau": "soir",
+"format": "duel",
+"mise": "duel",
+"lieu": "nabeul",
+"musique": "inc-island-meet-and-greet",
+"reseau": "facebook",
+"vues": 0
+},
+{
+"robot": "monagent-post",
+"site": "monagent",
+"date": "2026-12-22",
+"creneau": "jour",
+"format": "bulle-photo",
+"mise": "bulle-photo",
+"lieu": "medenine",
+"musique": "inc-digital-lemonade",
+"reseau": "facebook",
+"vues": 0
+},
+{
+"robot": "monagent-post",
+"site": "monagent",
+"date": "2026-12-22",
+"creneau": "jour",
+"format": "bulle-photo",
+"mise": "bulle-photo",
+"lieu": "medenine",
+"musique": "inc-digital-lemonade",
+"reseau": "instagram",
+"vues": 2
+},
 {
 "robot": "reels",
 "site": "immobilier",
@@ -11,7 +107,7 @@
 "lieu": "sfax",
 "musique": "inc-late-night-radio",
 "reseau": "instagram",
-"vues": 17
+"vues": 34
 },
 {
 "robot": "reels",
@@ -23,7 +119,7 @@
 "lieu": "sfax",
 "musique": "inc-late-night-radio",
 "reseau": "facebook",
-"vues": 0
+"vues": 1
 },
 {
 "robot": "facebook",
@@ -71,7 +167,7 @@
 "lieu": "ariana",
 "musique": "inc-late-night-radio",
 "reseau": "instagram",
-"vues": 20
+"vues": 23
 },
 {
 "robot": "reels",
@@ -215,7 +311,7 @@
 "lieu": "kairouan",
 "musique": "inc-late-night-radio",
 "reseau": "instagram",
-"vues": 113
+"vues": 117
 },
 {
 "robot": "reels",
@@ -263,7 +359,7 @@
 "lieu": "medenine",
 "musique": "inc-late-night-radio",
 "reseau": "instagram",
-"vues": 57
+"vues": 58
 },
 {
 "robot": "reels",
@@ -707,7 +803,7 @@
 "lieu": "tunis",
 "musique": "inc-island-meet-and-greet",
 "reseau": "instagram",
-"vues": 1247
+"vues": 1249
 },
 {
 "robot": "reels",
@@ -2603,7 +2699,7 @@
 "lieu": "medenine",
 "musique": null,
 "reseau": "instagram",
-"vues": 2
+"vues": 3
 },
 {
 "robot": "reels",
@@ -2651,7 +2747,7 @@
 "lieu": "kairouan",
 "musique": null,
 "reseau": "instagram",
-"vues": 7
+"vues": 8
 },
 {
 "robot": "reels",
@@ -3706,32 +3802,8 @@
 "mise": "duel",
 "lieu": "kasserine",
 "musique": null,
-"reseau": "instagram",
-"vues": 51
-},
-{
-"robot": "reels",
-"site": "immobilier",
-"date": "2026-11-07",
-"creneau": "matin",
-"format": "duel",
-"mise": "duel",
-"lieu": "kasserine",
-"musique": null,
 "reseau": "facebook",
 "vues": 5
-},
-{
-"robot": "reels",
-"site": "immobilier",
-"date": "2026-11-06",
-"creneau": "soir",
-"format": "photo",
-"mise": "photo",
-"lieu": "siliana",
-"musique": null,
-"reseau": "instagram",
-"vues": 29
 },
 {
 "robot": "reels",
@@ -3754,32 +3826,8 @@
 "mise": "fiches",
 "lieu": "le-kef",
 "musique": null,
-"reseau": "instagram",
-"vues": 40
-},
-{
-"robot": "reels",
-"site": "immobilier",
-"date": "2026-11-06",
-"creneau": "matin",
-"format": "fiches",
-"mise": "fiches",
-"lieu": "le-kef",
-"musique": null,
 "reseau": "facebook",
 "vues": 1
-},
-{
-"robot": "reels",
-"site": "immobilier",
-"date": "2026-11-05",
-"creneau": "matin",
-"format": "duel",
-"mise": "duel",
-"lieu": "jendouba",
-"musique": null,
-"reseau": "instagram",
-"vues": 32
 },
 {
 "robot": "reels",
