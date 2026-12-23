@@ -1,5 +1,13 @@
 [
 {
+"g": "ben-arous",
+"date": "2026-12-23",
+"ig": "https://www.instagram.com/reel/DhTJ0Sit9VQ/",
+"fb": "https://www.facebook.com/reel/1536715368332806",
+"style": 111,
+"format": "classement"
+},
+{
 "g": "monastir",
 "date": "2026-12-22",
 "ig": "https://www.instagram.com/reel/DhSFHgxNExh/",
@@ -470,13 +478,5 @@
 "fb": "https://www.facebook.com/reel/2958001807881258",
 "style": 48,
 "format": "carte"
-},
-{
-"g": "tataouine",
-"date": "2026-11-21",
-"ig": "https://www.instagram.com/reel/DgBRtVAE8pv/",
-"fb": "https://www.facebook.com/reel/2445446029550837",
-"style": 47,
-"format": "duel"
 }
 ]
