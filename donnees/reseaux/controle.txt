@@ -1,11 +1,9 @@
-# contrôle du 2026-12-22 (lu par controle-visibilite de projets-ahmed -> defauts a reparer.json)
-ok reseaux/monagent-post-publiees
+# contrôle du 2026-12-23 (lu par controle-visibilite de projets-ahmed -> defauts a reparer.json)
+DÉFAUT reseaux/monagent-post-publiees le 2026-12-23 : 0 publication(s) sur 1 attendue(s) (journal du robot monagent-post : porte, heure, jeton ?)
 ok reseaux/reels-publiees
-DÉFAUT reseaux/facebook-publiees le 2026-12-22 : 1 publication(s) sur 2 attendue(s) (journal du robot facebook : porte, heure, jeton ?)
+DÉFAUT reseaux/facebook-publiees le 2026-12-23 : 1 publication(s) sur 2 attendue(s) (journal du robot facebook : porte, heure, jeton ?)
 ok reseaux/voiture-post-publiees
 ok reseaux/facebook-facebook-visible
-ok reseaux/monagent-post-facebook-visible
-ok reseaux/monagent-post-instagram-visible
 ok reseaux/reels-facebook-visible
 ok reseaux/reels-instagram-visible
 ok reseaux/voiture-post-facebook-visible
