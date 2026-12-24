@@ -1,6 +1,78 @@
 {
-"maj": "2026-12-23",
+"maj": "2026-12-24",
 "posts": [
+{
+"robot": "reels",
+"site": "immobilier",
+"date": "2026-12-24",
+"creneau": "matin",
+"format": "fiches",
+"mise": "fiches",
+"lieu": "gabes",
+"musique": "inc-inspired",
+"reseau": "instagram",
+"vues": 11
+},
+{
+"robot": "reels",
+"site": "immobilier",
+"date": "2026-12-24",
+"creneau": "matin",
+"format": "fiches",
+"mise": "fiches",
+"lieu": "gabes",
+"musique": "inc-inspired",
+"reseau": "facebook",
+"vues": 0
+},
+{
+"robot": "facebook",
+"site": "clicvia",
+"date": "2026-12-24",
+"creneau": "matin",
+"format": "lien",
+"mise": "lien",
+"lieu": null,
+"musique": null,
+"reseau": "facebook",
+"vues": 0
+},
+{
+"robot": "voiture-post",
+"site": "voiture",
+"date": "2026-12-23",
+"creneau": "jour",
+"format": "photo-ville",
+"mise": "photo-ville",
+"lieu": "sousse",
+"musique": "inc-happy-bee",
+"reseau": "facebook",
+"vues": 0
+},
+{
+"robot": "reels",
+"site": "immobilier",
+"date": "2026-12-23",
+"creneau": "soir",
+"format": "classement",
+"mise": "classement",
+"lieu": "ben-arous",
+"musique": "inc-almost-bliss",
+"reseau": "instagram",
+"vues": 81
+},
+{
+"robot": "reels",
+"site": "immobilier",
+"date": "2026-12-23",
+"creneau": "soir",
+"format": "classement",
+"mise": "classement",
+"lieu": "ben-arous",
+"musique": "inc-almost-bliss",
+"reseau": "facebook",
+"vues": 0
+},
 {
 "robot": "reels",
 "site": "immobilier",
@@ -11,7 +83,7 @@
 "lieu": "monastir",
 "musique": "inc-island-meet-and-greet",
 "reseau": "instagram",
-"vues": 22
+"vues": 33
 },
 {
 "robot": "reels",
@@ -59,7 +131,7 @@
 "lieu": "nabeul",
 "musique": "inc-island-meet-and-greet",
 "reseau": "instagram",
-"vues": 40
+"vues": 43
 },
 {
 "robot": "reels",
@@ -803,7 +875,7 @@
 "lieu": "tunis",
 "musique": "inc-island-meet-and-greet",
 "reseau": "instagram",
-"vues": 1249
+"vues": 1250
 },
 {
 "robot": "reels",
@@ -3730,18 +3802,6 @@
 "mise": "duel",
 "lieu": "kebili",
 "musique": null,
-"reseau": "instagram",
-"vues": 68
-},
-{
-"robot": "reels",
-"site": "immobilier",
-"date": "2026-11-08",
-"creneau": "soir",
-"format": "duel",
-"mise": "duel",
-"lieu": "kebili",
-"musique": null,
 "reseau": "facebook",
 "vues": 0
 },
@@ -3754,32 +3814,8 @@
 "mise": "photo",
 "lieu": "tozeur",
 "musique": null,
-"reseau": "instagram",
-"vues": 74
-},
-{
-"robot": "reels",
-"site": "immobilier",
-"date": "2026-11-08",
-"creneau": "matin",
-"format": "photo",
-"mise": "photo",
-"lieu": "tozeur",
-"musique": null,
 "reseau": "facebook",
 "vues": 0
-},
-{
-"robot": "reels",
-"site": "immobilier",
-"date": "2026-11-07",
-"creneau": "soir",
-"format": "fiches",
-"mise": "fiches",
-"lieu": "sidi-bouzid",
-"musique": null,
-"reseau": "instagram",
-"vues": 53
 },
 {
 "robot": "reels",
