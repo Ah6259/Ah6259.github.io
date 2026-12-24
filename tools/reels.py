@@ -238,7 +238,7 @@ def page(corps, style):
 # acheter/louer, vraie photo de la ville (Wikimedia Commons, licence libre, crédit dans la légende), fiches d'annonces.
 FORMATS = ["vue", "carte", "classement", "photo", "duel", "fiches"]
 # 24/12/2026 (Ahmed : « plus d'imagination, des vidéos plus attirantes, de jolies vues, quelque chose qui attire l'attention ») : format « vue » =
-# les plus belles vues du gouvernorat en PLEIN écran, lumineuses et en mouvement (travelling, une vue nouvelle toutes les 2 secondes), avec une
+# de BEAUX BIENS (villas, salons : tools/reels/beaux-biens.json, « photo d'illustration » ; pas de paysages : « on n'est pas un site d'excursions ») en PLEIN écran et en mouvement (travelling, une vue nouvelle toutes les 2 secondes), avec une
 # devinette : les quartiers du moins cher au plus cher, la réponse à la fin. Essayé une vidéo sur deux jusqu'à VUE_ESSAIS publications, puis ses VUES décident.
 VUE_ESSAIS = 6
 ACCROCHES_FORMAT = {
@@ -267,7 +267,7 @@ def formats_possibles(g, c):
         f += ["carte", "classement"]
     if photos_de(g):
         f.append("photo")
-    if len(c["quartiers"]) >= 3 and len(photos_de(g)) >= 2:
+    if len(c["quartiers"]) >= 3:
         f.append("vue")
     return [x for x in FORMATS if x in f]
 
@@ -339,11 +339,12 @@ def fond_photo(g, n, dossier, interdites=()):
     return f, choix
 
 
-def vues_ville(g, n, dossier, interdites=()):
-    """toutes les vues libres du gouvernorat (format « vue ») : [(image agrandie pour le travelling, crédit)], la 1re change à chaque vidéo"""
+def vues_biens(n, dossier, combien):
+    """beaux biens du format « vue » : villa, intérieur, villa… tous différents dans la vidéo, dans un autre ordre à chaque fois : [(image agrandie, crédit)]"""
     from PIL import Image, ImageEnhance, ImageOps
-    ph = [p for p in photos_de(g) if p["url"] not in interdites]
-    ph = ph[n % len(ph):] + ph[:n % len(ph)] if ph else []
+    B = json.loads((ICI / "reels" / "beaux-biens.json").read_text(encoding="utf-8"))
+    v, s = (l[n % len(l):] + l[:n % len(l)] for l in (B["villas"], B["interieurs"]))
+    ph = [(v if i % 2 == 0 else s)[i // 2] for i in range(min(combien, 2 * min(len(v), len(s))))]
     vues = []
     for i, p in enumerate(ph):
         try:
@@ -393,16 +394,16 @@ def monter_vues(vues, calques, durees, sortie, musique=None):
 
 
 def scenes_vue(g, lieux, c, n, dossier):
-    """devinette : titre sur la plus belle vue, puis 3 à 5 quartiers du moins cher au plus cher (un prix par image), la réponse en dernier"""
+    """devinette : titre sur une belle villa, puis 3 à 5 quartiers du moins cher au plus cher (un prix par image), la réponse en dernier"""
     E, (nfr, nar) = html.escape, lieux["g"][g]
-    vues = c["vues"] = vues_ville(g, n, dossier, c.get("photos_interdites", ()))
+    vues = c["vues"] = vues_biens(n, dossier, min(5, len(c["quartiers"])) + 2)
     c["credit_photo"] = vues[0][1]
     acc_fr, acc_ar = c["accroche"]
     Q = c["quartiers"][::-1]                     # du moins cher au plus cher, les deux bouts toujours présents
     m = min(5, len(Q))
     Q = [Q[round(i * (len(Q) - 1) / (m - 1))] for i in range(m)]
     voile = '<div class="voile v-vue"></div>'
-    credit = lambda i: (lambda p: f'<div class="v-credit">{E(p["sujet"])} · Photo : {E(p["auteur"])}, {E(p["licence"])}</div>')(vues[i % len(vues)][1])
+    credit = lambda i: (lambda p: f'<div class="v-credit">Photo d\'illustration : {E(p["auteur"])}, {E(p["licence"])}</div>')(vues[i % len(vues)][1])
     S = [(2.6, voile + f'<div class="v-titre"><div class="gros">{E(acc_fr.format(g=nfr))}</div><div class="ar moyen">{E(acc_ar.format(g=nar))}</div></div>' + credit(0))]
     for i, q in enumerate(Q):
         points = "".join(f'<i class="{"on" if j <= i else ""}"></i>' for j in range(m))
@@ -946,7 +947,8 @@ def fabriquer_format(fmt, g, lieux, c, n, pal, pol, mise, dossier):
     cp = c.get("credit_photo")
     if cp:                                       # licence libre : crédit obligatoire
         credits = [p for _, p in c["vues"]] if fmt == "vue" else [cp]
-        texte = texte.replace("\n#Immobilier", "\n" + "\n".join(f"Photo : {p['auteur']}, {p['licence']}, Wikimedia Commons ({p['page']})" for p in credits) + "\n\n#Immobilier", 1)
+        texte = texte.replace("\n#Immobilier", "\n" + ("Photos d'illustration (pas des biens du site) : " + ", ".join(p["auteur"] for p in credits) + " · Unsplash" if fmt == "vue"
+                                                              else f"Photo : {cp['auteur']}, {cp['licence']}, Wikimedia Commons ({cp['page']})") + "\n\n#Immobilier", 1)
     if fmt == "carte" or c.get("carte_titre"):
         texte = texte.replace("\n#Immobilier", "\nCarte : © contributeurs OpenStreetMap\n\n#Immobilier", 1)
     if mq:                                       # CC BY 4.0 : titre, auteur et licence de la musique dans chaque texte (PUB.3)

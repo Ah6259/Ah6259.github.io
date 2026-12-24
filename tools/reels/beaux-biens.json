@@ -1,0 +1,106 @@
+{
+ "_a_lire": "Beaux biens du format « vue » (24/12/2026, Ahmed : « d'autres images d'immobilier, on n'est pas un site d'excursions »). Vraies photos Unsplash gratuites (usage commercial permis, jamais Unsplash+), choisies à l'œil. Ce ne sont PAS des biens du site : toujours « Photo d'illustration » dans la vidéo et la légende.",
+ "villas": [
+  {
+   "url": "https://images.unsplash.com/photo-1613977257365-aaae5a9817ff?w=1700&q=85&fm=jpg",
+   "page": "https://unsplash.com/photos/white-concrete-building-with-swimming-pool-y3_AHHrxUBY",
+   "titre": "white-concrete-building-with-swimming-pool-y3_AHHrxUBY",
+   "auteur": "John Fornander",
+   "licence": "Unsplash",
+   "licence_url": "https://unsplash.com/license",
+   "sujet": "villa blanche avec piscine"
+  },
+  {
+   "url": "https://images.unsplash.com/photo-1717404719828-a443f37235ae?w=1700&q=85&fm=jpg",
+   "page": "https://unsplash.com/photos/a-swimming-pool-with-a-wooden-ceiling-and-sliding-glass-doors-MgjnEjiZ9os",
+   "titre": "a-swimming-pool-with-a-wooden-ceiling-and-sliding-glass-doors-MgjnEjiZ9os",
+   "auteur": "Judith Smit",
+   "licence": "Unsplash",
+   "licence_url": "https://unsplash.com/license",
+   "sujet": "terrasse et piscine"
+  },
+  {
+   "url": "https://images.unsplash.com/photo-1717356280846-eaef82389e30?w=1700&q=85&fm=jpg",
+   "page": "https://unsplash.com/photos/a-house-with-a-swimming-pool-in-front-of-it-AMSUrAVUW5I",
+   "titre": "a-house-with-a-swimming-pool-in-front-of-it-AMSUrAVUW5I",
+   "auteur": "JosephAli Music",
+   "licence": "Unsplash",
+   "licence_url": "https://unsplash.com/license",
+   "sujet": "villa moderne et piscine"
+  },
+  {
+   "url": "https://images.unsplash.com/photo-1602343168117-bb8ffe3e2e9f?w=1700&q=85&fm=jpg",
+   "page": "https://unsplash.com/photos/white-and-brown-house-near-swimming-pool-ylyn5r4vxcA",
+   "titre": "white-and-brown-house-near-swimming-pool-ylyn5r4vxcA",
+   "auteur": "Alejandra Cifre González",
+   "licence": "Unsplash",
+   "licence_url": "https://unsplash.com/license",
+   "sujet": "villa et grande piscine"
+  },
+  {
+   "url": "https://images.unsplash.com/photo-1692736933732-ad902fc34626?w=1700&q=85&fm=jpg",
+   "page": "https://unsplash.com/photos/a-pool-with-a-tree-in-the-middle-of-it-74db2s4okvc",
+   "titre": "a-pool-with-a-tree-in-the-middle-of-it-74db2s4okvc",
+   "auteur": "Shawn",
+   "licence": "Unsplash",
+   "licence_url": "https://unsplash.com/license",
+   "sujet": "maison et piscine au jardin"
+  },
+  {
+   "url": "https://images.unsplash.com/photo-1544984243-ec57ea16fe25?w=1700&q=85&fm=jpg",
+   "page": "https://unsplash.com/photos/water-poll-near-house-during-golden-hour-so3wgJLwDxo",
+   "titre": "water-poll-near-house-during-golden-hour-so3wgJLwDxo",
+   "auteur": "Roberto Nickson",
+   "licence": "Unsplash",
+   "licence_url": "https://unsplash.com/license",
+   "sujet": "maison au coucher du soleil"
+  }
+ ],
+ "interieurs": [
+  {
+   "url": "https://images.unsplash.com/photo-1738168279272-c08d6dd22002?w=1700&q=85&fm=jpg",
+   "page": "https://unsplash.com/photos/a-living-room-with-a-couch-a-table-and-chairs-vYlmRFIsCIk",
+   "titre": "a-living-room-with-a-couch-a-table-and-chairs-vYlmRFIsCIk",
+   "auteur": "Prydumano Design",
+   "licence": "Unsplash",
+   "licence_url": "https://unsplash.com/license",
+   "sujet": "salon moderne"
+  },
+  {
+   "url": "https://images.unsplash.com/photo-1643376452350-97eadd2c417f?w=1700&q=85&fm=jpg",
+   "page": "https://unsplash.com/photos/a-living-room-filled-with-furniture-and-a-piano-L-ZvTSkHL5E",
+   "titre": "a-living-room-filled-with-furniture-and-a-piano-L-ZvTSkHL5E",
+   "auteur": "Thái An",
+   "licence": "Unsplash",
+   "licence_url": "https://unsplash.com/license",
+   "sujet": "grand salon lumineux"
+  },
+  {
+   "url": "https://images.unsplash.com/photo-1556020685-ae41abfc9365?w=1700&q=85&fm=jpg",
+   "page": "https://unsplash.com/photos/white-wooden-dresser-with-mirror-7pCFUybP_P8",
+   "titre": "white-wooden-dresser-with-mirror-7pCFUybP_P8",
+   "auteur": "Minh Pham",
+   "licence": "Unsplash",
+   "licence_url": "https://unsplash.com/license",
+   "sujet": "chambre claire"
+  },
+  {
+   "url": "https://images.unsplash.com/photo-1688647063090-36f36f692d95?w=1700&q=85&fm=jpg",
+   "page": "https://unsplash.com/photos/a-living-room-filled-with-furniture-and-decor-zYfuVYqCdo4",
+   "titre": "a-living-room-filled-with-furniture-and-decor-zYfuVYqCdo4",
+   "auteur": "amir hossein",
+   "licence": "Unsplash",
+   "licence_url": "https://unsplash.com/license",
+   "sujet": "salon et cuisine ouverte"
+  },
+  {
+   "url": "https://images.unsplash.com/photo-1663811397207-418a92396ad5?w=1700&q=85&fm=jpg",
+   "page": "https://unsplash.com/photos/a-bedroom-with-a-large-mirror-1dL6msE7P9s",
+   "titre": "a-bedroom-with-a-large-mirror-1dL6msE7P9s",
+   "auteur": "Bilal Mansuri",
+   "licence": "Unsplash",
+   "licence_url": "https://unsplash.com/license",
+   "sujet": "séjour contemporain"
+  }
+ ]
+}
