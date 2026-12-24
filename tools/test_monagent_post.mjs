@@ -92,7 +92,11 @@ for (let n = 0; n < 40; n++) {
   histo.unshift({ style, g: q.g, type: q.type, tr: q.tr, langue: q.langue, ouverture: ouv, date: "j" + n });
 }
 check("A+B. 40 jours de Reels : 1re image = lieu en grand (8 mots au plus), photo ou carte DERRIÈRE dans le cadre, crédit, vrai chiffre en grand, « Posez votre question » à la fin, rien d'interdit ni de brillant, ouverture différente de la veille" + (pb.length ? " — " + pb.slice(0, 3).join(" ; ") : ""), pb.length === 0);
-check("§ 49 : l'ordre des scènes du milieu change d'un jour à l'autre (au moins 4 ordres sur 40 jours)", ordres.size >= 4);
+// 24/12/2026 : test rouge depuis le 23/12 selon les annonces DU JOUR : depuis le 17/12 la scène « prix par quartier » vient toujours en premier et remplace
+// « Surtout à… » : ces jours-là il ne reste que 2 ordres possibles (compte / prix). On vérifie donc la RÈGLE dans chaque cas, pas un total (§ 37, § 55.3).
+{ const L = [...ordres], avec = L.filter(o => o.includes("prix-quartiers")), sans = L.filter(o => !o.includes("prix-quartiers"));
+  check(`§ 49 : l'ordre des scènes du milieu change d'un jour à l'autre (avec prix par quartier : ${avec.length} ordres ; sans : ${sans.length})`,
+    (avec.length === 0 || avec.length >= 2) && avec.every(o => o.startsWith("ouverture>prix-quartiers>")) && L.length >= 2); }
 const srcReels = readFileSync(new URL("./reels.py", import.meta.url), "utf8");
 const formatsImmo = JSON.parse((srcReels.match(/^FORMATS = (\[.*\])/m) || [, "[]"])[1].replace(/'/g, '"'));
 const h1 = M.scenes(qs[0], M.reponse(D, M.filtrer(D, qs[0].q), qs[0].q), 0, 0, D, fondPhoto, "bulle-photo")[0][1];
