@@ -187,3 +187,8 @@ Le détail de chaque fonction est dans **README.md** (à tenir à jour en même 
   fr/ar/en/x-default pour chaque page de texte, descriptions des accueils raccourcies ; page vidéo : tools/page_video.json raccourci (titre 57, description 145).
   Test « LANGUES.LIENS » de tools/test_portail.mjs (12 pages + vidéo + plan), vérifié par 2 sabotages (hreflang/content-language retirés, titre à 90).
   Contrôle commun : `python "outils visibilite/liens_langues.py" portail --pages 4` (projets-ahmed).
+
+- **24/12/2026 — Reels de l'Immobilier : format « vue »** (Ahmed : « plus d'imagination, des vidéos plus attirantes, de jolies vues ») : belles vues du gouvernorat en plein écran,
+  lumineuses et en mouvement (`monter_vues()`, une vue nouvelle toutes les 2 s), avec une devinette : 3 à 5 quartiers du moins cher au plus cher, la réponse à la fin (`scenes_vue()`).
+  Une vidéo sur deux jusqu'à `VUE_ESSAIS` = 6, puis ses vues décident (porte.poids). Mise réservée à l'Immobilier (§ 59.5, règles communes) : Mon agent garde ses propres mises.
+  Vues Instagram du 10 au 24/12 : Immobilier médiane 33 (liste « classement » 167, « photo » seule 14), Mon agent médiane 4 -> une jolie photo ne suffit pas, c'est la LISTE de prix qui attire.

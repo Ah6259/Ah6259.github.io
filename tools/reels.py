@@ -409,7 +409,7 @@ def scenes_vue(g, lieux, c, n, dossier):
         der = i == m - 1
         S.append((2.7 if der else 2.0, voile + f'<div class="v-points">{points}</div><div class="v-bas{" v-der" if der else ""}">'
                   + ('<div class="petit">Le plus cher · الأغلى</div>' if der else "")
-                  + f'<div class="moyen">{E(q["nom"][0])}{" · <span class=ar>" + E(q["nom"][1]) + "</span>" if q["nom"][1] else ""}</div>'
+                  + f'<div class="moyen">{E(q["nom"][0])}</div>' + (f'<div class="ar v-nom">{E(q["nom"][1])}</div>' if q["nom"][1] else "") +
                   f'<div class="chiffre">{milliers(q["m2"])} DT</div><div class="v-sous">le m², appartement à vendre · <span class="ar">للمتر، شقة للبيع</span></div></div>' + credit(i + 1)))
     S.append((2.9, voile + f'<div class="v-titre"><div class="gros">Et votre quartier ?</div><div class="ar moyen">وحيّك أنت؟</div>'
               f'<div class="v-site">immobilier.clicvia.com</div><div class="moyen">Lien dans la bio</div><div class="ar moyen">الرابط في البروفايل</div></div>' + credit(m + 1)))
@@ -418,10 +418,10 @@ def scenes_vue(g, lieux, c, n, dossier):
 
 CSS_VUE = """html,body{background:transparent!important;outline:0!important;color:#fff}body{display:block;padding:0;text-align:left}
 .marque{top:150px;color:#fff;opacity:1;text-shadow:0 2px 14px #000b}
-.v-vue{z-index:0;background:linear-gradient(180deg,#0008 0,#0000 24%,#0000 40%,#000b 78%,#000c 100%)}
+.v-vue{z-index:0;background:linear-gradient(180deg,#0008 0,#0000 22%,#0000 46%,#0009 70%,#0008 100%)}
 .v-titre,.v-bas{position:absolute;left:80px;right:80px;bottom:460px;display:flex;flex-direction:column;gap:26px;text-shadow:0 3px 22px #000c}
 .v-titre .gros{font-size:112px;text-wrap:balance}.v-titre .ar{color:#FFD166}
-.v-bas .chiffre{font-size:200px;color:#FFD166;letter-spacing:-.03em;white-space:nowrap}.v-bas .moyen{font-size:74px}.v-sous{font-size:38px;font-weight:700}
+.v-bas .chiffre{font-size:200px;color:#FFD166;letter-spacing:-.03em;white-space:nowrap}.v-bas .moyen{font-size:74px}.v-nom{font-size:52px;margin-top:-14px;align-self:flex-start}.v-sous{font-size:38px;font-weight:700}
 .v-der .petit{align-self:flex-start;background:#FFD166;color:#1b1b1b;opacity:1;border-radius:999px;padding:12px 34px;text-shadow:none;text-transform:none}
 .v-points{position:absolute;top:230px;left:80px;right:80px;display:flex;gap:14px}.v-points i{flex:1;height:10px;border-radius:9px;background:#fff6}.v-points i.on{background:#FFD166}
 .v-site{align-self:flex-start;background:#FFD166;color:#1b1b1b;text-shadow:none;border-radius:26px;padding:24px 40px;font-size:62px;font-weight:900}
