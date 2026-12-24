@@ -23,7 +23,7 @@
     }
   },
   "mises": {
-    "immobilier": ["carte", "classement", "photo", "duel", "fiches"],
+    "immobilier": ["vue", "carte", "classement", "photo", "duel", "fiches"],
     "monagent": ["bulle-photo", "ecran-partage", "carte-epingle", "conversation"],
     "voiture": ["carte-repere", "plaque", "photo-ville", "fiche"]
   },

@@ -236,8 +236,14 @@ def page(corps, style):
 # fais que changer de couleur ; les visiteurs sont intelligents ; nouveau fond et nouveau design pour donner envie ; je veux de la créativité »)
 # Chaque format a SON fond et SA composition : vraie carte OpenStreetMap avec les prix des quartiers, classement en barres, duel
 # acheter/louer, vraie photo de la ville (Wikimedia Commons, licence libre, crédit dans la légende), fiches d'annonces.
-FORMATS = ["carte", "classement", "photo", "duel", "fiches"]
+FORMATS = ["vue", "carte", "classement", "photo", "duel", "fiches"]
+# 24/12/2026 (Ahmed : « plus d'imagination, des vidéos plus attirantes, de jolies vues, quelque chose qui attire l'attention ») : format « vue » =
+# les plus belles vues du gouvernorat en PLEIN écran, lumineuses et en mouvement (travelling, une vue nouvelle toutes les 2 secondes), avec une
+# devinette : les quartiers du moins cher au plus cher, la réponse à la fin. Essayé une vidéo sur deux jusqu'à VUE_ESSAIS publications, puis ses VUES décident.
+VUE_ESSAIS = 6
 ACCROCHES_FORMAT = {
+    "vue": [("{g} : devinez le quartier le plus cher", "{g}: احزر أغلى حي"), ("Où habiter à {g} selon votre budget ?", "وين تسكن في {g} حسب ميزانيتك؟"),
+            ("{g} : du moins cher au plus cher", "{g}: من الأرخص إلى الأغلى")],
     "carte": [("{g} : le prix du m², quartier par quartier", "{g}: سعر المتر، حي بحي"), ("Où acheter à {g} ? La carte des prix", "وين تشري في {g}؟ خريطة الأسعار")],
     # 18/12/2026 (§ 59.8, analyse) : « {g} : du plus cher au plus abordable » = 170 et 144 vues (Sousse 16/12, Ben Arous 17/12, médiane 11),
     # « Les quartiers les plus chers de {g} » = 4 vues (Ben Arous 07/12) : le titre qui promet TOUTE la liste, dans l'ordre, passe 2 fois sur 3
@@ -261,6 +267,8 @@ def formats_possibles(g, c):
         f += ["carte", "classement"]
     if photos_de(g):
         f.append("photo")
+    if len(c["quartiers"]) >= 3 and len(photos_de(g)) >= 2:
+        f.append("vue")
     return [x for x in FORMATS if x in f]
 
 
@@ -331,6 +339,95 @@ def fond_photo(g, n, dossier, interdites=()):
     return f, choix
 
 
+def vues_ville(g, n, dossier, interdites=()):
+    """toutes les vues libres du gouvernorat (format « vue ») : [(image agrandie pour le travelling, crédit)], la 1re change à chaque vidéo"""
+    from PIL import Image, ImageEnhance, ImageOps
+    ph = [p for p in photos_de(g) if p["url"] not in interdites]
+    ph = ph[n % len(ph):] + ph[:n % len(ph)] if ph else []
+    vues = []
+    for i, p in enumerate(ph):
+        try:
+            with urllib.request.urlopen(urllib.request.Request(p["url"], headers=UA), timeout=120) as r:
+                (dossier / f"vue-brute{i}.jpg").write_bytes(r.read())
+            im = Image.open(dossier / f"vue-brute{i}.jpg").convert("RGB")
+        except Exception as e:                   # une vue illisible n'empêche pas les autres
+            print(f"vue non lue ({p['titre']} : {e})"); continue
+        im = ImageOps.fit(im, (VUE_L, VUE_H), centering=(0.5, 0.5))
+        f = dossier / f"vue{i}.jpg"
+        ImageEnhance.Color(im).enhance(1.12).save(f, quality=92)
+        vues.append((f, p))
+    if len(vues) < 2:
+        raise ValueError("moins de 2 vues lisibles")
+    return vues
+
+
+VUE_L, VUE_H = 1560, 2040                       # plus grand que l'écran (1080 x 1920) : la vue défile
+
+
+def monter_vues(vues, calques, durees, sortie, musique=None):
+    """chaque scène = une vue qui défile (sens différent à chaque fois) + son texte (image transparente) qui monte en fondu"""
+    ff = os.environ.get("FFMPEG") or shutil.which("ffmpeg") or "ffmpeg"
+    entrees, filtres, k, fondu = [], [], len(calques), 0.25
+    for i, d in enumerate(durees):
+        entrees += ["-loop", "1", "-framerate", str(FPS), "-t", f"{d:.2f}", "-i", str(vues[i % len(vues)][0]),
+                    "-loop", "1", "-framerate", str(FPS), "-t", f"{d:.2f}", "-i", str(calques[i])]
+        p, mx, my = f"(t/{d:.2f})", VUE_L - W, VUE_H - H
+        x, y = [(f"{mx}*(.15+.5*{p})", f"{my}*{p}"), (f"{mx}*(.85-.5*{p})", f"{my}*(1-{p})"), (f"{mx}*(.5-.35*{p})", f"{my}/2"), (f"{mx}*(.5+.35*{p})", f"{my}*{p}")][i % 4]
+        haut = f"max(0,70*(1-t/.4))" if i else "0"        # la 1re image (couverture) montre tout de suite son titre
+        filtres.append(f"[{2 * i}:v]crop={W}:{H}:x='{x}':y='{y}',setsar=1,format=yuv420p[f{i}]")
+        filtres.append(f"[{2 * i + 1}:v]format=rgba" + (",fade=in:st=0.08:d=0.3:alpha=1" if i else "") + f"[c{i}]")
+        filtres.append(f"[f{i}][c{i}]overlay=0:'{haut}':shortest=1,format=yuv420p,fps={FPS}[v{i}]")
+    courant, decalage = "v0", 0.0
+    for i in range(1, k):
+        decalage += durees[i - 1] - fondu
+        filtres.append(f"[{courant}][v{i}]xfade=transition=fade:duration={fondu}:offset={decalage:.2f}[x{i}]")
+        courant = f"x{i}"
+    total = sum(durees) - fondu * (k - 1)
+    filtres.append(f"[{2 * k}:a]atrim=0:{total:.2f},afade=t=in:d=0.3,afade=t=out:st={total - 1.2:.2f}:d=1.2,volume=0.7[a]")
+    r = subprocess.run([ff, "-y", "-loglevel", "error", *entrees, "-stream_loop", "-1", "-i", str(musique or MUSIQUE_SECOURS), "-filter_complex", ";".join(filtres),
+                        "-map", f"[{courant}]", "-map", "[a]", "-c:v", "libx264", "-preset", "medium", "-crf", "20", "-pix_fmt", "yuv420p", "-r", str(FPS),
+                        "-c:a", "aac", "-b:a", "128k", "-movflags", "+faststart", "-t", f"{total:.2f}", str(sortie)], capture_output=True, text=True)
+    if r.returncode or not sortie.exists():
+        raise ValueError("ffmpeg (vues) : " + (r.stderr or "")[-400:])     # le format suivant prend la place
+    return total
+
+
+def scenes_vue(g, lieux, c, n, dossier):
+    """devinette : titre sur la plus belle vue, puis 3 à 5 quartiers du moins cher au plus cher (un prix par image), la réponse en dernier"""
+    E, (nfr, nar) = html.escape, lieux["g"][g]
+    vues = c["vues"] = vues_ville(g, n, dossier, c.get("photos_interdites", ()))
+    c["credit_photo"] = vues[0][1]
+    acc_fr, acc_ar = c["accroche"]
+    Q = c["quartiers"][::-1]                     # du moins cher au plus cher, les deux bouts toujours présents
+    m = min(5, len(Q))
+    Q = [Q[round(i * (len(Q) - 1) / (m - 1))] for i in range(m)]
+    voile = '<div class="voile v-vue"></div>'
+    credit = lambda i: (lambda p: f'<div class="v-credit">{E(p["sujet"])} · Photo : {E(p["auteur"])}, {E(p["licence"])}</div>')(vues[i % len(vues)][1])
+    S = [(2.6, voile + f'<div class="v-titre"><div class="gros">{E(acc_fr.format(g=nfr))}</div><div class="ar moyen">{E(acc_ar.format(g=nar))}</div></div>' + credit(0))]
+    for i, q in enumerate(Q):
+        points = "".join(f'<i class="{"on" if j <= i else ""}"></i>' for j in range(m))
+        der = i == m - 1
+        S.append((2.7 if der else 2.0, voile + f'<div class="v-points">{points}</div><div class="v-bas{" v-der" if der else ""}">'
+                  + ('<div class="petit">Le plus cher · الأغلى</div>' if der else "")
+                  + f'<div class="moyen">{E(q["nom"][0])}{" · <span class=ar>" + E(q["nom"][1]) + "</span>" if q["nom"][1] else ""}</div>'
+                  f'<div class="chiffre">{milliers(q["m2"])} DT</div><div class="v-sous">le m², appartement à vendre · <span class="ar">للمتر، شقة للبيع</span></div></div>' + credit(i + 1)))
+    S.append((2.9, voile + f'<div class="v-titre"><div class="gros">Et votre quartier ?</div><div class="ar moyen">وحيّك أنت؟</div>'
+              f'<div class="v-site">immobilier.clicvia.com</div><div class="moyen">Lien dans la bio</div><div class="ar moyen">الرابط في البروفايل</div></div>' + credit(m + 1)))
+    return S
+
+
+CSS_VUE = """html,body{background:transparent!important;outline:0!important;color:#fff}body{display:block;padding:0;text-align:left}
+.marque{top:150px;color:#fff;opacity:1;text-shadow:0 2px 14px #000b}
+.v-vue{z-index:0;background:linear-gradient(180deg,#0008 0,#0000 24%,#0000 40%,#000b 78%,#000c 100%)}
+.v-titre,.v-bas{position:absolute;left:80px;right:80px;bottom:460px;display:flex;flex-direction:column;gap:26px;text-shadow:0 3px 22px #000c}
+.v-titre .gros{font-size:112px;text-wrap:balance}.v-titre .ar{color:#FFD166}
+.v-bas .chiffre{font-size:200px;color:#FFD166;letter-spacing:-.03em;white-space:nowrap}.v-bas .moyen{font-size:74px}.v-sous{font-size:38px;font-weight:700}
+.v-der .petit{align-self:flex-start;background:#FFD166;color:#1b1b1b;opacity:1;border-radius:999px;padding:12px 34px;text-shadow:none;text-transform:none}
+.v-points{position:absolute;top:230px;left:80px;right:80px;display:flex;gap:14px}.v-points i{flex:1;height:10px;border-radius:9px;background:#fff6}.v-points i.on{background:#FFD166}
+.v-site{align-self:flex-start;background:#FFD166;color:#1b1b1b;text-shadow:none;border-radius:26px;padding:24px 40px;font-size:62px;font-weight:900}
+.v-credit{position:absolute;left:80px;right:80px;bottom:390px;font-size:25px;opacity:.9;text-shadow:0 1px 8px #000}"""
+
+
 def scenes(g, lieux, c, n, fmt="fiches", dossier=None, pal=None):
     """Scènes du format choisi. Les fonds (carte, photo) sont des fichiers posés dans le dossier de la vidéo."""
     nfr, nar = lieux["g"][g]
@@ -340,6 +437,8 @@ def scenes(g, lieux, c, n, fmt="fiches", dossier=None, pal=None):
     possibles = ACCROCHES if c["annonces"] else [a for a in ACCROCHES if not re.search(r"affaires|IA ", a[0])]
     acc_fr, acc_ar = acc[n % len(acc)] if acc else possibles[n % len(possibles)]
     c["accroche"] = (acc_fr, acc_ar)            # la légende reprend la MÊME accroche que la vidéo
+    if fmt == "vue":
+        return scenes_vue(g, lieux, c, n, dossier)
     fin_fr, fin_ar = FINS[n % len(FINS)]
     jour = dt.date.fromisoformat(c["maj"]).strftime("%d/%m/%Y") if c["maj"] else ""
     f1 = (pal or PALETTES[0])[0]
@@ -503,11 +602,12 @@ def navigateur():
     sys.exit("ÉCHEC : Chrome introuvable (variable NAVIGATEUR)")
 
 
-def photographier(fichiers):
+def photographier(fichiers, transparent=False):
     nav, images = navigateur(), []
     for f in fichiers:
         png = f.with_suffix(".png")
         subprocess.run([nav, "--headless=new", "--disable-gpu", "--hide-scrollbars", "--no-sandbox", "--force-device-scale-factor=1",
+                        *(["--default-background-color=00000000"] if transparent else []),
                         f"--window-size={W},{H}", "--virtual-time-budget=8000", f"--screenshot={png}", f.as_uri()],
                        capture_output=True, timeout=120)
         if not png.exists() or png.stat().st_size < 10000:
@@ -811,6 +911,8 @@ def ordre_formats(n, g, c, histo):
     """formats à essayer dans l'ordre : d'abord le choix du jour (pondéré par les VUES de la semaine, jamais un des 2 derniers formats :
     variété § 49), puis les autres possibles ; un format refusé par la porte (§ 59.7) laisse la place au suivant"""
     ok, recents = formats_possibles(g, c), [x.get("format") for x in histo[:1]]
+    if "vue" in ok and "vue" not in recents and not os.environ.get("FORMAT") and sum(x.get("format") == "vue" for x in histo) < VUE_ESSAIS:
+        return ["vue"] + [f for f in ok if f != "vue" and f not in recents] + [f for f in ok if f in recents]      # nouveau format : assez d'essais pour mesurer ses vues
     if os.environ.get("FORMAT"):
         return [os.environ["FORMAT"]]
     try:
@@ -822,25 +924,29 @@ def ordre_formats(n, g, c, histo):
 
 def fabriquer_format(fmt, g, lieux, c, n, pal, pol, mise, dossier):
     """vidéo + textes d'UN format ; renvoie (video, texte_instagram, texte_facebook, pub pour la porte)"""
-    for k in ("accroche", "credit_photo", "carte_titre"):
+    for k in ("accroche", "credit_photo", "carte_titre", "vues"):
         c.pop(k, None)
     if dossier.exists():
         shutil.rmtree(dossier)
     dossier.mkdir(parents=True)
     style, S = css(pal, pol, mise), scenes(g, lieux, c, n, fmt, dossier, pal)
+    if fmt == "vue":
+        style += CSS_VUE
     fichiers = []
     for i, (_, corps) in enumerate(S):
         f = dossier / f"scene{i}.html"
         f.write_text(page(corps, style), encoding="utf-8", newline="\n")
         fichiers.append(f)
-    images = photographier(fichiers)
+    images = photographier(fichiers, transparent=fmt == "vue")
     video = dossier / f"reel-{g}.mp4"
     mq = c.get("musique")
-    duree = monter(images, [d for d, _ in S], n, video, mq["chemin"] if mq else None)
+    musique = mq["chemin"] if mq else None
+    duree = monter_vues(c["vues"], images, [d for d, _ in S], video, musique) if fmt == "vue" else monter(images, [d for d, _ in S], n, video, musique)
     texte = legende(g, lieux, c, n)
     cp = c.get("credit_photo")
     if cp:                                       # licence libre : crédit obligatoire
-        texte = texte.replace("\n#Immobilier", f"\nPhoto : {cp['auteur']}, {cp['licence']}, Wikimedia Commons ({cp['page']})\n\n#Immobilier", 1)
+        credits = [p for _, p in c["vues"]] if fmt == "vue" else [cp]
+        texte = texte.replace("\n#Immobilier", "\n" + "\n".join(f"Photo : {p['auteur']}, {p['licence']}, Wikimedia Commons ({p['page']})" for p in credits) + "\n\n#Immobilier", 1)
     if fmt == "carte" or c.get("carte_titre"):
         texte = texte.replace("\n#Immobilier", "\nCarte : © contributeurs OpenStreetMap\n\n#Immobilier", 1)
     if mq:                                       # CC BY 4.0 : titre, auteur et licence de la musique dans chaque texte (PUB.3)
