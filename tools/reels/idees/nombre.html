@@ -1,0 +1,10 @@
+<!-- compteur du nombre réel d’annonces (validée par Ahmed le 24/12/2026) -->
+<div class="s" id="s1"><div class="t" style="background:#FF4B2E"></div><div class="c g" id="nb" style="top:520px;font-size:290px;font-variant-numeric:tabular-nums;letter-spacing:-.06em"></div><div class="c g" style="top:840px;font-size:140px;color:#1a1a1a">annonces<br>en Tunisie</div><div class="c ar" style="top:1160px;font-size:76px">إعلان عقاري في تونس</div></div>
+<div class="s" id="s2"><div class="c g" style="top:420px;font-size:150px">La vôtre est<br><span style="color:#FFC928">peut-être ici</span></div><div class="c ar" style="top:770px;font-size:76px">ربّما دارك هنا</div><div class="c" style="top:1000px"><span class="p" id="p1">Acheter</span><span class="p" id="p2">Louer</span><span class="p" id="p3">24 gouvernorats</span></div></div>
+{{FIN}}
+<script>
+window.seek=t=>{$('i1').style.transform=`translateX(-50%) scale(${1.03+.012*t})`;$('i2').style.transform=`translateX(-50%) scale(${1.2-.012*t})`;$('i2').style.opacity=1-c((t-6)/.15);$('s4').style.opacity=c((t-6)/.15);
+$('s1').style.opacity=1-c((t-3)/.15);$('s2').style.opacity=c((t-3)/.15)*(1-c((t-6)/.15));
+const k=1-Math.pow(1-c(t/1.5),4),v=Math.round({{N}}*(.77+.23*k));$('nb').textContent=String(v).replace(/(\d{3})$/,'\u202f$1');$('nb').style.transform=`scale(${1+.14*Math.sin(Math.PI*c((t-1.5)/.35))})`;
+['p1','p2','p3'].forEach((i,j)=>{$(i).style.transform=`scale(${pop(c((t-3.3-j*.4)/.4))||.01})`})};seek(0)
+</script>

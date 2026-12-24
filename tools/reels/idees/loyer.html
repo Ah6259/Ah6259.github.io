@@ -1,0 +1,11 @@
+<!-- devinette : trois loyers, un seul est le bon (prix médian des annonces S+2 du gouvernorat) -->
+<div class="s" id="s1"><div class="t" style="background:#6B2BFF"></div><div class="c g" style="top:230px;font-size:165px">Devinez<br><span class="jau">le loyer</span></div><div class="c" style="top:590px;font-size:76px;font-weight:800">S+2 à {{VILLE}}</div><div class="c ar" style="top:690px;font-size:64px">احزر الكراء في {{VILLE_AR}}</div>
+<div class="rep" id="r0" style="top:880px">{{A}} DT</div><div class="rep" id="r1" style="top:1130px">{{B}} DT</div><div class="rep" id="r2" style="top:1380px">{{C}} DT</div>
+<div id="cd" style="position:absolute;right:70px;top:780px;width:170px;height:170px;border-radius:50%;background:#FFC928;color:#161616;display:grid;place-items:center;font-size:110px;font-weight:900">3</div></div>
+<div class="s" id="s2"><div class="c g" style="top:430px;font-size:96px">S+2 à {{VILLE}}</div><div class="c g jau" id="ok" style="top:600px;font-size:250px">{{BON}}</div><div class="c g" style="top:880px;font-size:110px">DT par mois</div><div class="c" style="top:1080px;font-size:54px;font-weight:700">prix médian de {{NB}} annonces</div><div class="c ar" style="top:1190px;font-size:56px">في الشهر، وسط الأسعار</div></div>
+{{FIN}}
+<script>
+window.seek=t=>{fond(t,7.4);scenes(t,[4.6,7.4]);const n=3-Math.floor(c((t-.6)/3,0,.999)*3),q=((t-.6)%1+1)%1;$('cd').textContent=n;$('cd').style.transform=`scale(${1+.25*Math.exp(-q*7)})`;$('cd').style.opacity=1-c((t-3.6)/.15);
+const f=c((t-3.7)/.25);for(let i=0;i<3;i++){const e=$('r'+i),a=pop(c((t+.4-i*.12)/.45));e.style.transform=`scale(${a*(i=={{RANG}}?1+.12*f:1-.1*f)})`;e.style.background=i=={{RANG}}&&f>.5?'#12B76A':'#fff';e.style.color=i=={{RANG}}&&f>.5?'#fff':'#161616';e.style.opacity=i=={{RANG}}?1:1-.65*f}
+$('ok').style.transform=`scale(${pop(c((t-4.6)/.45))||.01})`};seek(0)
+</script>

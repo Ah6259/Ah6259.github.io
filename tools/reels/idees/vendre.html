@@ -1,0 +1,8 @@
+<!-- panneau À VENDRE qui se balance : déposer une annonce est gratuit -->
+<div class="s" id="s1"><div class="t" style="background:#0FB5E8"></div><div style="position:absolute;left:150px;top:300px;width:34px;height:1500px;background:#3a2a1c;border-radius:12px"></div><div style="position:absolute;left:110px;top:380px;width:860px;height:34px;background:#3a2a1c;border-radius:12px"></div>
+<div id="pn" style="position:absolute;left:240px;top:414px;width:680px;transform-origin:50% 0"><i style="position:absolute;left:90px;top:0;width:10px;height:120px;background:#222"></i><i style="position:absolute;right:90px;top:0;width:10px;height:120px;background:#222"></i><div style="margin-top:115px;background:#E5202B;border:14px solid #fff;border-radius:36px;padding:70px 10px;text-align:center;box-shadow:0 30px 60px rgba(0,0,0,.3)"><div class="g" style="font-size:148px">À<br>VENDRE</div><div class="ar" style="font-size:110px;margin-top:20px">للبيع</div></div></div></div>
+<div class="s" id="s2"><div class="c g" style="top:420px;font-size:150px">Publiez<br><span class="jau">votre bien</span></div><div class="c ar" style="top:740px;font-size:84px">انشر عقارك</div><div class="c" style="top:980px"><span class="p" id="p1">Vendre</span><span class="p" id="p2">Louer</span><span class="p" id="p3">Sans payer</span></div></div>
+{{FIN}}
+<script>
+window.seek=t=>{fond(t,5.8);scenes(t,[2.8,5.8]);$('pn').style.transform=`rotate(${13*Math.cos(t*4.6)*Math.exp(-t*.45)}deg)`;['p1','p2','p3'].forEach((i,j)=>{$(i).style.transform=`scale(${pop(c((t-3.1-j*.4)/.4))||.01})`})};seek(0)
+</script>

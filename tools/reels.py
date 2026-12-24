@@ -768,7 +768,7 @@ def api(methode, chemin, jeton, donnees=None, url=None):
         sys.exit(f"ÉCHEC : refus de l'API ({chemin.split('?')[0].split('/')[-1] or 'envoi'}) — {err.get('message', e.code)} (code {err.get('code', e.code)})")
 
 
-def publier(video, texte, repere, ancien=None):
+def publier(video, texte, repere, ancien=None, couverture=None):
     page, jeton = os.environ.get("FB_PAGE_ID"), os.environ.get("FB_PAGE_TOKEN")
     if not page or not jeton:
         sys.exit("ÉCHEC : secrets FB_PAGE_ID / FB_PAGE_TOKEN absents du dépôt : rien n'est publié.")
@@ -778,7 +778,8 @@ def publier(video, texte, repere, ancien=None):
     recents = api("GET", f"{ig}/media?fields=caption&limit=12", jeton).get("data") or []
     if any(repere in (m.get("caption") or "") or (ancien and ancien in (m.get("caption") or "")) for m in recents):
         print("déjà publiée sur Instagram (relance tardive de GitHub) : rien à faire"); return None
-    cont = api("POST", f"{ig}/media", jeton, {"media_type": "REELS", "upload_type": "resumable", "caption": texte, "share_to_feed": "true"})
+    cont = api("POST", f"{ig}/media", jeton, {"media_type": "REELS", "upload_type": "resumable", "caption": texte, "share_to_feed": "true",
+                                            **({"thumb_offset": str(int(couverture * 1000))} if couverture else {})})
     taille = video.stat().st_size
     req = urllib.request.Request(cont["uri"], data=video.read_bytes(), method="POST",
                                  headers={"Authorization": "OAuth " + jeton, "offset": "0", "file_size": str(taille)})
@@ -966,6 +967,52 @@ def fabriquer_format(fmt, g, lieux, c, n, pal, pol, mise, dossier):
     return video, texte, texte_fb, pub
 
 
+def reel_idee(memoire, aujourdhui, cren, programme):
+    """« une vidéo = une idée » (tools/reels_idees.py, § 59.9, Ahmed 24/12/2026), le SOIR : True = publiée (ou essai fait) ; False = aucune idée
+    libre ou conforme ce soir -> les formats habituels prennent la place"""
+    import reels_idees as ID
+    n = creneau()
+    lieux = objet_js(lire(f"{SITE}/donnees/lieux.js"))
+    musique = musique_du_jour(aujourdhui, n, cren)
+    freres_jour = [e["lieu"] for e in porte.freres("immobilier", memoire) if e.get("date") == aujourdhui and e.get("lieu")]
+    seule = os.environ.get("IDEE")
+    liste = [seule] if seule else ID.ordre(memoire, aujourdhui, n, lambda f, x: porte.choisir(MEMOIRE_RESEAUX, "immobilier", "format", f, n, x))
+    base = {"date": aujourdhui, "creneau": cren}
+    for idee in liste[:3]:
+        try:
+            v = ID.valeurs(idee, lieux, chiffres, lire, memoire, aujourdhui, freres_jour)
+            video, texte, texte_fb, pub = ID.fabriquer(idee, v, SORTIE / f"{aujourdhui}-idee-{idee}", musique, navigateur(), UA, MUSIQUE_SECOURS)
+        except Exception as e:
+            print(f"idée {idee} non fabriquée ({e})"); continue
+        r = porte.verifier({**pub, **base, "etape": "fabrication"}, MEMOIRE_RESEAUX)
+        if r["ok"]:
+            break
+        print(f"idée {idee} REFUSÉE par la porte : {porte.message(r)}")
+    else:
+        return False
+    print(f"idée du soir : {idee} — {video} ({video.stat().st_size // 1024} Ko)\n---\n{texte}\n---\n{texte_fb}\n---")
+    if os.environ.get("ESSAI") == "1":
+        print("ESSAI : rien n'est publié. Porte : acceptée (fabrication)."); return True
+    jeton = verifier_jeton()
+    r = porte.verifier({**pub, **base, "etape": "publication", "heure": dt.datetime.now(dt.timezone.utc).isoformat(), "programme": programme, "jeton": jeton}, MEMOIRE_RESEAUX)
+    if not r["ok"] and all(x["souple"] for x in r["refus"]):
+        print("Pas de publication (porte, § 59.7) : " + porte.message(r)); return True
+    if not r["ok"]:
+        sys.exit("ÉCHEC : publication refusée par la porte (§ 59.7) : " + porte.message(r))
+    os.environ["IDEE_ENVOI"] = "1"               # à partir d'ici, un échec ne fait jamais partir une 2e vidéo à la place
+    lien_ig = publier(video, texte, f"Réf. idee-{idee} {v['jour']}", couverture=ID.IDEES[idee]["couverture"])
+    if lien_ig is None:
+        return True
+    fichier, fmt = "reels-" + (cren if cren in ("matin", "soir") else "manuel"), "idee-" + idee
+    porte.noter(MEMOIRE_RESEAUX, "reels", {**base, "heure": dt.datetime.now(dt.timezone.utc).isoformat(), "site": "immobilier", "genre": "reel", "format": fmt, "mise": fmt,
+                "fond": "photo", "photo": pub["photo"], "accroche": pub["titre"], **({"lieu": v["g"]} if v.get("g") else {}), **({"musique": musique["id"]} if musique else {}),
+                "reseaux": {"instagram": {"lien": lien_ig}}}, fichier)
+    lien_fb = publier_facebook(video, texte_fb)
+    idfb = re.search(r"reel/(\d+)", lien_fb)
+    porte.noter(MEMOIRE_RESEAUX, "reels", {**base, "reseaux": {"facebook": {"lien": lien_fb, **({"id": idfb.group(1)} if idfb else {})}}}, fichier)
+    return True
+
+
 def main():
     try:
         sys.stdout.reconfigure(encoding="utf-8")
@@ -980,6 +1027,17 @@ def main():
     memoire = porte.lire(MEMOIRE_RESEAUX)
     if programme and porte.deja(MEMOIRE_RESEAUX, "reels", aujourdhui, cren):
         print(f"vidéo du créneau {cren} déjà publiée aujourd'hui (mémoire commune) : rien à faire"); return
+    if os.environ.get("IDEE") or (programme and cren == "soir"):      # § 59.9 : le soir, « une vidéo = une idée » ; le matin, les listes de prix
+        try:
+            if reel_idee(memoire, aujourdhui, cren, programme):
+                return
+        except Exception as e:                   # avant toute publication seulement (les échecs d'envoi sortent en sys.exit)
+            if os.environ.get("IDEE_ENVOI"):
+                raise
+            print(f"idée du soir impossible ({e})")
+        if os.environ.get("IDEE"):
+            sys.exit("ÉCHEC : idée demandée non fabriquée")
+        print("pas d'idée ce soir : formats habituels")
     n = creneau()
     histo = lire_histo()
     g = os.environ.get("GOUV") or ville_du_jour(n, histo, [e["lieu"] for e in porte.freres("immobilier", memoire)

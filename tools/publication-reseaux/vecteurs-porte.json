@@ -2024,5 +2024,145 @@
    "ok": true,
    "codes": []
   }
+ },
+ {
+  "nom": "§ 59.9 : une vidéo = une idée, sujet d'un seul mot sans lieu : permis",
+  "pub": {
+   "robot": "reels",
+   "site": "immobilier",
+   "genre": "reel-idee",
+   "date": "2026-12-25",
+   "etape": "fabrication",
+   "titre": "Alerte",
+   "images": [
+    {
+     "infos": 1
+    }
+   ],
+   "mise": "idee-alerte",
+   "fond": {
+    "type": "photo",
+    "photo": "https://u/v.jpg",
+    "credit": {
+     "auteur": "Auteur Essai",
+     "licence": "Unsplash",
+     "page": "https://unsplash.com/photos/x"
+    }
+   },
+   "photo": "https://u/v.jpg",
+   "textes": [
+    "Une annonce vient de sortir ? On vous prévient.\nPhotos : Auteur Essai · Unsplash"
+   ]
+  },
+  "memoire": [],
+  "attendu": {
+   "ok": true,
+   "codes": []
+  }
+ },
+ {
+  "nom": "§ 59.9 : sujet trop long (8 mots) : refusé",
+  "pub": {
+   "robot": "reels",
+   "site": "immobilier",
+   "genre": "reel-idee",
+   "date": "2026-12-25",
+   "etape": "fabrication",
+   "titre": "Nous pouvons vous alerter dès qu'une annonce sort",
+   "images": [
+    {
+     "infos": 1
+    }
+   ],
+   "mise": "idee-alerte",
+   "fond": {
+    "type": "photo",
+    "photo": "https://u/v.jpg",
+    "credit": {
+     "auteur": "Auteur Essai",
+     "licence": "Unsplash",
+     "page": "https://unsplash.com/photos/x"
+    }
+   },
+   "photo": "https://u/v.jpg",
+   "textes": [
+    "Une annonce vient de sortir ? On vous prévient.\nPhotos : Auteur Essai · Unsplash"
+   ]
+  },
+  "memoire": [],
+  "attendu": {
+   "ok": false,
+   "codes": [
+    "titre_sujet"
+   ]
+  }
+ },
+ {
+  "nom": "§ 59.9 : aucune vraie photo ni carte dans la vidéo : refusé",
+  "pub": {
+   "robot": "reels",
+   "site": "immobilier",
+   "genre": "reel-idee",
+   "date": "2026-12-25",
+   "etape": "fabrication",
+   "titre": "Alerte",
+   "images": [
+    {
+     "infos": 1
+    }
+   ],
+   "mise": "idee-alerte",
+   "fond": {
+    "type": "uni"
+   },
+   "photo": null,
+   "textes": [
+    "Une annonce vient de sortir ? On vous prévient.\nPhotos : Auteur Essai · Unsplash"
+   ]
+  },
+  "memoire": [],
+  "attendu": {
+   "ok": false,
+   "codes": [
+    "fond"
+   ]
+  }
+ },
+ {
+  "nom": "§ 59.9 : idée réservée à l'Immobilier, prise par Mon agent : refusée",
+  "pub": {
+   "robot": "monagent-post",
+   "site": "monagent",
+   "genre": "reel-idee",
+   "date": "2026-12-25",
+   "etape": "fabrication",
+   "titre": "Alerte",
+   "images": [
+    {
+     "infos": 1
+    }
+   ],
+   "mise": "idee-alerte",
+   "fond": {
+    "type": "photo",
+    "photo": "https://u/v.jpg",
+    "credit": {
+     "auteur": "Auteur Essai",
+     "licence": "Unsplash",
+     "page": "https://unsplash.com/photos/x"
+    }
+   },
+   "photo": "https://u/v.jpg",
+   "textes": [
+    "Une annonce vient de sortir ? On vous prévient.\nPhotos : Auteur Essai · Unsplash"
+   ]
+  },
+  "memoire": [],
+  "attendu": {
+   "ok": false,
+   "codes": [
+    "mise"
+   ]
+  }
  }
 ]

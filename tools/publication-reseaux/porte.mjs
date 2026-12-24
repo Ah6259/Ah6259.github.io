@@ -29,7 +29,7 @@ const jours = (a, b) => Math.round((Date.parse(a + "T00:00:00Z") - Date.parse(b 
 export const familleDe = (site, R = REGLES) => Object.entries(R.familles || {}).find(([, f]) => f.sites.includes(site)) || null;
 
 // ---------------------------------------------------------------- 1. LA PORTE
-// pub = { robot, site, genre: "reel"|"photo"|"lien", date: "AAAA-MM-JJ", heure: ISO, programme: bool, creneau, etape: "fabrication"|"publication",
+// pub = { robot, site, genre: "reel"|"reel-idee"|"photo"|"lien", date: "AAAA-MM-JJ", heure: ISO, programme: bool, creneau, etape: "fabrication"|"publication",
 //         essai: bool, lieu, noms_lieu: [...], titre, images: [{ infos }], fond: { type: "photo"|"carte"|"uni"|"maison", photo, credit: { auteur, licence, page } },
 //         textes: [...], mise, jeton: { valide, durable, autorisations: [...] } }
 // renvoie { ok, refus: [{ code, message, souple }], notes: [...] } ; souple = « pas maintenant » (heure) : pas de publication, sans rouge (§ 55.6)
@@ -65,6 +65,10 @@ export function verifier(pub, memoire = [], R = REGLES) {
       else if (!noms.some(x => sansAccents(pub.titre).includes(sansAccents(x)))) non("titre_lieu", `le titre « ${pub.titre} » ne contient pas le lieu (${noms.join(" / ")})`);
       if (n < mi || n > ma) non("titre_lieu", `titre de ${n} mots (${mi} à ${ma}) : « ${pub.titre} »`);
     }
+  }
+  if (a("titre_sujet")) {            // § 59.9 : « une vidéo = une idée » : le sujet en 1 à 6 mots sur la 1re image, sans lieu obligatoire
+    const [mi, ma] = R.titre_sujet_mots, n = pub.titre ? pub.titre.trim().split(/\s+/).filter(m => /[\p{L}\p{N}]/u.test(m)).length : 0;
+    if (n < mi || n > ma) non("titre_sujet", `sujet de ${n} mots (${mi} à ${ma}, § 59.9) : « ${pub.titre || ""} »`);
   }
   if (a("une_info")) (pub.images || []).forEach((im, i) => { if ((im.infos || 0) > R.infos_par_image_max) non("une_info", `image ${i + 1} : ${im.infos} grandes informations (une seule, § 59.5)`); });
   const fam = familleDe(pub.site, R);

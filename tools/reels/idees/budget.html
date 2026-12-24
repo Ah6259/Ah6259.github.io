@@ -1,0 +1,8 @@
+<!-- le même budget dans trois villes : combien de m² (prix médian du m² des appartements à vendre) -->
+<div class="s" id="s1"><div class="t" style="background:#00A878"></div><div class="c g" style="top:230px;font-size:178px;line-height:1.7">{{BUDGET}}&nbsp;DT</div><div class="c g" style="top:600px;font-size:92px;color:#10231c">Combien de m² ?</div><div class="c ar" style="top:710px;font-size:62px;color:#10231c">قدّاش من متر؟</div>
+{{BARRES}}<div class="c" style="top:1640px;font-size:36px;font-weight:700;color:#10231c">Appartement à vendre, prix médian du m²</div></div>
+<div class="s" id="s2"><div class="c g" style="top:480px;font-size:132px">Et dans votre<br><span class="jau">quartier&nbsp;?</span></div><div class="c ar" style="top:830px;font-size:84px">وفي حومتك؟</div></div>
+{{FIN}}
+<script>
+window.seek=t=>{fond(t,7.2);scenes(t,[5.2,7.2]);for(let i=0;i<3;i++){const k=c((t+.15-i*.85)/.7),e=1-Math.pow(1-k,3);$('b'+i).style.width=(330+590*(+$('b'+i).dataset.p)*e)+'px';$('v'+i).textContent=(i ? t<i*.85-.1 : t<.02)?'?':Math.round(+$('v'+i).dataset.v*e)+' m²'}};seek(0)
+</script>

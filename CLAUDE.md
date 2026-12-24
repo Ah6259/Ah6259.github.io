@@ -192,3 +192,9 @@ Le détail de chaque fonction est dans **README.md** (à tenir à jour en même 
   « on n'est pas un site d'excursions » -> plus de paysages ici) en plein écran et en mouvement (`monter_vues()`, un bien nouveau toutes les 2 s), avec une devinette : 3 à 5 quartiers du moins cher au plus cher, la réponse à la fin (`scenes_vue()`).
   Une vidéo sur deux jusqu'à `VUE_ESSAIS` = 6, puis ses vues décident (porte.poids). Mise réservée à l'Immobilier (§ 59.5, règles communes) : Mon agent garde ses propres mises.
   Vues Instagram du 10 au 24/12 : Immobilier médiane 33 (liste « classement » 167, « photo » seule 14), Mon agent médiane 4 -> une jolie photo ne suffit pas, c'est la LISTE de prix qui attire.
+
+- **24/12/2026 (soir) — Reels « UNE VIDÉO = UNE IDÉE » (Ahmed : « elles sont parfaites, c'est dans ce sens que tu dois imaginer et créer les autres » ; règle § 59.9, qui S'AJOUTE aux § 48-49 et 59)** :
+  `tools/reels_idees.py` + `tools/reels/idees/<id>.html` (animation `window.seek(t)`, `commun.css|js`, scène de fin commune `fin.html`), filmées image par image par Playwright + Chrome, sons calés
+  fabriqués sur place. 7 idées : alerte, filtre, nombre (validées par Ahmed), loyer, budget (vrais chiffres du jour, la ville change), vendre, prix (EXEMPLE). Le créneau du SOIR (18h20) prend une idée
+  (jamais montrée d'abord, puis les vues par `porte.choisir`, repos par idée) ; aucune idée libre ou conforme = formats habituels ; le MATIN ne change pas. Porte : genre « reel-idee », mises « idee-<id> »
+  réservées à l'Immobilier. Essai : Actions -> reels -> idee=<id>, essai=1. Test `tools/test_reels_idees.py` (tests.yml, reels.yml). Liste des idées : projets-ahmed `immobilier/reels idees/IDEES ET REGLES.md`.

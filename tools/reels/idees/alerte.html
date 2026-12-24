@@ -1,0 +1,17 @@
+<!-- cloche qui sonne dès la 1re image (validée par Ahmed le 24/12/2026) -->
+<svg width="0" height="0"><symbol id="b" viewBox="0 0 24 24"><path fill="#1a1a1a" d="M12 1.6a1.9 1.9 0 0 0-1.9 2A7 7 0 0 0 5 10.300V14.500L3.200 17.200A1 1 0 0 0 4 18.800H20a1 1 0 0 0 .8-1.600L19 14.500V10.300A7 7 0 0 0 13.900 3.600 1.900 1.900 0 0 0 12 1.600ZM9.200 20.200a2.800 2.800 0 0 0 5.600 0Z"/></symbol></svg><div class="s" id="s1"><div id="j"></div><div class="ro"></div><div class="ro"></div><div class="ro"></div><svg id="cl" viewBox="0 0 24 24"><use href="#b"/></svg><div id="bd">1</div>
+<div class="c g" id="al" style="top:890px;font-size:260px;color:#161616">ALERTE</div><div class="n" id="n0" style="top:1210px"><em class="ex" style="font-style:normal">EXEMPLE</em><i><svg viewBox="0 0 24 24"><use href="#b"/></svg></i><div><b>Nouvelle annonce à Ariana</b><span>S+2 à louer · إعلان جديد</span></div></div></div>
+<div class="s" id="s2"><div class="c g" style="top:400px;font-size:142px">Soyez parmi<br><span style="color:#FFC928">les premiers</span></div><div class="c ar" style="top:740px;font-size:80px">شوفها من الأوائل</div>
+<div class="n" id="n1" style="top:1010px"><em class="ex" style="font-style:normal">EXEMPLE</em><i><svg viewBox="0 0 24 24"><use href="#b"/></svg></i><div><b>Nouvelle annonce</b><span>Villa à vendre · Sousse</span></div></div><div class="n" id="n2" style="top:1250px"><i><svg viewBox="0 0 24 24"><use href="#b"/></svg></i><div><b>Nouvelle annonce</b><span>S+3 à louer · Tunis</span></div></div></div>
+<div class="s" id="s3"><div class="c g" style="top:380px;font-size:130px">Dites quoi,<br>on vous alerte</div><div class="c" style="top:760px"><span class="p" id="p1">S+2</span><span class="p" id="p2">Ariana</span><span class="p" id="p3">1 200 DT</span></div><div class="c" style="top:1220px"><span class="bt" id="bt">Être alerté</span></div></div>
+{{FIN}}
+<script>
+const T=[0,2.6,5.4,8.2,11];
+window.seek=t=>{[1,2,3,4].forEach(i=>$('s'+i).style.opacity=(i==1?1:c((t-T[i-1])/.15))*(i==4?1:1-c((t-T[i])/.15)));
+$('i1').style.transform=`translateX(-50%) scale(${1.03+.012*t})`;$('i2').style.transform=`translateX(-50%) scale(${1.2-.012*t})`;$('i2').style.opacity=c((t-T[2])/.2)*(1-c((t-T[3])/.2));
+$('cl').style.transform=`rotate(${22*Math.sin(t*22)*Math.exp(-((t%1.300)*1.6))}deg)`;$('bd').textContent=t<.8?1:t<1.4?2:3;const q=t<.8?t+1:t<1.4?t-.8:t-1.4;$('bd').style.transform=`scale(${pop(q/.4)||0.01})`;
+document.querySelectorAll('.ro').forEach((r,i)=>{const k=((t+.3+i*.43)%1.3)/1.3;r.style.transform=`scale(${.8+1.9*k})`;r.style.opacity=.55*(1-k)});
+$('n0').style.transform=`translateY(${(1-pop(c(t/.45)+.35))*-90}px)`;
+let u=t-T[1];[['n1',.55],['n2',1.15]].forEach(([i,d])=>{const k=c((u-d)/.45);$(i).style.opacity=c(k*4);$(i).style.transform=`translateY(${(1-pop(k))*160}px)`});
+u=t-T[2];['p1','p2','p3'].forEach((i,j)=>{const k=c((u-.25-j*.35)/.4);$(i).style.transform=`scale(${pop(k)||.01})`});$('bt').style.transform=`scale(${1-.1*Math.sin(Math.PI*c((u-1.75)/.35))})`;$('bt').style.background=u>1.9?'#fff':'#FFC928'};seek(0)
+</script>
