@@ -1,6 +1,90 @@
 {
-"maj": "2026-12-24",
+"maj": "2026-12-25",
 "posts": [
+{
+"robot": "reels",
+"site": "immobilier",
+"date": "2026-12-25",
+"creneau": "matin",
+"format": "photo",
+"mise": "photo",
+"lieu": "beja",
+"musique": "inc-almost-bliss",
+"reseau": "instagram",
+"vues": 8
+},
+{
+"robot": "reels",
+"site": "immobilier",
+"date": "2026-12-25",
+"creneau": "matin",
+"format": "photo",
+"mise": "photo",
+"lieu": "beja",
+"musique": "inc-almost-bliss",
+"reseau": "facebook",
+"vues": 0
+},
+{
+"robot": "facebook",
+"site": "clicvia",
+"date": "2026-12-25",
+"creneau": "matin",
+"format": "lien",
+"mise": "lien",
+"lieu": null,
+"musique": null,
+"reseau": "facebook",
+"vues": 0
+},
+{
+"robot": "voiture-post",
+"site": "voiture",
+"date": "2026-12-24",
+"creneau": "jour",
+"format": "plaque",
+"mise": "plaque",
+"lieu": "tunisie",
+"musique": "inc-raving-energy",
+"reseau": "facebook",
+"vues": 0
+},
+{
+"robot": "facebook",
+"site": "clicvia",
+"date": "2026-12-24",
+"creneau": "articles-soir",
+"format": "lien",
+"mise": "lien",
+"lieu": null,
+"musique": null,
+"reseau": "facebook",
+"vues": 0
+},
+{
+"robot": "reels",
+"site": "immobilier",
+"date": "2026-12-24",
+"creneau": "soir",
+"format": "duel",
+"mise": "duel",
+"lieu": "zaghouan",
+"musique": "inc-almost-bliss",
+"reseau": "instagram",
+"vues": 19
+},
+{
+"robot": "reels",
+"site": "immobilier",
+"date": "2026-12-24",
+"creneau": "soir",
+"format": "duel",
+"mise": "duel",
+"lieu": "zaghouan",
+"musique": "inc-almost-bliss",
+"reseau": "facebook",
+"vues": 1
+},
 {
 "robot": "reels",
 "site": "immobilier",
@@ -11,7 +95,7 @@
 "lieu": "gabes",
 "musique": "inc-inspired",
 "reseau": "instagram",
-"vues": 11
+"vues": 22
 },
 {
 "robot": "reels",
@@ -59,7 +143,7 @@
 "lieu": "ben-arous",
 "musique": "inc-almost-bliss",
 "reseau": "instagram",
-"vues": 81
+"vues": 98
 },
 {
 "robot": "reels",
@@ -875,7 +959,7 @@
 "lieu": "tunis",
 "musique": "inc-island-meet-and-greet",
 "reseau": "instagram",
-"vues": 1250
+"vues": 1251
 },
 {
 "robot": "reels",
@@ -3718,18 +3802,6 @@
 "mise": "classement",
 "lieu": "tunis",
 "musique": null,
-"reseau": "instagram",
-"vues": 158
-},
-{
-"robot": "reels",
-"site": "immobilier",
-"date": "2026-11-10",
-"creneau": "matin",
-"format": "classement",
-"mise": "classement",
-"lieu": "tunis",
-"musique": null,
 "reseau": "facebook",
 "vues": 4
 },
@@ -3754,32 +3826,8 @@
 "mise": "carte",
 "lieu": "sousse",
 "musique": null,
-"reseau": "instagram",
-"vues": 55
-},
-{
-"robot": "reels",
-"site": "immobilier",
-"date": "2026-11-09",
-"creneau": "soir",
-"format": "carte",
-"mise": "carte",
-"lieu": "sousse",
-"musique": null,
 "reseau": "facebook",
 "vues": 2
-},
-{
-"robot": "reels",
-"site": "immobilier",
-"date": "2026-11-09",
-"creneau": "matin",
-"format": "fiches",
-"mise": "fiches",
-"lieu": "tataouine",
-"musique": null,
-"reseau": "instagram",
-"vues": 14
 },
 {
 "robot": "reels",
