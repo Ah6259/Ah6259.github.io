@@ -10,13 +10,16 @@ DOSSIER = ICI / "reels" / "idees"
 POLICES = ICI.parent / "assets" / "clicvia-ds" / "fonts"
 FPS = 30
 # ordre = ordre de 1re publication ; « repos » = jours avant de repasser (une idée à chiffres change de ville, elle revient plus vite)
-# sons = [(note en Hz, [instants])] ; photos = [villa, intérieur] de beaux-biens.json ; couverture = instant de l'image montrée dans la grille
+# sons = [(note en Hz, [instants])] : TOUT ce qui apparaît (étiquette, icône, carte, réponse) a son « ping » (Ahmed, 25/12/2026 ; test) ;
+# films = de vraies vidéos au lieu des photos (validé par Ahmed le 25/12/2026) : par image, [(à partir de, clip de reels/films/, instant de sa 1re image)], 3 s par clip ; photos = [villa, intérieur] de beaux-biens.json ; couverture = instant de l'image montrée dans la grille
 IDEES = {
-    "alerte": {"repos": 30, "duree": 11.0, "sons": [(1318, [0.0, .8, 1.4, 3.15, 3.75])], "photos": (0, 1), "couverture": 1.5, "titre": "Alerte",
+    "alerte": {"repos": 30, "duree": 11.0, "sons": [(1318, [0.0, .8, 1.4, 3.15, 3.75, 5.65, 6.0, 6.35]), (880, [7.25])], "photos": (0, 1), "couverture": 1.5,
+               "films": {"i1": [(0, "villa", 2.5), (8.0, "terrasse", 8.1)], "i2": [(0, "salon", 5.3)]}, "titre": "Alerte",
                "texte": ("Une annonce qui vous plaît vient de sortir ? On vous prévient.", "إعلان جديد يعجبك؟ نعلموك."),
                "suite": ("Choisissez la ville, le type de bien et votre budget : l'alerte arrive sur Telegram, gratuitement.", "اختر المدينة ونوع العقار وميزانيتك، والتنبيه يوصلك على تيليغرام مجانًا."),
                "lien": "alertes/"},
-    "filtre": {"repos": 30, "duree": 9.6, "sons": [(880, [.8, 1.3, 1.8, 2.3])], "photos": (0, 1), "couverture": 2.6, "titre": "Vous voulez une piscine ?",
+    "filtre": {"repos": 30, "duree": 9.6, "sons": [(880, [.8, 1.3, 1.8, 2.3]), (1046, [3.5 + i * .5 for i in range(7)])], "photos": (0, 1), "couverture": 2.6,
+               "films": {"i1": [(0, "terrasse", 6.9)], "i2": [(0, "villa", 3.1), (5.1, "salon", 5.1)]}, "titre": "Vous voulez une piscine ?",
                "texte": ("Piscine, vue mer, garage, ascenseur : cochez ce que vous voulez.", "مسبح، قرب البحر، مرآب، مصعد: اختر ما تحب."),
                "suite": ("Appartement, villa, terrain, bureau, local, dépôt ou ferme : la liste se trie toute seule.", "شقة، فيلا، أرض، مكتب، محل، مستودع أو ضيعة: القائمة تتفرز وحدها."), "lien": ""},
     "nombre": {"repos": 30, "duree": 8.6, "sons": [(1046, [i * .09 for i in range(15)] + [1.5, 3.3, 3.7, 4.1])], "photos": (0, 1), "couverture": 2.4, "titre": "Des milliers d'annonces en Tunisie",
@@ -106,6 +109,13 @@ def valeurs(idee, lieux, chiffres, lire, memoire, jour, freres_du_jour=()):
     return v
 
 
+CREDIT_FILMS = {"auteur": "Alef Morais", "licence": "Pexels", "page": "https://www.pexels.com/video/38413585/"}
+JS_FILMS = """
+const FILMS=%s,s0=window.seek;window.seek=async t=>{s0(t);for(const [i,L] of Object.entries(FILMS)){const [,nom,d]=L.filter(x=>t>=x[0]).pop(),
+n=Math.max(1,Math.min(90,1+Math.round((t-d)*30))),src=nom+'/'+String(n).padStart(3,'0')+'.jpg',e=$(i);e.style.transform='translateX(-50%%)';if(e.getAttribute('src')!==src){e.src=src;await e.decode()}}};
+</script>"""
+
+
 def page(idee, v, credit):
     p = (DOSSIER / f"{idee}.html").read_text(encoding="utf-8")
     R = {"FIN": (DOSSIER / "fin.html").read_text(encoding="utf-8"), "CREDIT": ", ".join(credit)}
@@ -125,6 +135,10 @@ def page(idee, v, credit):
     if "{{" in p:
         raise ValueError("valeur manquante dans la page : " + p[p.index("{{"):][:30])
     css, js = ((DOSSIER / f).read_text(encoding="utf-8") for f in ("commun.css", "commun.js"))
+    films = IDEES[idee].get("films")
+    if films:                                             # vraies vidéos : une image du clip par image du Reel, voile plus léger
+        css += ".v{background:linear-gradient(180deg,rgba(12,16,20,.38),rgba(12,16,20,.12) 45%,rgba(12,16,20,.5))!important}"
+        p = re.sub(r"Photos d’illustration : [^<]*", "Vidéos d’illustration : Pexels", p).replace("</script>", JS_FILMS % json.dumps(films), 1)
     return (f'<!DOCTYPE html><html lang="fr"><meta charset="utf-8"><style>{css}</style><body><img class="im" id="i1" src="villa.jpg"><img class="im" id="i2" src="salon.jpg"><div class="v"></div>'
             + p.replace("<script>", "<script>" + js, 1))
 
@@ -174,7 +188,8 @@ def legendes(idee, v, credit, musique, site="https://immobilier.clicvia.com"):
     t = lambda s: s.format(**x)
     lien = f"{site}/{t(d['lien'])}"
     tete = [t(d["texte"][0]), t(d["suite"][0]), "", t(d["texte"][1]), t(d["suite"][1]), ""]
-    pied = ["", "Photos d'illustration (pas des biens du site) : " + ", ".join(credit) + " · Unsplash"] + ([musique["credit"]] if musique else []) + [
+    images = "Vidéos d'illustration (pas des biens du site) : Alef Morais, Misbaa eri · Pexels" if d.get("films") else "Photos d'illustration (pas des biens du site) : " + ", ".join(credit) + " · Unsplash"
+    pied = ["", images] + ([musique["credit"]] if musique else []) + [
         "", "#Immobilier #Tunisie #عقارات #تونس #appartement #location" + (f" #{re.sub(r'[^A-Za-z]', '', v['ville'])}" if v.get("ville") else ""), f"Réf. idee-{idee} {v['jour']}"]
     return "\n".join(tete + ["👉 Lien dans la bio : immobilier.clicvia.com · الرابط في البروفايل"] + pied), "\n".join(tete + [f"👉 {lien}"] + pied)
 
@@ -187,6 +202,9 @@ def fabriquer(idee, v, dossier, musique, nav, ua, musique_secours, controle=(), 
     for p, nom in zip(ph, ("villa.jpg", "salon.jpg")):
         local = os.environ.get("PHOTOS_LOCALES")          # essai sans réseau : dossier avec villa.jpg et salon.jpg
         (dossier / nom).write_bytes((pathlib.Path(local) / nom).read_bytes() if local else urllib.request.urlopen(urllib.request.Request(p["url"], headers=ua), timeout=120).read())
+    for clip in {x[1] for L in d.get("films", {}).values() for x in L}:
+        (dossier / clip).mkdir(exist_ok=True)
+        subprocess.run([os.environ.get("FFMPEG") or "ffmpeg", "-y", "-loglevel", "error", "-i", str(ICI / "reels" / "films" / f"{clip}.mp4"), "-q:v", "2", str(dossier / clip / "%03d.jpg")], check=True)
     for f in ("figtree-latin.woff2", "noto-kufi-arabic.woff2"):
         (dossier / f).write_bytes((POLICES / f).read_bytes())
     credit = [p["auteur"] for p in ph]
@@ -195,7 +213,9 @@ def fabriquer(idee, v, dossier, musique, nav, ua, musique_secours, controle=(), 
     sortie = dossier / f"reel-idee-{idee}.mp4" if video else None
     filmer(dossier, d["duree"], sortie, musique["chemin"] if musique else musique_secours, nav, os.environ.get("FFMPEG") or "ffmpeg", controle)
     ig, fb = legendes(idee, v, credit, musique)
+    image = CREDIT_FILMS if d.get("films") else {k: ph[0][k] for k in ("auteur", "licence", "page")}
+    source = image["page"] if d.get("films") else ph[0]["url"]
     pub = {"robot": "reels", "site": "immobilier", "genre": "reel-idee", "lieu": v.get("g"), "titre": d["titre"].format(**{**v, "N": ""}),
-           "images": [{"infos": 1}], "mise": "idee-" + idee, "fond": {"type": "photo", "photo": ph[0]["url"], "credit": {k: ph[0][k] for k in ("auteur", "licence", "page")}},
-           "photo": ph[0]["url"], "textes": [ig, fb]}
+           "images": [{"infos": 1}], "mise": "idee-" + idee, "fond": {"type": "photo", "photo": source, "credit": image},
+           "photo": source, "textes": [ig, fb]}
     return sortie, ig, fb, pub

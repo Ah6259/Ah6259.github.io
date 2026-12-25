@@ -29,8 +29,20 @@ ok("budget : refusé si une ville n'a pas assez de prix", refuse(lambda: I.valeu
 for i in I.IDEES:
     ig, fb = I.legendes(i, V[i], ["Auteur"], {"credit": "Musique : x"})
     pub = {"robot": "reels", "site": "immobilier", "genre": "reel-idee", "lieu": V[i].get("g"), "titre": I.IDEES[i]["titre"].format(**V[i]), "images": [{"infos": 1}], "mise": "idee-" + i, "date": "2026-12-25",
-           "etape": "fabrication", "fond": {"type": "photo", "photo": "u", "credit": {"auteur": "Auteur", "licence": "Unsplash", "page": "https://unsplash.com/x"}}, "photo": "u", "textes": [ig, fb]}
+           "etape": "fabrication", "fond": {"type": "photo", "photo": "u", "credit": I.CREDIT_FILMS if I.IDEES[i].get("films") else {"auteur": "Auteur", "licence": "Unsplash", "page": "https://unsplash.com/x"}}, "photo": "u", "textes": [ig, fb]}
     r = porte.verifier(pub, ICI / "publication-reseaux")
     p = I.page(i, V[i], ["Auteur"])
     ok(f"{i} : page complète, légende FR + AR avec crédit et lien, acceptée par la porte" + ("" if r["ok"] else " — " + porte.message(r)), r["ok"] and "{{" not in p and "{" not in ig and "IA" not in ig.split() and "immobilier.clicvia.com" in fb)
+# Ahmed, 25/12/2026 : « à chaque icône qui apparaît, elle fait ping » (les 3 étiquettes de la page 3 de l'alerte étaient muettes)
+import re
+APPARITIONS = {"alerte": [0, .8, 1.4, 3.15, 3.75, 5.65, 6.0, 6.35]}
+for i, d in I.IDEES.items():
+    h = (I.DOSSIER / f"{i}.html").read_text(encoding="utf-8")
+    m = re.search(r"\['p1','p2','p3'\].*?c\(\(([tu])-([\d.]+)-j\*([\d.]+)\)", h, re.S)
+    T = re.search(r"const T=\[([^\]]+)\]", h)
+    voulus = APPARITIONS.get(i, []) + ([(float(T.group(1).split(",")[2]) if m.group(1) == "u" else 0) + float(m.group(2)) + j * float(m.group(3)) for j in range(3)] if m else [])
+    sons = [x for _, L in d["sons"] for x in L]
+    ok(f"{i} : un son à chaque étiquette qui apparaît", ('id="p1"' not in h or m) and all(any(abs(x - y) <= .25 for y in sons) for x in voulus))
+ok("vraies vidéos : chaque clip existe et est crédité « Pexels »", all((ICI / "reels" / "films" / f"{x[1]}.mp4").exists() for d in I.IDEES.values() for L in d.get("films", {}).values() for x in L)
+   and "Pexels" in I.legendes("alerte", V["alerte"], [], None)[0] and "Unsplash" not in I.page("alerte", V["alerte"], []))
 sys.exit(1 if ko else 0)
