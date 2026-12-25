@@ -1,20 +1,15 @@
 name: reels
-on: {push: {branches: [essai-reel-vues]}}
-permissions: {contents: write}
+on: { workflow_dispatch: }
 jobs:
   essai:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
     steps:
-      - uses: actions/checkout@v4
-      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null
       - run: |
-          mkdir -p essai && cd essai
-          for i in 38413547 39590038 38413585 38413572 37694705 36371109 30622753 35308496 37252343 36030664 37522009 34292915 32477168; do
-            c=$(curl -sL -m 120 -A "ClicviaRobot/1.0 (+https://clicvia.com/)" -o /tmp/$i.mp4 -w "%{http_code} %{url_effective} %{size_download}" "https://www.pexels.com/download/video/$i/"); echo "$i $c" | cut -c1-220 | tee -a liste.txt
-            d=$(ffprobe -v error -select_streams v -show_entries stream=width,height,r_frame_rate:format=duration -of csv=p=0 /tmp/$i.mp4 2>/dev/null | tr '\n' ' ') || continue
-            [ -z "$d" ] && continue; echo "   $d" >> liste.txt
-            ffmpeg -y -loglevel error -i /tmp/$i.mp4 -t 8 -an -vf "scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,fps=30" -c:v libx264 -crf 21 -preset fast $i.mp4 || true
-          done
-          git config user.name essai; git config user.email essai@users.noreply.github.com
-          git add -f .; git commit -qm "essai [skip ci]"; git push -q
+          sudo apt-get update -qq; sudo apt-get install -y -qq ffmpeg imagemagick >/dev/null
+          mkdir -p o; for i in 38413547 38413585 37252343 38413572 36371109 37694705 35308496 36030664 37522009 32477168; do
+          curl -sL -A "Mozilla/5.0" -o $i.mp4 "https://www.pexels.com/download/video/$i/"; ffprobe -v error -select_streams v -show_entries stream=width,height,duration,r_frame_rate -of csv=p=0 $i.mp4 | sed "s/^/$i /" >> o/infos.txt
+          for t in 0.3 2 3.5; do ffmpeg -v error -y -ss $t -i $i.mp4 -frames:v 1 -vf "scale=360:640:force_original_aspect_ratio=increase,crop=360:640" o/$i-$t.jpg; done
+          ffmpeg -v error -y -i $i.mp4 -t 8 -an -vf "scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,fps=30" -c:v libx264 -crf 20 o/$i.mp4; done
+          cd o; for t in 0.3 3.5; do montage *-$t.jpg -tile 5x -geometry 220x+4+4 -label '%f' s-$t.jpg; done; cat infos.txt
+      - uses: actions/upload-artifact@v4
+        with: { name: clips, path: o/ }
