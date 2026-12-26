@@ -9,3 +9,5 @@ ok reseaux/monagent-post-instagram-visible
 ok reseaux/reels-facebook-visible
 ok reseaux/reels-instagram-visible
 ok reseaux/voiture-post-facebook-visible
+DÉFAUT reseaux/instagram-doubles le 2026-12-25 : https://www.instagram.com/reel/DhYTadMC_6C/ = https://www.instagram.com/reel/DhYTXn5zWMf/
+DÉFAUT reseaux/facebook-doubles le 2026-12-25 : https://www.facebook.com/122126499537511653/posts/122126387655511653 = https://www.facebook.com/122126499537511653/posts/122126387451511653 ; https://www.facebook.com/reel/949200658184066/ = https://www.facebook.com/reel/4637206543273562/ ; https://www.facebook.com/122126499537511653/posts/122126287263511653 = https://www.facebook.com/122126499537511653/posts/122126287233511653
