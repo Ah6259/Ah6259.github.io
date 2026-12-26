@@ -1,5 +1,13 @@
 [
 {
+"g": "jendouba",
+"date": "2026-12-25",
+"ig": "https://www.instagram.com/reel/DhZzjR4h1ux/",
+"fb": "https://www.facebook.com/reel/2443390189740194",
+"style": 116,
+"format": "duel"
+},
+{
 "g": "beja",
 "date": "2026-12-24",
 "ig": "https://www.instagram.com/reel/DhXOqdGA9qO/",
@@ -470,13 +478,5 @@
 "fb": "https://www.facebook.com/reel/1179809551665328",
 "style": 58,
 "format": "duel"
-},
-{
-"g": "nabeul",
-"date": "2026-11-24",
-"ig": "https://www.instagram.com/reel/DgIp2B_k1Ug/",
-"fb": "https://www.facebook.com/reel/1704892947698572",
-"style": 52,
-"format": "photo"
 }
 ]
