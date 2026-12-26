@@ -40,7 +40,8 @@ on:
 permissions:
   contents: write     # page des liens de la bio (instagram/index.html) + donnees/reels.json + mémoire commune donnees/reseaux/
 concurrency:          # un groupe par créneau : l'attente du matin ne fait jamais annuler le passage du soir
-  group: reels-${{ github.event_name == 'schedule' && ((contains('|37 6 * * *|19 10 * * *|11 15 * * *|', format('|{0}|', github.event.schedule)) && 'soir') || 'matin') || 'manuel' }}
+  # 26/12/2026 : le réveil Cloudflare est dans la MÊME file que l'horaire de secours (avant : file « manuel » -> les deux publiaient à 8h22)
+  group: reels-${{ github.event.inputs.reveil || github.event_name == 'schedule' && ((contains('|37 6 * * *|19 10 * * *|11 15 * * *|', format('|{0}|', github.event.schedule)) && 'soir') || 'matin') || 'manuel' }}
   cancel-in-progress: false
 jobs:
   reel:

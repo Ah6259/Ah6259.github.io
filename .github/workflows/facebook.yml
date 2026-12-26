@@ -35,7 +35,8 @@ on:
 permissions:
   contents: write     # mémoire des articles déjà publiés (donnees/facebook-articles.json) + mémoire commune donnees/reseaux/
 concurrency:          # un groupe par créneau : l'attente d'un créneau ne fait jamais annuler le passage d'un autre
-  group: facebook-${{ (contains('|13 23 * * *|11 4 * * *|', format('|{0}|', github.event.schedule)) && 'matin') || (contains('|9 1 * * *|7 6 * * *|', format('|{0}|', github.event.schedule)) && 'articles-midi') || (contains('|43 4 * * *|41 9 * * *|', format('|{0}|', github.event.schedule)) && 'apres-midi') || (contains('|19 10 * * *|17 15 * * *|', format('|{0}|', github.event.schedule)) && 'articles-soir') || 'manuel' }}
+  # 26/12/2026 : le réveil Cloudflare est dans la MÊME file que l'horaire de secours du créneau (sinon la publication sort en double)
+  group: facebook-${{ github.event.inputs.reveil || (contains('|13 23 * * *|11 4 * * *|', format('|{0}|', github.event.schedule)) && 'matin') || (contains('|9 1 * * *|7 6 * * *|', format('|{0}|', github.event.schedule)) && 'articles-midi') || (contains('|43 4 * * *|41 9 * * *|', format('|{0}|', github.event.schedule)) && 'apres-midi') || (contains('|19 10 * * *|17 15 * * *|', format('|{0}|', github.event.schedule)) && 'articles-soir') || 'manuel' }}
   cancel-in-progress: false
 jobs:
   publier:

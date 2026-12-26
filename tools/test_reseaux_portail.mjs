@@ -5,7 +5,7 @@ import { readFileSync, readdirSync, existsSync } from "fs";
 import { join, dirname } from "path";
 import { fileURLToPath } from "url";
 import * as PORTE from "./publication-reseaux/porte.mjs";
-import { controler } from "./controle_publications.mjs";
+import { controler, doublons } from "./controle_publications.mjs";
 
 const ICI = dirname(fileURLToPath(import.meta.url)), RACINE = join(ICI, "..");
 let ok = 0, ko = 0;
@@ -34,6 +34,13 @@ for (const [f, r] of Object.entries({ "reels.yml": "reels", "facebook.yml": "fac
   const cles = Object.keys(PORTE.REGLES.robots[r].creneaux);
   check(`${f} : chaque créneau des règles a ses lancements programmés (${cles.join(", ")})`, cles.every(c => noms.includes(`'${c}'`) || (c === "matin" && /'matin'/.test(noms))));
 }
+// 26/12/2026 : JAMAIS DE DOUBLE. Un robot lancé par le réveil Cloudflare ET par un horaire de secours a UNE seule file d'attente par créneau
+// (sinon les deux passages se terminent à la même minute et publient chacun) ; tous les workflows, présents ou futurs, qui ont l'entrée « reveil ».
+const reveilles = readdirSync(join(RACINE, ".github/workflows")).filter(f => /\n\s+reveil:/.test(lire(".github/workflows/" + f)));
+const deuxFiles = reveilles.filter(f => { const g = (lire(".github/workflows/" + f).match(/\n  group: (.*)/) || [])[1] || ""; return !g || (g.includes("${{") && !/\$\{\{ github\.event\.inputs\.reveil \|\| /.test(g)); });
+check(`réveil et horaire de secours dans la même file (jamais de publication en double) : ${reveilles.join(", ")}` + (deuxFiles.length ? " — DEUX FILES : " + deuxFiles.join(", ") : ""), reveilles.length >= 4 && deuxFiles.length === 0);
+const DB = [{ texte: "Jendouba : acheter ou louer ?\nA", quand: "2026-12-26T07:22:47+0000", lien: "a" }, { texte: "Jendouba : acheter ou  louer ?\nA", quand: "2026-12-26T07:23:04+0000", lien: "b" }];
+check("contrôle du jour : deux publications au même texte = DOUBLE ; textes différents ou autre jour = rien", doublons(DB, "2026-12-26").length === 1 && doublons(DB, "2026-12-25").length === 0 && doublons([DB[0], { ...DB[1], texte: "ALERTE" }], "2026-12-26").length === 0);
 // 3. mesuré : statistiques chaque semaine, vues jointes à la mémoire ; 4. contrôlé chaque jour
 check("mesure : stats-reseaux.yml chaque semaine avec --enregistrer (vues.json + resume-semaine.json, enregistrés)",
   /schedule:[\s\S]*cron/.test(lire(".github/workflows/stats-reseaux.yml")) && /--enregistrer/.test(lire(".github/workflows/stats-reseaux.yml")) && /donnees\/reseaux/.test(lire(".github/workflows/stats-reseaux.yml")));

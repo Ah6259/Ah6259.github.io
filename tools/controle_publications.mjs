@@ -37,6 +37,31 @@ export async function controler(memoire, jour, visible, regles = PORTE.REGLES) {
   return L;
 }
 
+// 26/12/2026 (Ahmed : « pourquoi reels en double ? ») : deux publications du même jour au même début de texte = DOUBLE (posts : { texte, quand, lien })
+export function doublons(posts, jour) {
+  const vus = {}, D = [];
+  for (const p of (posts || []).filter(p => String(p.quand || "").slice(0, 10) === jour)) {
+    const t = String(p.texte || "").replace(/\s+/g, " ").trim().slice(0, 80);
+    if (!t) continue;
+    if (vus[t]) D.push(`${vus[t]} = ${p.lien}`); else vus[t] = p.lien;
+  }
+  return D;
+}
+async function lignesDoublons(jour, env = process.env) {
+  const L = [], j = env.FB_PAGE_TOKEN;
+  if (!j || !env.FB_PAGE_ID) return L;
+  const ig = env.IG_USER_ID || ((await graph(env.FB_PAGE_ID, j, { fields: "instagram_business_account" })).instagram_business_account || {}).id;
+  const listes = {
+    instagram: ig ? await graph(`${ig}/media`, j, { fields: "permalink,caption,timestamp", limit: 50 }) : { erreur: "compte" },
+    facebook: await graph(`${env.FB_PAGE_ID}/published_posts`, j, { fields: "message,created_time,permalink_url", limit: 50 }) };
+  for (const [reseau, d] of Object.entries(listes)) {
+    if (d.erreur) { console.log(`doubles ${reseau} : non vérifiable (${d.erreur})`); continue; }
+    const D = doublons((d.data || []).map(m => ({ texte: m.caption || m.message, quand: m.timestamp || m.created_time, lien: m.permalink || m.permalink_url })), jour);
+    L.push(D.length ? `DÉFAUT reseaux/${reseau}-doubles le ${jour} : ${D.join(" ; ")}` : `ok reseaux/${reseau}-doubles`);
+  }
+  return L;
+}
+
 async function graph(chemin, jeton, p = {}) {
   const u = `${PORTE.GRAPH}/${chemin}?${new URLSearchParams({ ...p, access_token: jeton })}`;
   try { const r = await fetch(u), d = await r.json().catch(() => ({})); return r.ok ? d : { erreur: (d.error || {}).code || r.status }; }
@@ -87,6 +112,7 @@ export function visibiliteReelle(env = process.env) {
 async function main() {
   const jour = process.env.JOUR || new Date(Date.now() - 864e5).toISOString().slice(0, 10);
   const L = await controler(PORTE.lireMemoire(DOSSIER), jour, visibiliteReelle());
+  L.push(...await lignesDoublons(jour));
   console.log(`Contrôle des publications du ${jour}\n` + L.join("\n"));
   if (process.env.ESSAI === "1") return;
   mkdirSync(DOSSIER, { recursive: true });
