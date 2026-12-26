@@ -202,4 +202,4 @@ Le détail de chaque fonction est dans **README.md** (à tenir à jour en même 
 - **26/12/2026 — Reels et publications Facebook EN DOUBLE (capture d'Ahmed), depuis le 15/12** : le réveil Cloudflare et l'horaire de secours attendaient dans DEUX files (`manuel` et `matin`/`soir`),
   se terminaient à la même minute et publiaient chacun avant de voir la mémoire de l'autre. Réparé : `concurrency.group` de reels.yml et facebook.yml commence par `github.event.inputs.reveil ||` (même file par
   créneau, le 2e relit la mémoire et s'arrête). Tests : test_reseaux_portail.mjs (tout workflow avec l'entrée « reveil », même futur ; vérifié par sabotage). Contrôle du jour : `doublons()` de
-  tools/controle_publications.mjs (Instagram et Facebook en ligne, même début de texte le même jour = DÉFAUT « …-doubles »). Doubles déjà en ligne : Ahmed décide.
+  tools/controle_publications.mjs (Instagram et Facebook en ligne, même début de texte le même jour = DÉFAUT « …-doubles »). Doubles déjà en ligne : LAISSÉS (décision d'Ahmed, 26/12) : ne jamais les supprimer ni le reproposer.
