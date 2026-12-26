@@ -1,22 +1,22 @@
 {
-"maj": "2026-12-25",
+"maj": "2026-12-26",
 "semaine": [
-"2026-12-18",
-"2026-12-24"
+"2026-12-19",
+"2026-12-25"
 ],
 "sites": {
 "voiture": {
 "facebook": {
 "publications": 7,
-"vues": 1,
+"vues": 2,
 "mediane": 0,
 "par_format": {
 "carte-repere": {
-"publications": 2,
+"publications": 3,
 "mediane": 0
 },
 "photo-ville": {
-"publications": 2,
+"publications": 1,
 "mediane": 0
 },
 "plaque": {
@@ -51,19 +51,19 @@
 },
 "inc-verano-sensual": {
 "publications": 1,
-"mediane": 0
+"mediane": 1
 }
 }
 }
 },
 "clicvia": {
 "facebook": {
-"publications": 14,
+"publications": 12,
 "vues": 2,
 "mediane": 0,
 "par_format": {
 "lien": {
-"publications": 14,
+"publications": 12,
 "mediane": 0
 }
 }
@@ -72,8 +72,8 @@
 "immobilier": {
 "instagram": {
 "publications": 14,
-"vues": 899,
-"mediane": 50,
+"vues": 809,
+"mediane": 37,
 "par_format": {
 "classement": {
 "publications": 2,
@@ -81,25 +81,33 @@
 },
 "duel": {
 "publications": 4,
-"mediane": 30
+"mediane": 31
 },
 "fiches": {
-"publications": 5,
-"mediane": 71
+"publications": 4,
+"mediane": 76
+},
+"idee-alerte": {
+"publications": 1,
+"mediane": 12
 },
 "photo": {
 "publications": 3,
-"mediane": 58
+"mediane": 35
 }
 },
 "par_musique": {
 "inc-almost-bliss": {
-"publications": 2,
-"mediane": 58
+"publications": 3,
+"mediane": 26
+},
+"inc-at-launch": {
+"publications": 1,
+"mediane": 12
 },
 "inc-ibn-al-noor": {
 "publications": 1,
-"mediane": 38
+"mediane": 39
 },
 "inc-inspired": {
 "publications": 1,
@@ -107,11 +115,11 @@
 },
 "inc-island-meet-and-greet": {
 "publications": 2,
-"mediane": 38
+"mediane": 39
 },
 "inc-late-night-radio": {
-"publications": 7,
-"mediane": 68
+"publications": 5,
+"mediane": 59
 },
 "inc-tabuk": {
 "publications": 1,
@@ -121,7 +129,7 @@
 },
 "facebook": {
 "publications": 14,
-"vues": 3,
+"vues": 2,
 "mediane": 0,
 "par_format": {
 "classement": {
@@ -133,7 +141,11 @@
 "mediane": 0
 },
 "fiches": {
-"publications": 5,
+"publications": 4,
+"mediane": 0
+},
+"idee-alerte": {
+"publications": 1,
 "mediane": 0
 },
 "photo": {
@@ -143,7 +155,11 @@
 },
 "par_musique": {
 "inc-almost-bliss": {
-"publications": 2,
+"publications": 3,
+"mediane": 0
+},
+"inc-at-launch": {
+"publications": 1,
 "mediane": 0
 },
 "inc-ibn-al-noor": {
@@ -159,7 +175,7 @@
 "mediane": 0
 },
 "inc-late-night-radio": {
-"publications": 7,
+"publications": 5,
 "mediane": 0
 },
 "inc-tabuk": {
@@ -176,11 +192,11 @@
 "mediane": 0,
 "par_format": {
 "bulle-photo": {
-"publications": 3,
+"publications": 2,
 "mediane": 0
 },
 "ecran-partage": {
-"publications": 2,
+"publications": 3,
 "mediane": 0
 }
 },
@@ -190,27 +206,23 @@
 "mediane": 0
 },
 "inc-neon-laser-horizon": {
-"publications": 3,
-"mediane": 0
-},
-"inc-pleasant-porridge": {
-"publications": 1,
+"publications": 4,
 "mediane": 0
 }
 }
 },
 "instagram": {
 "publications": 4,
-"vues": 69,
-"mediane": 10,
+"vues": 89,
+"mediane": 20,
 "par_format": {
 "bulle-photo": {
-"publications": 3,
-"mediane": 8
+"publications": 2,
+"mediane": 7
 },
 "ecran-partage": {
-"publications": 1,
-"mediane": 47
+"publications": 2,
+"mediane": 37
 }
 },
 "par_musique": {
@@ -219,12 +231,8 @@
 "mediane": 2
 },
 "inc-neon-laser-horizon": {
-"publications": 2,
-"mediane": 29
-},
-"inc-pleasant-porridge": {
-"publications": 1,
-"mediane": 8
+"publications": 3,
+"mediane": 28
 }
 }
 }
@@ -236,8 +244,8 @@
 "site": "immobilier",
 "reseau": "instagram",
 "avant": 10,
-"maintenant": 43,
-"fois": 4.3
+"maintenant": 39,
+"fois": 3.9
 }
 ]
 }
