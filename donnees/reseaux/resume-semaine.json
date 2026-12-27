@@ -1,14 +1,14 @@
 {
-"maj": "2026-12-26",
+"maj": "2026-12-27",
 "semaine": [
-"2026-12-19",
-"2026-12-25"
+"2026-12-20",
+"2026-12-26"
 ],
 "sites": {
 "voiture": {
 "facebook": {
 "publications": 7,
-"vues": 2,
+"vues": 1,
 "mediane": 0,
 "par_format": {
 "carte-repere": {
@@ -41,9 +41,9 @@
 "publications": 1,
 "mediane": 0
 },
-"inc-loopster": {
+"inc-neon-laser-horizon": {
 "publications": 1,
-"mediane": 1
+"mediane": 0
 },
 "inc-raving-energy": {
 "publications": 1,
@@ -56,24 +56,11 @@
 }
 }
 },
-"clicvia": {
-"facebook": {
-"publications": 12,
-"vues": 2,
-"mediane": 0,
-"par_format": {
-"lien": {
-"publications": 12,
-"mediane": 0
-}
-}
-}
-},
 "immobilier": {
 "instagram": {
 "publications": 14,
-"vues": 809,
-"mediane": 37,
+"vues": 878,
+"mediane": 34,
 "par_format": {
 "classement": {
 "publications": 2,
@@ -81,7 +68,7 @@
 },
 "duel": {
 "publications": 4,
-"mediane": 31
+"mediane": 34
 },
 "fiches": {
 "publications": 4,
@@ -89,25 +76,33 @@
 },
 "idee-alerte": {
 "publications": 1,
-"mediane": 12
+"mediane": 15
+},
+"idee-filtre": {
+"publications": 1,
+"mediane": 22
 },
 "photo": {
-"publications": 3,
-"mediane": 35
+"publications": 2,
+"mediane": 31
 }
 },
 "par_musique": {
 "inc-almost-bliss": {
 "publications": 3,
-"mediane": 26
+"mediane": 28
 },
 "inc-at-launch": {
 "publications": 1,
-"mediane": 12
+"mediane": 15
 },
-"inc-ibn-al-noor": {
+"inc-bossabossa": {
 "publications": 1,
-"mediane": 39
+"mediane": 139
+},
+"inc-desert-city": {
+"publications": 1,
+"mediane": 22
 },
 "inc-inspired": {
 "publications": 1,
@@ -118,8 +113,8 @@
 "mediane": 39
 },
 "inc-late-night-radio": {
-"publications": 5,
-"mediane": 59
+"publications": 4,
+"mediane": 77
 },
 "inc-tabuk": {
 "publications": 1,
@@ -129,7 +124,7 @@
 },
 "facebook": {
 "publications": 14,
-"vues": 2,
+"vues": 3,
 "mediane": 0,
 "par_format": {
 "classement": {
@@ -148,8 +143,12 @@
 "publications": 1,
 "mediane": 0
 },
+"idee-filtre": {
+"publications": 1,
+"mediane": 0
+},
 "photo": {
-"publications": 3,
+"publications": 2,
 "mediane": 0
 }
 },
@@ -162,7 +161,11 @@
 "publications": 1,
 "mediane": 0
 },
-"inc-ibn-al-noor": {
+"inc-bossabossa": {
+"publications": 1,
+"mediane": 1
+},
+"inc-desert-city": {
 "publications": 1,
 "mediane": 0
 },
@@ -175,7 +178,7 @@
 "mediane": 0
 },
 "inc-late-night-radio": {
-"publications": 5,
+"publications": 4,
 "mediane": 0
 },
 "inc-tabuk": {
@@ -185,44 +188,36 @@
 }
 }
 },
-"monagent": {
+"clicvia": {
 "facebook": {
-"publications": 5,
-"vues": 0,
+"publications": 13,
+"vues": 3,
 "mediane": 0,
 "par_format": {
-"bulle-photo": {
-"publications": 2,
-"mediane": 0
-},
-"ecran-partage": {
-"publications": 3,
-"mediane": 0
-}
-},
-"par_musique": {
-"inc-digital-lemonade": {
-"publications": 1,
-"mediane": 0
-},
-"inc-neon-laser-horizon": {
-"publications": 4,
+"lien": {
+"publications": 13,
 "mediane": 0
 }
 }
+}
 },
+"monagent": {
 "instagram": {
 "publications": 4,
-"vues": 89,
-"mediane": 20,
+"vues": 46,
+"mediane": 7,
 "par_format": {
 "bulle-photo": {
 "publications": 2,
 "mediane": 7
 },
+"conversation": {
+"publications": 1,
+"mediane": 0
+},
 "ecran-partage": {
-"publications": 2,
-"mediane": 37
+"publications": 1,
+"mediane": 32
 }
 },
 "par_musique": {
@@ -231,21 +226,58 @@
 "mediane": 2
 },
 "inc-neon-laser-horizon": {
+"publications": 2,
+"mediane": 22
+}
+}
+},
+"facebook": {
+"publications": 4,
+"vues": 0,
+"mediane": 0,
+"par_format": {
+"bulle-photo": {
+"publications": 2,
+"mediane": 0
+},
+"ecran-partage": {
+"publications": 2,
+"mediane": 0
+}
+},
+"par_musique": {
+"inc-digital-lemonade": {
+"publications": 1,
+"mediane": 0
+},
+"inc-neon-laser-horizon": {
 "publications": 3,
-"mediane": 28
+"mediane": 0
 }
 }
 }
 }
 },
-"a_analyser": [],
+"a_analyser": [
+{
+"site": "immobilier",
+"reseau": "instagram",
+"date": "2026-12-26",
+"creneau": "matin",
+"format": "duel",
+"lieu": "jendouba",
+"vues": 139,
+"mediane": 35,
+"fois": 4.0
+}
+],
 "niveaux": [
 {
 "site": "immobilier",
 "reseau": "instagram",
-"avant": 10,
-"maintenant": 39,
-"fois": 3.9
+"avant": 11,
+"maintenant": 34,
+"fois": 3.1
 }
 ]
 }
