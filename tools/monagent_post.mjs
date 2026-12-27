@@ -24,7 +24,7 @@
 //
 // Phases (workflow monagent-post.yml) : PHASE=fabriquer (image + légende + mémoire « en attente »), git commit, PHASE=publier (attend que
 // l'image soit en ligne, publie, note les liens). ESSAI=1 : fabriquer seulement. JOUR=AAAA-MM-JJ : date simulée (tests).
-import { readFileSync, writeFileSync, existsSync, mkdirSync, statSync, mkdtempSync, rmSync } from "fs";
+import { readFileSync, writeFileSync, existsSync, mkdirSync, statSync, mkdtempSync, rmSync, copyFileSync } from "fs";
 import { tmpdir } from "os";
 import { execFileSync, spawnSync } from "child_process";
 import { join, dirname } from "path";
@@ -826,10 +826,39 @@ async function publierInstagram(imageUrl, texte, repere, video, couverture = ima
 // ---------------------------------------------------------------- phases
 export function numeroDuJour(date) { return Math.max(0, Math.floor((Date.UTC(+date.slice(0, 4), +date.slice(5, 7) - 1, +date.slice(8, 10)) - DEPART) / 864e5)); }
 
+// 27/12/2026 : VIDÉO PRÉVUE = une vidéo déjà faite et validée par Ahmed pour CETTE date (tools/monagent/prevus/<date>.json + .mp4 + .jpg + -couverture.jpg).
+// Mêmes contrôles que les autres (mots interdits, texte, porte commune) ; refusée ou incomplète = la publication habituelle du jour.
+export const PREVUS = join(dirname(fileURLToPath(import.meta.url)), "monagent", "prevus");
+export function videoPrevue(date, n, histo, memo, dossierPrevus = PREVUS) {
+  const src = join(dossierPrevus, date), fichiers = [".json", ".mp4", ".jpg", "-couverture.jpg"];
+  if (!existsSync(src + ".json")) return null;
+  const non = raison => { console.log("vidéo prévue du " + date + " REFUSÉE (" + raison + ") : publication habituelle"); return null; };
+  const manque = fichiers.filter(f => !existsSync(src + f)); if (manque.length) return non("fichier absent " + manque.join(", "));
+  const p = JSON.parse(readFileSync(src + ".json", "utf8")), textes = { facebook: p.facebook, instagram: p.instagram };
+  for (const t of [p.titre, textes.facebook, textes.instagram]) { const m = interdit(t) || verifierTexte(t); if (m) return non(m); }
+  const porte = { robot: "monagent-post", site: "monagent", date, creneau: "jour", lieu: p.g, noms_lieu: p.noms_lieu, genre: "reel", titre: p.titre, images: p.images, mise: p.mise, fond: p.fond, photo: p.fond.photo };
+  const v = PORTE.verifier({ ...porte, etape: "fabrication", textes: [textes.facebook, textes.instagram] }, memo);
+  if (!v.ok) return non(v.refus.map(x => x.message).join(" ; "));
+  const style = choisirStyle(n, histo);
+  return { src, textes, post: { date, style, question: p.question, langue: p.langue, g: p.g, type: p.type, tr: p.tr, pieces: p.pieces, palette: style % PALETTES.length, mise: MISES[style % MISES.length],
+    police: POLICES[style % POLICES.length][0], image: date + ".jpg", musique: p.musique, ouverture: p.mise, fond: p.fond.type, scenes: ["prevue"], couverture: date + "-couverture.jpg", photo: p.fond.photo, porte } };
+}
+
 export function fabriquer(date, D, comprendre, dossier = DOSSIER) {
   const memoire = lireMemoire(), histo = memoire.posts;
   if (histo[0] && histo[0].date === date && histo[0].fb) { console.log("déjà publiée aujourd'hui : rien à faire"); return null; }
-  const n = numeroDuJour(date), qs = questions(D, comprendre);
+  const n = numeroDuJour(date);
+  const prevue = videoPrevue(date, n, histo, lireMemoireCommune());
+  if (prevue) {
+    mkdirSync(dossier, { recursive: true });
+    for (const f of [".mp4", ".jpg", "-couverture.jpg"]) copyFileSync(prevue.src + f, join(dossier, date + f));
+    writeFileSync(join(dossier, date + ".txt"), prevue.textes.facebook + "\n\n=== Instagram ===\n" + prevue.textes.instagram, "utf8");
+    memoire.posts = [prevue.post, ...histo.filter(x => x.date !== date)].slice(0, 400);
+    writeFileSync(MEMOIRE, JSON.stringify(memoire, null, 0) + "\n");
+    console.log("vidéo prévue du jour (validée par Ahmed) : " + prevue.post.question + "\n---\n" + prevue.textes.facebook + "\n---");
+    return prevue.post;
+  }
+  const qs = questions(D, comprendre);
   if (!qs.length) throw new Error("aucune question assez riche (données du site vides ?)");
   const memo = lireMemoireCommune(), evites = freres(memo).filter(e => e.date === date && e.lieu).map(e => e.lieu);
   const style = choisirStyle(n, histo), choix = choisirQuestion(n, qs, histo, evites);

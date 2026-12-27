@@ -23,6 +23,10 @@ FPS = 30
 # sons = [(note en Hz, [instants])] : TOUT ce qui apparaît (étiquette, icône, carte, réponse) a son « ping » (Ahmed, 25/12/2026 ; test) ;
 # films = de vraies vidéos au lieu des photos (validé par Ahmed le 25/12/2026) : par image, [(à partir de, clip de reels/films/, instant de sa 1re image)], 3 s par clip ; photos = [villa, intérieur] de beaux-biens.json ; couverture = instant de l'image montrée dans la grille
 IDEES = {
+    "flash": {"repos": 0, "duree": 9.0, "sons": [(1318, [0.0, .6, 1.4]), (1046, [2.6, 3.2, 3.6, 4.0, 4.4]), (880, [5.9, 6.3])], "photos": (0, 1), "couverture": 1.0,
+              "films": {"i1": [(0, "salon", 0), (3.0, "salon", 3.0), (5.9, "terrasse", 5.9)]}, "titre": "{bien} à moins de {prix} DT",
+              "texte": ("{bien} à moins de {prix} DT ? Ça existe.", "{bien_ar}"),
+              "suite": ("{N} annonces trouvées en Tunisie le {jour} : {liste}.", "{N} إعلان في تونس يوم {jour}."), "lien": ""},
     "alerte": {"repos": 30, "duree": 11.0, "sons": [(1318, [0.0, .8, 1.4, 3.15, 3.75, 5.65, 6.0, 6.35]), (880, [7.25])], "photos": (0, 1), "couverture": 1.5,
                "films": {"i1": [(0, "villa", 2.5), (8.0, "terrasse", 8.1)], "i2": [(0, "salon", 5.3)]}, "titre": "Alerte",
                "texte": ("Une annonce qui vous plaît vient de sortir ? On vous prévient.", "إعلان جديد يعجبك؟ نعلموك."),
@@ -48,6 +52,11 @@ IDEES = {
              "texte": ("Ce loyer est-il trop cher ? On le compare aux annonces semblables.", "الكراء غالي؟ نقارنوه مع إعلانات كيفو."),
              "suite": ("Quand il y a assez d'annonces semblables dans le quartier, l'avis est écrit sous le prix. (Les chiffres de la vidéo sont un exemple.)", "كي يكونو فمّا إعلانات كافية في نفس الحي، الرأي مكتوب تحت السعر. (أرقام الفيديو مثال فقط.)"), "lien": ""},
 }
+# PHRASES FLASH (Ahmed, 27/12/2026) : une entrée = une vidéo VALIDÉE par lui, publiée le soir de sa date seulement (jamais un vieux chiffre).
+# Chiffres comptés sur le stock du jour : prix sûrs (prix.fiable), prix inhabituels et annonces de plus de 60 jours écartés, un même bien une fois.
+FLASH = {
+    "2026-12-27": {"bien": "Un S+2", "prix": 150000, "bien_ar": "S+2 بأقل من 150 ألف دينار؟", "n": 101, "lignes": [("Ben Arous", 31), ("Tunis", 28), ("Ariana", 13), ("Sousse", 10)]},
+}
 VILLES = ["sousse", "tunis", "ariana", "nabeul", "sfax", "monastir", "ben-arous", "bizerte"]
 TRIOS = [("tunis", "sousse", "sfax"), ("ariana", "nabeul", "monastir"), ("ben-arous", "bizerte", "sousse"), ("tunis", "nabeul", "sfax")]
 BUDGETS = [200000, 300000, 150000, 250000]
@@ -64,12 +73,14 @@ def idees_libres(memoire, jour):
     for e in publiees(memoire):
         i = e["format"][5:]
         der[i] = max(der.get(i, ""), e["date"])
-    neuves = [i for i in IDEES if i not in der]
-    return neuves, [i for i in IDEES if i in der and (j - dt.date.fromisoformat(der[i])).days >= IDEES[i]["repos"]]
+    neuves = [i for i in IDEES if i not in der and i != "flash"]
+    return neuves, [i for i in IDEES if i in der and i != "flash" and (j - dt.date.fromisoformat(der[i])).days >= IDEES[i]["repos"]]
 
 
 def ordre(memoire, jour, n, choisir):
     """idées à essayer ce soir : d'abord une jamais montrée ; ensuite celle que les VUES choisissent (porte.choisir), jamais celle de la dernière fois"""
+    if jour in FLASH and not any(e["date"] == jour and e["format"] == "idee-flash" for e in publiees(memoire)):
+        return ["flash"] + ordre([*memoire, {"site": "immobilier", "format": "idee-flash", "date": jour}], jour, n, choisir)
     neuves, reposees = idees_libres(memoire, jour)
     if neuves:
         return neuves + reposees
@@ -87,6 +98,11 @@ def valeurs(idee, lieux, chiffres, lire, memoire, jour, freres_du_jour=()):
     v = {"jour": dt.date.fromisoformat(jour).strftime("%d/%m/%Y")}
     passes = [e for e in publiees(memoire) if e["format"] == "idee-" + idee]
     k = len(passes)
+    if idee == "flash":
+        if jour not in FLASH:
+            raise ValueError("pas de phrase flash validée pour ce jour")
+        f = FLASH[jour]
+        v.update(bien=f["bien"], bien_ar=f["bien_ar"], prix=fr(f["prix"]), N=fr(f["n"]), N_js=str(f["n"]), lignes=f["lignes"], liste=", ".join(f"{a} {b}" for a, b in f["lignes"]))
     if idee == "nombre":
         m = re.search(r"(\d{4,6}) annonces", lire("https://immobilier.clicvia.com/"))
         if not m or int(m.group(1)) < 50000:
@@ -131,6 +147,9 @@ def page(idee, v, credit):
     R = {"FIN": (DOSSIER / "fin.html").read_text(encoding="utf-8"), "CREDIT": ", ".join(credit)}
     if idee == "nombre":
         R["N"] = v["N_js"]
+    if idee == "flash":
+        R.update(BIEN=v["bien"], PRIX=v["prix"], BIEN_AR=v["bien_ar"], N=v["N_js"], JOUR=v["jour"],
+                 LIGNES="".join(f'<div class="ch" id="h{i}" style="top:{690 + i * 200}px"><span>{a}</span><b>{b}</b></div>' for i, (a, b) in enumerate(v["lignes"])))
     if idee == "loyer":
         R.update(VILLE=v["ville"], VILLE_AR=v["ville_ar"], A=v["reponses"][0], B=v["reponses"][1], C=v["reponses"][2], BON=v["bon"], RANG=str(v["rang"]), NB=v["nb"])
     if idee == "budget":

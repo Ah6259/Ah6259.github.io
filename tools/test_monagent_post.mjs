@@ -222,5 +222,23 @@ if (M.navigateur()) {
   } finally { rmSync(dossier, { recursive: true, force: true }); }
 } else console.log("(image non testée : Chrome introuvable)");
 
+// 27/12/2026 : vidéo prévue (déjà validée par Ahmed) : complète, conforme à la porte, seulement à sa date ; une vidéo refusée laisse la publication habituelle
+{
+  const { readdirSync, cpSync, writeFileSync: ecr } = await import("fs");
+  const dates = readdirSync(M.PREVUS).filter(f => f.endsWith(".json")).map(f => f.slice(0, -5));
+  check("vidéos prévues : fichiers complets, textes et porte acceptés", dates.every(d => { const p = M.videoPrevue(d, 10, [], []); return p && p.post.date === d && p.post.porte.mise === "question-prix"; }));
+  check("vidéos prévues : rien à une autre date", M.videoPrevue("2020-01-01", 10, [], []) === null);
+  const essai = mkdtempSync(join(tmpdir(), "prevus-"));
+  for (const d of dates.slice(0, 1)) {
+    for (const f of [".mp4", ".jpg", "-couverture.jpg"]) cpSync(join(M.PREVUS, d + f), join(essai, d + f));
+    const j = JSON.parse(readFileSync(join(M.PREVUS, d + ".json"), "utf8"));
+    ecr(join(essai, d + ".json"), JSON.stringify({ ...j, facebook: j.facebook + "\nClicvia" }));
+    check("vidéo prévue avec un mot interdit : refusée", M.videoPrevue(d, 10, [], [], essai) === null);
+    ecr(join(essai, d + ".json"), JSON.stringify(j)); rmSync(join(essai, d + ".mp4"));
+    check("vidéo prévue sans son fichier vidéo : refusée", M.videoPrevue(d, 10, [], [], essai) === null);
+  }
+  rmSync(essai, { recursive: true, force: true });
+}
+
 console.log(ko ? `${ko} ÉCHEC(S), ${ok} réussite(s)` : `${ok}/${ok} vérifications réussies — tout est bon.`);
 process.exit(ko ? 1 : 0);

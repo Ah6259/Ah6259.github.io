@@ -29,7 +29,7 @@ on:
         description: "0 = vidéo du matin, 1 = vidéo du soir"
         default: "0"
       idee:
-        description: "Idée à fabriquer (vide = formats habituels) : alerte, filtre, nombre, loyer, budget, vendre, prix"
+        description: "Idée à fabriquer (vide = formats habituels) : flash (seulement à sa date), alerte, filtre, nombre, loyer, budget, vendre, prix"
         default: ""
       essai:
         description: "1 = fabriquer la vidéo sans la publier (elle est dans Artifacts)"

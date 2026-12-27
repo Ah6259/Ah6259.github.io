@@ -1,0 +1,11 @@
+<!-- phrase flash (idée d'Ahmed et de son architecte, validée le 27/12/2026) : un vrai prix qui surprend, puis la preuve en chiffres -->
+<style>.ch{position:absolute;left:110px;right:110px;height:170px;border-radius:46px;background:#fff;color:#141414;display:flex;align-items:center;justify-content:space-between;padding:0 54px;font-size:76px;font-weight:850}.ch b{color:#C2410C;font-size:92px}#i2{display:none}.vf{position:absolute;inset:0;background:rgba(12,16,20,.24)}</style>
+<div class="vf"></div>
+<div class="s" id="s1"><div class="c g" style="top:430px;font-size:210px">{{BIEN}}</div><div class="c g" style="top:660px;font-size:104px">à moins de</div><div class="c" id="px" style="top:810px"><span class="bt" style="font-size:150px;padding:44px 48px;white-space:nowrap">{{PRIX}} DT ?</span></div><div class="c" style="top:1110px;font-size:70px;font-weight:800;direction:rtl;font-family:Kufi,Fig;white-space:nowrap">{{BIEN_AR}}</div></div>
+<div class="s" id="s2"><div class="c g" style="top:270px;font-size:190px;color:#FFC928">Ça existe.</div><div class="c g" id="n" data-n="{{N}}" style="top:500px;font-size:88px"></div>{{LIGNES}}</div>
+<div class="s" id="s4"><div class="c g" style="top:500px;font-size:170px">Trouvez<br>le vôtre</div><div class="c" style="top:930px"><span class="bt" style="font-size:74px;padding:44px 50px">immobilier.clicvia.com</span></div><p class="c" style="top:1160px;font-size:64px;font-weight:800">Gratuit · Lien dans la bio</p><p class="k">Annonces du {{JOUR}}</p><p class="k" style="bottom:290px">Photos d’illustration : {{CREDIT}}</p></div>
+<script>
+window.seek=t=>{$('s1').style.opacity=1-c((t-2.5)/.12);$('s2').style.opacity=c((t-2.5)/.12)*(1-c((t-5.9)/.12));$('s4').style.opacity=c((t-5.9)/.12);
+$('px').style.transform=`scale(${1+.06*Math.sin(Math.PI*c((t-.6)/.35))+.06*Math.sin(Math.PI*c((t-1.4)/.35))})`;
+$('n').textContent=Math.round($('n').dataset.n*c((t-2.6)/.6))+' annonces en Tunisie';for(let i=0;i<4;i++){const a=c((t-3.2-i*.4)/.3);$('h'+i).style.opacity=c(a*2);$('h'+i).style.transform=`translateX(${(1-pop(a))*300}px)`}};seek(0)
+</script>

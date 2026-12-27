@@ -66,8 +66,8 @@ export function verifier(pub, memoire = [], R = REGLES) {
       if (n < mi || n > ma) non("titre_lieu", `titre de ${n} mots (${mi} à ${ma}) : « ${pub.titre} »`);
     }
   }
-  if (a("titre_sujet")) {            // § 59.9 : « une vidéo = une idée » : le sujet en 1 à 6 mots sur la 1re image, sans lieu obligatoire
-    const [mi, ma] = R.titre_sujet_mots, n = pub.titre ? pub.titre.trim().split(/\s+/).filter(m => /[\p{L}\p{N}]/u.test(m)).length : 0;
+  if (a("titre_sujet")) {            // § 59.9 : « une vidéo = une idée » : le sujet en 1 à 7 mots (« 150 000 » = un mot, 27/12/2026) sur la 1re image, sans lieu obligatoire
+    const [mi, ma] = R.titre_sujet_mots, n = pub.titre ? pub.titre.trim().replace(/(\d)\s(?=\d{3}(?!\d))/g, "$1").split(/\s+/).filter(m => /[\p{L}\p{N}]/u.test(m)).length : 0;
     if (n < mi || n > ma) non("titre_sujet", `sujet de ${n} mots (${mi} à ${ma}, § 59.9) : « ${pub.titre || ""} »`);
   }
   if (a("une_info")) (pub.images || []).forEach((im, i) => { if ((im.infos || 0) > R.infos_par_image_max) non("une_info", `image ${i + 1} : ${im.infos} grandes informations (une seule, § 59.5)`); });

@@ -53,6 +53,7 @@
       "photo",
       "duel",
       "fiches",
+      "idee-flash",
       "idee-alerte",
       "idee-filtre",
       "idee-nombre",
@@ -65,6 +66,7 @@
       "bulle-photo",
       "ecran-partage",
       "carte-epingle",
+      "question-prix",
       "conversation"
     ],
     "voiture": [
@@ -214,7 +216,7 @@
   },
   "titre_sujet_mots": [
     1,
-    6
+    7
   ],
-  "_reel_idee": "§ 59.9 (24/12/2026, Ahmed : « elles sont parfaites, c'est dans ce sens que tu dois imaginer et créer les autres ») : genre « reel-idee » = une vidéo, UNE idée ou UNE fonction du site. S'AJOUTE au genre « reel », ne le remplace pas. Seules différences : la 1re image dit le SUJET en 1 à 6 mots (le lieu n'est pas obligatoire) sur une couleur vive avec un objet qui bouge ; la vraie photo créditée ou la carte vient dans les images suivantes (toujours obligatoire dans la vidéo). Tout le reste (vrais chiffres, crédit, phrases, émojis, famille, jeton, heure) est identique."
+  "_reel_idee": "§ 59.9 (24/12/2026, Ahmed : « elles sont parfaites, c'est dans ce sens que tu dois imaginer et créer les autres ») : genre « reel-idee » = une vidéo, UNE idée ou UNE fonction du site. S'AJOUTE au genre « reel », ne le remplace pas. Seules différences : la 1re image dit le SUJET en 1 à 7 mots, un prix « 150 000 » compte pour un mot (6 avant le 27/12/2026 : phrases flash avec un prix, validées par Ahmed) (le lieu n'est pas obligatoire) sur une couleur vive avec un objet qui bouge ; la vraie photo créditée ou la carte vient dans les images suivantes (toujours obligatoire dans la vidéo). Tout le reste (vrais chiffres, crédit, phrases, émojis, famille, jeton, heure) est identique."
 }
