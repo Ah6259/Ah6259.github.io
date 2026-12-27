@@ -12,11 +12,12 @@ ok("chaque idée a sa page, est déclarée pour l'Immobilier, et n'est permise �
    and not any("idee-" + i in l for s, l in R["mises"].items() if s != "immobilier") for i in I.IDEES))
 e = lambda i, d: {"site": "immobilier", "format": "idee-" + i, "date": d}
 ok("1re semaine : alerte, filtre, nombre, dans cet ordre (Ahmed)", I.ordre([], "2026-12-25", 1, None)[0] == "alerte" and I.ordre([e("alerte", "2026-12-25")], "2026-12-26", 1, None)[0] == "filtre"
-   and I.ordre([e("alerte", "2026-12-25"), e("filtre", "2026-12-26")], "2026-12-28", 1, None)[0] == "nombre")
-ok("phrase flash : seulement le soir de sa date, une seule fois, puis la suite normale", I.ordre([e("alerte", "2026-12-25"), e("filtre", "2026-12-26")], "2026-12-27", 1, None)[:2] == ["flash", "nombre"]
-   and I.ordre([e("alerte", "2026-12-25"), e("filtre", "2026-12-26"), e("flash", "2026-12-27")], "2026-12-27", 1, None)[0] == "nombre" and "flash" not in I.ordre([], "2026-12-30", 1, None)
+   and I.ordre([e("alerte", "2026-12-25"), e("filtre", "2026-12-26")], "2026-12-28", 1, None)[0] == "affiche"
+   and I.ordre([e("alerte", "2026-12-25"), e("filtre", "2026-12-26"), e("flash", "2026-12-27"), e("affiche", "2026-12-28")], "2026-12-29", 1, None)[0] == "nombre")
+ok("phrase flash : seulement le soir de sa date, une seule fois, puis la suite normale", I.ordre([e("alerte", "2026-12-25"), e("filtre", "2026-12-26")], "2026-12-27", 1, None)[:2] == ["flash", "affiche"]
+   and I.ordre([e("alerte", "2026-12-25"), e("filtre", "2026-12-26"), e("flash", "2026-12-27")], "2026-12-27", 1, None)[0] == "affiche" and "flash" not in I.ordre([], "2026-12-30", 1, None)
    and all(sum(b for _, b in f["lignes"]) <= f["n"] and len(f["lignes"]) == 4 for f in I.FLASH.values()))
-tout = [e(i, f"2026-12-{25 + k}") for k, i in enumerate(x for x in I.IDEES if x != "flash")]
+tout = [e(i, f"2026-12-{24 + k}") for k, i in enumerate(x for x in I.IDEES if x != "flash")]
 ok("ensuite : jamais une idée avant la fin de son repos", I.ordre(tout, "2027-01-02", 1, lambda f, x: f[0]) == ["loyer"] or "alerte" not in I.ordre(tout, "2027-01-02", 1, lambda f, x: f[0]))
 ok("aucune idée reposée = liste vide (les formats habituels prennent la place)", I.ordre([{**x, "date": "2026-12-31"} for x in tout], "2027-01-01", 1, None) == [])
 lieux = {"g": {g: [g.title(), "س"] for g in I.VILLES}}
@@ -38,7 +39,7 @@ for i in I.IDEES:
     ok(f"{i} : page complète, légende FR + AR avec crédit et lien, acceptée par la porte" + ("" if r["ok"] else " — " + porte.message(r)), r["ok"] and "{{" not in p and "{" not in ig and "IA" not in ig.split() and "immobilier.clicvia.com" in fb)
 # Ahmed, 25/12/2026 : « à chaque icône qui apparaît, elle fait ping » (les 3 étiquettes de la page 3 de l'alerte étaient muettes)
 import re
-APPARITIONS = {"flash": [0, .6, 1.4, 2.6, 3.2, 3.6, 4.0, 4.4, 5.9], "alerte": [0, .8, 1.4, 3.15, 3.75, 5.65, 6.0, 6.35]}
+APPARITIONS = {"flash": [0, .6, 1.4, 2.6, 3.2, 3.6, 4.0, 4.4, 5.9], "affiche": [0, 1.7, 2.9, 4.3, 6.1, 6.6, 7.1], "alerte": [0, .8, 1.4, 3.15, 3.75, 5.65, 6.0, 6.35]}
 for i, d in I.IDEES.items():
     h = (I.DOSSIER / f"{i}.html").read_text(encoding="utf-8")
     m = re.search(r"\['p1','p2','p3'\].*?c\(\(([tu])-([\d.]+)-j\*([\d.]+)\)", h, re.S)
