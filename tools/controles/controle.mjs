@@ -7,7 +7,7 @@ import "./ua_clicvia.mjs";   // nos contrôles se présentent « clicvia » (bou
 import { stats, limitesDepuis, LIMITE } from "./regulateur.mjs";   // limite de vitesse § 81 respectée (10/12/2026)
 const CLE = "377f054ba9c5ed40d6796adc8d87d1e8";   // clé IndexNow (publique), voir portail tools/indexnow.mjs
 const SITES = ["", "prix-eau", "hygiene", "eau", "mosquees", "concours", "tendances", "documents", "code", "voiture", "outils", "appels-offres", "pros",
-  "auto-ecoles", "avocats", "comptables", "mariage", "entreprises", "comptes", "conferences", "immobilier", "message", "monagent", "visa", "data"];   // 23/12/2026 : prophete SUSPENDU (vérification des hadiths par des connaisseurs, PROPHETE.VERIF)   // nouveau site : l'ajouter ICI (plateforme § 99 : services.json + inscrire.py)
+  "auto-ecoles", "avocats", "comptables", "mariage", "entreprises", "comptes", "conferences", "immobilier", "message", "monagent", "visa", "data", "prophete"];   // nouveau site : l'ajouter ICI (plateforme § 99 : services.json + inscrire.py)
 const lire = async (u, o = {}) => { try { const r = await fetch(u, { redirect: "manual", ...o }); return { s: r.status, h: r.headers, t: await r.text() }; } catch (e) { return { s: 0, h: new Headers(), t: "" }; } };
 // Sites qui ont UNE ADRESSE PAR LANGUE (règle § 8, point 9) : à compléter à chaque site converti.
 const LANGUES = { "": ["ar", "en"],     // le portail clicvia.com (13/10/2026)
@@ -22,7 +22,7 @@ const SANS_LIEN_PORTAIL = ["monagent", "hygiene"];   // hygiene : « supprime To
 // même si personne ne l'ajoute à la liste ci-dessus : sous-domaines trouvés seuls dans les liens du portail (accueil + plan du site)
 // et dans le registre public des certificats https (crt.sh, si il répond). Ne jamais contrôler : www (renvoi vers le portail),
 // data (FATMA) : contrôlé ICI depuis son ouverture (D-021, 18/12/2026 ; compteur GoatCounter gardé, oui d'Ahmed du 18/12 qui lève le « non » du 06/11).
-const PAS_UN_SITE = ["www"];
+const PAS_UN_SITE = ["www", "api-email", "photos", "pass-compteur", "prophete"];   // 27/12/2026 : services techniques (aucune page) ; prophete = suspendu (le retirer d'ici à sa remise en ligne)
 // § 89 (15/12/2026, Lighthouse) : Google Fonts INTERDIT (polices hébergées sur le site). Sites pas encore convertis = liste ci-dessous
 // (à VIDER site par site avec outils communs/polices-locales/) : pour eux, simple rappel « à faire » ; tout AUTRE site (nouveau compris) = DÉFAUT.
 const POLICES_A_CONVERTIR = ["hygiene", "pros", "auto-ecoles", "avocats", "comptables", "mariage", "entreprises", "immobilier", "message", "monagent"];

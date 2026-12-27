@@ -27,7 +27,7 @@ Object.assign(PAR_WHATSAPP, { "tahlil.clicvia.com": ["demande"], "tbib.clicvia.c
 // PLATEFORMES § 99 : fin
 const ICI = dirname(fileURLToPath(import.meta.url));
 const SITES = JSON.parse(readFileSync(join(ICI, "controle.mjs"), "utf8").match(/const SITES = (\[[\s\S]*?\]);/)[1]);   // même liste que controle.mjs
-const PAS_UN_SITE = ["www"];          // www = renvoi vers le portail ; data (FATMA) est contrôlé ici (avec GoatCounter depuis son ouverture, oui d'Ahmed du 18/12/2026)
+const PAS_UN_SITE = ["www", "api-email", "photos", "pass-compteur", "prophete"];          // www = renvoi vers le portail ; data (FATMA) est contrôlé ici (avec GoatCounter depuis son ouverture, oui d'Ahmed du 18/12/2026)
 const SANS_GOATCOUNTER = [];        // vide : le « non » du 06/11 pour data (FATMA) a été levé le 18/12/2026 (ouverture du site, D-021)
 const NB_PAGES = +(process.env.PAGES || 4), PAUSE = 150, EN_PARALLELE = 4, MAX_EXTERNES = 10, MAX_LIENS = 80;
 const UA = "clicvia-controle-20-points/1.0 (robot de controle, lecture seule)";
@@ -313,7 +313,7 @@ async function controlerSite(site) {
   for (const i of ok) for (const l of balises(i.hs, "a")) {
     const href = l.href || ""; if (!href || /^(#|mailto:|tel:|javascript:|sms:|whatsapp:|data:)/i.test(href)) continue;
     const u = absolu(href, baseDe(i.h, i.u)); if (!u || !/^https?:/.test(u)) continue; const sansAncre = u.split("#")[0];
-    if (INTERDIT.test(sansAncre)) continue;
+    if (INTERDIT.test(sansAncre) || sansAncre.includes("/cdn-cgi/")) continue;   // 27/12/2026 : e-mail caché par Cloudflare, pas une page
     const h = new URL(sansAncre).hostname;
     if (h === hote) internesL.add(sansAncre); else if (/(^|\.)clicvia\.com$/.test(h)) autresSites.add(sansAncre); else externes.add(sansAncre);
   }

@@ -135,6 +135,7 @@ async function controler(site) {
     const depart = baseDe(h, u);
     for (const m of h.replace(/<script[\s\S]*?<\/script>/g, "").matchAll(/<a\b[^>]*\shref="([^"#?]+)[^"]*"/g)) {
       let l; try { l = new URL(m[1].replace(/&amp;/g, "&"), depart).href; } catch (e) { continue; }   // liens relatifs (« examen/ », « ../ ») lus comme Google
+      if (l.includes("/cdn-cgi/")) continue;   // 27/12/2026 : adresse e-mail cachée par Cloudflare, pas une page
       if (!l.startsWith(base + "/") || /\.[a-z0-9]{2,5}$/i.test(l)) continue;   // autre site, ou fichier (pdf, xml, json…)
       if (!liens.has(l)) liens.set(l, court);
     }
