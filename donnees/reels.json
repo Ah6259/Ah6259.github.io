@@ -1,5 +1,13 @@
 [
 {
+"g": "siliana",
+"date": "2026-12-26",
+"ig": "https://www.instagram.com/reel/DhcYTROB2IS/",
+"fb": "https://www.facebook.com/reel/1786297102457573",
+"style": 118,
+"format": "fiches"
+},
+{
 "g": "jendouba",
 "date": "2026-12-25",
 "ig": "https://www.instagram.com/reel/DhZzlL4T9GJ/",
@@ -470,13 +478,5 @@
 "fb": "https://www.facebook.com/reel/29402186442769836",
 "style": 54,
 "format": "fiches"
-},
-{
-"g": "bizerte",
-"date": "2026-11-24",
-"ig": "https://www.instagram.com/reel/DgJWZ2WgdH2/",
-"fb": "https://www.facebook.com/reel/1179809551665328",
-"style": 58,
-"format": "duel"
 }
 ]
