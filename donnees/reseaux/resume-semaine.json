@@ -1,8 +1,8 @@
 {
-"maj": "2026-12-27",
+"maj": "2026-12-28",
 "semaine": [
-"2026-12-20",
-"2026-12-26"
+"2026-12-21",
+"2026-12-27"
 ],
 "sites": {
 "voiture": {
@@ -25,10 +25,6 @@
 }
 },
 "par_musique": {
-"inc-at-launch": {
-"publications": 1,
-"mediane": 0
-},
 "inc-funky-chunk": {
 "publications": 1,
 "mediane": 0
@@ -38,6 +34,10 @@
 "mediane": 0
 },
 "inc-island-meet-and-greet": {
+"publications": 1,
+"mediane": 0
+},
+"inc-life-of-riley": {
 "publications": 1,
 "mediane": 0
 },
@@ -59,12 +59,12 @@
 "immobilier": {
 "instagram": {
 "publications": 14,
-"vues": 878,
-"mediane": 34,
+"vues": 623,
+"mediane": 26,
 "par_format": {
 "classement": {
-"publications": 2,
-"mediane": 127
+"publications": 1,
+"mediane": 98
 },
 "duel": {
 "publications": 4,
@@ -72,15 +72,19 @@
 },
 "fiches": {
 "publications": 4,
-"mediane": 76
+"mediane": 28
 },
 "idee-alerte": {
 "publications": 1,
-"mediane": 15
+"mediane": 16
 },
 "idee-filtre": {
 "publications": 1,
 "mediane": 22
+},
+"idee-flash": {
+"publications": 1,
+"mediane": 3
 },
 "photo": {
 "publications": 2,
@@ -94,7 +98,7 @@
 },
 "inc-at-launch": {
 "publications": 1,
-"mediane": 15
+"mediane": 16
 },
 "inc-bossabossa": {
 "publications": 1,
@@ -109,12 +113,16 @@
 "mediane": 22
 },
 "inc-island-meet-and-greet": {
-"publications": 2,
-"mediane": 39
+"publications": 3,
+"mediane": 34
 },
 "inc-late-night-radio": {
-"publications": 4,
-"mediane": 77
+"publications": 2,
+"mediane": 29
+},
+"inc-loopster": {
+"publications": 1,
+"mediane": 17
 },
 "inc-tabuk": {
 "publications": 1,
@@ -124,11 +132,11 @@
 },
 "facebook": {
 "publications": 14,
-"vues": 3,
+"vues": 5,
 "mediane": 0,
 "par_format": {
 "classement": {
-"publications": 2,
+"publications": 1,
 "mediane": 0
 },
 "duel": {
@@ -145,7 +153,11 @@
 },
 "idee-filtre": {
 "publications": 1,
-"mediane": 0
+"mediane": 1
+},
+"idee-flash": {
+"publications": 1,
+"mediane": 1
 },
 "photo": {
 "publications": 2,
@@ -167,18 +179,22 @@
 },
 "inc-desert-city": {
 "publications": 1,
-"mediane": 0
+"mediane": 1
 },
 "inc-inspired": {
 "publications": 1,
 "mediane": 0
 },
 "inc-island-meet-and-greet": {
-"publications": 2,
+"publications": 3,
 "mediane": 0
 },
 "inc-late-night-radio": {
-"publications": 4,
+"publications": 2,
+"mediane": 0
+},
+"inc-loopster": {
+"publications": 1,
 "mediane": 0
 },
 "inc-tabuk": {
@@ -191,7 +207,7 @@
 "clicvia": {
 "facebook": {
 "publications": 13,
-"vues": 3,
+"vues": 4,
 "mediane": 0,
 "par_format": {
 "lien": {
@@ -202,46 +218,17 @@
 }
 },
 "monagent": {
-"instagram": {
-"publications": 4,
-"vues": 46,
-"mediane": 7,
-"par_format": {
-"bulle-photo": {
-"publications": 2,
-"mediane": 7
-},
-"conversation": {
-"publications": 1,
-"mediane": 0
-},
-"ecran-partage": {
-"publications": 1,
-"mediane": 32
-}
-},
-"par_musique": {
-"inc-digital-lemonade": {
-"publications": 1,
-"mediane": 2
-},
-"inc-neon-laser-horizon": {
-"publications": 2,
-"mediane": 22
-}
-}
-},
 "facebook": {
 "publications": 4,
 "vues": 0,
 "mediane": 0,
 "par_format": {
 "bulle-photo": {
-"publications": 2,
+"publications": 1,
 "mediane": 0
 },
 "ecran-partage": {
-"publications": 2,
+"publications": 3,
 "mediane": 0
 }
 },
@@ -253,6 +240,35 @@
 "inc-neon-laser-horizon": {
 "publications": 3,
 "mediane": 0
+}
+}
+},
+"instagram": {
+"publications": 4,
+"vues": 49,
+"mediane": 8,
+"par_format": {
+"bulle-photo": {
+"publications": 1,
+"mediane": 2
+},
+"conversation": {
+"publications": 1,
+"mediane": 0
+},
+"ecran-partage": {
+"publications": 2,
+"mediane": 23
+}
+},
+"par_musique": {
+"inc-digital-lemonade": {
+"publications": 1,
+"mediane": 2
+},
+"inc-neon-laser-horizon": {
+"publications": 2,
+"mediane": 23
 }
 }
 }
@@ -271,13 +287,5 @@
 "fois": 4.0
 }
 ],
-"niveaux": [
-{
-"site": "immobilier",
-"reseau": "instagram",
-"avant": 11,
-"maintenant": 34,
-"fois": 3.1
-}
-]
+"niveaux": []
 }

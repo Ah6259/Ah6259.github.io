@@ -1,6 +1,114 @@
 {
-"maj": "2026-12-27",
+"maj": "2026-12-28",
 "posts": [
+{
+"robot": "reels",
+"site": "immobilier",
+"date": "2026-12-28",
+"creneau": "matin",
+"format": "photo",
+"mise": "photo",
+"lieu": "sidi-bouzid",
+"musique": "inc-island-meet-and-greet",
+"reseau": "instagram",
+"vues": 63
+},
+{
+"robot": "reels",
+"site": "immobilier",
+"date": "2026-12-28",
+"creneau": "matin",
+"format": "photo",
+"mise": "photo",
+"lieu": "sidi-bouzid",
+"musique": "inc-island-meet-and-greet",
+"reseau": "facebook",
+"vues": 0
+},
+{
+"robot": "facebook",
+"site": "clicvia",
+"date": "2026-12-28",
+"creneau": "matin",
+"format": "lien",
+"mise": "lien",
+"lieu": null,
+"musique": null,
+"reseau": "facebook",
+"vues": 0
+},
+{
+"robot": "voiture-post",
+"site": "voiture",
+"date": "2026-12-27",
+"creneau": "jour",
+"format": "carte-repere",
+"mise": "carte-repere",
+"lieu": "tunisie",
+"musique": "inc-life-of-riley",
+"reseau": "facebook",
+"vues": 0
+},
+{
+"robot": "reels",
+"site": "immobilier",
+"date": "2026-12-27",
+"creneau": "soir",
+"format": "idee-flash",
+"mise": "idee-flash",
+"lieu": null,
+"musique": "inc-island-meet-and-greet",
+"reseau": "instagram",
+"vues": 3
+},
+{
+"robot": "reels",
+"site": "immobilier",
+"date": "2026-12-27",
+"creneau": "soir",
+"format": "idee-flash",
+"mise": "idee-flash",
+"lieu": null,
+"musique": "inc-island-meet-and-greet",
+"reseau": "facebook",
+"vues": 1
+},
+{
+"robot": "facebook",
+"site": "clicvia",
+"date": "2026-12-27",
+"creneau": "apres-midi",
+"format": "lien",
+"mise": "lien",
+"lieu": null,
+"musique": null,
+"reseau": "facebook",
+"vues": 0
+},
+{
+"robot": "monagent-post",
+"site": "monagent",
+"date": "2026-12-27",
+"creneau": "jour",
+"format": "ecran-partage",
+"mise": "ecran-partage",
+"lieu": "ben-arous",
+"musique": "inc-neon-laser-horizon",
+"reseau": "facebook",
+"vues": 0
+},
+{
+"robot": "monagent-post",
+"site": "monagent",
+"date": "2026-12-27",
+"creneau": "jour",
+"format": "ecran-partage",
+"mise": "ecran-partage",
+"lieu": "ben-arous",
+"musique": "inc-neon-laser-horizon",
+"reseau": "instagram",
+"vues": 15
+},
 {
 "robot": "reels",
 "site": "immobilier",
@@ -11,7 +119,7 @@
 "lieu": "siliana",
 "musique": "inc-loopster",
 "reseau": "instagram",
-"vues": 15
+"vues": 17
 },
 {
 "robot": "reels",
@@ -71,7 +179,7 @@
 "lieu": null,
 "musique": "inc-desert-city",
 "reseau": "facebook",
-"vues": 0
+"vues": 1
 },
 {
 "robot": "facebook",
@@ -167,7 +275,7 @@
 "lieu": null,
 "musique": null,
 "reseau": "facebook",
-"vues": 0
+"vues": 1
 },
 {
 "robot": "reels",
@@ -179,7 +287,7 @@
 "lieu": null,
 "musique": "inc-at-launch",
 "reseau": "instagram",
-"vues": 15
+"vues": 16
 },
 {
 "robot": "reels",
@@ -1175,7 +1283,7 @@
 "lieu": "tunis",
 "musique": "inc-island-meet-and-greet",
 "reseau": "instagram",
-"vues": 1260
+"vues": 1263
 },
 {
 "robot": "reels",
@@ -3826,32 +3934,8 @@
 "mise": "fiches",
 "lieu": "manouba",
 "musique": null,
-"reseau": "instagram",
-"vues": 25
-},
-{
-"robot": "reels",
-"site": "immobilier",
-"date": "2026-11-14",
-"creneau": "soir",
-"format": "fiches",
-"mise": "fiches",
-"lieu": "manouba",
-"musique": null,
 "reseau": "facebook",
 "vues": 2
-},
-{
-"robot": "reels",
-"site": "immobilier",
-"date": "2026-11-14",
-"creneau": "matin",
-"format": "photo",
-"mise": "photo",
-"lieu": "mahdia",
-"musique": null,
-"reseau": "instagram",
-"vues": 17
 },
 {
 "robot": "reels",
