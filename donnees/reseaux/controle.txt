@@ -1,4 +1,4 @@
-# contrôle du 2026-12-26 (lu par controle-visibilite de projets-ahmed -> defauts a reparer.json)
+# contrôle du 2026-12-27 (lu par controle-visibilite de projets-ahmed -> defauts a reparer.json)
 ok reseaux/monagent-post-publiees
 ok reseaux/reels-publiees
 ok reseaux/facebook-publiees
@@ -9,5 +9,5 @@ ok reseaux/monagent-post-instagram-visible
 ok reseaux/reels-facebook-visible
 ok reseaux/reels-instagram-visible
 ok reseaux/voiture-post-facebook-visible
-DÉFAUT reseaux/instagram-doubles le 2026-12-26 : https://www.instagram.com/reel/DhZzlL4T9GJ/ = https://www.instagram.com/reel/DhZzjR4h1ux/
-DÉFAUT reseaux/facebook-doubles le 2026-12-26 : https://www.facebook.com/reel/4655599854696431/ = https://www.facebook.com/reel/2443390189740194/ ; https://www.facebook.com/122126499537511653/posts/122126480721511653 = https://www.facebook.com/122126499537511653/posts/122126480697511653
+ok reseaux/instagram-doubles
+ok reseaux/facebook-doubles
