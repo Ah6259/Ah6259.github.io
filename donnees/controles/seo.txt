@@ -1,10 +1,8 @@
-date 2026-12-21
+date 2026-12-28
 
-== https://clicvia.com : 13 pages relues sur 13, 15 liens internes — DÉFAUTS 1 · chantiers du plan 0
-  - /a-propos/ : lien interne vers une page introuvable (/cdn-cgi/l/email-protection)
+== https://clicvia.com : 13 pages relues sur 13, 14 liens internes — DÉFAUTS 0 · chantiers du plan 0
 
-== https://prix-eau.clicvia.com : 29 pages relues sur 93, 60 liens internes — DÉFAUTS 0 · chantiers du plan 1
-  - /video/ : page pauvre (175 caractères de texte)
+== https://prix-eau.clicvia.com : 29 pages relues sur 95, 60 liens internes — DÉFAUTS 0 · chantiers du plan 0
 
 == https://eau.clicvia.com : 28 pages relues sur 106, 60 liens internes — DÉFAUTS 0 · chantiers du plan 3
   - / : français et arabe mêlés dans la même page (lang="fr")
@@ -15,7 +13,7 @@ date 2026-12-21
   - / : français et arabe mêlés dans la même page (lang="fr")
   - /histoires-des-mosquees/ : français et arabe mêlés dans la même page (lang="fr")
 
-== https://concours.clicvia.com : 29 pages relues sur 128, 60 liens internes — DÉFAUTS 0 · chantiers du plan 0
+== https://concours.clicvia.com : 29 pages relues sur 126, 60 liens internes — DÉFAUTS 0 · chantiers du plan 0
 
 == https://tendances.clicvia.com : 29 pages relues sur 147, 60 liens internes — DÉFAUTS 0 · chantiers du plan 0
 
@@ -24,28 +22,25 @@ date 2026-12-21
 == https://code.clicvia.com : 21 pages relues sur 21, 20 liens internes — DÉFAUTS 0 · chantiers du plan 1
   - /video/ : page pauvre (146 caractères de texte)
 
-== https://voiture.clicvia.com : 29 pages relues sur 29, 28 liens internes — DÉFAUTS 4 · chantiers du plan 1
-  - / : h1 -> h3 « Les prix qui montent le plus vite »
-  - /marche/ : h1 -> h3 « Les prix qui montent le plus vite »
-  - /ar/ : h1 -> h3 « الأسعار الأسرع ارتفاعاً »
-  - /ar/marche/ : h1 -> h3 « الأسعار الأسرع ارتفاعاً »
+== https://voiture.clicvia.com : 22 pages relues sur 31, 30 liens internes — DÉFAUTS 0 · chantiers du plan 1
   - /video/ : page pauvre (132 caractères de texte)
 
 == https://outils.clicvia.com : 19 pages relues sur 19, 18 liens internes — DÉFAUTS 0 · chantiers du plan 1
   - /video/ : page pauvre (146 caractères de texte)
 
-== https://appels-offres.clicvia.com : 30 pages relues sur 223, 60 liens internes — DÉFAUTS 0 · chantiers du plan 0
+== https://appels-offres.clicvia.com : 29 pages relues sur 229, 60 liens internes — DÉFAUTS 0 · chantiers du plan 0
 
-== https://pros.clicvia.com : 29 pages relues sur 229, 60 liens internes — DÉFAUTS 0 · chantiers du plan 0
+== https://pros.clicvia.com : 29 pages relues sur 247, 60 liens internes — DÉFAUTS 0 · chantiers du plan 0
 
 == https://auto-ecoles.clicvia.com : 28 pages relues sur 59, 60 liens internes — DÉFAUTS 0 · chantiers du plan 3
   - /inscription/ : français et arabe mêlés dans la même page (lang="fr")
   - /video/ : français et arabe mêlés dans la même page (lang="fr")
   - /video/ : page pauvre (136 caractères de texte)
 
-== https://avocats.clicvia.com : 26 pages relues sur 67, 60 liens internes — DÉFAUTS 1 · chantiers du plan 1
-  - /gouvernorat/sidi-bouzid/ : réponse 503
-  - /conditions/ : français et arabe mêlés dans la même page (lang="fr")
+== https://avocats.clicvia.com : 27 pages relues sur 69, 60 liens internes — DÉFAUTS 0 · chantiers du plan 3
+  - /inscription/ : français et arabe mêlés dans la même page (lang="fr")
+  - /video-pro/ : français et arabe mêlés dans la même page (lang="fr")
+  - /video-pro/ : page pauvre (168 caractères de texte)
 
 == https://comptables.clicvia.com : 29 pages relues sur 63, 60 liens internes — DÉFAUTS 0 · chantiers du plan 1
   - /conditions/ : français et arabe mêlés dans la même page (lang="fr")
@@ -78,11 +73,11 @@ date 2026-12-21
   - /specialite/instrumentation/ : français et arabe mêlés dans la même page (lang="en")
   - /specialite/medecine/ : français et arabe mêlés dans la même page (lang="en")
   - /continent/oceanie/ : français et arabe mêlés dans la même page (lang="en")
-  - /pays/ca/ : français et arabe mêlés dans la même page (lang="en")
+  - /pays/fr/ : français et arabe mêlés dans la même page (lang="en")
   - /pays/es/ : français et arabe mêlés dans la même page (lang="en")
   - /pays/at/ : français et arabe mêlés dans la même page (lang="en")
   - /pays/cz/ : français et arabe mêlés dans la même page (lang="en")
-  - /pays/cy/ : français et arabe mêlés dans la même page (lang="en")
+  - /pays/dk/ : français et arabe mêlés dans la même page (lang="en")
   … et 4 autres
 
 == https://immobilier.clicvia.com : 29 pages relues sur 109, 60 liens internes — DÉFAUTS 0 · chantiers du plan 0
@@ -94,12 +89,10 @@ date 2026-12-21
 == https://data.clicvia.com : 2 pages relues sur 2, 2 liens internes — DÉFAUTS 0 · chantiers du plan 1
   - /video/ : page pauvre (228 caractères de texte)
 
-TOTAL DÉFAUTS : 6 (à réparer) · chantiers du plan : 47
+TOTAL DÉFAUTS : 0 (à réparer) · chantiers du plan : 48
 
-DÉFAUT seo/portail 1 défaut(s) sur 13 pages relues
-   /a-propos/ : lien interne vers une page introuvable (/cdn-cgi/l/email-protection)
+ok seo/portail
 ok seo/prix-eau
-chantier seo/prix-eau 1 page(s) : page pauvre (175 caractères de texte)
 ok seo/eau
 chantier seo/eau 3 page(s) : français et arabe mêlés dans la même page (lang="fr")
 ok seo/mosquees
@@ -109,11 +102,7 @@ ok seo/tendances
 ok seo/documents
 ok seo/code
 chantier seo/code 1 page(s) : page pauvre (146 caractères de texte)
-DÉFAUT seo/voiture 4 défaut(s) sur 29 pages relues
-   / : h1 -> h3 « Les prix qui montent le plus vite »
-   /marche/ : h1 -> h3 « Les prix qui montent le plus vite »
-   /ar/ : h1 -> h3 « الأسعار الأسرع ارتفاعاً »
-   /ar/marche/ : h1 -> h3 « الأسعار الأسرع ارتفاعاً »
+ok seo/voiture
 chantier seo/voiture 1 page(s) : page pauvre (132 caractères de texte)
 ok seo/outils
 chantier seo/outils 1 page(s) : page pauvre (146 caractères de texte)
@@ -121,9 +110,8 @@ ok seo/appels-offres
 ok seo/pros
 ok seo/auto-ecoles
 chantier seo/auto-ecoles 3 page(s) : français et arabe mêlés dans la même page (lang="fr")
-DÉFAUT seo/avocats 1 défaut(s) sur 26 pages relues
-   /gouvernorat/sidi-bouzid/ : réponse 503
-chantier seo/avocats 1 page(s) : français et arabe mêlés dans la même page (lang="fr")
+ok seo/avocats
+chantier seo/avocats 3 page(s) : français et arabe mêlés dans la même page (lang="fr")
 ok seo/comptables
 chantier seo/comptables 1 page(s) : français et arabe mêlés dans la même page (lang="fr")
 ok seo/mariage
@@ -136,5 +124,5 @@ ok seo/message
 ok seo/monagent
 ok seo/data
 chantier seo/data 1 page(s) : page pauvre (228 caractères de texte)
-code de sortie node : 1
-régulateur : 1510 pages clicvia, attente 582 s, 0 429 réessayé(s), 0 limite(s) de vitesse
+code de sortie node : 0
+régulateur : 1505 pages clicvia, attente 557 s, 0 429 réessayé(s), 0 limite(s) de vitesse

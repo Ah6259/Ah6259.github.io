@@ -1,4 +1,4 @@
-date 2026-12-21
+date 2026-12-28
 ok     https://clicvia.com/
 ok     https://clicvia.com/a-propos/
 ok     https://clicvia.com/conditions/
@@ -21,8 +21,8 @@ ok     https://mosquees.clicvia.com/role-de-la-mosquee/
 ok     https://mosquees.clicvia.com/histoires-des-mosquees/
 ok     https://mosquees.clicvia.com/construire-une-mosquee/
 ok     https://concours.clicvia.com/
-ok     https://concours.clicvia.com/gouvernorat/ben-arous/
-ok     https://concours.clicvia.com/concours/3370/
+ok     https://concours.clicvia.com/gouvernorat/tunis/
+ok     https://concours.clicvia.com/concours/3376/
 ok     https://concours.clicvia.com/actualites/
 ok     https://concours.clicvia.com/ministeres/
 ok     https://concours.clicvia.com/alertes/
@@ -47,8 +47,8 @@ ok     https://voiture.clicvia.com/
 ok     https://voiture.clicvia.com/a-propos/
 ok     https://voiture.clicvia.com/achat-vente/
 ok     https://voiture.clicvia.com/carburant/
+ok     https://voiture.clicvia.com/deposer/
 ok     https://voiture.clicvia.com/echeances/
-ok     https://voiture.clicvia.com/entretien/
 ok     https://outils.clicvia.com/
 ok     https://outils.clicvia.com/a-propos/
 ok     https://outils.clicvia.com/auto-entrepreneur/
@@ -111,7 +111,7 @@ ok     https://immobilier.clicvia.com/tunis/la-marsa/
 ok     https://immobilier.clicvia.com/deposer/
 ok     https://immobilier.clicvia.com/video/
 ok     https://immobilier.clicvia.com/investir/
-ok     https://message.clicvia.com/
+ok     https://message.clicvia.com/en/
 ok     https://message.clicvia.com/paroles-du-prophete/
 ok     https://message.clicvia.com/pourquoi-avons-nous-ete-crees/
 ok     https://monagent.clicvia.com/
@@ -125,12 +125,7 @@ ok     https://visa.clicvia.com/pass/
 ok     https://visa.clicvia.com/questions/
 ok     https://data.clicvia.com/
 ok     https://data.clicvia.com/video/
-ok     https://prophete.clicvia.com/
-ok     https://prophete.clicvia.com/mashhad/ghar-hira/
-ok     https://tahlil.clicvia.com/
-ok     https://tahlil.clicvia.com/conditions/
-ok     https://tahlil.clicvia.com/video/
 
 Tout est bon. Captures à regarder : captures-telephone
 code de sortie node : 0
-régulateur : 697 pages clicvia, attente 602 s, 0 429 réessayé(s), 0 limite(s) de vitesse
+régulateur : 643 pages clicvia, attente 577 s, 0 429 réessayé(s), 0 limite(s) de vitesse
