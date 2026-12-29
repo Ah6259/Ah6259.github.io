@@ -1,6 +1,102 @@
 {
-"maj": "2026-12-28",
+"maj": "2026-12-29",
 "posts": [
+{
+"robot": "reels",
+"site": "immobilier",
+"date": "2026-12-29",
+"creneau": "matin",
+"format": "duel",
+"mise": "duel",
+"lieu": "kebili",
+"musique": "inc-verano-sensual",
+"reseau": "instagram",
+"vues": 20
+},
+{
+"robot": "reels",
+"site": "immobilier",
+"date": "2026-12-29",
+"creneau": "matin",
+"format": "duel",
+"mise": "duel",
+"lieu": "kebili",
+"musique": "inc-verano-sensual",
+"reseau": "facebook",
+"vues": 0
+},
+{
+"robot": "facebook",
+"site": "clicvia",
+"date": "2026-12-29",
+"creneau": "matin",
+"format": "lien",
+"mise": "lien",
+"lieu": null,
+"musique": null,
+"reseau": "facebook",
+"vues": 0
+},
+{
+"robot": "reels",
+"site": "immobilier",
+"date": "2026-12-28",
+"creneau": "soir",
+"format": "idee-affiche",
+"mise": "idee-affiche",
+"lieu": null,
+"musique": "inc-island-meet-and-greet",
+"reseau": "instagram",
+"vues": 32
+},
+{
+"robot": "reels",
+"site": "immobilier",
+"date": "2026-12-28",
+"creneau": "soir",
+"format": "idee-affiche",
+"mise": "idee-affiche",
+"lieu": null,
+"musique": "inc-island-meet-and-greet",
+"reseau": "facebook",
+"vues": 0
+},
+{
+"robot": "facebook",
+"site": "clicvia",
+"date": "2026-12-28",
+"creneau": "apres-midi",
+"format": "lien",
+"mise": "lien",
+"lieu": null,
+"musique": null,
+"reseau": "facebook",
+"vues": 1
+},
+{
+"robot": "monagent-post",
+"site": "monagent",
+"date": "2026-12-28",
+"creneau": "jour",
+"format": "question-prix",
+"mise": "question-prix",
+"lieu": "tunis",
+"musique": "inc-inspired",
+"reseau": "facebook",
+"vues": 0
+},
+{
+"robot": "monagent-post",
+"site": "monagent",
+"date": "2026-12-28",
+"creneau": "jour",
+"format": "question-prix",
+"mise": "question-prix",
+"lieu": "tunis",
+"musique": "inc-inspired",
+"reseau": "instagram",
+"vues": 0
+},
 {
 "robot": "reels",
 "site": "immobilier",
@@ -11,7 +107,7 @@
 "lieu": "sidi-bouzid",
 "musique": "inc-island-meet-and-greet",
 "reseau": "instagram",
-"vues": 63
+"vues": 183
 },
 {
 "robot": "reels",
@@ -35,7 +131,7 @@
 "lieu": null,
 "musique": null,
 "reseau": "facebook",
-"vues": 0
+"vues": 1
 },
 {
 "robot": "voiture-post",
@@ -47,7 +143,7 @@
 "lieu": "tunisie",
 "musique": "inc-life-of-riley",
 "reseau": "facebook",
-"vues": 0
+"vues": 1
 },
 {
 "robot": "reels",
@@ -59,7 +155,7 @@
 "lieu": null,
 "musique": "inc-island-meet-and-greet",
 "reseau": "instagram",
-"vues": 3
+"vues": 8
 },
 {
 "robot": "reels",
@@ -119,7 +215,7 @@
 "lieu": "siliana",
 "musique": "inc-loopster",
 "reseau": "instagram",
-"vues": 17
+"vues": 19
 },
 {
 "robot": "reels",
@@ -167,7 +263,7 @@
 "lieu": null,
 "musique": "inc-desert-city",
 "reseau": "instagram",
-"vues": 22
+"vues": 23
 },
 {
 "robot": "reels",
@@ -227,7 +323,7 @@
 "lieu": "jendouba",
 "musique": "inc-bossabossa",
 "reseau": "instagram",
-"vues": 139
+"vues": 140
 },
 {
 "robot": "reels",
@@ -335,7 +431,7 @@
 "lieu": "beja",
 "musique": "inc-almost-bliss",
 "reseau": "instagram",
-"vues": 28
+"vues": 29
 },
 {
 "robot": "reels",
@@ -1283,7 +1379,7 @@
 "lieu": "tunis",
 "musique": "inc-island-meet-and-greet",
 "reseau": "instagram",
-"vues": 1263
+"vues": 1267
 },
 {
 "robot": "reels",
@@ -3886,32 +3982,8 @@
 "mise": "photo",
 "lieu": "kairouan",
 "musique": null,
-"reseau": "instagram",
-"vues": 19
-},
-{
-"robot": "reels",
-"site": "immobilier",
-"date": "2026-11-15",
-"creneau": "soir",
-"format": "photo",
-"mise": "photo",
-"lieu": "kairouan",
-"musique": null,
 "reseau": "facebook",
 "vues": 0
-},
-{
-"robot": "reels",
-"site": "immobilier",
-"date": "2026-11-15",
-"creneau": "matin",
-"format": "duel",
-"mise": "duel",
-"lieu": "medenine",
-"musique": null,
-"reseau": "instagram",
-"vues": 15
 },
 {
 "robot": "reels",
@@ -4296,30 +4368,6 @@
 "musique": null,
 "reseau": "facebook",
 "vues": 2
-},
-{
-"robot": "reels",
-"site": "immobilier",
-"date": "2026-10-29",
-"creneau": "soir",
-"format": "photo",
-"mise": "photo",
-"lieu": "ariana",
-"musique": null,
-"reseau": "facebook",
-"vues": 5
-},
-{
-"robot": "reels",
-"site": "immobilier",
-"date": "2026-10-29",
-"creneau": "matin",
-"format": null,
-"mise": null,
-"lieu": "tunis",
-"musique": null,
-"reseau": "facebook",
-"vues": 3
 }
 ]
 }
