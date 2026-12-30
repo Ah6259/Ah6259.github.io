@@ -1,6 +1,138 @@
 {
-"maj": "2026-12-29",
+"maj": "2026-12-30",
 "posts": [
+{
+"robot": "facebook",
+"site": "clicvia",
+"date": "2026-12-30",
+"creneau": "articles-midi",
+"format": "lien",
+"mise": "lien",
+"lieu": null,
+"musique": null,
+"reseau": "facebook",
+"vues": 0
+},
+{
+"robot": "reels",
+"site": "immobilier",
+"date": "2026-12-30",
+"creneau": "matin",
+"format": "vue",
+"mise": "vue",
+"lieu": "tunis",
+"musique": "inc-island-meet-and-greet",
+"reseau": "instagram",
+"vues": 6
+},
+{
+"robot": "reels",
+"site": "immobilier",
+"date": "2026-12-30",
+"creneau": "matin",
+"format": "vue",
+"mise": "vue",
+"lieu": "tunis",
+"musique": "inc-island-meet-and-greet",
+"reseau": "facebook",
+"vues": 0
+},
+{
+"robot": "facebook",
+"site": "clicvia",
+"date": "2026-12-30",
+"creneau": "matin",
+"format": "lien",
+"mise": "lien",
+"lieu": null,
+"musique": null,
+"reseau": "facebook",
+"vues": 0
+},
+{
+"robot": "voiture-post",
+"site": "voiture",
+"date": "2026-12-29",
+"creneau": "jour",
+"format": "carte-repere",
+"mise": "carte-repere",
+"lieu": "tunisie",
+"musique": "inc-motivator",
+"reseau": "facebook",
+"vues": 0
+},
+{
+"robot": "facebook",
+"site": "clicvia",
+"date": "2026-12-29",
+"creneau": "articles-soir",
+"format": "lien",
+"mise": "lien",
+"lieu": null,
+"musique": null,
+"reseau": "facebook",
+"vues": 0
+},
+{
+"robot": "reels",
+"site": "immobilier",
+"date": "2026-12-29",
+"creneau": "soir",
+"format": "idee-nombre",
+"mise": "idee-nombre",
+"lieu": null,
+"musique": "inc-island-meet-and-greet",
+"reseau": "instagram",
+"vues": 2
+},
+{
+"robot": "reels",
+"site": "immobilier",
+"date": "2026-12-29",
+"creneau": "soir",
+"format": "idee-nombre",
+"mise": "idee-nombre",
+"lieu": null,
+"musique": "inc-island-meet-and-greet",
+"reseau": "facebook",
+"vues": 0
+},
+{
+"robot": "facebook",
+"site": "clicvia",
+"date": "2026-12-29",
+"creneau": "apres-midi",
+"format": "lien",
+"mise": "lien",
+"lieu": null,
+"musique": null,
+"reseau": "facebook",
+"vues": 0
+},
+{
+"robot": "monagent-post",
+"site": "monagent",
+"date": "2026-12-29",
+"creneau": "jour",
+"format": "bulle-photo",
+"mise": "bulle-photo",
+"lieu": "bizerte",
+"musique": "inc-neon-laser-horizon",
+"reseau": "facebook",
+"vues": 0
+},
+{
+"robot": "monagent-post",
+"site": "monagent",
+"date": "2026-12-29",
+"creneau": "jour",
+"format": "bulle-photo",
+"mise": "bulle-photo",
+"lieu": "bizerte",
+"musique": "inc-neon-laser-horizon",
+"reseau": "instagram",
+"vues": 4
+},
 {
 "robot": "reels",
 "site": "immobilier",
@@ -11,7 +143,7 @@
 "lieu": "kebili",
 "musique": "inc-verano-sensual",
 "reseau": "instagram",
-"vues": 20
+"vues": 28
 },
 {
 "robot": "reels",
@@ -47,7 +179,7 @@
 "lieu": null,
 "musique": "inc-island-meet-and-greet",
 "reseau": "instagram",
-"vues": 32
+"vues": 33
 },
 {
 "robot": "reels",
@@ -383,7 +515,7 @@
 "lieu": null,
 "musique": "inc-at-launch",
 "reseau": "instagram",
-"vues": 16
+"vues": 17
 },
 {
 "robot": "reels",
@@ -1379,7 +1511,7 @@
 "lieu": "tunis",
 "musique": "inc-island-meet-and-greet",
 "reseau": "instagram",
-"vues": 1267
+"vues": 1268
 },
 {
 "robot": "reels",
@@ -3922,32 +4054,8 @@
 "mise": "duel",
 "lieu": "gafsa",
 "musique": null,
-"reseau": "instagram",
-"vues": 9
-},
-{
-"robot": "reels",
-"site": "immobilier",
-"date": "2026-11-16",
-"creneau": "soir",
-"format": "duel",
-"mise": "duel",
-"lieu": "gafsa",
-"musique": null,
 "reseau": "facebook",
 "vues": 2
-},
-{
-"robot": "reels",
-"site": "immobilier",
-"date": "2026-11-16",
-"creneau": "matin",
-"format": "fiches",
-"mise": "fiches",
-"lieu": "gabes",
-"musique": null,
-"reseau": "instagram",
-"vues": 3
 },
 {
 "robot": "reels",
@@ -4344,30 +4452,6 @@
 "musique": null,
 "reseau": "facebook",
 "vues": 1
-},
-{
-"robot": "reels",
-"site": "immobilier",
-"date": "2026-10-30",
-"creneau": "soir",
-"format": "fiches",
-"mise": "fiches",
-"lieu": "nabeul",
-"musique": null,
-"reseau": "facebook",
-"vues": 3
-},
-{
-"robot": "reels",
-"site": "immobilier",
-"date": "2026-10-30",
-"creneau": "matin",
-"format": "duel",
-"mise": "duel",
-"lieu": "sfax",
-"musique": null,
-"reseau": "facebook",
-"vues": 2
 }
 ]
 }
