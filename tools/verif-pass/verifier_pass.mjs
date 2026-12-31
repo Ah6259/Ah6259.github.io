@@ -49,7 +49,9 @@ const ETAT = (champ, form) => `(() => { const c = document.querySelector(${JSON.
   const f = ${JSON.stringify(form || "")} ? document.querySelector(${JSON.stringify(form || "body")}) : (c && c.form);
   const ids = [c && c.id, f && f.id].filter(Boolean);
   // un lien VISIBLE dans le haut de la page qui mène à la case (« 🔑 J'ai déjà un code ») vaut aussi
-  const lien = [...document.querySelectorAll("a[href^='#']")].find(a => ids.includes(a.getAttribute("href").slice(1)) && a.offsetParent
+  // (31/12/2026 : le lien peut aussi mener à l'ENCADRÉ qui contient la case, ex. Documents : #code-acces ; jamais à toute la page)
+  const mene = id => { if (ids.includes(id)) return true; const z = id && document.getElementById(id); return !!(c && z && z.contains(c) && z.matches("section, article, details, div, fieldset") && z.offsetHeight <= 900); };
+  const lien = [...document.querySelectorAll("a[href^='#']")].find(a => mene(a.getAttribute("href").slice(1)) && a.offsetParent
     && a.getBoundingClientRect().top + scrollY <= ${HAUT_MAX});
   for (let e = c; e; e = e.parentElement) { const s = getComputedStyle(e); if (e.hidden || s.display === "none" || s.visibility === "hidden") { vis = false; break; } }
   const t = document.body ? document.body.innerText : "";
