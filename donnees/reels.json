@@ -1,5 +1,13 @@
 [
 {
+"g": "ariana",
+"date": "2026-12-30",
+"ig": "https://www.instagram.com/reel/DhmrkPwMwQJ/",
+"fb": "https://www.facebook.com/reel/2281771493223452",
+"style": 126,
+"format": "classement"
+},
+{
 "g": "tunis",
 "date": "2026-12-29",
 "ig": "https://www.instagram.com/reel/DhkGt0AsG0F/",
@@ -470,13 +478,5 @@
 "fb": "https://www.facebook.com/reel/1866401740930995",
 "style": 62,
 "format": "photo"
-},
-{
-"g": "kairouan",
-"date": "2026-11-26",
-"ig": "https://www.instagram.com/reel/DgOdD9qMinE/",
-"fb": "https://www.facebook.com/reel/1135399336072003",
-"style": 59,
-"format": "fiches"
 }
 ]
