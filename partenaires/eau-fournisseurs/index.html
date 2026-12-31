@@ -8,10 +8,10 @@
 <meta name="robots" content="noindex, nofollow, noarchive, noai, noimageai">
 <meta name="referrer" content="no-referrer">
 <link rel="canonical" href="https://clicvia.com/partenaires/eau-fournisseurs/">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https://prix-eaux-tunisie.goatcounter.com; connect-src https://prix-eaux-tunisie.goatcounter.com; script-src 'self' https://gc.zgo.at; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https://prix-eaux-tunisie.goatcounter.com; connect-src https://api-email.clicvia.com https://prix-eaux-tunisie.goatcounter.com; script-src 'self' https://gc.zgo.at; object-src 'none'; base-uri 'self'; form-action 'none'">
 <meta name="theme-color" content="#0B6E93">
 <script data-goatcounter="https://prix-eaux-tunisie.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
-<script defer src="/partenaires/partenaires.js?v=1"></script>
+<script defer src="/partenaires/partenaires.js?v=2"></script>
 <script defer src="/assets/clicvia-ds/theme.js?v=62ba055403"></script><!-- § 99.10 / § 100 : bouton sombre/clair sur TOUTES les pages de la plateforme -->
 <link rel="preload" href="/assets/polices/figtree-latin.woff2" as="font" type="font/woff2" crossorigin>
 <style>
@@ -29,7 +29,8 @@ input,select,textarea{font:inherit;min-height:46px;padding:8px 12px;border:1.5px
 input:focus,select:focus,textarea:focus{outline:3px solid color-mix(in srgb,var(--p) 40%,transparent);border-color:var(--p)}
 .a-remplir input,.a-remplir select,.a-remplir textarea{border-color:#C77700;box-shadow:0 0 0 3px color-mix(in srgb,#C77700 30%,transparent)}
 button{font:inherit;font-weight:700;min-height:52px;border:0;border-radius:12px;background:var(--p);color:#fff;cursor:pointer;margin-top:4px}
-button:hover{background:var(--pf)}#etat{min-height:1.5em;margin:0;font-weight:600;color:var(--pf)}
+.accord{display:flex;gap:10px;align-items:flex-start;font-weight:400}.accord input{width:22px;min-height:22px;height:22px;flex:none;margin:2px 0 0;padding:0}.piege{position:absolute;left:-9999px}#gps{background:transparent;color:var(--pf);border:1.5px solid var(--ligne);min-height:46px;margin:0}
+button:disabled{opacity:.65}button:hover{background:var(--pf)}#etat{min-height:1.5em;margin:0;font-weight:600;color:var(--pf)}
 .apres{color:var(--doux);font-size:.92rem;margin:12px 0 0}
 </style>
 </head>
@@ -47,7 +48,10 @@ button:hover{background:var(--pf)}#etat{min-height:1.5em;margin:0;font-weight:60
       <div class="champ"><label for="livraison">Livraison à domicile</label><select id="livraison" name="livraison" data-label="Livraison à domicile" required><option value="">— choisir —</option><option>Oui</option><option>Non</option></select></div>
       <div class="champ"><label for="quartiers">Quartiers livrés</label><input id="quartiers" name="quartiers" data-label="Quartiers livrés" type="text" autocomplete="off"></div>
       <div class="champ"><label for="remarque">Marques vendues, horaires (facultatif)</label><textarea id="remarque" name="remarque" data-label="Marques vendues, horaires (facultatif)" rows="2"></textarea></div>
-      <button type="submit">M&#x27;inscrire gratuitement sur WhatsApp</button>
+      <button type="button" id="gps">Ajouter ma position GPS (facultatif)</button>
+      <div class="piege" aria-hidden="true"><label for="site_web">Ne pas remplir</label><input id="site_web" name="site_web" type="text" tabindex="-1" autocomplete="off"></div>
+      <label class="accord" for="accord"><input id="accord" type="checkbox"><span>J'accepte que mon nom, mon téléphone et ma zone soient montrés aux clients proches. Je peux demander à être retiré à tout moment.</span></label>
+      <button type="submit">M&#x27;inscrire gratuitement</button>
       <p id="etat" role="status" aria-live="polite"></p>
   </form>
   <p class="apres">Nous vous rappelons pour vérifier, puis votre nom et votre numéro sont affichés aux clients proches. Ou appelez / écrivez au <a href="https://wa.me/21624321390" rel="noopener">+216 24 321 390</a>.</p>
