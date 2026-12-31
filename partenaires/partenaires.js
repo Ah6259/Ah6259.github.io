@@ -28,7 +28,7 @@
     fetch("https://api-email.clicvia.com/pro", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(corps) })
       .then(function (r) { return r.json().then(function (j) { if (!r.ok || !j.ok) throw new Error(j.erreur || "reseau"); return j; }); })
       .then(function (j) {
-        etat.textContent = j.deja ? "Votre demande est déjà reçue. Nous vous appelons bientôt." : "Merci ! Votre demande est reçue. Nous vous appelons pour vérifier.";
+        etat.textContent = j.deja ? "Votre demande est déjà reçue. Nous vous appelons bientôt." : j.enligne ? "Merci ! Vous êtes en ligne : les clients proches vous voient dans une minute." : "Merci ! Votre demande est reçue. Nous vous appelons.";
         if (window.goatcounter && goatcounter.count) goatcounter.count({ path: "bouton/partenaire-" + f.dataset.page, event: true });
       }, function (x) {
         bouton.disabled = false;
