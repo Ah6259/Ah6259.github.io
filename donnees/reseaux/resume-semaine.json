@@ -1,33 +1,29 @@
 {
-"maj": "2026-12-30",
+"maj": "2026-12-31",
 "semaine": [
-"2026-12-23",
-"2026-12-29"
+"2026-12-24",
+"2026-12-30"
 ],
 "sites": {
 "voiture": {
 "facebook": {
 "publications": 6,
-"vues": 2,
+"vues": 3,
 "mediane": 0,
 "par_format": {
 "carte-repere": {
 "publications": 3,
 "mediane": 1
 },
-"photo-ville": {
-"publications": 1,
-"mediane": 0
-},
 "plaque": {
-"publications": 2,
+"publications": 3,
 "mediane": 0
 }
 },
 "par_musique": {
-"inc-happy-bee": {
+"inc-late-night-radio": {
 "publications": 1,
-"mediane": 0
+"mediane": 1
 },
 "inc-life-of-riley": {
 "publications": 1,
@@ -54,12 +50,12 @@
 },
 "clicvia": {
 "facebook": {
-"publications": 15,
+"publications": 17,
 "vues": 6,
 "mediane": 0,
 "par_format": {
 "lien": {
-"publications": 15,
+"publications": 17,
 "mediane": 0
 }
 }
@@ -68,24 +64,20 @@
 "immobilier": {
 "instagram": {
 "publications": 14,
-"vues": 660,
-"mediane": 26,
+"vues": 552,
+"mediane": 22,
 "par_format": {
-"classement": {
-"publications": 1,
-"mediane": 98
-},
 "duel": {
 "publications": 3,
 "mediane": 28
 },
 "fiches": {
-"publications": 3,
-"mediane": 22
+"publications": 2,
+"mediane": 20
 },
 "idee-affiche": {
 "publications": 1,
-"mediane": 33
+"mediane": 34
 },
 "idee-alerte": {
 "publications": 1,
@@ -99,6 +91,10 @@
 "publications": 1,
 "mediane": 8
 },
+"idee-loyer": {
+"publications": 1,
+"mediane": 12
+},
 "idee-nombre": {
 "publications": 1,
 "mediane": 2
@@ -106,12 +102,16 @@
 "photo": {
 "publications": 2,
 "mediane": 106
+},
+"vue": {
+"publications": 1,
+"mediane": 10
 }
 },
 "par_musique": {
 "inc-almost-bliss": {
-"publications": 3,
-"mediane": 29
+"publications": 2,
+"mediane": 26
 },
 "inc-at-launch": {
 "publications": 1,
@@ -131,11 +131,15 @@
 },
 "inc-island-meet-and-greet": {
 "publications": 5,
-"mediane": 33
+"mediane": 10
 },
 "inc-loopster": {
 "publications": 1,
 "mediane": 19
+},
+"inc-somewhere-sunny-ver-2": {
+"publications": 1,
+"mediane": 12
 },
 "inc-verano-sensual": {
 "publications": 1,
@@ -145,19 +149,15 @@
 },
 "facebook": {
 "publications": 14,
-"vues": 4,
+"vues": 5,
 "mediane": 0,
 "par_format": {
-"classement": {
-"publications": 1,
-"mediane": 0
-},
 "duel": {
 "publications": 3,
 "mediane": 1
 },
 "fiches": {
-"publications": 3,
+"publications": 2,
 "mediane": 0
 },
 "idee-affiche": {
@@ -176,6 +176,10 @@
 "publications": 1,
 "mediane": 1
 },
+"idee-loyer": {
+"publications": 1,
+"mediane": 0
+},
 "idee-nombre": {
 "publications": 1,
 "mediane": 0
@@ -183,11 +187,15 @@
 "photo": {
 "publications": 2,
 "mediane": 0
+},
+"vue": {
+"publications": 1,
+"mediane": 1
 }
 },
 "par_musique": {
 "inc-almost-bliss": {
-"publications": 3,
+"publications": 2,
 "mediane": 0
 },
 "inc-at-launch": {
@@ -214,6 +222,10 @@
 "publications": 1,
 "mediane": 0
 },
+"inc-somewhere-sunny-ver-2": {
+"publications": 1,
+"mediane": 0
+},
 "inc-verano-sensual": {
 "publications": 1,
 "mediane": 0
@@ -223,7 +235,7 @@
 },
 "monagent": {
 "facebook": {
-"publications": 4,
+"publications": 5,
 "vues": 0,
 "mediane": 0,
 "par_format": {
@@ -232,7 +244,7 @@
 "mediane": 0
 },
 "ecran-partage": {
-"publications": 2,
+"publications": 3,
 "mediane": 0
 },
 "question-prix": {
@@ -246,27 +258,27 @@
 "mediane": 0
 },
 "inc-neon-laser-horizon": {
-"publications": 3,
+"publications": 4,
 "mediane": 0
 }
 }
 },
 "instagram": {
-"publications": 5,
-"vues": 51,
-"mediane": 4,
+"publications": 6,
+"vues": 54,
+"mediane": 3,
 "par_format": {
 "bulle-photo": {
 "publications": 1,
-"mediane": 4
+"mediane": 5
 },
 "conversation": {
 "publications": 1,
 "mediane": 0
 },
 "ecran-partage": {
-"publications": 2,
-"mediane": 23
+"publications": 3,
+"mediane": 15
 },
 "question-prix": {
 "publications": 1,
@@ -279,8 +291,8 @@
 "mediane": 0
 },
 "inc-neon-laser-horizon": {
-"publications": 3,
-"mediane": 15
+"publications": 4,
+"mediane": 10
 }
 }
 }
@@ -294,9 +306,9 @@
 "creneau": "matin",
 "format": "photo",
 "lieu": "sidi-bouzid",
-"vues": 183,
-"mediane": 28,
-"fois": 6.5
+"vues": 184,
+"mediane": 24,
+"fois": 7.7
 },
 {
 "site": "immobilier",
@@ -306,8 +318,8 @@
 "format": "duel",
 "lieu": "jendouba",
 "vues": 140,
-"mediane": 33,
-"fois": 4.2
+"mediane": 29,
+"fois": 4.8
 }
 ],
 "niveaux": []
