@@ -20,6 +20,10 @@
   if (!window.fetch || !window.Promise || p === "/" || p.length > 300) return;
   var fin = function (trouve) {
     if (trouve) { location.replace(trouve + p + location.search + location.hash); return; }
+    // 01/01/2027 : adresse vraiment introuvable comptée dans GoatCounter (« page-introuvable/… »), comme la page 404 commune ; lue par le robot liens-visites
+    if (!navigator.webdriver && !/bot|crawl|spider|clicvia-controle/i.test(navigator.userAgent) && /(^|\.)clicvia\.com$/.test(location.hostname))
+      new Image().src = "https://prix-eaux-tunisie.goatcounter.com/count?e=true&t=Page%20introuvable&p=" + encodeURIComponent("page-introuvable/" + location.hostname + p) +
+        "&r=" + encodeURIComponent((document.referrer || "").split(/[?#]/)[0]) + "&rnd=" + Date.now().toString(36);
     titre.textContent = "Page introuvable"; texte.textContent = "Cette adresse n'existe pas (ou plus)."; ar.textContent = "هذه الصفحة غير موجودة.";
   };
   titre.textContent = "Recherche de la page…"; texte.textContent = "Un instant : nous cherchons cette page sur nos sites."; ar.textContent = "لحظة من فضلك: نبحث عن هذه الصفحة في مواقعنا.";
