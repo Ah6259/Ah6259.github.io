@@ -50,6 +50,9 @@ const ESPION = `(() => { const a = EventTarget.prototype.addEventListener;
       cancel() { this.speaking = false; }, pause() {}, resume() {}, addEventListener() {}, removeEventListener() {} };
     Object.defineProperty(window, "speechSynthesis", { configurable: true, get: () => voixMuette }); } catch {}
   window.open = () => { eff(); return null; }; window.print = eff;
+  // 31/12/2026 (Immobilier, « Signaler les photos ») : confirm / prompt / alert figeaient Chrome (« ne répond plus, 90 s »). La demande est un
+  // effet ; réponse TOUJOURS « Annuler » : un contrôle ne signale, n'efface et n'envoie jamais rien pour de vrai.
+  window.confirm = () => { eff(); return false; }; window.prompt = () => { eff(); return null; }; window.alert = eff;
   // 15/12/2026 (Ma voiture, liste « carburant » de /echeances/) : un choix ENREGISTRÉ sur le téléphone (localStorage) est un effet,
   // même si rien ne change encore à l'écran (les échéances n'apparaissent qu'une fois les dates remplies)
   try { const si = Storage.prototype.setItem; Storage.prototype.setItem = function (k, v) { eff(); return si.call(this, k, v); }; } catch {}
