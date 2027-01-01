@@ -1,6 +1,114 @@
 {
-"maj": "2026-12-31",
+"maj": "2027-01-01",
 "posts": [
+{
+"robot": "facebook",
+"site": "clicvia",
+"date": "2027-01-01",
+"creneau": "articles-midi",
+"format": "lien",
+"mise": "lien",
+"lieu": null,
+"musique": null,
+"reseau": "facebook",
+"vues": 0
+},
+{
+"robot": "reels",
+"site": "immobilier",
+"date": "2027-01-01",
+"creneau": "matin",
+"format": "vue",
+"mise": "vue",
+"lieu": "nabeul",
+"musique": "inc-delightful-d",
+"reseau": "instagram",
+"vues": 12
+},
+{
+"robot": "reels",
+"site": "immobilier",
+"date": "2027-01-01",
+"creneau": "matin",
+"format": "vue",
+"mise": "vue",
+"lieu": "nabeul",
+"musique": "inc-delightful-d",
+"reseau": "facebook",
+"vues": 0
+},
+{
+"robot": "facebook",
+"site": "clicvia",
+"date": "2027-01-01",
+"creneau": "matin",
+"format": "lien",
+"mise": "lien",
+"lieu": null,
+"musique": null,
+"reseau": "facebook",
+"vues": 0
+},
+{
+"robot": "voiture-post",
+"site": "voiture",
+"date": "2026-12-31",
+"creneau": "jour",
+"format": "carte-repere",
+"mise": "carte-repere",
+"lieu": "tunisie",
+"musique": "inc-newer-wave",
+"reseau": "facebook",
+"vues": 0
+},
+{
+"robot": "reels",
+"site": "immobilier",
+"date": "2026-12-31",
+"creneau": "soir",
+"format": "idee-budget",
+"mise": "idee-budget",
+"lieu": null,
+"musique": "inc-tabuk",
+"reseau": "instagram",
+"vues": 33
+},
+{
+"robot": "reels",
+"site": "immobilier",
+"date": "2026-12-31",
+"creneau": "soir",
+"format": "idee-budget",
+"mise": "idee-budget",
+"lieu": null,
+"musique": "inc-tabuk",
+"reseau": "facebook",
+"vues": 0
+},
+{
+"robot": "facebook",
+"site": "clicvia",
+"date": "2026-12-31",
+"creneau": "apres-midi",
+"format": "lien",
+"mise": "lien",
+"lieu": null,
+"musique": null,
+"reseau": "facebook",
+"vues": 0
+},
+{
+"robot": "monagent-post",
+"site": "monagent",
+"date": "2026-12-31",
+"creneau": "jour",
+"format": "conversation",
+"mise": "conversation",
+"lieu": "sfax",
+"musique": null,
+"reseau": "instagram",
+"vues": 0
+},
 {
 "robot": "facebook",
 "site": "clicvia",
@@ -23,7 +131,7 @@
 "lieu": "ariana",
 "musique": "inc-at-launch",
 "reseau": "instagram",
-"vues": 2
+"vues": 14
 },
 {
 "robot": "reels",
@@ -35,7 +143,7 @@
 "lieu": "ariana",
 "musique": "inc-at-launch",
 "reseau": "facebook",
-"vues": 0
+"vues": 1
 },
 {
 "robot": "facebook",
@@ -59,7 +167,7 @@
 "lieu": "tunisie",
 "musique": "inc-late-night-radio",
 "reseau": "facebook",
-"vues": 1
+"vues": 2
 },
 {
 "robot": "facebook",
@@ -83,7 +191,7 @@
 "lieu": "sousse",
 "musique": "inc-somewhere-sunny-ver-2",
 "reseau": "instagram",
-"vues": 12
+"vues": 17
 },
 {
 "robot": "reels",
@@ -143,7 +251,7 @@
 "lieu": "tunis",
 "musique": "inc-island-meet-and-greet",
 "reseau": "instagram",
-"vues": 10
+"vues": 12
 },
 {
 "robot": "reels",
@@ -263,7 +371,7 @@
 "lieu": "kebili",
 "musique": "inc-verano-sensual",
 "reseau": "instagram",
-"vues": 28
+"vues": 29
 },
 {
 "robot": "reels",
@@ -299,7 +407,7 @@
 "lieu": null,
 "musique": "inc-island-meet-and-greet",
 "reseau": "instagram",
-"vues": 34
+"vues": 35
 },
 {
 "robot": "reels",
@@ -347,7 +455,7 @@
 "lieu": "tunis",
 "musique": "inc-inspired",
 "reseau": "instagram",
-"vues": 0
+"vues": 2
 },
 {
 "robot": "reels",
@@ -407,7 +515,7 @@
 "lieu": null,
 "musique": "inc-island-meet-and-greet",
 "reseau": "instagram",
-"vues": 8
+"vues": 9
 },
 {
 "robot": "reels",
@@ -707,7 +815,7 @@
 "lieu": null,
 "musique": null,
 "reseau": "facebook",
-"vues": 1
+"vues": 3
 },
 {
 "robot": "voiture-post",
@@ -743,7 +851,7 @@
 "lieu": "zaghouan",
 "musique": "inc-almost-bliss",
 "reseau": "instagram",
-"vues": 24
+"vues": 25
 },
 {
 "robot": "reels",
@@ -1079,7 +1187,7 @@
 "lieu": "tunis",
 "musique": "inc-late-night-radio",
 "reseau": "instagram",
-"vues": 157
+"vues": 158
 },
 {
 "robot": "reels",
@@ -1247,7 +1355,7 @@
 "lieu": "manouba",
 "musique": "inc-ibn-al-noor",
 "reseau": "instagram",
-"vues": 39
+"vues": 40
 },
 {
 "robot": "reels",
@@ -1307,7 +1415,7 @@
 "lieu": "mahdia",
 "musique": "inc-late-night-radio",
 "reseau": "instagram",
-"vues": 69
+"vues": 70
 },
 {
 "robot": "reels",
@@ -1379,7 +1487,7 @@
 "lieu": "bizerte",
 "musique": "inc-late-night-radio",
 "reseau": "instagram",
-"vues": 72
+"vues": 73
 },
 {
 "robot": "reels",
@@ -4054,32 +4162,8 @@
 "mise": "photo",
 "lieu": "siliana",
 "musique": null,
-"reseau": "instagram",
-"vues": 6
-},
-{
-"robot": "reels",
-"site": "immobilier",
-"date": "2026-11-19",
-"creneau": "matin",
-"format": "photo",
-"mise": "photo",
-"lieu": "siliana",
-"musique": null,
 "reseau": "facebook",
 "vues": 1
-},
-{
-"robot": "reels",
-"site": "immobilier",
-"date": "2026-11-18",
-"creneau": "soir",
-"format": "duel",
-"mise": "duel",
-"lieu": "le-kef",
-"musique": null,
-"reseau": "instagram",
-"vues": 8
 },
 {
 "robot": "reels",
@@ -4500,30 +4584,6 @@
 "musique": null,
 "reseau": "facebook",
 "vues": 1
-},
-{
-"robot": "reels",
-"site": "immobilier",
-"date": "2026-11-01",
-"creneau": "soir",
-"format": "fiches",
-"mise": "fiches",
-"lieu": "mahdia",
-"musique": null,
-"reseau": "facebook",
-"vues": 0
-},
-{
-"robot": "reels",
-"site": "immobilier",
-"date": "2026-11-01",
-"creneau": "matin",
-"format": "duel",
-"mise": "duel",
-"lieu": "bizerte",
-"musique": null,
-"reseau": "facebook",
-"vues": 2
 }
 ]
 }

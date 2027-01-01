@@ -1,29 +1,29 @@
 {
-"maj": "2026-12-31",
+"maj": "2027-01-01",
 "semaine": [
-"2026-12-24",
-"2026-12-30"
+"2026-12-25",
+"2026-12-31"
 ],
 "sites": {
 "voiture": {
 "facebook": {
 "publications": 6,
-"vues": 3,
+"vues": 4,
 "mediane": 0,
 "par_format": {
 "carte-repere": {
-"publications": 3,
-"mediane": 1
+"publications": 4,
+"mediane": 0
 },
 "plaque": {
-"publications": 3,
-"mediane": 0
+"publications": 2,
+"mediane": 1
 }
 },
 "par_musique": {
 "inc-late-night-radio": {
 "publications": 1,
-"mediane": 1
+"mediane": 2
 },
 "inc-life-of-riley": {
 "publications": 1,
@@ -37,7 +37,7 @@
 "publications": 1,
 "mediane": 0
 },
-"inc-raving-energy": {
+"inc-newer-wave": {
 "publications": 1,
 "mediane": 0
 },
@@ -48,40 +48,35 @@
 }
 }
 },
-"clicvia": {
-"facebook": {
-"publications": 17,
-"vues": 6,
-"mediane": 0,
-"par_format": {
-"lien": {
-"publications": 17,
-"mediane": 0
-}
-}
-}
-},
 "immobilier": {
 "instagram": {
 "publications": 14,
-"vues": 552,
-"mediane": 22,
+"vues": 563,
+"mediane": 21,
 "par_format": {
+"classement": {
+"publications": 1,
+"mediane": 14
+},
 "duel": {
-"publications": 3,
-"mediane": 28
+"publications": 2,
+"mediane": 84
 },
 "fiches": {
-"publications": 2,
-"mediane": 20
+"publications": 1,
+"mediane": 19
 },
 "idee-affiche": {
 "publications": 1,
-"mediane": 34
+"mediane": 35
 },
 "idee-alerte": {
 "publications": 1,
 "mediane": 17
+},
+"idee-budget": {
+"publications": 1,
+"mediane": 33
 },
 "idee-filtre": {
 "publications": 1,
@@ -89,11 +84,11 @@
 },
 "idee-flash": {
 "publications": 1,
-"mediane": 8
+"mediane": 9
 },
 "idee-loyer": {
 "publications": 1,
-"mediane": 12
+"mediane": 17
 },
 "idee-nombre": {
 "publications": 1,
@@ -105,17 +100,17 @@
 },
 "vue": {
 "publications": 1,
-"mediane": 10
+"mediane": 12
 }
 },
 "par_musique": {
 "inc-almost-bliss": {
-"publications": 2,
-"mediane": 26
+"publications": 1,
+"mediane": 29
 },
 "inc-at-launch": {
-"publications": 1,
-"mediane": 17
+"publications": 2,
+"mediane": 15
 },
 "inc-bossabossa": {
 "publications": 1,
@@ -125,13 +120,9 @@
 "publications": 1,
 "mediane": 23
 },
-"inc-inspired": {
-"publications": 1,
-"mediane": 22
-},
 "inc-island-meet-and-greet": {
 "publications": 5,
-"mediane": 10
+"mediane": 12
 },
 "inc-loopster": {
 "publications": 1,
@@ -139,11 +130,15 @@
 },
 "inc-somewhere-sunny-ver-2": {
 "publications": 1,
-"mediane": 12
+"mediane": 17
+},
+"inc-tabuk": {
+"publications": 1,
+"mediane": 33
 },
 "inc-verano-sensual": {
 "publications": 1,
-"mediane": 28
+"mediane": 29
 }
 }
 },
@@ -152,12 +147,16 @@
 "vues": 5,
 "mediane": 0,
 "par_format": {
-"duel": {
-"publications": 3,
+"classement": {
+"publications": 1,
 "mediane": 1
 },
-"fiches": {
+"duel": {
 "publications": 2,
+"mediane": 0
+},
+"fiches": {
+"publications": 1,
 "mediane": 0
 },
 "idee-affiche": {
@@ -165,6 +164,10 @@
 "mediane": 0
 },
 "idee-alerte": {
+"publications": 1,
+"mediane": 0
+},
+"idee-budget": {
 "publications": 1,
 "mediane": 0
 },
@@ -195,11 +198,11 @@
 },
 "par_musique": {
 "inc-almost-bliss": {
-"publications": 2,
+"publications": 1,
 "mediane": 0
 },
 "inc-at-launch": {
-"publications": 1,
+"publications": 2,
 "mediane": 0
 },
 "inc-bossabossa": {
@@ -209,10 +212,6 @@
 "inc-desert-city": {
 "publications": 1,
 "mediane": 1
-},
-"inc-inspired": {
-"publications": 1,
-"mediane": 0
 },
 "inc-island-meet-and-greet": {
 "publications": 5,
@@ -226,6 +225,10 @@
 "publications": 1,
 "mediane": 0
 },
+"inc-tabuk": {
+"publications": 1,
+"mediane": 0
+},
 "inc-verano-sensual": {
 "publications": 1,
 "mediane": 0
@@ -233,7 +236,53 @@
 }
 }
 },
+"clicvia": {
+"facebook": {
+"publications": 18,
+"vues": 8,
+"mediane": 0,
+"par_format": {
+"lien": {
+"publications": 18,
+"mediane": 0
+}
+}
+}
+},
 "monagent": {
+"instagram": {
+"publications": 7,
+"vues": 56,
+"mediane": 2,
+"par_format": {
+"bulle-photo": {
+"publications": 1,
+"mediane": 5
+},
+"conversation": {
+"publications": 2,
+"mediane": 0
+},
+"ecran-partage": {
+"publications": 3,
+"mediane": 15
+},
+"question-prix": {
+"publications": 1,
+"mediane": 2
+}
+},
+"par_musique": {
+"inc-inspired": {
+"publications": 1,
+"mediane": 2
+},
+"inc-neon-laser-horizon": {
+"publications": 4,
+"mediane": 10
+}
+}
+},
 "facebook": {
 "publications": 5,
 "vues": 0,
@@ -262,39 +311,6 @@
 "mediane": 0
 }
 }
-},
-"instagram": {
-"publications": 6,
-"vues": 54,
-"mediane": 3,
-"par_format": {
-"bulle-photo": {
-"publications": 1,
-"mediane": 5
-},
-"conversation": {
-"publications": 1,
-"mediane": 0
-},
-"ecran-partage": {
-"publications": 3,
-"mediane": 15
-},
-"question-prix": {
-"publications": 1,
-"mediane": 0
-}
-},
-"par_musique": {
-"inc-inspired": {
-"publications": 1,
-"mediane": 0
-},
-"inc-neon-laser-horizon": {
-"publications": 4,
-"mediane": 10
-}
-}
 }
 }
 },
@@ -307,8 +323,8 @@
 "format": "photo",
 "lieu": "sidi-bouzid",
 "vues": 184,
-"mediane": 24,
-"fois": 7.7
+"mediane": 25,
+"fois": 7.4
 },
 {
 "site": "immobilier",
